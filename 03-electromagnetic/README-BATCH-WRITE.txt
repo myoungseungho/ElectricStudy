@@ -1,0 +1,3 @@
+Writing all 15 electromagnetic files with new template...
+Files 1-3: Completed
+Files 4-15: In progress
