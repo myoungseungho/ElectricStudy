@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹 시뮬레이션 - Electric Study</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .breadcrumb {
+            margin-bottom: 40px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #999;
+            margin: 0 8px;
+        }
+
+        .header {
+            margin-bottom: 48px;
+        }
+
+        .header-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #111;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .simulation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .simulation-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .simulation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--card-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .simulation-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .simulation-card:hover {
+            border-color: #ddd;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+
+        .simulation-card[data-category="basic"] {
+            --card-gradient: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .simulation-card[data-category="circuit"] {
+            --card-gradient: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .sim-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .sim-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #111;
+        }
+
+        .sim-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .sim-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .badge-basic {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .badge-circuit {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+        }
+
+        .info-box h2 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .info-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="../">홈</a>
+            <span>/</span>
+            웹 시뮬레이션
+        </nav>
+
+        <header class="header">
+            <div class="header-icon">🎮</div>
+            <h1>인터랙티브 시뮬레이션</h1>
+            <p>전기의 원리를 직접 조작하고 관찰하세요</p>
+        </header>
+
+        <div class="info-box">
+            <h2>💡 사용 방법</h2>
+            <p>각 시뮬레이션은 실시간으로 동작합니다. 슬라이더를 움직이거나 버튼을 클릭하여 전압, 전류, 저항을 조절하고, 3D 애니메이션과 그래프로 즉시 결과를 확인할 수 있습니다. 물리 법칙(옴의 법칙, 키르히호프 법칙 등)이 정확히 반영되어 있습니다.</p>
+        </div>
+
+        <div class="simulation-grid">
+            <a href="./voltage-current/" class="simulation-card" data-category="basic">
+                <div class="sim-icon">⚡</div>
+                <h3 class="sim-title">전압과 전류의 원리</h3>
+                <p class="sim-desc">
+                    전압이란 무엇이고, 어떻게 LED를 켜는가? 전위차부터 전자의 이동, LED 발광까지 전 과정을 3D로 시각화했습니다. 옴의 법칙을 실시간으로 체험하세요.
+                </p>
+                <span class="sim-badge badge-basic">기초 원리</span>
+            </a>
+
+            <!-- 향후 추가될 시뮬레이션들 -->
+            <div class="simulation-card" data-category="basic" style="opacity: 0.6; cursor: not-allowed;">
+                <div class="sim-icon">🔋</div>
+                <h3 class="sim-title">직렬과 병렬 회로</h3>
+                <p class="sim-desc">
+                    전구를 직렬/병렬로 연결하면 밝기가 어떻게 달라질까? 드래그로 회로를 구성하고 전류 분배를 관찰하세요.
+                </p>
+                <span class="sim-badge badge-circuit">준비 중</span>
+            </div>
+
+            <div class="simulation-card" data-category="basic" style="opacity: 0.6; cursor: not-allowed;">
+                <div class="sim-icon">⚙️</div>
+                <h3 class="sim-title">저항과 옴의 법칙</h3>
+                <p class="sim-desc">
+                    저항이 전류를 어떻게 방해하는가? 파이프가 좁아지는 비유를 3D로 시각화하고, V=IR 공식을 직접 확인하세요.
+                </p>
+                <span class="sim-badge badge-basic">준비 중</span>
+            </div>
+
+            <div class="simulation-card" data-category="circuit" style="opacity: 0.6; cursor: not-allowed;">
+                <div class="sim-icon">🔌</div>
+                <h3 class="sim-title">커패시터 충전/방전</h3>
+                <p class="sim-desc">
+                    커패시터가 전하를 저장하는 과정을 물탱크 비유로 시각화. 충전 곡선과 방전 곡선을 실시간 그래프로 관찰하세요.
+                </p>
+                <span class="sim-badge badge-circuit">준비 중</span>
+            </div>
+
+            <div class="simulation-card" data-category="circuit" style="opacity: 0.6; cursor: not-allowed;">
+                <div class="sim-icon">🧲</div>
+                <h3 class="sim-title">전자기 유도</h3>
+                <p class="sim-desc">
+                    코일과 자석의 상호작용으로 전류가 발생하는 원리. 자석을 움직이면 전류가 흐르는 과정을 3D로 시연합니다.
+                </p>
+                <span class="sim-badge badge-circuit">준비 중</span>
+            </div>
+
+            <div class="simulation-card" data-category="circuit" style="opacity: 0.6; cursor: not-allowed;">
+                <div class="sim-icon">🌊</div>
+                <h3 class="sim-title">AC vs DC</h3>
+                <p class="sim-desc">
+                    교류와 직류의 차이를 파동 애니메이션으로 시각화. 주파수 조절과 전압 변화를 실시간으로 확인하세요.
+                </p>
+                <span class="sim-badge badge-basic">준비 중</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
