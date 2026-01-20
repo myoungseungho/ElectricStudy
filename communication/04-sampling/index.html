@@ -5,137 +5,253 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>샘플링은 어떻게 하는 거야? - 통신공학</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            line-height: 1.8;
-            background: #f5f5f5;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .nav {
-            margin-bottom: 30px;
-        }
-
-        .nav a {
-            color: #E91E63;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .nav a:hover {
-            text-decoration: underline;
-        }
-
-        h1 {
-            color: #E91E63;
-            margin-bottom: 30px;
-            font-size: 2.2em;
-            border-bottom: 4px solid #E91E63;
-            padding-bottom: 10px;
-        }
-
-        .conversation {
-            margin-bottom: 40px;
-        }
-
-        .exchange {
-            margin-bottom: 30px;
-            border-left: 4px solid #E91E63;
-            padding-left: 20px;
-        }
-
-        .question {
-            color: #E91E63;
-            font-weight: bold;
-            font-size: 1.2em;
-            margin-bottom: 10px;
-        }
-
-        .answer {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
             color: #333;
-            font-size: 1.05em;
             line-height: 1.8;
         }
-
-        .note {
-            background: #fce4ec;
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        .back-link { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; }
+        .back-link:hover { color: #111; }
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+        .chat { margin: 32px 0; }
+        .q {
+            background: #FCE4EC;
             border-left: 4px solid #E91E63;
-            padding: 15px;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #C2185B;
+        }
+        .a {
+            background: white;
+            border-left: 4px solid #E91E63;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+        .highlight { background: #FFF9C4; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #F57F17; }
+        .key-point { background: #F8BBD0; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #C2185B; }
+        .warning { background: #FFCDD2; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #C62828; }
+        .analogy-box {
+            background: linear-gradient(135deg, #E91E63 0%, #F06292 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+        .analogy-box strong { font-size: 1.1rem; display: block; margin-bottom: 12px; }
+        .summary-box {
+            background: #FCE4EC;
+            border: 2px solid #E91E63;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+        .summary-box h3 { color: #C2185B; margin-bottom: 16px; font-size: 1.3rem; }
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
             margin: 20px 0;
-            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
         }
-
-        .note-title {
-            font-weight: bold;
-            color: #E91E63;
-            margin-bottom: 8px;
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
         }
+        .nav-links a { color: #E91E63; text-decoration: none; }
+        .nav-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="nav">
-            <a href="../index.html">← 통신공학 목록으로</a>
+        <a href="../" class="back-link">← 통신공학 목록</a>
+
+        <header class="header">
+            <h1>샘플링은 어떻게 하는 거야?</h1>
+            <p>연속 신호를 디지털로 변환하는 마법</p>
+        </header>
+
+        <div class="chat">
+            <div class="q">Q. 연속 신호를 어떻게 숫자로 만들어?</div>
+            <div class="a">
+                <p><span class="highlight">일정한 시간 간격마다 신호의 값을 측정</span>해서 기록하는 거야!</p>
+                <p>마치 영화가 초당 24프레임의 사진으로 이루어진 것처럼,</p>
+                <p>연속적인 소리도 <span class="key-point">초당 수천~수만 번 측정</span>해서 숫자들로 저장하는 거지.</p>
+            </div>
         </div>
 
-        <h1>샘플링은 어떻게 하는 거야?</h1>
+        <div class="diagram">샘플링 과정 시각화
 
-        <div class="conversation">
-            <div class="exchange">
-                <div class="question">Q. 연속 신호를 어떻게 숫자로 만들어?</div>
-                <div class="answer">
-                    일정한 시간 간격마다 신호의 값을 측정해서 기록하는 거야. 마치 영화가 초당 24프레임의 사진으로 이루어진 것처럼, 연속적인 소리도 초당 수천~수만 번 측정해서 숫자들로 저장하는 거지.
-                </div>
-            </div>
+아날로그 신호 (연속적):
+전압  ╭──╮      ╭──╮
+     ╱    ╲    ╱    ╲
+────╯      ╰──╯      ╰──→ 시간
 
-            <div class="exchange">
-                <div class="question">Q. 샘플링 과정은 정확히 어떻게 이루어져?</div>
-                <div class="answer">
-                    ADC(Analog-to-Digital Converter)라는 장치가 해. 정해진 시간마다 그 순간의 전압을 측정하고, 그 전압을 가장 가까운 디지털 값으로 변환해. 이 과정을 양자화(quantization)라고 불러.
-                </div>
-            </div>
+샘플링 (일정 간격으로 측정):
+        ●           ●
+      ●   ●       ●   ●
+     ●     ●     ●     ●
+   ●         ● ●         ●
+  ↑    ↑    ↑    ↑    ↑    ↑
+  │    │    │    │    │    │
+  샘플 포인트 (측정 지점)
 
-            <div class="exchange">
-                <div class="question">Q. 샘플 사이의 정보는 어떻게 돼?</div>
-                <div class="answer">
-                    샘플 사이의 값은 버려져. 하지만 충분히 자주 샘플링하면 버려진 정보를 나중에 보간(interpolation)으로 복원할 수 있어. 이게 바로 나이퀴스트 이론의 핵심이야.
-                </div>
-            </div>
+디지털 값으로 저장:
+시간   전압값
+0ms  → 0
+5ms  → 50
+10ms → 100
+15ms → 80
+20ms → 30
+25ms → 0</div>
 
-            <div class="exchange">
-                <div class="question">Q. 샘플링한 데이터는 어떻게 저장돼?</div>
-                <div class="answer">
-                    각 샘플을 이진수로 표현해서 저장해. 예를 들어 16비트 오디오면 각 샘플을 0부터 65535 사이의 숫자로 저장하는 거야. CD 음질은 초당 44,100개의 샘플을 16비트로 기록해.
-                </div>
+        <div class="chat">
+            <div class="q">Q. 샘플링 과정은 정확히 어떻게 이루어져?</div>
+            <div class="a">
+                <p><span class="highlight">ADC(Analog-to-Digital Converter)</span>라는 장치가 해!</p>
+                <p>1. 정해진 시간마다 그 순간의 전압을 측정</p>
+                <p>2. 그 전압을 가장 가까운 디지털 값으로 변환</p>
+                <p>3. 이 과정을 <span class="key-point">양자화(quantization)</span>라고 불러</p>
             </div>
+        </div>
 
-            <div class="exchange">
-                <div class="question">Q. 샘플링하면 원래 신호를 완벽하게 복원할 수 있어?</div>
-                <div class="answer">
-                    이론적으로는 가능해. 나이퀴스트-섀넌 샘플링 정리에 따르면, 신호의 최고 주파수의 2배 이상으로 샘플링하면 원래 신호를 완벽히 복원할 수 있어. 물론 양자화 과정에서 아주 작은 오차는 생기지만 무시할 수 있을 정도야.
-                </div>
-            </div>
+        <div class="diagram">ADC 변환 과정 (3단계)
 
-            <div class="note">
-                <div class="note-title">핵심 요약</div>
-                샘플링 = 일정 간격으로 신호 값을 측정해서 숫자로 기록<br>
-                ADC → 측정 → 양자화 → 이진수 저장 → 원본 복원 가능
+1단계: 샘플링 (Sampling)
+   일정 간격으로 신호 값 측정
+   ╭─╮      ╭─╮
+  ╱   ╲    ╱   ╲
+ ╯ ●   ●  ●     ●╰  ← 측정 지점
+
+2단계: 양자화 (Quantization)
+   측정값을 정해진 레벨로 근사
+   실제값: 3.7V → 가장 가까운 값: 4V
+   실제값: 2.3V → 가장 가까운 값: 2V
+
+3단계: 부호화 (Encoding)
+   디지털 값을 이진수로 변환
+   0V   → 000
+   1V   → 001
+   2V   → 010
+   3V   → 011
+   4V   → 100
+   5V   → 101
+
+결과: 연속 신호 → 0과 1의 숫자 배열</div>
+
+        <div class="chat">
+            <div class="q">Q. 샘플 사이의 정보는 어떻게 돼?</div>
+            <div class="a">
+                <p>샘플 사이의 값은 <span class="warning">버려져</span>.</p>
+                <p>하지만 <span class="key-point">충분히 자주 샘플링</span>하면 버려진 정보를 나중에 보간(interpolation)으로 복원할 수 있어!</p>
+                <p>이게 바로 <span class="highlight">나이퀴스트 이론</span>의 핵심이야.</p>
             </div>
+        </div>
+
+        <div class="diagram">샘플링 밀도에 따른 복원 품질
+
+너무 적게 샘플링:
+  ╭─╮
+ ╱   ╲        원본
+╯     ╰
+●       ●     샘플
+└───────┘     복원 → 완전히 다른 형태!
+
+적당히 샘플링:
+  ╭─╮
+ ╱   ╲
+╯ ● ● ●╰      샘플
+  ╭─╮
+ ╱   ╲        복원 → 대략 비슷
+╯     ╰
+
+충분히 샘플링:
+  ╭─╮
+ ╱ ●●●
+╯ ●   ●●╰     샘플
+  ╭─╮
+ ╱   ╲        복원 → 거의 완벽!
+╯     ╰</div>
+
+        <div class="chat">
+            <div class="q">Q. 샘플링한 데이터는 어떻게 저장돼?</div>
+            <div class="a">
+                <p>각 샘플을 <span class="highlight">이진수로 표현</span>해서 저장해.</p>
+                <p>예를 들어 16비트 오디오면 각 샘플을 0부터 65535 사이의 숫자로 저장하는 거야.</p>
+                <p><span class="key-point">CD 음질</span>은 초당 44,100개의 샘플을 16비트로 기록해!</p>
+            </div>
+        </div>
+
+        <div class="analogy-box">
+            <strong>비유: 영화 프레임</strong><br><br>
+            영화 = 초당 24장의 정지된 사진<br>
+            오디오 = 초당 44,100개의 전압값<br><br>
+            빠르게 재생하면 연속적으로 보이고 들림!<br>
+            충분히 많은 샘플 = 자연스러운 재생<br>
+            샘플이 적으면 끊기거나 왜곡됨
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 샘플링하면 원래 신호를 완벽하게 복원할 수 있어?</div>
+            <div class="a">
+                <p>이론적으로는 가능해!</p>
+                <p><span class="highlight">나이퀴스트-섀넌 샘플링 정리</span>에 따르면,</p>
+                <p>신호의 최고 주파수의 <span class="key-point">2배 이상</span>으로 샘플링하면 원래 신호를 완벽히 복원할 수 있어.</p>
+                <p>물론 양자화 과정에서 아주 작은 오차는 생기지만 <span class="warning">무시할 수 있을 정도</span>야!</p>
+            </div>
+        </div>
+
+        <div class="diagram">실제 ADC 사용 예시
+
+스마트폰 마이크:
+  소리 → ADC → 디지털 데이터 → 저장/전송
+           ↑
+      48kHz, 16bit
+
+디지털 카메라:
+  빛 → 이미지 센서 → ADC → 이미지 파일
+                      ↑
+                 12bit/14bit
+
+온도 센서:
+  온도 → 센서 → ADC → 디지털 값 → 표시
+                 ↑
+            10bit (1024 레벨)</div>
+
+        <div class="summary-box">
+            <h3>핵심 정리: 샘플링</h3>
+            <ul>
+                <li>샘플링 = <span class="highlight">일정 간격으로 신호 값을 측정해서 숫자로 기록</span></li>
+                <li>ADC가 아날로그 → 디지털 변환 담당</li>
+                <li>과정: 샘플링 → 양자화 → 부호화 → 이진수 저장</li>
+                <li>충분히 자주 샘플링하면 원본 복원 가능 (나이퀴스트 이론)</li>
+                <li>CD: 44.1kHz, 16bit / 스튜디오: 96kHz, 24bit</li>
+                <li>샘플 사이의 값은 버려지지만 보간으로 복원 가능</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../03-digital-signal/">← 이전: 디지털 신호는 왜 0과 1이야?</a>
+            <a href="../05-sampling-frequency/">다음: 샘플링 주파수는 왜 중요해? →</a>
         </div>
     </div>
 </body>

@@ -3,398 +3,431 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>7nm, 5nm 공정이 뭐야? - 반도체/집적회로</title>
+    <title>7nm, 5nm 공정이 뭐야? - 반도체</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
             color: #333;
-            background-color: #f5f5f5;
-            padding: 20px;
+            line-height: 1.8;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background-color: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            border-top: 4px solid #7C3AED;
-        }
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
 
-        h1 {
-            color: #7C3AED;
-            margin-bottom: 10px;
-            font-size: 2.2em;
-        }
-
-        .subtitle {
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
             color: #666;
-            margin-bottom: 30px;
-            font-size: 1.1em;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #eee;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #7C3AED;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #7C3AED;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #7C3AED;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #7C3AED;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
         }
 
         .nav-links {
-            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
         }
 
         .nav-links a {
             color: #7C3AED;
             text-decoration: none;
-            margin-right: 15px;
         }
 
         .nav-links a:hover {
-            text-decoration: underline;
-        }
-
-        .qa-container {
-            margin: 30px 0;
-        }
-
-        .question {
-            background-color: #f8f5ff;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            border-left: 4px solid #7C3AED;
-        }
-
-        .question h3 {
-            color: #7C3AED;
-            margin-bottom: 10px;
-            font-size: 1.3em;
-        }
-
-        .question p {
-            color: #555;
-            line-height: 1.8;
-        }
-
-        .answer {
-            background-color: #fafafa;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            border-left: 4px solid #999;
-        }
-
-        .answer h3 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 1.2em;
-        }
-
-        .answer p {
-            color: #555;
-            line-height: 1.8;
-            margin-bottom: 10px;
-        }
-
-        .info-box {
-            background-color: #e0f2fe;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-            border-left: 4px solid #0284c7;
-        }
-
-        .example-box {
-            background-color: #f0fdf4;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-            border-left: 4px solid #16a34a;
-        }
-
-        .key-point {
-            background-color: #fef3c7;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-            border-left: 4px solid #f59e0b;
-        }
-
-        ul, ol {
-            margin-left: 20px;
-            margin-top: 10px;
-            margin-bottom: 10px;
-        }
-
-        li {
-            margin: 5px 0;
-            color: #555;
-        }
-
-        .next-topic {
-            margin-top: 40px;
-            padding: 20px;
-            background-color: #f8f5ff;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .next-topic a {
-            color: #7C3AED;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1em;
-        }
-
-        .next-topic a:hover {
             text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <a href="../" class="back-link">← 반도체 목록</a>
+
+        <header class="header">
+            <h1>7nm, 5nm 공정이 뭐야?</h1>
+            <p>nm는 얼마나 작은 거야?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. nm가 뭔데? 얼마나 작은 건데?</div>
+            <div class="a">
+                <p><span class="highlight">나노미터(nm) = 10억 분의 1미터</span></p>
+                <p>상상하기 어렵지? 이렇게 생각해봐:</p>
+                <p>• 1m (미터): 기준<br>
+                • 1mm (밀리): 1/1,000m = 쌀알 길이<br>
+                • 1μm (마이크로): 1/1,000,000m = 머리카락 1/100<br>
+                • 1nm (나노): 1/1,000,000,000m = <span class="key-point">원자 3~5개 크기!</span></p>
+                <p>사람 머리카락: 약 80,000nm<br>
+                바이러스: 약 100nm<br>
+                DNA 나선: 약 2nm<br>
+                <span class="highlight">최신 트랜지스터: 3~5nm</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">크기 비교: nm의 세계
+
+사람 머리카락 (80,000nm)
+█████████████████████████████████████████████████
+
+적혈구 (7,000nm)
+████████
+
+바이러스 (100nm)
+█
+
+DNA 나선 (2nm)
+▌
+
+실리콘 원자 (0.2nm)
+.
+
+최신 트랜지스터 게이트 (3nm)
+███  ← 원자 15개 정도!
+
+비유: 1nm를 1cm로 확대하면,
+     사람 머리카락은 800m (축구장 8개 길이!)</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 7nm 공정이 정확히 뭘 의미해?</div>
+            <div class="a">
+                <p>원래는 <span class="highlight">최소 선폭</span>을 의미했는데...</p>
+                <p><span class="warning">지금은 그냥 마케팅 용어야!</span></p>
+                <p><strong>과거 (1990년대):</strong><br>
+                • 180nm 공정 = 실제 선폭 180nm<br>
+                • 130nm 공정 = 실제 선폭 130nm<br>
+                → 숫자가 실제 물리적 크기</p>
+                <p><strong>현재 (2020년대):</strong><br>
+                • 7nm 공정 = 실제 선폭 <span class="warning">10~15nm</span><br>
+                • 5nm 공정 = 실제 선폭 <span class="warning">8~12nm</span><br>
+                • 3nm 공정 = 실제 선폭 <span class="warning">5~8nm</span><br>
+                → 숫자는 <span class="key-point">세대를 나타내는 이름</span></p>
+                <p>왜 바뀌었냐고? 트랜지스터가 3D로 복잡해져서 한 치수로 설명이 안 돼!</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>📏 비유: 휴대폰 세대와 비슷해</strong><br><br>
+            3G, 4G, 5G가 실제 속도를 정확히 나타내지 않듯이,<br>
+            7nm, 5nm, 3nm도 정확한 크기가 아니라<br>
+            "이 정도 세대의 기술"을 의미해.<br><br>
+            중요한 건 숫자가 아니라<br>
+            <strong>얼마나 많은 트랜지스터를 넣을 수 있는가!</strong>
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 회사마다 7nm가 다르다고?</div>
+            <div class="a">
+                <p>맞아! <span class="warning">통일된 기준이 없어서</span> 회사마다 달라.</p>
+                <p><strong>트랜지스터 밀도 비교:</strong></p>
+                <p>• <span class="highlight">TSMC 7nm:</span> 96MTr/mm²<br>
+                • <span class="highlight">삼성 7nm:</span> 95MTr/mm²<br>
+                • <span class="highlight">Intel 7 (구 10nm):</span> 100MTr/mm²</p>
+                <p>(MTr/mm² = 100만 개 트랜지스터 / 제곱밀리미터)</p>
+                <p><strong>인텔의 혼란스러운 명명법:</strong><br>
+                • Intel 10nm ≈ 다른 회사 7nm<br>
+                • Intel 7 ≈ 다른 회사 5nm<br>
+                • Intel 4 ≈ 다른 회사 3nm</p>
+                <p>그래서 2023년부터 인텔은 nm 대신 숫자만 써!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">공정 노드 역사 타임라인
+
+1970  │ 10μm (10,000nm) - Intel 4004
+      │
+1985  │ 1μm (1,000nm) - Intel 386
+      │
+1997  │ 250nm - Pentium II
+      │
+2004  │ 90nm - Pentium 4
+      │
+2010  │ 32nm - Core i series
+      ↓ 스트레인드 실리콘
+2011  │ 22nm - FinFET 도입! 🎯
+      ↓ 3D 트랜지스터 혁명
+2014  │ 14nm - 스마트폰 메인스트림
+      │
+2017  │ 10nm - 양산 어려움
+      ↓ EUV 리소그래피 도입
+2018  │ 7nm - TSMC, 삼성
+      │ Apple A12, Snapdragon 855
+      │
+2020  │ 5nm - Apple M1, A14
+      │ 트랜지스터 118억 개!
+      │
+2022  │ 3nm - Apple A17 Pro, M3
+      │ GAA 구조 도입
+      ↓
+2024  │ 2nm - 개발 중
+      │
+2026? │ 1.4nm - TSMC 계획
+      │
+???   │ 1nm - 연구 단계
+      ↓ 물리적 한계 근접...</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 숫자가 작을수록 뭐가 좋은데?</div>
+            <div class="a">
+                <p>공정이 미세해질수록 여러 장점이 있어:</p>
+                <p><strong>더 많은 트랜지스터:</strong><br>
+                같은 면적에 2배 가까이 들어가!</p>
+                <p><strong>더 빠른 속도:</strong><br>
+                전자 이동 거리가 짧아서 스위칭이 빠름</p>
+                <p><strong>낮은 전력 소비:</strong><br>
+                트랜지스터당 전력 감소</p>
+                <p><strong>적은 발열:</strong><br>
+                전력 효율 향상으로 열도 줄어듦</p>
+                <p><strong>실제 사례 (Apple A 시리즈):</strong><br>
+                • A13 (7nm): 85억 트랜지스터<br>
+                • A14 (5nm): 118억 트랜지스터 (+39%)<br>
+                • A16 (4nm): 160억 트랜지스터 (+36%)</p>
+                <p><span class="key-point">성능 향상 + 배터리 수명 증가!</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">같은 면적에 들어가는 트랜지스터 수
+
+14nm 공정 (2014):
+┌─────────────────────┐
+│ ████ ████ ████ ████ │
+│ ████ ████ ████ ████ │  ← 16개
+│ ████ ████ ████ ████ │
+│ ████ ████ ████ ████ │
+└─────────────────────┘
+
+7nm 공정 (2018):
+┌─────────────────────┐
+│ ████████████████████ │
+│ ████████████████████ │  ← 약 64개!
+│ ████████████████████ │     (4배 증가)
+│ ████████████████████ │
+└─────────────────────┘
+
+3nm 공정 (2022):
+┌─────────────────────┐
+│████████████████████ │
+│████████████████████ │  ← 약 256개!!
+│████████████████████ │     (16배 증가)
+│████████████████████ │
+└─────────────────────┘
+
+→ 성능 ↑↑  전력 ↓↓  발열 ↓↓</div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 앞으로 얼마나 더 작아질 수 있어?</div>
+            <div class="a">
+                <p>업계 로드맵을 보면:</p>
+                <p>• <strong>2024:</strong> 2nm (TSMC, 삼성)<br>
+                • <strong>2026:</strong> 1.4nm (TSMC A14)<br>
+                • <strong>2027:</strong> 1nm (TSMC)<br>
+                • <strong>2030?:</strong> 0.5nm? (연구 단계)</p>
+                <p><span class="warning">하지만 물리적 한계가 있어:</span></p>
+                <p>• 실리콘 원자 크기: 0.2nm<br>
+                • 양자 터널링: 전자가 벽 통과<br>
+                • 열 문제: 원자 수십 개면 불안정<br>
+                • 경제성: 개발비 수십조 원</p>
+                <p><span class="key-point">1nm 이후는 실리콘 평면 구조로는 한계!</span></p>
+                <p>미래 방향: 3D 적층, 탄소나노튜브, 그래핀, 양자컴퓨터...</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">공정 미세화의 한계와 미래
+
+현재 기술 (실리콘 평면):
+━━━━━━━━━━━━━━━━━━━
+      ▼
+   3nm, 2nm
+      ▼
+    한계선
+━━━━━━━━━━━━━━━━━━━  ← 원자 5~10개 수준
+      ▼
+   물리 법칙의 벽 🧱
+
+미래 기술로 돌파:
+
+1️⃣ 3D 적층
+   ┌────┐
+   │층 3│
+   ├────┤
+   │층 2│
+   ├────┤
+   │층 1│
+   └────┘
+   → 위로 쌓아서 밀도 증가!
+
+2️⃣ 새로운 소재
+   • 탄소나노튜브 (CNT)
+   • 그래핀 (Graphene)
+   • 게르마늄 (Ge)
+   → 실리콘 대체!
+
+3️⃣ 완전히 다른 컴퓨팅
+   • 양자컴퓨터
+   • 뉴로모픽 칩
+   • 광학 컴퓨터
+   → 패러다임 전환!</div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 공정이 미세해지면 뭐가 어려워져?</div>
+            <div class="a">
+                <p>제조 난이도가 기하급수적으로 증가해:</p>
+                <p><strong>EUV 리소그래피 필요:</strong><br>
+                • 파장: 13.5nm (극자외선)<br>
+                • 장비 가격: <span class="warning">2,000억 원!</span><br>
+                • 반사 거울: 100층 코팅<br>
+                • 진공 필요: 먼지 하나도 금지</p>
+                <p><strong>불량률 증가:</strong><br>
+                먼지 하나, 진동 한 번에 수백억 원 손실</p>
+                <p><strong>수율 저하:</strong><br>
+                3nm 공정 초기 수율: 50~60% (절반 버림!)</p>
+                <p><strong>투자 비용 폭증:</strong><br>
+                • 최신 팹(공장): <span class="highlight">20조 원</span><br>
+                • 3년마다 새 공장 필요<br>
+                • 전 세계 3~4개 회사만 가능</p>
+                <p>그래서 TSMC, 삼성, 인텔만 최첨단 공정 가능!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 나노미터 공정</h3>
+            <ul>
+                <li><strong>nm (나노미터):</strong> 10억 분의 1미터 = <span class="highlight">원자 몇 개 크기</span></li>
+                <li>7nm, 5nm는 정확한 크기가 아니라 <strong>세대를 나타내는 마케팅 용어</strong></li>
+                <li>회사마다 기준이 달라 <span class="key-point">트랜지스터 밀도로 비교</span>해야 함</li>
+                <li>공정 미세화 → <strong>더 많이, 더 빠르게, 더 적은 전력</strong></li>
+                <li>지난 50년간: 10μm → 3nm (3,000배 축소!)</li>
+                <li>1nm 이후는 <span class="warning">실리콘 한계</span> → 새로운 기술 필요</li>
+                <li>제조 난이도와 비용이 천문학적으로 증가 중</li>
+            </ul>
+        </div>
+
         <div class="nav-links">
-            <a href="../index.html">← 목차로</a>
-            <a href="../../index.html">← 홈으로</a>
-        </div>
-
-        <h1>7nm, 5nm 공정이 뭐야?</h1>
-        <p class="subtitle">nm는 얼마나 작은 거야?</p>
-
-        <div class="qa-container">
-            <div class="question">
-                <h3>Q1. nm가 뭐예요?</h3>
-                <p>나노미터라는데 얼마나 작은 건가요?</p>
-            </div>
-
-            <div class="answer">
-                <h3>A1. 10억 분의 1미터예요</h3>
-                <p>나노미터(nm)는 상상하기 어려울 정도로 작은 단위예요:</p>
-
-                <div class="example-box">
-                    <strong>크기 비교:</strong>
-                    <ul>
-                        <li><strong>1m (미터):</strong> 기준</li>
-                        <li><strong>1mm (밀리미터):</strong> 1/1,000m = 쌀알 길이</li>
-                        <li><strong>1μm (마이크로미터):</strong> 1/1,000,000m = 머리카락의 1/100</li>
-                        <li><strong>1nm (나노미터):</strong> 1/1,000,000,000m = 원자 3~5개 크기</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <strong>실제 크기 예시:</strong>
-                    <ul>
-                        <li><strong>사람 머리카락 두께:</strong> 약 80,000nm</li>
-                        <li><strong>적혈구 크기:</strong> 약 7,000nm</li>
-                        <li><strong>바이러스 크기:</strong> 약 100nm</li>
-                        <li><strong>DNA 나선 폭:</strong> 약 2nm</li>
-                        <li><strong>실리콘 원자:</strong> 0.2nm</li>
-                        <li><strong>최신 트랜지스터:</strong> 3~5nm</li>
-                    </ul>
-                </div>
-
-                <div class="key-point">
-                    <strong>비유:</strong> 1nm를 1cm로 확대하면, 사람 머리카락은 800m가 돼요. 축구장 8개 길이죠!
-                </div>
-            </div>
-
-            <div class="question">
-                <h3>Q2. 7nm 공정이라는 게 정확히 뭘 의미해요?</h3>
-                <p>7nm짜리 뭘 만든다는 건가요?</p>
-            </div>
-
-            <div class="answer">
-                <h3>A2. 원래는 최소 선폭을 의미했지만, 지금은 마케팅 용어예요</h3>
-                <p>공정 노드의 의미가 시대에 따라 바뀌었어요:</p>
-
-                <div class="example-box">
-                    <strong>과거 (1990년대까지):</strong>
-                    <ul>
-                        <li><strong>180nm 공정:</strong> 실제 최소 선폭이 180nm</li>
-                        <li><strong>130nm 공정:</strong> 실제 최소 선폭이 130nm</li>
-                        <li>숫자가 실제 물리적 크기를 의미</li>
-                    </ul>
-                </div>
-
-                <div class="example-box">
-                    <strong>현재 (2010년 이후):</strong>
-                    <ul>
-                        <li><strong>7nm 공정:</strong> 실제 선폭은 10~15nm</li>
-                        <li><strong>5nm 공정:</strong> 실제 선폭은 8~12nm</li>
-                        <li><strong>3nm 공정:</strong> 실제 선폭은 5~8nm</li>
-                        <li>숫자는 세대를 나타내는 마케팅 이름</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <strong>왜 바뀌었나요?</strong>
-                    <ul>
-                        <li>트랜지스터 구조가 복잡해짐 (3D FinFET 등)</li>
-                        <li>단순히 한 치수로 설명 불가</li>
-                        <li>회사마다 측정 기준이 달라짐</li>
-                        <li>결국 "얼마나 조밀한가"를 나타내는 지표로 변화</li>
-                    </ul>
-                </div>
-
-                <div class="key-point">
-                    <strong>중요한 것:</strong> 정확한 nm 수치보다는 "이전 세대보다 얼마나 많은 트랜지스터를 넣을 수 있는가"가 진짜 의미예요.
-                </div>
-            </div>
-
-            <div class="question">
-                <h3>Q3. 회사마다 7nm가 다르다고요?</h3>
-                <p>삼성 7nm와 TSMC 7nm가 달라요?</p>
-            </div>
-
-            <div class="answer">
-                <h3>A3. 네, 회사마다 기준이 달라서 직접 비교가 어려워요</h3>
-                <p>같은 "7nm"이라도 실제 성능은 차이가 나요:</p>
-
-                <div class="example-box">
-                    <strong>TSMC vs 삼성 vs 인텔:</strong>
-                    <ul>
-                        <li><strong>TSMC 7nm:</strong> 트랜지스터 밀도 96MTr/mm²</li>
-                        <li><strong>삼성 7nm:</strong> 트랜지스터 밀도 95MTr/mm²</li>
-                        <li><strong>Intel 7nm (Intel 4):</strong> 밀도 100MTr/mm² 이상</li>
-                    </ul>
-                    <p>(MTr/mm² = 100만 개 트랜지스터 / 제곱밀리미터)</p>
-                </div>
-
-                <div class="info-box">
-                    <strong>인텔의 혼란스러운 명명법:</strong>
-                    <ul>
-                        <li><strong>Intel 10nm:</strong> 다른 회사의 7nm 수준</li>
-                        <li><strong>Intel 7:</strong> 다른 회사의 5nm 수준 (기존 10nm 개선)</li>
-                        <li><strong>Intel 4:</strong> 다른 회사의 3nm 수준</li>
-                        <li>2023년부터 nm 대신 숫자만 사용</li>
-                    </ul>
-                </div>
-
-                <div class="key-point">
-                    <strong>혼란의 원인:</strong> 통일된 기준이 없어서 각 회사가 마케팅에 유리하게 이름을 정해요. 그래서 실제 비교는 트랜지스터 밀도, 성능, 전력 효율로 해야 해요.
-                </div>
-            </div>
-
-            <div class="question">
-                <h3>Q4. 숫자가 작을수록 뭐가 좋은데요?</h3>
-                <p>7nm보다 3nm가 왜 좋은 거예요?</p>
-            </div>
-
-            <div class="answer">
-                <h3>A4. 더 많이, 더 빠르게, 더 적은 전력으로 작동해요</h3>
-                <p>공정이 미세해질수록 여러 장점이 있어요:</p>
-
-                <div class="example-box">
-                    <strong>공정 미세화의 장점:</strong>
-                    <ul>
-                        <li><strong>더 많은 트랜지스터:</strong> 같은 면적에 2배 가까이</li>
-                        <li><strong>더 빠른 속도:</strong> 전자 이동 거리가 짧아서</li>
-                        <li><strong>낮은 전력 소비:</strong> 트랜지스터당 전력 감소</li>
-                        <li><strong>적은 발열:</strong> 전력 효율 향상</li>
-                        <li><strong>더 작거나 더 강력:</strong> 같은 크기에 더 많은 기능</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <strong>실제 비교 (Apple A 시리즈):</strong>
-                    <ul>
-                        <li><strong>A13 (7nm):</strong> 85억 트랜지스터</li>
-                        <li><strong>A14 (5nm):</strong> 118억 트랜지스터 (39% 증가)</li>
-                        <li><strong>A16 (4nm):</strong> 160억 트랜지스터 (36% 증가)</li>
-                        <li>성능 향상 + 배터리 수명 증가</li>
-                    </ul>
-                </div>
-
-                <div class="key-point">
-                    <strong>스마트폰에 중요한 이유:</strong> 배터리 크기는 한정적이라서 전력 효율이 매우 중요해요. 최신 공정 칩은 같은 성능을 더 적은 전력으로 달성하죠.
-                </div>
-            </div>
-
-            <div class="question">
-                <h3>Q5. 지금까지 공정은 어떻게 발전했나요?</h3>
-                <p>역사적으로 어떻게 작아졌는지 궁금해요.</p>
-            </div>
-
-            <div class="answer">
-                <h3>A5. 약 50년간 1만 배 이상 미세화됐어요</h3>
-                <p>반도체 공정의 놀라운 발전 역사:</p>
-
-                <div class="example-box">
-                    <strong>공정 노드 역사:</strong>
-                    <ul>
-                        <li><strong>1970년대:</strong> 10μm (10,000nm)</li>
-                        <li><strong>1985:</strong> 1μm (1,000nm) - Intel 80386</li>
-                        <li><strong>1997:</strong> 250nm - Pentium II</li>
-                        <li><strong>2004:</strong> 90nm - Pentium 4</li>
-                        <li><strong>2010:</strong> 32nm - Core i series</li>
-                        <li><strong>2014:</strong> 14nm - 스마트폰 메인스트림</li>
-                        <li><strong>2017:</strong> 10nm - 양산 시작</li>
-                        <li><strong>2018:</strong> 7nm - TSMC, 삼성</li>
-                        <li><strong>2020:</strong> 5nm - Apple A14, M1</li>
-                        <li><strong>2022:</strong> 3nm - Apple A17 Pro, M3</li>
-                        <li><strong>2024~:</strong> 2nm - 개발 중</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <strong>주요 전환점:</strong>
-                    <ul>
-                        <li><strong>90nm (2004):</strong> 스트레인드 실리콘 도입</li>
-                        <li><strong>45nm (2008):</strong> 하이-k 금속 게이트</li>
-                        <li><strong>22nm (2012):</strong> FinFET (3D 트랜지스터)</li>
-                        <li><strong>7nm (2018):</strong> EUV 리소그래피 도입</li>
-                        <li><strong>3nm (2022):</strong> GAA (Gate-All-Around)</li>
-                    </ul>
-                </div>
-
-                <div class="key-point">
-                    <strong>속도:</strong> 초기에는 3년마다 절반으로 줄었지만, 최근에는 2~3년마다 한 세대 진화해요. 물리적 한계에 가까워지면서 속도가 느려졌죠.
-                </div>
-            </div>
-
-            <div class="question">
-                <h3>Q6. 앞으로 얼마나 더 작아질 수 있나요?</h3>
-                <p>1nm, 0.5nm도 가능해요?</p>
-            </div>
-
-            <div class="answer">
-                <h3>A6. 1nm까지는 계획이 있지만, 곧 한계에 도달할 거예요</h3>
-                <p>업계의 로드맵과 물리적 한계:</p>
-
-                <div class="example-box">
-                    <strong>향후 계획:</strong>
-                    <ul>
-                        <li><strong>2024:</strong> 2nm (TSMC, 삼성)</li>
-                        <li><strong>2026:</strong> 1.4nm (TSMC A14)</li>
-                        <li><strong>2027:</strong> 1nm (TSMC)</li>
-                        <li><strong>2030?:</strong> 0.5nm? (연구 단계)</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <strong>물리적 한계:</strong>
-                    <ul>
-                        <li><strong>실리콘 원자 크기:</strong> 0.2nm</li>
-                        <li><strong>양자 터널링:</strong> 너무 작으면 전자가 벽 통과</li>
-                        <li><strong>열 문제:</strong> 원자 수십 개면 열로 불안정</li>
-                        <li><strong>경제성:</strong> 개발비가 수십조 원</li>
-                    </ul>
-                </div>
-
-                <div class="key-point">
-                    <strong>미래 방향:</strong> 1nm 이후는 실리콘 평면 구조로는 한계예요. 3D 적층, 탄소나노튜브, 그래핀, 또는 완전히 새로운 컴퓨팅(양자컴퓨터)으로 전환이 필요해요.
-                </div>
-
-                <p>결국 "더 작게"의 시대는 끝나가고 있고, "더 영리하게"의 시대가 오고 있어요!</p>
-            </div>
-        </div>
-
-        <div class="next-topic">
-            <p>다음 주제: <a href="../08-memory-storage/index.html">메모리는 어떻게 0과 1을 저장해? →</a></p>
+            <a href="../06-moores-law/">← 이전: 무어의 법칙은 끝났어?</a>
+            <a href="../08-memory-storage/">다음: 메모리는 어떻게 저장해? →</a>
         </div>
     </div>
 </body>

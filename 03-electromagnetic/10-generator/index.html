@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>발전기는 반대로 동작한다? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전자기학 목록</a>
+
+        <header class="header">
+            <h1>발전기는 반대로 동작한다?</h1>
+            <p>손으로 모터 돌리면 전기가 나와?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 발전기는 정말 모터의 반대야?</div>
+            <div class="a">
+                <p>정확해! 완전히 반대야:</p>
+                <p><span class="highlight">모터:</span> 전기 → 회전 (전기를 넣으면 돌아감)<br>
+                <span class="highlight">발전기:</span> 회전 → 전기 (돌리면 전기가 나옴)</p>
+                <p>사실 모터와 발전기는 <span class="key-point">같은 장치</span>야!</p>
+                <p>• 전기를 넣으면 → 모터<br>
+                • 손으로 돌리면 → 발전기</p>
+                <p>작은 DC 모터를 손으로 빠르게 돌려봐. LED를 연결하면 불이 켜질 거야!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 1: 모터 vs 발전기 -->
+        <div class="diagram">모터 ↔ 발전기 (같은 장치, 반대 용도)
+
+모터 모드:
+    [+]─────┐
+    전기 입력│
+    [-]─────┤
+            │
+         ┌──┴──┐
+         │ ⟲⟲⟲ │  코일
+    [N]  │  ↻  │  [S]  회전 출력!
+         │ 자석 │
+         └─────┘
+
+
+발전기 모드:
+         ┌─────┐
+         │ ⟲⟲⟲ │  코일
+    [N]  │  ↻  │  [S]  손으로 회전!
+         │ 자석 │       (입력)
+         └──┬──┘
+            │
+    [+]─────┤
+    전기 출력│
+    [-]─────┘
+
+
+실험: 작은 모터로 LED 켜기
+
+   모터 손으로 빠르게 회전 ↻
+         │
+         ├─── (+)
+         │     │
+         │    LED 💡 켜짐!
+         │     │
+         └─── (-)
+
+같은 원리, 반대 방향!</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 발전기는 어떻게 전기를 만들어?</div>
+            <div class="a">
+                <p><span class="highlight">전자기 유도</span> 원리를 이용해!</p>
+                <p>마이클 패러데이가 1831년 발견한 법칙:<br>
+                <span class="key-point">"코일이 자기장을 가로지르면 전압이 발생한다"</span></p>
+                <p>발전기 동작:</p>
+                <p>1. 코일을 자석 사이에서 회전시킴<br>
+                2. 코일이 자기장을 가로지름<br>
+                3. 코일에 유도 전류 발생!<br>
+                4. 계속 돌리면 계속 전기 생성</p>
+                <p><span class="highlight">기계 에너지 → 전기 에너지</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2: 발전기 작동 원리 -->
+        <div class="diagram">발전기의 작동 원리 (전자기 유도)
+
+0° 위치:
+    [N]   │   [S]
+     │   코일  │
+     │   ──┼── │  자기장에 평행 → 유도 전압 최대!
+     │     │   │  (자기장을 빠르게 가로지름)
+     └─────┘
+
+
+45° 위치:
+    [N]   ╱   [S]
+     │   코일  │
+     │   ╱ ╲  │  유도 전압 감소
+     │  ╱   ╲ │
+     └─────┘
+
+
+90° 위치:
+    [N] ─코일─ [S]
+     │         │  자기장에 수직 → 유도 전압 0
+     │         │  (자기장을 안 가로지름)
+     └─────┘
+
+
+135° 위치:
+    [N]   ╲   [S]
+     │   코일  │
+     │   ╲ ╱  │  유도 전압 증가 (반대 방향)
+     │    ╲   │
+     └─────┘
+
+
+180° 위치:
+    [N]   │   [S]
+     │   코일  │
+     │   ──┼── │  유도 전압 최대! (반대 극성)
+     │     │   │
+     └─────┘
+
+
+유도 전압 그래프:
+
+   전압
+    ↑
+    │     ╱‾╲
+    │    ╱   ╲       ╱‾╲
+    ├───╯─────╲─────╯───╲───→ 각도
+    │          ╲___╱     ╲___
+    │
+   교류(AC) 발생!
+
+   • 0°, 180°: 전압 최대 (방향 반대)
+   • 90°, 270°: 전압 0
+   • 사인파 형태!</div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 자전거 발전기</strong><br><br>
+            자전거 바퀴에 붙어서 불을 켜주는 라이트 발전기 본 적 있어?<br><br>
+            바퀴가 돌면 → 발전기 안의 자석이 회전 → 코일에 전류 유도 → 불이 켜져!<br>
+            빠르게 달릴수록 불이 밝아지는 이유는 회전이 빨라서 더 많은 전기가 생기기 때문이야.
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 플레밍의 오른손 법칙이 뭐야?</div>
+            <div class="a">
+                <p>발전기는 <span class="highlight">플레밍의 오른손 법칙</span>으로 설명해!</p>
+                <p>(모터는 왼손, 발전기는 오른손!)</p>
+                <p><span class="key-point">오른손 법칙:</span><br>
+                • 엄지: 운동 방향 (코일이 움직이는 방향)<br>
+                • 검지: 자기장 방향 (N → S)<br>
+                • 중지: 전류 방향 (유도 전류)</p>
+                <p>코일이 자기장 속에서 움직이면:</p>
+                <p>1. 코일 내부 전자들이 자기력을 받음<br>
+                2. 전자들이 한쪽으로 몰림<br>
+                3. 전압 차이 발생!<br>
+                4. 회로가 연결되면 전류 흐름</p>
+                <p>빠르게 돌릴수록 더 큰 전압!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 3: 플레밍 오른손 법칙 -->
+        <div class="diagram">플레밍의 오른손 법칙 (발전기용)
+
+         오른손!
+
+         엄지 ↑
+          │  운동(Motion) - 도선이 움직이는 방향
+          │
+          │
+    검지 →┼  자기장(Field) - N극에서 S극
+          │
+          │
+       중지⊙  유도전류(Current) - 발생하는 전류
+      (나를 향해)
+
+
+모터 vs 발전기:
+
+  왼손 (모터):      오른손 (발전기):
+  • 전류 입력       • 운동 입력
+  • 힘 발생         • 전류 발생
+  • 회전 출력       • 전기 출력
+
+
+실제 발전기:
+
+    자기장 → → → (N에서 S)
+         │
+    코일 ↑ 위로 움직임
+         │
+        ⊙ 유도 전류 (나오는 방향)
+
+
+    자기장 → → →
+         │
+    코일 ↓ 아래로 움직임
+         │
+        ⊗ 유도 전류 (들어가는 방향)
+
+
+회전하면 전류 방향 계속 바뀜 → AC 발생!</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 발전기는 어떤 전기를 만들어?</div>
+            <div class="a">
+                <p>발전기는 보통 <span class="highlight">교류(AC)</span>를 만들어!</p>
+                <p>왜 교류일까?</p>
+                <p>1. 코일이 회전하면서 위아래 움직임<br>
+                2. 자기장을 가로지르는 방향이 바뀜<br>
+                3. 유도 전류의 방향도 바뀜<br>
+                4. 양(+)과 음(-) 반복 → 교류!</p>
+                <p><span class="key-point">직류(DC)를 만들려면?</span></p>
+                <p>• 정류자 (Commutator) 사용<br>
+                • 또는 다이오드로 정류<br>
+                • AC를 DC로 변환</p>
+                <p>발전소는 대부분 AC 발전기!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 발전소는 무엇으로 발전기를 돌려?</div>
+            <div class="a">
+                <p>발전기를 돌리는 방법은 여러 가지야:</p>
+                <p><span class="highlight">1. 화력 발전</span><br>
+                • 석탄, 가스 태워서 물 끓임<br>
+                • 증기로 터빈 회전<br>
+                • 터빈이 발전기 회전</p>
+                <p><span class="highlight">2. 수력 발전</span><br>
+                • 댐의 물이 떨어지면서<br>
+                • 수차(물레방아) 회전<br>
+                • 수차가 발전기 회전</p>
+                <p><span class="highlight">3. 원자력 발전</span><br>
+                • 핵분열 열로 물 끓임<br>
+                • 증기 터빈 회전<br>
+                • (화력과 비슷, 열원만 다름)</p>
+                <p><span class="highlight">4. 풍력 발전</span><br>
+                • 바람이 날개 회전<br>
+                • 날개가 발전기 회전</p>
+                <p>결국 핵심은 <span class="key-point">"발전기를 어떻게 돌리느냐"</span>야!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 4: 발전 방식 비교 -->
+        <div class="diagram">다양한 발전 방식
+
+1. 화력 발전
+   석탄/가스 🔥
+       ↓ 연소
+      열 🌡
+       ↓ 물 가열
+    증기 ≈≈≈
+       ↓ 압력
+   터빈 회전 ⟲
+       ↓
+   발전기 ⚡
+
+
+2. 수력 발전
+   댐 ╔═══╗ 물
+       ║   ║
+       ║   ╚═══⤵ 낙차
+       ║       ↓
+       수차 회전 ⟲
+           ↓
+       발전기 ⚡
+
+
+3. 원자력 발전
+   우라늄 ☢
+       ↓ 핵분열
+      열 🌡
+       ↓ 물 가열
+    증기 ≈≈≈
+       ↓
+   터빈 회전 ⟲
+       ↓
+   발전기 ⚡
+
+
+4. 풍력 발전
+      ⟲
+     ╱│╲  풍차
+    ╱ │ ╲
+   바람 →
+       ↓
+   발전기 ⚡
+
+
+5. 태양광 (특별!)
+   태양 ☀
+       ↓ 광자
+   태양 전지
+       ↓ 광전효과
+      전기 ⚡
+   (발전기 없이 직접 전기 생성!)
+
+
+모두 같은 목표: 발전기를 돌려라!
+(태양광만 예외)</div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 발전기의 원리</h3>
+            <ul>
+                <li>발전기는 모터의 반대로 <strong>회전 운동을 전기로 변환</strong>한다</li>
+                <li><strong>전자기 유도</strong> 원리로 코일이 자기장을 가로지르면 전압이 발생한다</li>
+                <li>플레밍의 <strong>오른손 법칙</strong>으로 유도 전류 방향을 알 수 있다</li>
+                <li>발전기는 보통 <strong>교류(AC)</strong>를 생성하며 회전 방향에 따라 극성이 바뀐다</li>
+                <li>화력, 수력, 원자력, 풍력 등 다양한 방법으로 발전기를 돌린다</li>
+                <li>빠르게 돌릴수록 더 높은 전압이 유도된다</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../09-motor/">← 이전: 모터의 원리</a>
+            <a href="../11-transformer/">다음: 변압기 →</a>
+        </div>
+    </div>
+</body>
+</html>

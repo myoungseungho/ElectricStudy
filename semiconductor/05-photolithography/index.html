@@ -3,425 +3,336 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>포토리소그래피가 뭐야? - 반도체/집적회로</title>
+    <title>포토리소그래피가 뭐야? - 반도체</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
             color: #333;
-            background-color: #f5f5f5;
-            padding: 20px;
+            line-height: 1.8;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background-color: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            border-top: 4px solid #7C3AED;
-        }
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
 
-        h1 {
-            color: #7C3AED;
-            margin-bottom: 10px;
-            font-size: 2.2em;
-        }
-
-        .subtitle {
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
             color: #666;
-            margin-bottom: 30px;
-            font-size: 1.1em;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #eee;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
         }
 
         .nav-links {
-            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
         }
 
         .nav-links a {
             color: #7C3AED;
             text-decoration: none;
-            margin-right: 15px;
         }
 
         .nav-links a:hover {
-            text-decoration: underline;
-        }
-
-        .qa-container {
-            margin: 30px 0;
-        }
-
-        .question {
-            background-color: #f8f5ff;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            border-left: 4px solid #7C3AED;
-        }
-
-        .question h3 {
-            color: #7C3AED;
-            margin-bottom: 10px;
-            font-size: 1.3em;
-        }
-
-        .question p {
-            color: #555;
-            line-height: 1.8;
-        }
-
-        .answer {
-            background-color: #fafafa;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            border-left: 4px solid #999;
-        }
-
-        .answer h3 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 1.2em;
-        }
-
-        .answer p {
-            color: #555;
-            line-height: 1.8;
-            margin-bottom: 10px;
-        }
-
-        .info-box {
-            background-color: #e0f2fe;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-            border-left: 4px solid #0284c7;
-        }
-
-        .example-box {
-            background-color: #f0fdf4;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-            border-left: 4px solid #16a34a;
-        }
-
-        .key-point {
-            background-color: #fef3c7;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-            border-left: 4px solid #f59e0b;
-        }
-
-        ul, ol {
-            margin-left: 20px;
-            margin-top: 10px;
-            margin-bottom: 10px;
-        }
-
-        li {
-            margin: 5px 0;
-            color: #555;
-        }
-
-        .next-topic {
-            margin-top: 40px;
-            padding: 20px;
-            background-color: #f8f5ff;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .next-topic a {
-            color: #7C3AED;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1em;
-        }
-
-        .next-topic a:hover {
             text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <a href="../" class="back-link">← 반도체 목록</a>
+
+        <header class="header">
+            <h1>포토리소그래피가 뭐야?</h1>
+            <p>어떻게 나노 단위 회로를 그려?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 포토리소그래피가 뭐야?</div>
+            <div class="a">
+                <p>이름이 어려운데 무슨 뜻이야?</p>
+                <p><span class="key-point">Photo (빛)</span> + <span class="key-point">Litho (돌)</span> + <span class="key-point">Graphy (그리기)</span></p>
+                <p><span class="highlight">빛으로 회로 패턴을 그리는 기술</span>이야!</p>
+                <p>사진 인화와 비슷한데, 1000만 배 더 정밀해.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 어떻게 나노 단위로 그려?</div>
+            <div class="a">
+                <p>사람 눈으로도 안 보이는데?</p>
+                <p><span class="highlight">파장이 짧은 빛</span>을 사용해!</p>
+                <p>• 가시광선: 400~700nm → 너무 커서 사용 불가<br>
+                • Deep UV: 193nm → 28nm 공정<br>
+                • <span class="key-point">EUV (극자외선): 13.5nm</span> → 3nm 공정</p>
+                <p>빛의 파장이 짧을수록 더 작은 패턴을 그릴 수 있어!</p>
+            </div>
+        </div>
+
+        <!-- EUV 리소그래피 다이어그램 -->
+        <div class="diagram">EUV 포토리소그래피 시스템
+
+┌─────────────────────────────────────────┐
+│        EUV 광원 (13.5nm)                │
+│                                         │
+│  주석 액적 + 레이저 → 플라즈마 발생    │
+└─────────────────┬───────────────────────┘
+                  │ EUV 빛
+                  ↓
+         ┌────────────────┐
+         │   반사 거울계   │  ← 렌즈 대신 거울 사용
+         │   (다층 코팅)   │     (EUV는 유리 통과 안 됨)
+         └────────┬───────┘
+                  │
+                  ↓
+         ┌────────────────┐
+         │     마스크      │  회로 패턴
+         │  (반사형)       │
+         └────────┬───────┘
+                  │ 반사된 EUV
+                  ↓
+         ┌────────────────┐
+         │  투영 광학계    │  4:1 축소
+         │  (반사 거울)    │
+         └────────┬───────┘
+                  │
+                  ↓
+         ╔════════════════╗
+         ║  포토레지스트  ║  ← 감광액
+         ╠════════════════╣
+         ║  실리콘 웨이퍼  ║
+         ╚════════════════╝
+
+전체 시스템:
+• 진공 챔버 안에서 작동 (공기가 EUV 흡수)
+• 장비 크기: 승용차 크기
+• 무게: 약 180톤
+• 가격: 2000억 원 이상
+• 제조사: ASML (네덜란드) 독점</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 포토리소그래피 과정은?</div>
+            <div class="a">
+                <p>실제로는 어떤 순서로 진행돼?</p>
+                <p>한 번의 리소그래피 사이클:</p>
+                <p>1. <span class="key-point">감광액 코팅</span>: 웨이퍼에 포토레지스트 도포<br>
+                2. <span class="key-point">노광</span>: 마스크를 통해 EUV 조사<br>
+                3. <span class="key-point">현상</span>: 화학 처리로 패턴 드러남<br>
+                4. <span class="key-point">에칭</span>: 노출된 부분 제거<br>
+                5. <span class="key-point">레지스트 제거</span>: 남은 감광액 제거</p>
+                <p>이 과정을 <span class="warning">50~100번 반복</span>해서 여러 층 형성!</p>
+            </div>
+        </div>
+
+        <!-- 다층 구조 다이어그램 -->
+        <div class="diagram">다층 리소그래피 결과
+
+단면도 (50~100층 쌓인 모습):
+
+층 100  ═══╪═══╪═══╪═══  ← 최상층 배선
+          ┆   ┆   ┆
+층 80   ═══╪═══╪═══╪═══  ← 중간층 배선
+          ┆   ┆   ┆
+층 60   ══╪══╪══╪══╪══  ← 비아 (층간 연결)
+          │  │  │  │
+층 40   ██████████████  ← 금속층
+          │  │  │  │
+층 20   ▓▓▓▓▓▓▓▓▓▓▓▓▓  ← 게이트층
+          │  │  │  │
+층 1    ████████████████  ← 트랜지스터층
+        ────────────────
+         실리콘 웨이퍼
+
+각 층마다:
+• 증착 (Deposition): 새 재료 추가
+• 리소그래피: 패턴 형성
+• 에칭 (Etching): 불필요 부분 제거
+• CMP: 표면 평탄화
+
+→ 총 300~400 공정 단계
+→ 2~3개월 소요</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 마스크가 뭐야?</div>
+            <div class="a">
+                <p>회로 패턴은 어떻게 만들어?</p>
+                <p><span class="highlight">마스크</span>는 회로 패턴이 그려진 "도장"이야!</p>
+                <p>• 재료: 석영 유리<br>
+                • 패턴: 크롬으로 그림<br>
+                • 크기: 6인치 정사각형<br>
+                • 정밀도: 나노미터 수준<br>
+                • <span class="warning">가격: 한 장에 수천만~수억 원</span></p>
+                <p>최신 칩 하나 만드는 데 필요한 마스크 세트: 50~100장<br>
+                → 전체 비용 <span class="warning">100억 원 이상!</span></p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 사진 인화와 포토리소그래피</strong><br><br>
+            사진 인화:<br>
+            • 필름 (네거티브) → 인화지에 빛<br>
+            • 현상액 처리 → 사진 완성<br>
+            • 해상도: 수십 마이크로미터<br><br>
+            포토리소그래피:<br>
+            • 마스크 (패턴) → 웨이퍼에 EUV<br>
+            • 현상액 처리 → 회로 패턴 완성<br>
+            • 해상도: 나노미터 (1000만 배 더 정밀!)
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. EUV가 왜 중요해?</div>
+            <div class="a">
+                <p>기존 방식으로는 안 돼?</p>
+                <p><span class="key-point">7nm 이하 공정은 EUV 필수!</span></p>
+                <p>기존 방식 (193nm DUV):<br>
+                • 10nm 이하는 어려움<br>
+                • 다중 패터닝 (2~4번 노광) → 비용 증가<br>
+                • 공정 복잡도 증가</p>
+                <p>EUV (13.5nm):<br>
+                • <span class="highlight">한 번 노광</span>으로 미세 패턴<br>
+                • 공정 단순화<br>
+                • 3nm, 2nm 공정 가능</p>
+                <p><span class="warning">ASML만 제조 가능</span> → 미국이 중국 수출 금지!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 포토리소그래피</h3>
+            <ul>
+                <li><strong>포토리소그래피</strong>는 빛으로 회로 패턴을 그리는 기술</li>
+                <li>파장이 짧을수록 더 작은 패턴 형성 가능</li>
+                <li><strong>EUV (13.5nm)</strong>로 3nm 공정 가능</li>
+                <li>감광액 코팅 → 노광 → 현상 → 에칭 과정 반복</li>
+                <li>50~100번 반복해서 <strong>다층 구조</strong> 형성</li>
+                <li><strong>마스크</strong>는 회로 패턴이 그려진 도장 (세트당 100억 원)</li>
+                <li>EUV 장비 한 대 <strong>2000억 원</strong> (ASML 독점)</li>
+                <li>진공 챔버, 반사 광학계 사용</li>
+            </ul>
+        </div>
+
         <div class="nav-links">
-            <a href="../index.html">← 목차로</a>
-            <a href="../../index.html">← 홈으로</a>
-        </div>
-
-        <h1>포토리소그래피가 뭐야?</h1>
-        <p class="subtitle">어떻게 나노 단위 회로를 그려?</p>
-
-        <div class="qa-container">
-            <div class="question">
-                <h3>Q1. 포토리소그래피가 뭐예요?</h3>
-                <p>이름이 어려운데 무슨 뜻인가요?</p>
-            </div>
-
-            <div class="answer">
-                <h3>A1. 빛으로 그림을 그리는 기술이에요</h3>
-                <p>포토리소그래피(Photolithography)는 반도체 회로를 만드는 핵심 기술이에요:</p>
-
-                <div class="example-box">
-                    <strong>용어 분석:</strong>
-                    <ul>
-                        <li><strong>Photo (빛):</strong> 빛을 사용</li>
-                        <li><strong>Litho (돌):</strong> 석판화에서 유래</li>
-                        <li><strong>Graphy (그리기):</strong> 패턴을 그림</li>
-                    </ul>
-                    <p>쉽게 말하면 "빛으로 회로 패턴을 그리는 기술"이에요.</p>
-                </div>
-
-                <div class="info-box">
-                    <strong>사진 인화와 비슷해요:</strong>
-                    <ul>
-                        <li><strong>필름:</strong> 회로 패턴이 그려진 마스크</li>
-                        <li><strong>인화지:</strong> 감광액이 발린 웨이퍼</li>
-                        <li><strong>빛:</strong> 극자외선(EUV)</li>
-                        <li><strong>현상:</strong> 화학 처리로 패턴 드러남</li>
-                    </ul>
-                </div>
-
-                <div class="key-point">
-                    <strong>차이점:</strong> 사진은 수 mm 해상도지만, 포토리소그래피는 나노미터(nm) 단위로 정밀해요. 1000만 배 이상 정교하죠!
-                </div>
-            </div>
-
-            <div class="question">
-                <h3>Q2. 어떻게 나노 단위로 그릴 수 있어요?</h3>
-                <p>사람 눈으로도 안 보이는데 어떻게 그려요?</p>
-            </div>
-
-            <div class="answer">
-                <h3>A2. 파장이 짧은 빛을 사용해요</h3>
-                <p>빛의 파장이 짧을수록 더 작은 패턴을 그릴 수 있어요:</p>
-
-                <div class="example-box">
-                    <strong>빛의 파장과 해상도:</strong>
-                    <ul>
-                        <li><strong>가시광선:</strong> 400~700nm → 너무 커서 사용 불가</li>
-                        <li><strong>UV (자외선):</strong> 365nm → 구형 공정 (350nm 이상)</li>
-                        <li><strong>Deep UV:</strong> 248nm → 180nm 공정</li>
-                        <li><strong>ArF:</strong> 193nm → 65nm~28nm 공정</li>
-                        <li><strong>EUV (극자외선):</strong> 13.5nm → 7nm 이하 최신 공정</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <strong>해상도 법칙 (레일리 기준):</strong>
-                    <p>최소 선폭 = k × λ / NA</p>
-                    <ul>
-                        <li><strong>λ (람다):</strong> 빛의 파장</li>
-                        <li><strong>NA:</strong> 렌즈의 개구수</li>
-                        <li><strong>k:</strong> 공정 상수 (보통 0.25~0.5)</li>
-                    </ul>
-                    <p>파장이 짧고 렌즈가 좋을수록 더 미세한 패턴을 만들 수 있어요.</p>
-                </div>
-
-                <div class="key-point">
-                    <strong>EUV의 혁명:</strong> 13.5nm 파장은 X선에 가까워요. 이 짧은 파장 덕분에 3nm, 2nm 공정이 가능해졌죠. EUV 장비 한 대 가격은 2000억 원이 넘어요!
-                </div>
-            </div>
-
-            <div class="question">
-                <h3>Q3. 포토리소그래피 과정을 자세히 알려주세요</h3>
-                <p>실제로는 어떤 순서로 진행되나요?</p>
-            </div>
-
-            <div class="answer">
-                <h3>A3. 여러 단계를 거쳐 한 층을 만들어요</h3>
-                <p>한 번의 리소그래피 사이클은 이렇게 진행돼요:</p>
-
-                <div class="example-box">
-                    <strong>1. 웨이퍼 준비</strong>
-                    <ul>
-                        <li>웨이퍼를 철저히 세척</li>
-                        <li>표면에 산화막이나 금속막 증착</li>
-                        <li>온도와 습도 조절된 클린룸에서 작업</li>
-                    </ul>
-                </div>
-
-                <div class="example-box">
-                    <strong>2. 포토레지스트 코팅</strong>
-                    <ul>
-                        <li>감광액을 웨이퍼 중앙에 떨어뜨림</li>
-                        <li>3000~5000 RPM으로 고속 회전</li>
-                        <li>원심력으로 균일하게 퍼짐 (두께 약 100nm)</li>
-                        <li>100°C에서 베이킹 (용매 제거)</li>
-                    </ul>
-                </div>
-
-                <div class="example-box">
-                    <strong>3. 노광 (Exposure)</strong>
-                    <ul>
-                        <li>마스크(회로 패턴)를 웨이퍼 위에 정렬</li>
-                        <li>극자외선(EUV) 빛을 조사</li>
-                        <li>빛이 닿은 부분의 레지스트가 화학 변화</li>
-                        <li>노광 시간: 수 초~수십 초</li>
-                    </ul>
-                </div>
-
-                <div class="example-box">
-                    <strong>4. 현상 (Development)</strong>
-                    <ul>
-                        <li>현상액에 담금 (또는 분무)</li>
-                        <li>빛에 노출된 부분이 제거됨 (포지티브 레지스트 기준)</li>
-                        <li>회로 패턴이 드러남</li>
-                        <li>초순수로 세척</li>
-                    </ul>
-                </div>
-
-                <div class="example-box">
-                    <strong>5. 에칭 (Etching)</strong>
-                    <ul>
-                        <li>레지스트가 없는 부분의 하부막을 제거</li>
-                        <li>플라즈마 또는 화학 에칭 사용</li>
-                        <li>수직으로 정밀하게 깎아냄</li>
-                    </ul>
-                </div>
-
-                <div class="example-box">
-                    <strong>6. 레지스트 제거</strong>
-                    <ul>
-                        <li>남은 포토레지스트를 화학 처리로 제거</li>
-                        <li>세척 및 검사</li>
-                        <li>다음 층 작업 준비</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <strong>반복:</strong> 이 과정을 50~100번 반복해서 여러 층의 회로를 쌓아 올려요. 한 층에 하루 이상 걸리니까, 전체 공정은 2~3개월이 걸려요.
-                </div>
-            </div>
-
-            <div class="question">
-                <h3>Q4. 마스크가 뭐예요?</h3>
-                <p>회로 패턴은 어떻게 만들어요?</p>
-            </div>
-
-            <div class="answer">
-                <h3>A4. 회로 패턴이 그려진 "도장"이에요</h3>
-                <p>마스크는 반도체 제조의 핵심 도구예요:</p>
-
-                <div class="example-box">
-                    <strong>마스크의 특징:</strong>
-                    <ul>
-                        <li><strong>재료:</strong> 매우 깨끗한 석영 유리</li>
-                        <li><strong>패턴:</strong> 크롬으로 회로 그림 그려짐</li>
-                        <li><strong>크기:</strong> 6인치 정사각형 (실제 칩의 4배 크기)</li>
-                        <li><strong>정밀도:</strong> 나노미터 수준</li>
-                        <li><strong>가격:</strong> 한 장에 수천만~수억 원</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <strong>마스크 제작 과정:</strong>
-                    <ol>
-                        <li><strong>설계:</strong> CAD 소프트웨어로 회로 설계</li>
-                        <li><strong>데이터 변환:</strong> GDS 파일로 변환</li>
-                        <li><strong>전자빔 묘화:</strong> 전자빔으로 직접 패턴 그림</li>
-                        <li><strong>검사:</strong> 결함이 없는지 철저히 검사</li>
-                        <li><strong>펠리클 부착:</strong> 먼지 보호막 부착</li>
-                    </ol>
-                </div>
-
-                <div class="key-point">
-                    <strong>비용:</strong> 최신 칩 하나 만드는 데 필요한 마스크 세트는 50~100장이에요. 전체 비용이 100억 원 이상! 그래서 마스크는 매우 조심스럽게 다루고, 재사용해요.
-                </div>
-            </div>
-
-            <div class="question">
-                <h3>Q5. EUV와 기존 방식이 뭐가 달라요?</h3>
-                <p>왜 EUV로 바꿔야 했나요?</p>
-            </div>
-
-            <div class="answer">
-                <h3>A5. 훨씬 짧은 파장으로 더 작은 패턴을 그려요</h3>
-                <p>EUV는 반도체 기술의 게임 체인저예요:</p>
-
-                <div class="example-box">
-                    <strong>기존 방식 (ArF, 193nm):</strong>
-                    <ul>
-                        <li><strong>장점:</strong> 기술 성숙, 장비 저렴</li>
-                        <li><strong>단점:</strong> 10nm 이하는 어려움</li>
-                        <li><strong>해결책:</strong> 다중 패터닝 (2번, 4번 노광) → 비용 증가</li>
-                    </ul>
-                </div>
-
-                <div class="example-box">
-                    <strong>EUV (13.5nm):</strong>
-                    <ul>
-                        <li><strong>장점:</strong> 한 번 노광으로 미세 패턴 가능</li>
-                        <li><strong>공정 단순화:</strong> 다중 패터닝 불필요</li>
-                        <li><strong>7nm 이하:</strong> EUV 필수</li>
-                        <li><strong>단점:</strong> 장비 비쌈, 마스크 제작 어려움</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <strong>EUV의 특이점:</strong>
-                    <ul>
-                        <li><strong>진공 필요:</strong> EUV는 공기에 흡수됨</li>
-                        <li><strong>반사 광학계:</strong> 렌즈가 안 통하니 거울 사용</li>
-                        <li><strong>광원:</strong> 주석 액적에 레이저를 쏴서 플라즈마 생성</li>
-                        <li><strong>독점:</strong> 네덜란드 ASML만 제조 가능</li>
-                    </ul>
-                </div>
-
-                <div class="key-point">
-                    <strong>왜 중요한가요?</strong> EUV 없이는 5nm, 3nm 공정이 불가능해요. 그래서 미국이 중국에 EUV 장비 수출을 금지했죠. 반도체 기술의 핵심이에요.
-                </div>
-            </div>
-
-            <div class="question">
-                <h3>Q6. 포토리소그래피의 미래는 어떨까요?</h3>
-                <p>1nm 이하도 가능할까요?</p>
-            </div>
-
-            <div class="answer">
-                <h3>A6. High-NA EUV와 새로운 기술이 개발 중이에요</h3>
-                <p>업계는 계속 한계를 돌파하고 있어요:</p>
-
-                <div class="example-box">
-                    <strong>차세대 기술:</strong>
-                    <ul>
-                        <li><strong>High-NA EUV:</strong> 개구수 증가로 해상도 향상 (1nm 목표)</li>
-                        <li><strong>다층 레지스트:</strong> 더 정밀한 패턴</li>
-                        <li><strong>자기조립:</strong> 분자가 스스로 패턴 형성</li>
-                        <li><strong>나노임프린트:</strong> 물리적으로 패턴 찍어냄</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <strong>물리적 한계:</strong>
-                    <ul>
-                        <li>실리콘 원자 크기: 0.2nm</li>
-                        <li>실용 한계: 1~2nm 공정까지?</li>
-                        <li>이후에는 3D 적층, 새로운 소재, 양자컴퓨터 등으로 전환</li>
-                    </ul>
-                </div>
-
-                <div class="key-point">
-                    <strong>미래:</strong> 포토리소그래피는 60년 동안 반도체 산업을 이끌었어요. 물리적 한계가 다가오지만, 아직 몇 년은 더 미세화가 가능할 거예요!
-                </div>
-            </div>
-        </div>
-
-        <div class="next-topic">
-            <p>다음 주제: <a href="../06-moores-law/index.html">무어의 법칙은 끝났어? →</a></p>
+            <a href="../04-wafer/">← 이전: 웨이퍼</a>
+            <a href="../06-moores-law/">다음: 무어의 법칙 →</a>
         </div>
     </div>
 </body>

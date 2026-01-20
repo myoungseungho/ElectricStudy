@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>무선충전은 어떻게 되는 거야? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전자기학 목록</a>
+
+        <header class="header">
+            <h1>무선충전은 어떻게 되는 거야?</h1>
+            <p>선 없이 어떻게 전기가 전달돼?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 무선충전은 어떻게 작동해?</div>
+            <div class="a">
+                <p>무선충전은 <span class="highlight">전자기 유도</span>를 이용해!</p>
+                <p><span class="key-point">원리:</span></p>
+                <p>1. 충전 패드(송신부)에 AC 전류 흐름<br>
+                2. 코일에서 변화하는 자기장 발생<br>
+                3. 스마트폰(수신부) 코일이 자기장 감지<br>
+                4. 전자기 유도로 전압 발생<br>
+                5. 배터리 충전!</p>
+                <p>선이 없어도 전기가 전달되는 이유: <span class="highlight">자기장이 공간을 통해 전달</span>되니까!<br>
+                마치 변압기와 똑같은 원리야.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 1: 무선충전 원리 -->
+        <div class="diagram">무선충전 시스템 구조
+
+전체 시스템:
+
+   [전원] 220V AC
+      │
+      ↓
+   ┌──────────────┐
+   │  충전 패드   │  (송신부 Transmitter)
+   │              │
+   │   ⟲⟲⟲⟲⟲    │  송신 코일
+   │   AC 전류    │  (2.45 GHz)
+   │              │
+   └──────────────┘
+          ║
+          ║ ∿∿∿ 자기장 전파 (공기 중)
+          ║
+   ┌──────────────┐
+   │  스마트폰    │  (수신부 Receiver)
+   │              │
+   │   ⟲⟲⟲⟲⟲    │  수신 코일
+   │   유도 전류  │
+   │      ↓       │
+   │   [정류기]   │  AC → DC 변환
+   │      ↓       │
+   │   🔋 배터리  │  충전!
+   └──────────────┘
+
+
+작동 과정 상세:
+
+1단계: 송신 코일에 AC 전류
+   ∿∿∿ AC
+    ↓
+   ⟲⟲⟲⟲⟲ 송신 코일
+    ↓
+   변화하는 자기장 생성!
+
+
+2단계: 자기장 전파 (공기를 통해)
+   송신 코일
+      ↓
+     ∿∿∿∿  자기장선
+    ∿    ∿
+   ∿      ∿  수 mm~cm 거리
+    ∿    ∿
+     ∿∿∿∿
+      ↓
+   수신 코일
+
+
+3단계: 수신 코일에 전압 유도
+   자기장 변화 ∿∿∿
+      ↓
+   ⟲⟲⟲⟲⟲ 수신 코일
+      ↓
+   유도 전압 발생!
+   (패러데이 법칙)
+
+
+4단계: 정류 및 충전
+   AC 유도 전압 ∿∿∿
+      ↓
+   [다이오드 브릿지] 정류
+      ↓
+   DC 전압 ───
+      ↓
+   🔋 배터리 충전
+
+
+거리가 중요!
+   1mm: ████ 강한 자기장 → 빠른 충전
+   5mm: ██   중간 자기장 → 느린 충전
+   1cm: ▌    약한 자기장 → 매우 느림
+   5cm: .    거의 없음   → 충전 안 됨</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 왜 가까이 두어야 충전돼?</div>
+            <div class="a">
+                <p>자기장이 거리가 멀어질수록 <span class="warning">급격히 약해지기</span> 때문이야!</p>
+                <p>자기장 세기는 거리의 제곱(또는 세제곱)에 반비례해:</p>
+                <p>• 1cm 거리: 강한 자기장 → 빠른 충전<br>
+                • 5cm 거리: 매우 약한 자기장 → 충전 안 됨</p>
+                <p>그래서 무선충전 시:</p>
+                <p>• 스마트폰을 패드에 딱 붙여야 해<br>
+                • 조금만 떨어져도 충전 멈춤<br>
+                • 케이스가 두꺼우면 충전 느려짐</p>
+                <p>최신 기술(자기 공진)을 쓰면 수십 cm 거리에서도 가능하지만,<br>
+                일반 무선충전은 몇 mm 이내야!</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 손난로 따뜻함</strong><br><br>
+            손난로를 손에 바짝 대면 따뜻하지만, 멀리 두면 안 느껴지지?<br>
+            열도 거리가 멀어지면 급격히 약해져.<br><br>
+            무선충전도 똑같아! 자기장도 열처럼 거리가 멀면 약해져서,<br>
+            가까이 붙여야 충분한 에너지를 전달할 수 있어.
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 유선 충전보다 느린 이유는?</div>
+            <div class="a">
+                <p><span class="highlight">효율</span>이 떨어지기 때문이야!</p>
+                <p><span class="key-point">유선 충전:</span></p>
+                <p>• 직접 연결 → 효율 90~95%<br>
+                • 대부분의 전력이 배터리로</p>
+                <p><span class="key-point">무선 충전:</span></p>
+                <p>• 공기를 통한 전달 → 효율 70~80%<br>
+                • 20~30%는 열로 손실<br>
+                • 정렬이 안 맞으면 더 떨어짐</p>
+                <p>손실 원인:</p>
+                <p>• 자기장이 공기로 흩어짐<br>
+                • 코일 저항에서 발열<br>
+                • 두 코일 정렬 불완전</p>
+                <p>편리함을 얻는 대신 속도를 포기하는 거지!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2: 무선 vs 유선 비교 -->
+        <div class="diagram">무선충전 vs 유선충전 비교
+
+유선 충전:
+   [어댑터]
+      │ 전선으로 직접 연결
+      ↓
+   [스마트폰]
+      ↓
+   효율: 90~95%
+   속도: 빠름 (20W+)
+   손실: 5~10% (주로 어댑터 발열)
+
+
+무선 충전:
+   [충전 패드]
+      ↓ 자기장으로 전달
+     ∿∿∿  (공기 중 손실)
+      ↓
+   [스마트폰]
+      ↓
+   효율: 70~80%
+   속도: 느림 (5~15W)
+   손실: 20~30% (자기장 산란, 발열)
+
+
+에너지 흐름 비교:
+
+유선 (100W 입력):
+   [전원] 100W
+      ↓
+   어댑터 → 5W 손실 (발열)
+      ↓
+   배터리 ← 95W 충전 ✓
+
+
+무선 (100W 입력):
+   [전원] 100W
+      ↓
+   송신부 → 10W 손실
+      ↓
+   공기 중 → 15W 손실 (산란)
+      ↓
+   수신부 → 5W 손실
+      ↓
+   배터리 ← 70W 충전
+
+
+정렬 중요성:
+
+   완벽 정렬:      어긋남:
+   ⟲⟲⟲          ⟲⟲⟲
+    ║ ║           ║  ╲
+   ⟲⟲⟲          ⟲⟲⟲  ╲
+   80% 효율       50% 효율
+
+   중심 맞추기가 중요!</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 무선충전에도 규격이 있어?</div>
+            <div class="a">
+                <p>그럼! 주요 규격이 세 가지야:</p>
+                <p><span class="highlight">1. Qi (치)</span></p>
+                <p>• 가장 널리 쓰이는 표준<br>
+                • 애플, 삼성 등 대부분 사용<br>
+                • 5W~15W 충전</p>
+                <p><span class="highlight">2. PMA</span></p>
+                <p>• 주로 북미에서 사용<br>
+                • 스타벅스 테이블 충전기</p>
+                <p><span class="highlight">3. AirFuel</span></p>
+                <p>• 자기 공진 방식<br>
+                • 더 먼 거리 충전 가능<br>
+                • 아직 보급 초기</p>
+                <p>대부분 기기는 Qi 표준이니까 Qi 충전기면 OK!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 무선충전의 미래는?</div>
+            <div class="a">
+                <p>점점 더 발전하고 있어!</p>
+                <p><span class="highlight">현재 기술:</span></p>
+                <p>• 접촉식 무선충전 (패드에 올려놓기)<br>
+                • 5~15W 충전<br>
+                • 효율 70~80%</p>
+                <p><span class="highlight">발전 방향:</span></p>
+                <p><span class="key-point">1. 더 빠른 충전</span><br>
+                • 50W 이상 무선 고속충전<br>
+                • 스마트폰 30분 완충</p>
+                <p><span class="key-point">2. 더 먼 거리</span><br>
+                • 자기 공진, 전파 방식<br>
+                • 방 안 어디서나 충전</p>
+                <p><span class="key-point">3. 자동차 무선충전</span><br>
+                • 주차만 하면 자동 충전<br>
+                • 전기차 보급 가속화</p>
+                <p><span class="key-point">4. 다중 기기 충전</span><br>
+                • 패드 하나에 여러 기기<br>
+                • 스마트폰, 워치, 이어폰 동시에</p>
+                <p>미래엔 콘센트처럼 무선충전이 당연해질 거야!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 3: 무선충전 미래 기술 -->
+        <div class="diagram">무선충전 기술의 진화
+
+1세대: 접촉식 (현재)
+   거리: 0~5mm
+   전력: 5~15W
+   효율: 70~80%
+
+   [패드]
+     │││  (딱 붙여야 함)
+   [폰] 📱
+
+
+2세대: 근거리 공진 (개발 중)
+   거리: ~30cm
+   전력: 50W+
+   효율: 80~85%
+
+   [충전기]
+      ∿∿∿
+       ∿∿
+   [폰] 📱 (책상 위 어디든)
+
+
+3세대: 원거리 무선 (미래)
+   거리: 수 미터
+   전력: 임의
+   방식: RF 전파
+
+   [충전소]
+      )))
+     ))  ))
+   📱 📱 📱 (방 안 어디서나!)
+
+
+전기차 무선충전:
+
+   주차 공간:
+   ╔═══════════╗
+   ║  ⟲⟲⟲⟲⟲  ║  바닥 충전 패드
+   ╚═══════════╝
+        ∿∿∿
+        ∿∿∿
+   ┌───────────┐
+   │ ⟲⟲⟲⟲⟲   │  차량 하부 수신기
+   │   🚗       │
+   └───────────┘
+
+   주차만 하면 자동 충전! (100kW급)
+
+
+다중 기기 충전:
+
+   [충전 패드]
+    ⟲⟲⟲⟲⟲⟲⟲⟲
+     │  │    │
+     ∿  ∿    ∿
+     │  │    │
+    📱 ⌚   🎧
+   폰  워치  이어폰
+
+   하나의 패드로 여러 기기!
+
+
+장거리 무선 전력 전송 (실험 중):
+
+   송신 안테나 )))
+                 )))
+              )))  )))
+            ))      ))
+          ))          ))
+         │              │
+        LED          모터
+       💡            ⚙
+
+   실내 어디서나 전력 공급!</div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 무선충전</h3>
+            <ul>
+                <li>무선충전은 <strong>전자기 유도</strong>로 자기장을 통해 전력을 전달한다</li>
+                <li>충전 패드와 기기의 코일 사이에서 전자기 유도가 일어난다</li>
+                <li>자기장이 거리에 따라 급격히 약해져 <strong>가까이 붙여야</strong> 한다</li>
+                <li>효율이 70~80%로 유선(90~95%)보다 낮아 충전이 느리다</li>
+                <li><strong>Qi</strong>가 가장 널리 쓰이는 표준 규격이다</li>
+                <li>미래에는 더 빠르고 먼 거리에서도 충전 가능해질 것이다</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../12-electromagnetic-induction/">← 이전: 전자기 유도</a>
+            <a href="../14-electromagnetic-wave/">다음: 전자기파 →</a>
+        </div>
+    </div>
+</body>
+</html>

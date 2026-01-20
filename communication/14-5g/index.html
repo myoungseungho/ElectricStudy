@@ -5,144 +5,326 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>5G는 4G보다 뭐가 좋아? - 통신공학</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
             line-height: 1.8;
-            background: #f5f5f5;
-            padding: 20px;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FCE4EC;
+            border-left: 4px solid #E91E63;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #C2185B;
+        }
+
+        .a {
             background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
 
-        .nav {
-            margin-bottom: 30px;
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
         }
 
-        .nav a {
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
             color: #E91E63;
             text-decoration: none;
-            font-weight: bold;
         }
 
-        .nav a:hover {
+        .nav-links a:hover {
             text-decoration: underline;
-        }
-
-        h1 {
-            color: #E91E63;
-            margin-bottom: 30px;
-            font-size: 2.2em;
-            border-bottom: 4px solid #E91E63;
-            padding-bottom: 10px;
-        }
-
-        .conversation {
-            margin-bottom: 40px;
-        }
-
-        .exchange {
-            margin-bottom: 30px;
-            border-left: 4px solid #E91E63;
-            padding-left: 20px;
-        }
-
-        .question {
-            color: #E91E63;
-            font-weight: bold;
-            font-size: 1.2em;
-            margin-bottom: 10px;
-        }
-
-        .answer {
-            color: #333;
-            font-size: 1.05em;
-            line-height: 1.8;
-        }
-
-        .note {
-            background: #fce4ec;
-            border-left: 4px solid #E91E63;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-
-        .note-title {
-            font-weight: bold;
-            color: #E91E63;
-            margin-bottom: 8px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="nav">
-            <a href="../index.html">← 통신공학 목록으로</a>
+        <a href="../" class="back-link">← 통신공학 목록</a>
+
+        <header class="header">
+            <h1>5G는 4G보다 뭐가 좋아?</h1>
+            <p>차세대 이동통신의 핵심 기술</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 주파수가 높으면 뭐가 좋은데?</div>
+            <div class="a">
+                <p><span class="highlight">주파수가 높으면 대역폭을 넓게 쓸 수 있어</span>.</p>
+                <p>4G는 주로 2GHz 근처를 쓰고, 5G는 28GHz, 39GHz 같은 밀리미터파(mmWave)까지 써.</p>
+                <p>넓은 대역폭 = 한 번에 많은 데이터 전송 = 빠른 속도. <span class="key-point">5G는 이론상 20Gbps까지 가능</span>해.</p>
+            </div>
         </div>
 
-        <h1>5G는 4G보다 뭐가 좋아?</h1>
+        <!-- 다이어그램 -->
+        <div class="diagram">주파수 대역 비교
 
-        <div class="conversation">
-            <div class="exchange">
-                <div class="question">Q. 주파수가 높으면 뭐가 좋은데?</div>
-                <div class="answer">
-                    주파수가 높으면 대역폭을 넓게 쓸 수 있어. 4G는 주로 2GHz 근처를 쓰고, 5G는 28GHz, 39GHz 같은 밀리미터파(mmWave)까지 써. 넓은 대역폭 = 한 번에 많은 데이터 전송 = 빠른 속도. 5G는 이론상 20Gbps까지 가능해.
-                </div>
-            </div>
+4G LTE:
+주파수: 700MHz ~ 2.6GHz
+대역폭: 20MHz (좁음)
+속도: 최대 1Gbps
+도달거리: 넓음 (수 km)
 
-            <div class="exchange">
-                <div class="question">Q. 그럼 왜 진작에 높은 주파수를 안 썼어?</div>
-                <div class="answer">
-                    높은 주파수는 멀리 못 가고 장애물에 잘 막혀. 밀리미터파는 비에도 흡수되고 벽도 못 뚫어. 그래서 예전에는 넓은 지역을 커버하기 어려웠어. 5G는 기지국을 촘촘히 설치하고 빔포밍 같은 기술로 이 문제를 해결했어.
-                </div>
-            </div>
+5G Sub-6:
+주파수: 3.5GHz ~ 6GHz
+대역폭: 100MHz (중간)
+속도: 최대 4Gbps
+도달거리: 중간 (1~2 km)
 
-            <div class="exchange">
-                <div class="question">Q. 빔포밍이 뭐야?</div>
-                <div class="answer">
-                    안테나 배열로 전파를 특정 방향으로 집중시키는 기술이야. 마치 손전등처럼 에너지를 필요한 곳에만 쏴서 효율을 높이는 거지. 사용자가 움직이면 빔도 따라가. 5G 기지국은 수십~수백 개의 안테나(massive MIMO)로 여러 사용자에게 동시에 빔을 쏠 수 있어.
-                </div>
-            </div>
+5G mmWave:
+주파수: 28GHz, 39GHz
+대역폭: 400MHz 이상 (매우 넓음)
+속도: 최대 20Gbps
+도달거리: 짧음 (100~300m)
 
-            <div class="exchange">
-                <div class="question">Q. 지연시간이 줄어든다는데 왜 중요해?</div>
-                <div class="answer">
-                    5G는 지연시간(latency)이 1ms 이하야. 4G는 30~50ms였어. 이게 중요한 이유는 실시간 애플리케이션 때문이야. 자율주행차는 즉각 반응해야 하고, 원격 수술이나 VR 게임도 지연되면 안 되거든. 1ms면 거의 느낄 수 없는 수준이야.
-                </div>
-            </div>
+대역폭 ↑ = 속도 ↑
+주파수 ↑ = 도달거리 ↓</div>
 
-            <div class="exchange">
-                <div class="question">Q. 5G가 배터리를 많이 쓴다던데?</div>
-                <div class="answer">
-                    초기 5G는 배터리 소모가 컸어. 높은 주파수로 신호를 보내고, 4G/5G를 동시에 켜놓으니까. 하지만 최신 칩셋과 독립형 5G(SA)는 훨씬 효율적이야. 또 필요할 때만 5G를 쓰고 평소엔 4G로 전환하는 식으로 개선됐어.
-                </div>
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 왜 진작에 높은 주파수를 안 썼어?</div>
+            <div class="a">
+                <p><span class="warning">높은 주파수는 멀리 못 가고 장애물에 잘 막혀</span>.</p>
+                <p>밀리미터파는 비에도 흡수되고 벽도 못 뚫어. 그래서 예전에는 넓은 지역을 커버하기 어려웠어.</p>
+                <p>5G는 <span class="key-point">기지국을 촘촘히 설치하고 빔포밍 같은 기술</span>로 이 문제를 해결했어.</p>
             </div>
+        </div>
 
-            <div class="exchange">
-                <div class="question">Q. 6G는 또 뭐가 달라질까?</div>
-                <div class="answer">
-                    6G는 아직 연구 단계지만, 테라헤르츠(THz) 주파수를 쓸 거야. 속도는 100Gbps 이상, 지연은 0.1ms 이하를 목표로 해. AI 통합, 홀로그램 통신, 완전한 자율주행 지원이 가능해질 거래. 2030년쯤 상용화 예상이야.
-                </div>
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 빔포밍이 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">안테나 배열로 전파를 특정 방향으로 집중</span>시키는 기술이야.</p>
+                <p>마치 손전등처럼 에너지를 필요한 곳에만 쏴서 효율을 높이는 거지.</p>
+                <p>사용자가 움직이면 빔도 따라가. <span class="key-point">5G 기지국은 수십~수백 개의 안테나(massive MIMO)</span>로 여러 사용자에게 동시에 빔을 쏠 수 있어.</p>
             </div>
+        </div>
 
-            <div class="note">
-                <div class="note-title">핵심 요약</div>
-                5G = 높은 주파수(넓은 대역폭) + 빔포밍 + Massive MIMO<br>
-                장점: 빠른 속도(20Gbps), 낮은 지연(1ms) / 단점: 짧은 도달거리
+        <!-- 다이어그램 -->
+        <div class="diagram">빔포밍 (Beamforming)
+
+4G (전방향):
+     기지국
+       *
+      )))
+     / | \
+    /  |  \
+   사용자들
+   (에너지 분산)
+
+5G (빔포밍):
+     기지국
+    [안테나 배열]
+     →→→ (빔1)
+       →→→ (빔2)
+         →→→ (빔3)
+           각 사용자에게 집중!
+
+Massive MIMO:
+┌─────────────┐
+│ ■ ■ ■ ■ ■ │ ← 안테나 배열
+│ ■ ■ ■ ■ ■ │   (64개 이상)
+│ ■ ■ ■ ■ ■ │
+└─────────────┘
+  → 동시에 여러 빔 형성</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 지연시간이 줄어든다는데 왜 중요해?</div>
+            <div class="a">
+                <p>5G는 <span class="highlight">지연시간(latency)이 1ms 이하</span>야. 4G는 30~50ms였어.</p>
+                <p>이게 중요한 이유는 <span class="key-point">실시간 애플리케이션</span> 때문이야.</p>
+                <p>자율주행차는 즉각 반응해야 하고, 원격 수술이나 VR 게임도 지연되면 안 되거든. 1ms면 거의 느낄 수 없는 수준이야.</p>
             </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">지연시간 비교
+
+4G LTE:
+요청 → [30~50ms] → 응답
+       ~~~~~~~~
+       (느낌)
+
+5G:
+요청 → [1ms] → 응답
+       ~
+   (거의 즉시)
+
+응용 분야:
+자율주행: 100km/h = 27.8m/s
+  50ms 지연 → 1.4m 이동 (위험!)
+  1ms 지연 → 2.8cm 이동 (안전!)
+
+VR 게임:
+  50ms → 멀미 유발
+  1ms → 자연스러움
+
+원격 수술:
+  50ms → 위험
+  1ms → 정밀 제어 가능</div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 5G가 배터리를 많이 쓴다던데?</div>
+            <div class="a">
+                <p>초기 5G는 배터리 소모가 컸어. 높은 주파수로 신호를 보내고, 4G/5G를 동시에 켜놓으니까.</p>
+                <p>하지만 <span class="highlight">최신 칩셋과 독립형 5G(SA)</span>는 훨씬 효율적이야.</p>
+                <p>또 필요할 때만 5G를 쓰고 평소엔 4G로 전환하는 식으로 개선됐어.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 6G는 또 뭐가 달라질까?</div>
+            <div class="a">
+                <p>6G는 아직 연구 단계지만, <span class="highlight">테라헤르츠(THz) 주파수</span>를 쓸 거야.</p>
+                <p>속도는 100Gbps 이상, 지연은 0.1ms 이하를 목표로 해.</p>
+                <p><span class="key-point">AI 통합, 홀로그램 통신, 완전한 자율주행 지원</span>이 가능해질 거래. 2030년쯤 상용화 예상이야.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 도로 확장</strong><br><br>
+            4G = 2차선 도로 (좁은 대역폭)<br>
+            → 많은 차가 천천히 이동<br><br>
+            5G = 10차선 고속도로 (넓은 대역폭)<br>
+            → 많은 차가 빠르게 이동<br><br>
+            빔포밍 = 긴급차량 전용 차선<br>
+            → 필요한 차량에게 우선권!
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 5G</h3>
+            <ul>
+                <li><strong>5G</strong> = 높은 주파수(넓은 대역폭) + 빔포밍 + Massive MIMO</li>
+                <li>장점: 빠른 속도(20Gbps), 낮은 지연(1ms), 많은 동시 접속</li>
+                <li>단점: 짧은 도달거리, 장애물에 약함</li>
+                <li>핵심 기술: 빔포밍(전파 집중), Massive MIMO(다중 안테나)</li>
+                <li>응용: 자율주행, VR/AR, 원격 수술, IoT</li>
+                <li>6G: 테라헤르츠 주파수, 100Gbps 이상 (2030년 예상)</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../13-antenna/">← 이전: 안테나는 어떻게 전파를 보낼까?</a>
+            <a href="../15-optical/">다음: 광통신은 왜 빠를까? →</a>
         </div>
     </div>
 </body>

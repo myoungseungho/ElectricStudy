@@ -5,473 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>드론은 어떻게 균형을 잡아? - 제어공학</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.8;
-            color: #333;
-            background-color: #f5f5f5;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
-            color: white;
-            padding: 2rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .content {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-bottom: 2rem;
-        }
-
-        .qa-container {
-            margin: 2rem 0;
-        }
-
-        .question {
-            background: #f8f9fa;
-            padding: 1.5rem;
-            border-left: 4px solid #607D8B;
-            margin-bottom: 1rem;
-            border-radius: 5px;
-        }
-
-        .question h3 {
-            color: #607D8B;
-            margin-bottom: 0.5rem;
-        }
-
-        .answer {
-            padding: 1.5rem;
-            background: #fff;
-            border-left: 4px solid #90A4AE;
-            margin-bottom: 2rem;
-            border-radius: 5px;
-        }
-
-        .answer h3 {
-            color: #455A64;
-            margin-bottom: 1rem;
-        }
-
-        .highlight {
-            background-color: #E3F2FD;
-            padding: 1rem;
-            border-radius: 5px;
-            margin: 1rem 0;
-        }
-
-        .nav-buttons {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 2rem;
-        }
-
-        .btn {
-            padding: 0.75rem 1.5rem;
-            background: #607D8B;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
-
-        .btn:hover {
-            background: #455A64;
-        }
-
-        code {
-            background: #f5f5f5;
-            padding: 0.2rem 0.5rem;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #333; line-height: 1.8; }
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        .back-link { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; }
+        .back-link:hover { color: #111; }
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+        .chat { margin: 32px 0; }
+        .q { background: #E3F2FD; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; color: #37474F; }
+        .a { background: white; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+        .highlight { background: #FFF9C4; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #F57F17; }
+        .key-point { background: #C8E6C9; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #2E7D32; }
+        .warning { background: #FFCDD2; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #C62828; }
+        .analogy-box { background: linear-gradient(135deg, #607D8B 0%, #455A64 100%); color: white; padding: 24px; border-radius: 12px; margin: 24px 0; }
+        .analogy-box strong { font-size: 1.1rem; display: block; margin-bottom: 12px; }
+        .summary-box { background: #F1F8E9; border: 2px solid #607D8B; border-radius: 12px; padding: 24px; margin: 32px 0; }
+        .summary-box h3 { color: #37474F; margin-bottom: 16px; font-size: 1.3rem; }
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+        .diagram { background: #1e1e1e; border-radius: 8px; padding: 20px; margin: 20px 0; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.85rem; line-height: 1.6; color: #d4d4d4; overflow-x: auto; white-space: pre; }
+        .nav-links { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid #e0e0e0; }
+        .nav-links a { color: #607D8B; text-decoration: none; font-weight: 500; }
+        .nav-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
     <div class="container">
-        <header>
+        <a href="../" class="back-link">← 제어공학 목록</a>
+        <header class="header">
             <h1>드론은 어떻게 균형을 잡아?</h1>
-            <p>바람 불면 어떻게 자세 유지해?</p>
+            <p>기울어지면 즉시 반응하는 원리?</p>
         </header>
+        <div class="chat"><div class="q">Q. 드론은 어떻게 균형을 잡아?</div><div class="a"><p><span class="highlight">IMU 센서 + PID 제어</span>로 자세를 유지해!</p><p>• <strong>가속도계:</strong> 기울기 감지<br>• <strong>자이로스코프:</strong> 회전 속도 감지<br>• <strong>PID:</strong> 모터 출력 조정</p></div></div><div class="diagram">드론 자세 제어 (Roll 예시)
 
-        <div class="content">
-            <div class="qa-container">
-                <div class="question">
-                    <h3>Q1. 바람 불면 어떻게 자세 유지해?</h3>
-                    <p>드론이 공중에서 안정적으로 떠 있는 원리가 뭐예요?</p>
-                </div>
+1. IMU: 왼쪽으로 5도 기울어짐 감지
+2. 목표: 0도 (수평)
+3. 오차: 0 - 5 = -5도
 
-                <div class="answer">
-                    <h3>A1. 1초에 수백 번 자세를 측정하고 모터 출력을 조정해</h3>
-                    <p>드론은 <strong>초고속 PID 제어</strong>로 균형을 잡아요:</p>
+PID 계산:
+P항 = Kp × (-5) = 강하게 반대로!
+D항 = Kd × 회전속도 = 빠르면 브레이크
 
-                    <div class="highlight">
-                        <strong>드론 안정화 제어 흐름:</strong>
-                        <pre>
-1. IMU 센서가 0.005초(200Hz)마다 자세 측정
-   - Roll(좌우 기울기): 3도 왼쪽으로 기울어짐
-   - Pitch(앞뒤 기울기): -1도
-   - Yaw(회전): 0도
+4. 모터 출력:
+   모터1,3 (왼쪽) = 기본 + PID출력
+   모터2,4 (오른쪽) = 기본 - PID출력
 
-2. PID 제어기가 오차 계산
-   - 목표: 0도 (수평 유지)
-   - 오차: 3도 기울어짐
-
-3. 모터 출력 조정
-   - 왼쪽 모터: 출력 증가 (↑)
-   - 오른쪽 모터: 출력 감소 (↓)
-   - → 드론이 오른쪽으로 기울며 수평 복귀
-
-4. 0.005초 후 다시 측정
-   - Roll: 0.5도 (거의 수평)
-
-5. 반복...
-                        </pre>
-
-                        <strong>4개 모터의 역할:</strong>
-                        <ul>
-                            <li><strong>모터1, 3 (대각선):</strong> 시계방향 회전</li>
-                            <li><strong>모터2, 4 (대각선):</strong> 반시계방향 회전</li>
-                            <li>4개 출력을 개별 조정해서 Roll, Pitch, Yaw 제어</li>
-                        </ul>
-                    </div>
-
-                    <p>사람은 0.1초 이상 걸리지만, 드론은 0.005초마다 수정해서 바람에도 안정적으로 떠요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q2. 드론은 어떻게 기울기를 측정하나요?</h3>
-                    <p>IMU 센서가 정확히 뭘 하는 건가요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A2. 가속도계와 자이로스코프로 3축 자세를 파악해</h3>
-                    <p><strong>IMU (Inertial Measurement Unit)</strong>는 드론의 핵심 센서예요:</p>
-
-                    <div class="highlight">
-                        <strong>IMU의 구성:</strong>
-                        <ul>
-                            <li><strong>3축 가속도계:</strong>
-                                <ul>
-                                    <li>X, Y, Z 방향 가속도 측정</li>
-                                    <li>중력(1G)이 어느 방향인지 파악 → 기울기 계산</li>
-                                    <li>예: X축에 1G → X축으로 90도 기울어짐</li>
-                                </ul>
-                            </li>
-                            <li><strong>3축 자이로스코프:</strong>
-                                <ul>
-                                    <li>X, Y, Z 축 회전 속도 측정 (deg/s)</li>
-                                    <li>빠른 움직임 감지 (가속도계보다 반응 빠름)</li>
-                                    <li>각속도를 적분 → 각도 계산</li>
-                                </ul>
-                            </li>
-                        </ul>
-
-                        <strong>센서 퓨전 (Sensor Fusion):</strong>
-                        <pre>
-문제:
-- 가속도계만: 진동/가속도에 노이즈 심함
-- 자이로만: 시간이 지나면 오차 누적 (드리프트)
-
-해결책: 둘을 합침!
-최종각도 = 0.98 × (이전각도 + 자이로각속도×dt) + 0.02 × 가속도각도
-
-→ 상보 필터 (Complementary Filter)
-→ 또는 칼만 필터 (Kalman Filter) 사용
-                        </pre>
-
-                        <strong>대표 IMU 센서:</strong>
-                        <ul>
-                            <li><strong>MPU6050:</strong> 6축 (가속도3 + 자이로3), 저렴</li>
-                            <li><strong>MPU9250:</strong> 9축 (+ 지자기3), 방향 파악</li>
-                            <li><strong>BNO055:</strong> 센서 퓨전 자동 처리</li>
-                        </ul>
-                    </div>
-
-                    <p>드론은 이 센서 데이터를 0.005초마다 읽어서 실시간으로 자세를 파악해요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q3. 드론은 모터를 어떻게 조정하나요?</h3>
-                    <p>4개 모터 출력을 어떻게 계산하나요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A3. Roll, Pitch, Yaw 각각 PID 계산 후 모터에 믹싱해</h3>
-                    <p>3개의 독립적인 PID 제어기가 작동해요:</p>
-
-                    <div class="highlight">
-                        <strong>드론 제어 알고리즘:</strong>
-                        <pre>
-1. 각 축마다 PID 계산:
-   Roll_PID = PID(목표Roll - 현재Roll)
-   Pitch_PID = PID(목표Pitch - 현재Pitch)
-   Yaw_PID = PID(목표Yaw - 현재Yaw)
-
-2. 스로틀 (고도 제어):
-   Throttle = 기본출력 (호버링 유지)
-
-3. 모터 믹싱:
-   모터1 = Throttle + Roll_PID - Pitch_PID - Yaw_PID
-   모터2 = Throttle - Roll_PID - Pitch_PID + Yaw_PID
-   모터3 = Throttle + Roll_PID + Pitch_PID + Yaw_PID
-   모터4 = Throttle - Roll_PID + Pitch_PID - Yaw_PID
-
-4. 출력 제한:
-   각 모터 = constrain(모터출력, 1000, 2000)  // PWM 값
-                        </pre>
-
-                        <strong>예시: 왼쪽으로 5도 기울었을 때</strong>
-                        <pre>
-Roll_PID = -50 (오른쪽으로 힘 필요)
-Pitch_PID = 0
-Yaw_PID = 0
-Throttle = 1500
-
-모터1 (앞왼쪽) = 1500 - 50 = 1450 (↓)
-모터2 (앞오른쪽) = 1500 + 50 = 1550 (↑)
-모터3 (뒤왼쪽) = 1500 - 50 = 1450 (↓)
-모터4 (뒤오른쪽) = 1500 + 50 = 1550 (↑)
-
-→ 오른쪽이 더 강하게 밀어 → 수평 복귀
-                        </pre>
-                    </div>
-
-                    <p>4개 모터가 협력해서 동시에 Roll, Pitch, Yaw를 제어하는 거예요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q4. 드론 PID 튜닝은 어떻게 하나요?</h3>
-                    <p>Kp, Ki, Kd 값을 어떻게 찾나요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A4. 단계적으로 P → D → I 순서로 튜닝해</h3>
-                    <p>드론은 빠른 시스템이라 튜닝이 까다로워요:</p>
-
-                    <div class="highlight">
-                        <strong>드론 PID 튜닝 순서:</strong>
-                        <ol>
-                            <li><strong>1단계: P 게인 조정 (Roll/Pitch)</strong>
-                                <ul>
-                                    <li>Ki = 0, Kd = 0으로 시작</li>
-                                    <li>Kp를 천천히 증가 (0.5 → 1.0 → 1.5...)</li>
-                                    <li>드론을 기울였다 놓으면 수평 복귀하는지 확인</li>
-                                    <li>진동하기 직전까지 올림</li>
-                                    <li>일반적: Kp = 1.0 ~ 2.0</li>
-                                </ul>
-                            </li>
-                            <li><strong>2단계: D 게인 조정</strong>
-                                <ul>
-                                    <li>Kd를 증가 (0.1 → 0.3 → 0.5...)</li>
-                                    <li>진동이 줄어들고 안정화됨</li>
-                                    <li>너무 크면 느려지고 떨림</li>
-                                    <li>일반적: Kd = 0.3 ~ 1.0</li>
-                                </ul>
-                            </li>
-                            <li><strong>3단계: I 게인 조정 (선택)</strong>
-                                <ul>
-                                    <li>정확한 자세 유지 필요할 때만</li>
-                                    <li>Ki는 매우 작게 (0.01 ~ 0.1)</li>
-                                    <li>너무 크면 느리게 진동</li>
-                                </ul>
-                            </li>
-                            <li><strong>4단계: Yaw 튜닝</strong>
-                                <ul>
-                                    <li>Yaw는 Roll/Pitch보다 느림</li>
-                                    <li>Kp_yaw = Kp_roll × 0.5 정도</li>
-                                </ul>
-                            </li>
-                        </ol>
-
-                        <strong>안전 수칙:</strong>
-                        <ul>
-                            <li>프로펠러 제거하고 테스트 (손가락 조심!)</li>
-                            <li>또는 케이블로 고정해서 테스트</li>
-                            <li>급격한 변화 피하기 (0.1씩 증가)</li>
-                            <li>시리얼 모니터로 센서값 확인</li>
-                        </ul>
-
-                        <strong>일반적인 PID 값 예시:</strong>
-                        <pre>
-Kp_roll = 1.5, Ki_roll = 0.05, Kd_roll = 0.5
-Kp_pitch = 1.5, Ki_pitch = 0.05, Kd_pitch = 0.5
-Kp_yaw = 3.0, Ki_yaw = 0.0, Kd_yaw = 0.0
-                        </pre>
-                    </div>
-
-                    <p>드론마다 무게, 모터, 프로펠러가 다르니 직접 튜닝해야 해요. 인내심이 필요해요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q5. 간단한 밸런싱 로봇으로 연습할 수 있나요?</h3>
-                    <p>드론 만들기 전에 원리를 배울 방법이 있을까요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A5. 두 바퀴 밸런싱 로봇이 최고의 연습!</h3>
-                    <p><strong>밸런싱 로봇</strong>은 드론과 같은 원리로 작동해요:</p>
-
-                    <div class="highlight">
-                        <strong>밸런싱 로봇 vs 드론:</strong>
-                        <table style="width:100%; border-collapse: collapse;">
-                            <tr style="background:#90A4AE; color:white;">
-                                <th style="padding:0.5rem; border:1px solid #ddd;"></th>
-                                <th style="padding:0.5rem; border:1px solid #ddd;">밸런싱 로봇</th>
-                                <th style="padding:0.5rem; border:1px solid #ddd;">드론</th>
-                            </tr>
-                            <tr>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">센서</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">MPU6050 (1축만 사용)</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">MPU6050 (3축 모두)</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">제어</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">Pitch 1개만</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">Roll, Pitch, Yaw 3개</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">액추에이터</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">DC 모터 2개</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">브러시리스 모터 4개</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">난이도</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">초급</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">고급</td>
-                            </tr>
-                        </table>
-
-                        <strong>밸런싱 로봇 만들기:</strong>
-                        <ul>
-                            <li><strong>준비물:</strong>
-                                <ul>
-                                    <li>아두이노 Uno</li>
-                                    <li>MPU6050 (자이로/가속도 센서)</li>
-                                    <li>DC 모터 2개 + L298N 드라이버</li>
-                                    <li>배터리, 바퀴, 프레임</li>
-                                </ul>
-                            </li>
-                        </ul>
-
-                        <strong>간단한 제어 로직:</strong>
-                        <pre>
-void loop() {
-  // 1. 기울기 측정
-  각도 = IMU.getPitch();  // -90 ~ +90도
-
-  // 2. PID 계산
-  오차 = 0 - 각도;  // 목표는 0도 (수직)
-  PID출력 = Kp*오차 + Ki*누적 + Kd*변화;
-
-  // 3. 모터 제어
-  if (각도 > 0) {  // 앞으로 기울면
-    모터.전진(PID출력);  // 앞으로 굴러감
-  } else {  // 뒤로 기울면
-    모터.후진(abs(PID출력));  // 뒤로 굴러감
-  }
-}
-                        </pre>
-                    </div>
-
-                    <p>밸런싱 로봇이 서는 순간의 희열은 대단해요! 드론 제작 전 꼭 해보세요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q6. 드론 제어 코드를 직접 짤 수 있나요?</h3>
-                    <p>오픈소스 펌웨어를 사용해야 하나요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A6. 간단한 드론은 직접 코딩 가능해</h3>
-                    <p>학습 목적이라면 직접 만들어보는 게 최고예요:</p>
-
-                    <div class="highlight">
-                        <strong>DIY 드론 제어 코드 구조:</strong>
-                        <pre>
-void setup() {
-  IMU.초기화();
-  ESC.초기화();  // 모터 제어기
-}
-
-void loop() {
-  // 1. 센서 읽기 (0.005초 = 200Hz)
-  IMU.read();
-  float roll = IMU.getRoll();
-  float pitch = IMU.getPitch();
-  float yaw = IMU.getYaw();
-
-  // 2. PID 계산
-  float roll_PID = PID_roll.계산(목표roll, roll);
-  float pitch_PID = PID_pitch.계산(목표pitch, pitch);
-  float yaw_PID = PID_yaw.계산(목표yaw, yaw);
-
-  // 3. 조종기 입력 읽기
-  float throttle = 수신기.읽기(채널3);
-  목표roll = 수신기.읽기(채널1) * 30;  // ±30도
-
-  // 4. 모터 믹싱
-  모터1 = throttle + roll_PID - pitch_PID - yaw_PID;
-  모터2 = throttle - roll_PID - pitch_PID + yaw_PID;
-  모터3 = throttle + roll_PID + pitch_PID + yaw_PID;
-  모터4 = throttle - roll_PID + pitch_PID - yaw_PID;
-
-  // 5. 출력
-  ESC1.write(모터1);
-  ESC2.write(모터2);
-  ESC3.write(모터3);
-  ESC4.write(모터4);
-
-  delayMicroseconds(5000);  // 200Hz 유지
-}
-                        </pre>
-
-                        <strong>오픈소스 펌웨어:</strong>
-                        <ul>
-                            <li><strong>Betaflight:</strong> FPV 레이싱 드론용, 최고 성능</li>
-                            <li><strong>ArduPilot:</strong> 자율비행, GPS 웨이포인트</li>
-                            <li><strong>MultiWii:</strong> 아두이노 기반, 학습용</li>
-                        </ul>
-
-                        <strong>추천 학습 경로:</strong>
-                        <ol>
-                            <li>밸런싱 로봇으로 1축 제어 이해</li>
-                            <li>직접 간단한 드론 코드 작성</li>
-                            <li>오픈소스 분석하며 고급 기능 학습</li>
-                        </ol>
-                    </div>
-
-                    <p>처음부터 완벽한 드론을 만들 필요 없어요. 간단히 시작해서 점점 기능 추가하면 돼요!</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="nav-buttons">
-            <a href="../09-derivative/index.html" class="btn">이전: 미분(D) 제어</a>
-            <a href="../11-self-driving/index.html" class="btn">다음: 자율주행 차선 제어</a>
+5. 결과: 왼쪽 모터 강하게 → 수평 복원!</div><div class="chat"><div class="q">Q. 왜 0.01초마다 확인해?</div><div class="a"><p>드론은 <span class="warning">변화가 매우 빠르기</span> 때문!</p><p>• 에어컨: 1분 주기 (온도 변화 느림)<br>• 드론: 0.01초 (100Hz) 주기 (빠른 기울기 변화)<br>• 느리면 → 반응 늦어서 추락</p></div></div><div class="summary-box"><h3>핵심 정리: 드론 균형 제어</h3><ul><li><strong>IMU 센서</strong>로 자세 측정</li><li><strong>PID 제어</strong>로 모터 출력 조정</li><li>매우 <strong>빠른 주기</strong>(100Hz) 필요</li><li>P는 반응, <strong>D는 안정화</strong>가 핵심</li></ul></div>
+        <div class="nav-links">
+            <a href="../09-derivative/">← 이전: 미분(D) 제어</a>
+            <a href="../11-self-driving/">다음: 자율주행 차선 유지 →</a>
         </div>
     </div>
 </body>

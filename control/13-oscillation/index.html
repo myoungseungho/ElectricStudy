@@ -3,529 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>발진(Oscillation)은 왜 생겨? - 제어공학</title>
+    <title>진동과 발진은 어떻게 막아? - 제어공학</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.8;
-            color: #333;
-            background-color: #f5f5f5;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
-            color: white;
-            padding: 2rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .content {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-bottom: 2rem;
-        }
-
-        .qa-container {
-            margin: 2rem 0;
-        }
-
-        .question {
-            background: #f8f9fa;
-            padding: 1.5rem;
-            border-left: 4px solid #607D8B;
-            margin-bottom: 1rem;
-            border-radius: 5px;
-        }
-
-        .question h3 {
-            color: #607D8B;
-            margin-bottom: 0.5rem;
-        }
-
-        .answer {
-            padding: 1.5rem;
-            background: #fff;
-            border-left: 4px solid #90A4AE;
-            margin-bottom: 2rem;
-            border-radius: 5px;
-        }
-
-        .answer h3 {
-            color: #455A64;
-            margin-bottom: 1rem;
-        }
-
-        .highlight {
-            background-color: #E3F2FD;
-            padding: 1rem;
-            border-radius: 5px;
-            margin: 1rem 0;
-        }
-
-        .nav-buttons {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 2rem;
-        }
-
-        .btn {
-            padding: 0.75rem 1.5rem;
-            background: #607D8B;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
-
-        .btn:hover {
-            background: #455A64;
-        }
-
-        code {
-            background: #f5f5f5;
-            padding: 0.2rem 0.5rem;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #333; line-height: 1.8; }
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        .back-link { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; }
+        .back-link:hover { color: #111; }
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+        .chat { margin: 32px 0; }
+        .q { background: #E3F2FD; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; color: #37474F; }
+        .a { background: white; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+        .highlight { background: #FFF9C4; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #F57F17; }
+        .key-point { background: #C8E6C9; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #2E7D32; }
+        .warning { background: #FFCDD2; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #C62828; }
+        .analogy-box { background: linear-gradient(135deg, #607D8B 0%, #455A64 100%); color: white; padding: 24px; border-radius: 12px; margin: 24px 0; }
+        .analogy-box strong { font-size: 1.1rem; display: block; margin-bottom: 12px; }
+        .summary-box { background: #F1F8E9; border: 2px solid #607D8B; border-radius: 12px; padding: 24px; margin: 32px 0; }
+        .summary-box h3 { color: #37474F; margin-bottom: 16px; font-size: 1.3rem; }
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+        .diagram { background: #1e1e1e; border-radius: 8px; padding: 20px; margin: 20px 0; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.85rem; line-height: 1.6; color: #d4d4d4; overflow-x: auto; white-space: pre; }
+        .nav-links { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid #e0e0e0; }
+        .nav-links a { color: #607D8B; text-decoration: none; font-weight: 500; }
+        .nav-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>발진(Oscillation)은 왜 생겨?</h1>
-            <p>왜 목표값 근처에서 왔다갔다해?</p>
+        <a href="../" class="back-link">← 제어공학 목록</a>
+        <header class="header">
+            <h1>진동과 발진은 어떻게 막아?</h1>
+            <p>시스템이 떨릴 때 해결법은?</p>
         </header>
-
-        <div class="content">
-            <div class="qa-container">
-                <div class="question">
-                    <h3>Q1. 왜 목표값 근처에서 왔다갔다해?</h3>
-                    <p>PID 제어하는데 계속 진동하는 이유가 뭐예요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A1. 관성과 지연 때문에 목표를 넘어서서 왕복해</h3>
-                    <p><strong>발진(Oscillation)</strong>은 제어 시스템의 흔한 문제예요:</p>
-
-                    <div class="highlight">
-                        <strong>발진이 생기는 과정:</strong>
-                        <pre>
-목표: 온도 100도 유지
-
-1. 현재 98도 → 오차 2도 → 가열
-2. 관성으로 계속 올라감 → 102도 (넘어섬!)
-3. 오차 -2도 → 냉각
-4. 관성으로 계속 내려감 → 98도 (부족!)
-5. 다시 가열 → 102도
-6. 반복... (98 ↔ 102 왕복)
-                        </pre>
-
-                        <strong>발진의 종류:</strong>
-                        <ul>
-                            <li><strong>감쇠 진동 (Damped Oscillation):</strong>
-                                <ul>
-                                    <li>진폭이 점점 줄어듬</li>
-                                    <li>결국 목표값 도달</li>
-                                    <li>허용 가능 (튜닝으로 개선)</li>
-                                </ul>
-                            </li>
-                            <li><strong>한계 진동 (Limit Cycle):</strong>
-                                <ul>
-                                    <li>진폭이 일정하게 유지</li>
-                                    <li>계속 왕복 (안정화 안 됨)</li>
-                                    <li>문제! (게인 조정 필요)</li>
-                                </ul>
-                            </li>
-                            <li><strong>발산 진동 (Diverging Oscillation):</strong>
-                                <ul>
-                                    <li>진폭이 점점 커짐</li>
-                                    <li>결국 파괴!</li>
-                                    <li>위험! (즉시 중지)</li>
-                                </ul>
-                            </li>
-                        </ul>
-
-                        <strong>발진 발생 원인:</strong>
-                        <ul>
-                            <li>Kp가 너무 큼 (과도한 반응)</li>
-                            <li>Kd가 부족 (댐핑 없음)</li>
-                            <li>Ki가 너무 큼 (누적 과다)</li>
-                            <li>시간 지연 (늦은 반응)</li>
-                            <li>비선형성 (ON/OFF 제어)</li>
-                        </ul>
-                    </div>
-
-                    <p>그네를 탈 때 타이밍 맞춰 밀면 점점 커지는 것처럼, 제어도 타이밍이 안 맞으면 진동이 증폭돼요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q2. 발진을 없애려면 어떻게 하나요?</h3>
-                    <p>PID를 어떻게 조정해야 하나요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A2. D항 추가하거나 게인을 낮춰</h3>
-                    <p><strong>발진 제거 방법</strong>은 여러 가지예요:</p>
-
-                    <div class="highlight">
-                        <strong>방법 1: Kd 증가 (댐핑 추가)</strong>
-                        <pre>
-D항 = Kd × (오차 - 이전오차) / dt
-
-효과:
-- 변화가 빠르면 반대 방향으로 제동
-- 목표 넘기 전에 미리 브레이크
-- 진동 감소, 부드러운 도달
-
-예:
-Kp=5, Ki=0.1, Kd=0 → 진동 심함
-Kp=5, Ki=0.1, Kd=2 → 진동 거의 없음
-                        </pre>
-
-                        <strong>방법 2: Kp 감소</strong>
-                        <pre>
-P항 = Kp × 오차
-
-효과:
-- 반응이 약해짐
-- 오버슈트 감소
-- 단점: 느려짐, 정상상태 오차 증가
-
-Kp=10 → 빠르지만 진동
-Kp=3 → 느리지만 안정
-                        </pre>
-
-                        <strong>방법 3: Ki 감소</strong>
-                        <pre>
-I항 = Ki × 오차누적
-
-문제:
-- Ki가 크면 누적값이 커서 오버슈트
-- 천천히 왔다갔다 하는 진동
-
-해결:
-Ki=0.5 → 0.1로 감소
-또는 적분 와인드업 방지 추가
-                        </pre>
-
-                        <strong>방법 4: 저역 통과 필터</strong>
-                        <pre>
-필터된값 = α × 이전값 + (1-α) × 현재값
-
-// α = 0.9면 90% 이전, 10% 현재
-float 필터온도 = 0.9*이전온도 + 0.1*센서온도;
-PID(목표, 필터온도);  // 노이즈 감소
-                        </pre>
-
-                        <strong>방법 5: 불감대(Dead Zone) 설정</strong>
-                        <pre>
-if (abs(오차) < 1.0) {
-  출력 = 0;  // 오차 1도 이내면 그냥 유지
-} else {
-  출력 = PID계산;
-}
-
-→ 미세한 진동 무시
-                        </pre>
-                    </div>
-
-                    <p>보통 D 항 추가가 가장 효과적이에요. "진동의 치료제"라고 불릴 정도예요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q3. ON/OFF 제어는 왜 항상 진동하나요?</h3>
-                    <p>온풍기가 왜 자꾸 껐다 켜지나요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A3. 연속 조절이 안 돼서 오버슈트가 필연적이야</h3>
-                    <p><strong>ON/OFF 제어(뱅뱅 제어)</strong>는 본질적으로 진동해요:</p>
-
-                    <div class="highlight">
-                        <strong>ON/OFF 제어 동작:</strong>
-                        <pre>
-목표: 20도 유지
-
-if (온도 < 20) {
-  히터.켜기();  // 100% 출력
-} else {
-  히터.끄기();  // 0% 출력
-}
-
-결과:
-18도 → 켜짐 → 22도 → 꺼짐 → 18도 → 반복
-                        </pre>
-
-                        <strong>왜 진동할 수밖에 없나?</strong>
-                        <ul>
-                            <li>중간 출력 불가 (0% or 100%만 가능)</li>
-                            <li>목표 도달해도 관성으로 넘어섬</li>
-                            <li>미세 조절 불가</li>
-                        </ul>
-
-                        <strong>히스테리시스(Hysteresis) 추가:</strong>
-                        <pre>
-// 진동 주기 늘리기 (너무 자주 껐다켜지는 것 방지)
-
-if (온도 < 19) {  // 하한
-  히터.켜기();
-}
-if (온도 > 21) {  // 상한
-  히터.끄기();
-}
-
-// 19~21도 사이에서는 이전 상태 유지
-→ 진동 크기는 커지지만 주기는 길어짐
-                        </pre>
-
-                        <strong>PWM으로 개선:</strong>
-                        <pre>
-// 중간 출력 흉내내기
-float 듀티 = constrain(오차 * 50, 0, 100);
-
-for (int i=0; i<100; i++) {
-  if (i < 듀티) {
-    히터.켜기();
-  } else {
-    히터.끄기();
-  }
-  delay(10);  // 1초 주기
-}
-
-→ 평균적으로 중간 출력과 유사
-→ 진동 감소 (다음 장에서 자세히!)
-                        </pre>
-                    </div>
-
-                    <p>저렴한 가전제품(전기장판, 온풍기)은 ON/OFF 제어라 진동이 불가피해요. 인버터 에어컨처럼 연속 제어가 가능해야 안정적이죠!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q4. 공진(Resonance)은 뭐예요?</h3>
-                    <p>특정 주파수에서 진동이 커진다고요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A4. 시스템 고유 진동수와 제어 주파수가 일치하면 폭주해</h3>
-                    <p><strong>공진(Resonance)</strong>은 주파수가 맞아떨어질 때 발생해요:</p>
-
-                    <div class="highlight">
-                        <strong>공진의 원리:</strong>
-                        <ul>
-                            <li>모든 시스템은 <strong>고유 진동수</strong> 있음
-                                <ul>
-                                    <li>그네: 약 0.5Hz (2초에 1왕복)</li>
-                                    <li>건물: 0.1~1Hz</li>
-                                    <li>스프링: 수 Hz ~ 수백 Hz</li>
-                                </ul>
-                            </li>
-                            <li>고유 진동수에 맞춰 힘을 주면 → 진폭 증폭!</li>
-                            <li>타이밍 안 맞으면 → 진폭 감소</li>
-                        </ul>
-
-                        <strong>실생활 공진 사례:</strong>
-                        <ul>
-                            <li><strong>그네:</strong> 타이밍 맞춰 밀면 점점 높이 올라감</li>
-                            <li><strong>타코마 다리:</strong> 바람 주파수 ≈ 다리 고유 진동수 → 붕괴</li>
-                            <li><strong>와인잔 깨기:</strong> 고유 주파수 소리 → 진동 증폭 → 파손</li>
-                            <li><strong>세탁기 탈수:</strong> 특정 RPM에서 심하게 떨림</li>
-                        </ul>
-
-                        <strong>제어 시스템에서의 공진:</strong>
-                        <pre>
-시스템 고유 주파수: 2Hz
-제어 주기: 0.5초 (= 2Hz)
-
-→ 제어 입력이 고유 진동을 계속 증폭!
-→ 발산
-
-해결책:
-1. 제어 주기 변경 (1Hz 또는 5Hz로)
-2. 필터로 공진 주파수 제거
-3. 댐핑 추가 (D 게인)
-                        </pre>
-
-                        <strong>공진 회피 방법:</strong>
-                        <ul>
-                            <li>Bode Plot으로 공진 주파수 찾기</li>
-                            <li>Notch Filter로 해당 주파수 차단</li>
-                            <li>감쇠비(Damping Ratio) 높이기</li>
-                        </ul>
-                    </div>
-
-                    <p>드론이나 로봇 팔 같은 기계 시스템은 공진에 특히 민감해요. 주파수 분석이 필수예요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q5. 발진을 일부러 만드는 경우도 있나요?</h3>
-                    <p>진동이 나쁘기만 한 건 아닌가요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A5. 발진기, 시계, 음악 등에선 필수야</h3>
-                    <p><strong>의도적 발진</strong>은 많은 곳에 쓰여요:</p>
-
-                    <div class="highlight">
-                        <strong>유용한 발진 사례:</strong>
-                        <ul>
-                            <li><strong>크리스탈 발진기:</strong>
-                                <ul>
-                                    <li>정확한 주파수 생성 (예: 16MHz)</li>
-                                    <li>아두이노, 컴퓨터 클럭</li>
-                                    <li>양의 피드백으로 진동 유지</li>
-                                </ul>
-                            </li>
-                            <li><strong>RTC (Real-Time Clock):</strong>
-                                <ul>
-                                    <li>32.768kHz 발진 → 시간 측정</li>
-                                    <li>정확히 2^15 = 32768 → 1초 만들기 쉬움</li>
-                                </ul>
-                            </li>
-                            <li><strong>전압 제어 발진기 (VCO):</strong>
-                                <ul>
-                                    <li>전압에 따라 주파수 변화</li>
-                                    <li>FM 라디오, 신시사이저</li>
-                                </ul>
-                            </li>
-                            <li><strong>PWM 생성:</strong>
-                                <ul>
-                                    <li>고정 주파수로 ON/OFF 반복</li>
-                                    <li>모터 속도 제어, LED 밝기</li>
-                                </ul>
-                            </li>
-                            <li><strong>진동 모터:</strong>
-                                <ul>
-                                    <li>스마트폰 알림</li>
-                                    <li>게임 컨트롤러 햅틱</li>
-                                </ul>
-                            </li>
-                        </ul>
-
-                        <strong>발진 회로 만들기:</strong>
-                        <pre>
-// LED 깜빡이기 (1Hz 발진)
-void loop() {
-  digitalWrite(LED, HIGH);
-  delay(500);
-  digitalWrite(LED, LOW);
-  delay(500);
-}
-
-// 또는 타이머 인터럽트로 정확한 주파수 생성
-                        </pre>
-
-                        <strong>제어 vs 발진:</strong>
-                        <ul>
-                            <li><strong>제어:</strong> 진동 제거, 목표값 유지 (음의 피드백)</li>
-                            <li><strong>발진:</strong> 진동 생성, 주기 신호 (양의 피드백)</li>
-                        </ul>
-                    </div>
-
-                    <p>제어에서는 발진이 적이지만, 신호 생성에서는 발진이 핵심이에요. 같은 현상도 쓰임에 따라 달라지죠!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q6. 발진을 시뮬레이션으로 볼 수 있나요?</h3>
-                    <p>실제 만들기 전에 확인할 방법이 있나요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A6. Python이나 MATLAB으로 쉽게 시뮬레이션 가능해</h3>
-                    <p><strong>시뮬레이션</strong>으로 미리 PID를 테스트할 수 있어요:</p>
-
-                    <div class="highlight">
-                        <strong>Python 간단 시뮬레이션:</strong>
-                        <pre>
-import matplotlib.pyplot as plt
-
-# 파라미터
-Kp, Ki, Kd = 5, 0.1, 0  # D=0이면 진동
-목표 = 100
-현재 = 0
-오차누적 = 0
-이전오차 = 0
-dt = 0.1
-
-시간 = []
-온도 = []
-
-# 시뮬레이션
-for t in range(200):
-    오차 = 목표 - 현재
-    오차누적 += 오차 * dt
-    오차변화 = (오차 - 이전오차) / dt
-
-    출력 = Kp*오차 + Ki*오차누적 + Kd*오차변화
-
-    # 1차 시스템 모델 (온도)
-    현재 += 출력 * 0.01  # 천천히 변화
-    현재 -= (현재 - 20) * 0.02  # 열손실
-
-    시간.append(t*dt)
-    온도.append(현재)
-    이전오차 = 오차
-
-# 그래프
-plt.plot(시간, 온도)
-plt.axhline(y=목표, color='r', linestyle='--')
-plt.xlabel('시간(초)')
-plt.ylabel('온도(도)')
-plt.title('PID 제어 시뮬레이션')
-plt.show()
-                        </pre>
-
-                        <strong>관찰 포인트:</strong>
-                        <ul>
-                            <li>Kp만: 진동하며 목표 근처 유지</li>
-                            <li>Kp+Ki: 정확히 도달하지만 오버슈트</li>
-                            <li>Kp+Ki+Kd: 부드럽게 도달</li>
-                        </ul>
-
-                        <strong>온라인 시뮬레이터:</strong>
-                        <ul>
-                            <li>PID Tuner (MATLAB Online)</li>
-                            <li>Python Control Systems Library</li>
-                            <li>웹 기반 PID 시뮬레이터들</li>
-                        </ul>
-
-                        <strong>실험 순서:</strong>
-                        <ol>
-                            <li>시뮬레이션으로 게인 값 찾기</li>
-                            <li>실제 하드웨어에서 테스트</li>
-                            <li>미세 조정</li>
-                            <li>최종 확정</li>
-                        </ol>
-                    </div>
-
-                    <p>시뮬레이션으로 수백 번 시행착오를 빠르게 해볼 수 있어요. 실제 제작 전에 꼭 해보세요!</p>
-                </div>
+        <div class="chat">
+            <div class="q">Q. 진동을 어떻게 막아?</div>
+            <div class="a">
+                <p><span class="highlight">게인 값을 줄이거나 D 항을 추가</span>해!</p>
+                <p><strong>해결 방법:</strong><br>
+                1. Kp 줄이기: 반응 약하게<br>
+                2. D 항 추가: 변화 감지 → 브레이크<br>
+                3. 필터 추가: 노이즈 제거<br>
+                4. 피드백 주기 조정</p>
             </div>
         </div>
+        <div class="diagram">진동 해결
 
-        <div class="nav-buttons">
-            <a href="../12-instability/index.html" class="btn">이전: 시스템 불안정성</a>
-            <a href="../14-pwm/index.html" class="btn">다음: PWM 모터 제어</a>
+문제: 24도 ↔ 26도 진동
+
+해결 1: Kp 줄이기
+Kp = 20 → Kp = 5
+
+해결 2: D 항 추가  
+D = Kd × 변화율</div>
+        <div class="chat">
+            <div class="q">Q. 하울링은 왜 생겨?</div>
+            <div class="a">
+                <p><span class="warning">양의 피드백</span> 때문!</p>
+                <p>스피커 → 마이크 → 증폭 → 무한 반복</p>
+                <p>제어에서는 <span class="key-point">음의 피드백</span> 사용!</p>
+            </div>
+        </div>
+        <div class="summary-box">
+            <h3>핵심 정리</h3>
+            <ul>
+                <li>게인 줄이거나 D 항 추가</li>
+                <li>노이즈 필터 적용</li>
+                <li>피드백 주기 조정</li>
+            </ul>
+        </div>
+        <div class="nav-links">
+            <a href="../12-instability/">← 이전: 제어 불안정</a>
+            <a href="../14-pwm/">다음: PWM 모터 제어 →</a>
         </div>
     </div>
 </body>

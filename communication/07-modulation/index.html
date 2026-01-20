@@ -5,137 +5,290 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>변조가 뭐야? - 통신공학</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
             line-height: 1.8;
-            background: #f5f5f5;
-            padding: 20px;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FCE4EC;
+            border-left: 4px solid #E91E63;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #C2185B;
+        }
+
+        .a {
             background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
 
-        .nav {
-            margin-bottom: 30px;
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
         }
 
-        .nav a {
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
             color: #E91E63;
             text-decoration: none;
-            font-weight: bold;
         }
 
-        .nav a:hover {
+        .nav-links a:hover {
             text-decoration: underline;
-        }
-
-        h1 {
-            color: #E91E63;
-            margin-bottom: 30px;
-            font-size: 2.2em;
-            border-bottom: 4px solid #E91E63;
-            padding-bottom: 10px;
-        }
-
-        .conversation {
-            margin-bottom: 40px;
-        }
-
-        .exchange {
-            margin-bottom: 30px;
-            border-left: 4px solid #E91E63;
-            padding-left: 20px;
-        }
-
-        .question {
-            color: #E91E63;
-            font-weight: bold;
-            font-size: 1.2em;
-            margin-bottom: 10px;
-        }
-
-        .answer {
-            color: #333;
-            font-size: 1.05em;
-            line-height: 1.8;
-        }
-
-        .note {
-            background: #fce4ec;
-            border-left: 4px solid #E91E63;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-
-        .note-title {
-            font-weight: bold;
-            color: #E91E63;
-            margin-bottom: 8px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="nav">
-            <a href="../index.html">← 통신공학 목록으로</a>
+        <a href="../" class="back-link">← 통신공학 목록</a>
+
+        <header class="header">
+            <h1>변조가 뭐야?</h1>
+            <p>신호를 전파에 실어 보내는 기술</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 왜 신호를 고주파에 실어 보내?</div>
+            <div class="a">
+                <p>음성 신호는 <span class="highlight">20Hz~20kHz</span>로 주파수가 너무 낮아서 그대로는 안테나로 잘 안 날아가.</p>
+                <p><span class="key-point">고주파 전파(반송파)에 정보를 실으면</span> 효율적으로 전송할 수 있어.</p>
+                <p>또 여러 방송국이 서로 다른 주파수를 쓰면 섞이지 않고 동시에 보낼 수 있지.</p>
+            </div>
         </div>
 
-        <h1>변조가 뭐야?</h1>
+        <!-- 다이어그램 -->
+        <div class="diagram">변조의 필요성
 
-        <div class="conversation">
-            <div class="exchange">
-                <div class="question">Q. 왜 신호를 고주파에 실어 보내?</div>
-                <div class="answer">
-                    음성 신호는 20Hz~20kHz로 주파수가 너무 낮아서 그대로는 안테나로 잘 안 날아가. 고주파 전파(반송파)에 정보를 실으면 효율적으로 전송할 수 있어. 또 여러 방송국이 서로 다른 주파수를 쓰면 섞이지 않고 동시에 보낼 수 있지.
-                </div>
-            </div>
+음성 신호 (20Hz~20kHz):
+∿∿∿∿∿∿∿  → 너무 낮아서 안테나로 전송 어려움
 
-            <div class="exchange">
-                <div class="question">Q. 변조는 정확히 뭐 하는 거야?</div>
-                <div class="answer">
-                    저주파 신호(음성)를 고주파 신호(반송파)에 합치는 과정이야. 반송파의 특성(진폭, 주파수, 위상)을 원래 신호에 따라 변화시키는 거지. 이렇게 하면 작은 안테나로도 멀리 보낼 수 있어.
-                </div>
-            </div>
+반송파 (MHz~GHz):
+∿∿∿∿∿∿∿∿∿∿∿∿∿∿  → 안테나로 전송 용이
 
-            <div class="exchange">
-                <div class="question">Q. 변조 방식은 어떤 게 있어?</div>
-                <div class="answer">
-                    진폭 변조(AM), 주파수 변조(FM), 위상 변조(PM)가 기본이야. 디지털 통신에서는 ASK, FSK, PSK, QAM 같은 방식을 써. 각각 신호의 어떤 특성을 바꾸는지에 따라 이름이 달라.
-                </div>
-            </div>
+변조 과정:
+[음성 신호] + [반송파] = [변조된 신호]
+   (정보)      (운반체)     (전송 가능)
 
-            <div class="exchange">
-                <div class="question">Q. 수신측에서는 어떻게 원래 신호를 꺼내?</div>
-                <div class="answer">
-                    복조(demodulation)라는 과정을 거쳐. 받은 고주파 신호에서 변조된 부분만 추출해서 원래 저주파 신호를 복원하는 거야. 라디오나 TV 수신기 안에 복조 회로가 들어있어.
-                </div>
-            </div>
+    ∿∿        ∿∿∿∿∿∿      ∿∿∿∿∿∿∿
+   ∿  ∿    +  ∿∿∿∿∿∿  =  ∿       ∿
+  ∿    ∿      ∿∿∿∿∿∿      ∿∿∿∿∿∿∿</div>
 
-            <div class="exchange">
-                <div class="question">Q. 왜 각 방송국마다 다른 주파수를 쓰는 거야?</div>
-                <div class="answer">
-                    주파수 분할 다중화(FDM) 때문이야. 각 방송국이 서로 다른 반송파 주파수를 쓰면, 모든 신호가 동시에 공중을 날아다녀도 수신기가 원하는 주파수만 골라 들을 수 있어. 마치 여러 사람이 다른 음높이로 동시에 말해도 구별할 수 있는 것처럼.
-                </div>
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 변조는 정확히 뭐 하는 거야?</div>
+            <div class="a">
+                <p><span class="highlight">저주파 신호(음성)를 고주파 신호(반송파)에 합치는 과정</span>이야.</p>
+                <p>반송파의 특성(진폭, 주파수, 위상)을 원래 신호에 따라 변화시키는 거지.</p>
+                <p>이렇게 하면 <span class="key-point">작은 안테나로도 멀리 보낼 수 있어</span>.</p>
             </div>
+        </div>
 
-            <div class="note">
-                <div class="note-title">핵심 요약</div>
-                변조 = 저주파 신호를 고주파 반송파에 실어 전송<br>
-                이유: 전송 효율 증가, 여러 채널 동시 사용 가능
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 변조 방식은 어떤 게 있어?</div>
+            <div class="a">
+                <p><span class="highlight">진폭 변조(AM)</span>, <span class="highlight">주파수 변조(FM)</span>, <span class="highlight">위상 변조(PM)</span>가 기본이야.</p>
+                <p>디지털 통신에서는 ASK, FSK, PSK, QAM 같은 방식을 써.</p>
+                <p>각각 신호의 어떤 특성을 바꾸는지에 따라 이름이 달라.</p>
             </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">변조 방식의 종류
+
+반송파 (기본):
+∿∿∿∿∿∿∿∿∿∿∿∿∿∿
+
+1. AM (Amplitude Modulation - 진폭 변조):
+ ∿∿∿∿∿∿∿∿∿∿∿
+∿           ∿     → 진폭이 변함
+ ∿∿∿∿∿∿∿∿∿∿∿
+
+2. FM (Frequency Modulation - 주파수 변조):
+∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿
+     ↑ 주파수 증가
+∿∿∿∿∿∿∿∿∿∿∿
+  ↑ 주파수 감소
+
+3. PM (Phase Modulation - 위상 변조):
+∿∿∿|∿∿∿∿∿∿|∿∿∿
+    ↑ 위상 점프</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 수신측에서는 어떻게 원래 신호를 꺼내?</div>
+            <div class="a">
+                <p><span class="highlight">복조(demodulation)</span>라는 과정을 거쳐.</p>
+                <p>받은 고주파 신호에서 변조된 부분만 추출해서 원래 저주파 신호를 복원하는 거야.</p>
+                <p>라디오나 TV 수신기 안에 <span class="key-point">복조 회로</span>가 들어있어.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">변조와 복조 과정
+
+송신측:
+[음성] → [변조기] → [변조된 신호] → [안테나] → )))
+
+                         공중 전송
+
+수신측:
+((( → [안테나] → [변조된 신호] → [복조기] → [음성]
+
+변조기: 저주파 → 고주파에 실음
+복조기: 고주파에서 저주파 추출</div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 왜 각 방송국마다 다른 주파수를 쓰는 거야?</div>
+            <div class="a">
+                <p><span class="highlight">주파수 분할 다중화(FDM)</span> 때문이야.</p>
+                <p>각 방송국이 서로 다른 반송파 주파수를 쓰면, 모든 신호가 동시에 공중을 날아다녀도 수신기가 원하는 주파수만 골라 들을 수 있어.</p>
+                <p>마치 <span class="key-point">여러 사람이 다른 음높이로 동시에 말해도 구별할 수 있는 것</span>처럼.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 변조는 택배 서비스</strong><br><br>
+            음성 신호 = 보낼 물건 (작고 가벼워서 혼자 못 감)<br>
+            반송파 = 택배 트럭 (물건을 실어서 멀리 운반)<br>
+            변조 = 물건을 트럭에 싣는 과정<br>
+            복조 = 목적지에서 트럭에서 물건을 꺼내는 과정<br><br>
+            서로 다른 트럭(주파수)을 쓰면<br>
+            여러 물건(방송)을 동시에 보낼 수 있어!
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 변조</h3>
+            <ul>
+                <li><strong>변조</strong>: 저주파 신호를 고주파 반송파에 실어 전송</li>
+                <li>이유: 전송 효율 증가, 여러 채널 동시 사용 가능</li>
+                <li>주요 방식: AM (진폭), FM (주파수), PM (위상)</li>
+                <li><strong>복조</strong>: 변조된 신호에서 원래 신호 추출</li>
+                <li>주파수 분할 다중화(FDM)로 여러 방송 동시 전송</li>
+                <li>디지털: ASK, FSK, PSK, QAM 등</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../06-am-fm/">← 이전: AM과 FM, 뭐가 다를까?</a>
+            <a href="../08-fourier/">다음: 푸리에 변환이 왜 중요해? →</a>
         </div>
     </div>
 </body>

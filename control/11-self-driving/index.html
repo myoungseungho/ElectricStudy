@@ -3,472 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>자율주행차는 어떻게 차선을 따라가? - 제어공학</title>
+    <title>자율주행은 어떻게 차선을 유지해? - 제어공학</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.8;
-            color: #333;
-            background-color: #f5f5f5;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
-            color: white;
-            padding: 2rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .content {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-bottom: 2rem;
-        }
-
-        .qa-container {
-            margin: 2rem 0;
-        }
-
-        .question {
-            background: #f8f9fa;
-            padding: 1.5rem;
-            border-left: 4px solid #607D8B;
-            margin-bottom: 1rem;
-            border-radius: 5px;
-        }
-
-        .question h3 {
-            color: #607D8B;
-            margin-bottom: 0.5rem;
-        }
-
-        .answer {
-            padding: 1.5rem;
-            background: #fff;
-            border-left: 4px solid #90A4AE;
-            margin-bottom: 2rem;
-            border-radius: 5px;
-        }
-
-        .answer h3 {
-            color: #455A64;
-            margin-bottom: 1rem;
-        }
-
-        .highlight {
-            background-color: #E3F2FD;
-            padding: 1rem;
-            border-radius: 5px;
-            margin: 1rem 0;
-        }
-
-        .nav-buttons {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 2rem;
-        }
-
-        .btn {
-            padding: 0.75rem 1.5rem;
-            background: #607D8B;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
-
-        .btn:hover {
-            background: #455A64;
-        }
-
-        code {
-            background: #f5f5f5;
-            padding: 0.2rem 0.5rem;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #333; line-height: 1.8; }
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        .back-link { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; }
+        .back-link:hover { color: #111; }
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+        .chat { margin: 32px 0; }
+        .q { background: #E3F2FD; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; color: #37474F; }
+        .a { background: white; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+        .highlight { background: #FFF9C4; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #F57F17; }
+        .key-point { background: #C8E6C9; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #2E7D32; }
+        .warning { background: #FFCDD2; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #C62828; }
+        .analogy-box { background: linear-gradient(135deg, #607D8B 0%, #455A64 100%); color: white; padding: 24px; border-radius: 12px; margin: 24px 0; }
+        .analogy-box strong { font-size: 1.1rem; display: block; margin-bottom: 12px; }
+        .summary-box { background: #F1F8E9; border: 2px solid #607D8B; border-radius: 12px; padding: 24px; margin: 32px 0; }
+        .summary-box h3 { color: #37474F; margin-bottom: 16px; font-size: 1.3rem; }
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+        .diagram { background: #1e1e1e; border-radius: 8px; padding: 20px; margin: 20px 0; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.85rem; line-height: 1.6; color: #d4d4d4; overflow-x: auto; white-space: pre; }
+        .nav-links { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid #e0e0e0; }
+        .nav-links a { color: #607D8B; text-decoration: none; font-weight: 500; }
+        .nav-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>자율주행차는 어떻게 차선을 따라가?</h1>
-            <p>핸들을 컴퓨터가 조작한다고?</p>
+        <a href="../" class="back-link">← 제어공학 목록</a>
+        <header class="header">
+            <h1>자율주행은 어떻게 차선을 유지해?</h1>
+            <p>카메라로 본 차선을 어떻게 따라가?</p>
         </header>
+        <div class="chat"><div class="q">Q. 차선 유지는 어떻게 해?</div><div class="a"><p><span class="highlight">카메라 + PID 제어</span>로 핸들을 조정해!</p><p>1. <strong>카메라:</strong> 차선 인식 (컴퓨터 비전)<br>2. <strong>오차 계산:</strong> 차선 중앙에서 얼마나 벗어났는지<br>3. <strong>PID 제어:</strong> 핸들 각도 조정</p></div></div><div class="diagram">차선 유지 제어
 
-        <div class="content">
-            <div class="qa-container">
-                <div class="question">
-                    <h3>Q1. 핸들을 컴퓨터가 조작한다고?</h3>
-                    <p>자율주행차는 어떻게 차선을 벗어나지 않나요?</p>
-                </div>
+1. 카메라: 차선 중앙에서 30cm 왼쪽 벗어남
+2. 오차 = 0 - (-30) = +30cm
 
-                <div class="answer">
-                    <h3>A1. 카메라로 차선 인식 후 PID로 조향 제어해</h3>
-                    <p><strong>자율주행 차선 유지</strong>는 비전 센서 + 제어의 조합이에요:</p>
+PID 계산:
+P항 = Kp × 30 = 오른쪽으로 돌려
+I항 = Ki × 누적 = 계속 왼쪽이면 보정
+D항 = Kd × 변화 = 급격히 벗어나면 강하게
 
-                    <div class="highlight">
-                        <strong>차선 유지 시스템 (Lane Keeping Assist):</strong>
-                        <pre>
-1. 카메라로 전방 도로 촬영 (30fps)
-2. AI가 차선 인식
-   - 왼쪽 차선 위치: -0.5m
-   - 오른쪽 차선 위치: +3.0m
-   - 차선 중앙: +1.25m
-3. 차량 위치 계산
-   - 현재 차량 위치: +1.5m
-   - 오차 = 1.25 - 1.5 = -0.25m (왼쪽으로 치우침)
-4. PID 제어기가 조향각 계산
-   - 조향각 = Kp × 오차 + Ki × 누적 + Kd × 변화율
-   - 조향각 = 2 × (-0.25) + ... = -0.5도
-5. 모터가 조향 장치 제어
-   - 핸들을 0.5도 오른쪽으로
-6. 0.1초 후 다시 확인
-                        </pre>
-
-                        <strong>주요 구성 요소:</strong>
-                        <ul>
-                            <li><strong>센서:</strong> 카메라, 라이다, 레이더</li>
-                            <li><strong>인식:</strong> 딥러닝 (차선, 장애물, 표지판)</li>
-                            <li><strong>제어:</strong> PID 또는 MPC (Model Predictive Control)</li>
-                            <li><strong>액추에이터:</strong> 전동 조향 장치 (EPS)</li>
-                        </ul>
-                    </div>
-
-                    <p>사람은 눈으로 보고 뇌가 판단해서 손으로 조작하지만, 자율주행은 카메라 → AI → 제어기 → 모터로 똑같이 동작해요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q2. 카메라는 어떻게 차선을 인식하나요?</h3>
-                    <p>영상에서 선을 찾는 게 가능한가요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A2. 이미지 처리와 딥러닝으로 차선을 추출해</h3>
-                    <p>차선 인식은 크게 두 가지 방법이 있어요:</p>
-
-                    <div class="highlight">
-                        <strong>방법 1: 전통적 컴퓨터 비전</strong>
-                        <pre>
-1. 흑백 변환 (Grayscale)
-2. 관심 영역 설정 (ROI) - 도로 부분만
-3. 에지 검출 (Canny Edge Detection)
-   - 밝기 변화가 큰 곳 = 선
-4. 허프 변환 (Hough Transform)
-   - 직선 성분 찾기
-5. 차선 좌표 추출
-                        </pre>
-
-                        <strong>방법 2: 딥러닝 (CNN)</strong>
-                        <ul>
-                            <li>이미지를 신경망에 입력</li>
-                            <li>학습된 모델이 차선 위치 출력</li>
-                            <li>복잡한 상황(비, 눈, 그림자)에도 강함</li>
-                            <li>예: Tesla의 FSD, Comma AI의 Openpilot</li>
-                        </ul>
-
-                        <strong>출력 데이터:</strong>
-                        <pre>
-차선 방정식: y = ax² + bx + c (곡선)
-또는
-좌표 리스트: [(x1, y1), (x2, y2), ...]
-
-예:
-왼쪽 차선: x = -50cm (차량 중심 기준)
-오른쪽 차선: x = +300cm
-차선 중앙: x = +125cm
-→ 차량이 중앙에서 오른쪽으로 25cm 치우침
-                        </pre>
-                    </div>
-
-                    <p>요즘은 딥러닝을 많이 써요. 수십만 장의 도로 영상을 학습시키면 사람보다 정확해요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q3. 조향 제어는 어떻게 하나요?</h3>
-                    <p>PID로 핸들을 조작하나요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A3. 횡방향 오차를 PID로 0에 가깝게 만들어</h3>
-                    <p><strong>횡방향 제어(Lateral Control)</strong>는 차량을 차선 중앙에 유지해요:</p>
-
-                    <div class="highlight">
-                        <strong>PID 조향 제어:</strong>
-                        <pre>
-void loop() {
-  // 1. 차선 중앙과의 거리 계산
-  float 횡오차 = 차선중앙 - 차량위치;  // (m)
-
-  // 2. 차선 각도 오차
-  float 각도오차 = 차선각도 - 차량진행각도;  // (deg)
-
-  // 3. PID 계산
-  float P항 = Kp * 횡오차;
-  float I항 = Ki * 오차누적;
-  float D항 = Kd * (횡오차 - 이전오차);
-
-  // 4. 조향각 결정
-  float 조향각 = P항 + I항 + D항;
-  조향각 = constrain(조향각, -30, 30);  // ±30도 제한
-
-  // 5. 전동 조향 장치 제어
-  조향모터.write(조향각);
-
-  delay(100);  // 10Hz 제어 주기
-}
-                        </pre>
-
-                        <strong>고급 제어: Stanley Controller</strong>
-                        <pre>
-조향각 = 각도오차 + arctan(K × 횡오차 / 속도)
-
-특징:
-- 속도가 빠를수록 완만하게 조향
-- 속도가 느릴수록 급하게 조향
-- 실제 자율주행차에 많이 사용
-                        </pre>
-
-                        <strong>또 다른 방법: Pure Pursuit</strong>
-                        <ul>
-                            <li>전방 특정 거리(Look-ahead)의 목표점 설정</li>
-                            <li>그 점을 향해 원호 경로로 주행</li>
-                            <li>곡선 도로에 강함</li>
-                        </ul>
-                    </div>
-
-                    <p>일반 도로는 PID만으로도 충분하지만, 고속 주행이나 급커브는 MPC 같은 고급 제어를 써요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q4. 속도 제어도 함께 하나요?</h3>
-                    <p>조향만 하면 되는 거 아닌가요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A4. 종방향 제어로 앞차와의 거리도 유지해</h3>
-                    <p><strong>종방향 제어(Longitudinal Control)</strong>는 속도와 거리를 관리해요:</p>
-
-                    <div class="highlight">
-                        <strong>ACC (Adaptive Cruise Control):</strong>
-                        <pre>
-목표: 설정 속도 유지 + 앞차와 안전거리 유지
-
-void ACC_control() {
-  // 1. 레이더로 앞차 거리 측정
-  float 앞차거리 = 레이더.읽기();
-  float 안전거리 = 현재속도 × 2;  // 2초 간격
-
-  // 2. 목표 속도 결정
-  if (앞차거리 < 안전거리) {
-    목표속도 = 앞차속도;  // 앞차 따라가기
-  } else {
-    목표속도 = 설정속도;  // 정상 주행
-  }
-
-  // 3. PID로 가/감속 제어
-  float 속도오차 = 목표속도 - 현재속도;
-  float PID출력 = Kp*속도오차 + Ki*누적 + Kd*변화;
-
-  // 4. 액셀/브레이크 조작
-  if (PID출력 > 0) {
-    액셀.밟기(PID출력);
-  } else {
-    브레이크.밟기(abs(PID출력));
-  }
-}
-                        </pre>
-
-                        <strong>완전 자율주행 = 횡방향 + 종방향:</strong>
-                        <ul>
-                            <li><strong>횡방향:</strong> 차선 유지, 차선 변경, 회전</li>
-                            <li><strong>종방향:</strong> 속도 유지, 차간 거리, 신호 정지</li>
-                            <li>두 개가 동시에 작동해야 완전한 주행</li>
-                        </ul>
-
-                        <strong>비상 제동 시스템 (AEB):</strong>
-                        <pre>
-if (앞차거리 < 위험거리 && 속도 > 30km/h) {
-  브레이크.급제동();  // PID 무시하고 최대 제동
-}
-                        </pre>
-                    </div>
-
-                    <p>횡방향과 종방향 제어가 조화를 이루어야 사람처럼 부드럽게 주행할 수 있어요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q5. 라인 트레이서 RC카로 연습 가능한가요?</h3>
-                    <p>자율주행의 기본을 배울 방법이 있나요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A5. 라인 트레이서가 최고의 학습 도구야</h3>
-                    <p><strong>라인 트레이서</strong>는 자율주행의 축소판이에요:</p>
-
-                    <div class="highlight">
-                        <strong>라인 트레이서 vs 자율주행차:</strong>
-                        <table style="width:100%; border-collapse: collapse;">
-                            <tr style="background:#90A4AE; color:white;">
-                                <th style="padding:0.5rem; border:1px solid #ddd;"></th>
-                                <th style="padding:0.5rem; border:1px solid #ddd;">라인 트레이서</th>
-                                <th style="padding:0.5rem; border:1px solid #ddd;">자율주행차</th>
-                            </tr>
-                            <tr>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">센서</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">적외선 센서 2~5개</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">카메라, 라이다, 레이더</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">인식</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">흑/백 검출</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">딥러닝</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">제어</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">PID</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">PID / MPC</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">원리</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">동일!</td>
-                                <td style="padding:0.5rem; border:1px solid #ddd;">동일!</td>
-                            </tr>
-                        </table>
-
-                        <strong>라인 트레이서 PID 코드:</strong>
-                        <pre>
-// 5개 센서 사용
-int 센서[5];
-float Kp = 2.0, Ki = 0.0, Kd = 1.5;
-float 이전오차 = 0;
-
-void loop() {
-  // 1. 센서 읽기
-  for (int i=0; i<5; i++) {
-    센서[i] = analogRead(A0+i);
-  }
-
-  // 2. 라인 위치 계산 (-2 ~ +2)
-  float 위치 = 0;
-  int 합 = 0;
-  for (int i=0; i<5; i++) {
-    위치 += 센서[i] * (i-2);  // -2, -1, 0, 1, 2
-    합 += 센서[i];
-  }
-  위치 = 위치 / 합;  // 가중평균
-
-  // 3. PID 계산
-  float 오차 = 0 - 위치;  // 중앙이 목표
-  float P = Kp * 오차;
-  float D = Kd * (오차 - 이전오차);
-  float 조향 = P + D;
-
-  // 4. 모터 제어
-  왼쪽모터 = 기본속도 + 조향;
-  오른쪽모터 = 기본속도 - 조향;
-
-  이전오차 = 오차;
-  delay(10);
-}
-                        </pre>
-
-                        <strong>업그레이드 아이디어:</strong>
-                        <ul>
-                            <li>카메라로 라인 인식 (OpenCV)</li>
-                            <li>교차로에서 표지판 인식</li>
-                            <li>장애물 회피 추가</li>
-                            <li>속도 제어 추가 (종방향)</li>
-                        </ul>
-                    </div>
-
-                    <p>라인 트레이서로 PID를 완벽히 익히면, 실제 자율주행 프로젝트에 바로 적용할 수 있어요!</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q6. 실제 자율주행차는 어떤 알고리즘을 쓰나요?</h3>
-                    <p>PID보다 더 고급 제어가 필요한가요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A6. MPC, LQR 같은 최적 제어와 AI를 함께 써</h3>
-                    <p>상용 자율주행차는 여러 제어 기법을 조합해요:</p>
-
-                    <div class="highlight">
-                        <strong>고급 제어 기법:</strong>
-                        <ul>
-                            <li><strong>MPC (Model Predictive Control):</strong>
-                                <ul>
-                                    <li>미래 N초를 예측해서 최적 경로 계산</li>
-                                    <li>제약조건 고려 (최대 조향각, 가속도 한계)</li>
-                                    <li>Tesla, Waymo가 사용</li>
-                                </ul>
-                            </li>
-                            <li><strong>LQR (Linear Quadratic Regulator):</strong>
-                                <ul>
-                                    <li>비용 함수 최소화</li>
-                                    <li>최적 제어 이론</li>
-                                </ul>
-                            </li>
-                            <li><strong>End-to-End Learning:</strong>
-                                <ul>
-                                    <li>이미지 입력 → 신경망 → 조향각 출력</li>
-                                    <li>제어 로직 없이 AI가 직접 운전</li>
-                                    <li>Comma AI의 Openpilot</li>
-                                </ul>
-                            </li>
-                        </ul>
-
-                        <strong>실제 자율주행 시스템 구조:</strong>
-                        <pre>
-센서 → 인식 → 경로 계획 → 제어 → 액추에이터
-       (AI)   (A* 알고리즘) (MPC/PID)
-
-예: Waymo
-- 카메라 29개, 라이다 5개, 레이더 6개
-- 딥러닝으로 물체 인식
-- HD 맵 + GPS로 위치 파악
-- MPC로 경로 추종
-- 안전 시스템 (이중화)
-                        </pre>
-
-                        <strong>제어 단계별 분류:</strong>
-                        <ul>
-                            <li><strong>Level 1-2 (보조):</strong> PID로 충분 (차선 유지, ACC)</li>
-                            <li><strong>Level 3-4 (부분 자율):</strong> MPC + PID 조합</li>
-                            <li><strong>Level 5 (완전 자율):</strong> MPC + AI 통합 제어</li>
-                        </ul>
-                    </div>
-
-                    <p>하지만 기본은 PID예요! 고급 알고리즘도 결국 PID의 확장이거든요. PID를 완벽히 이해하면 나머지도 쉬워요!</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="nav-buttons">
-            <a href="../10-drone-balance/index.html" class="btn">이전: 드론 균형 제어</a>
-            <a href="../12-instability/index.html" class="btn">다음: 시스템 불안정성</a>
+3. 핸들 각도 = P + I + D
+4. 결과: 차선 중앙으로 복귀!</div><div class="chat"><div class="q">Q. 곡선 도로는 어떻게 대응해?</div><div class="a"><p><strong>P 제어만으로는 곡선에서 계속 벗어남</strong><br>→ I 항이 누적되어서 보정!</p><p>D 항은 급격한 차선 변화 감지 → 갑작스런 커브 대응</p></div></div><div class="summary-box"><h3>핵심 정리: 자율주행 차선 유지</h3><ul><li><strong>카메라</strong>로 차선 인식</li><li><strong>PID 제어</strong>로 핸들 조정</li><li>I 항이 <strong>곡선 도로</strong> 대응</li><li>D 항이 <strong>급커브</strong> 대응</li></ul></div>
+        <div class="nav-links">
+            <a href="../10-drone-balance/">← 이전: 드론 균형 제어</a>
+            <a href="../12-instability/">다음: 제어 불안정 →</a>
         </div>
     </div>
 </body>

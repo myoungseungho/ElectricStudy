@@ -3,307 +3,317 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>정류 회로가 뭐야? - 전자회로</title>
+    <title>정류 회로는 어떻게 작동해? - 전자회로</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-
-        h1 {
-            color: #9C27B0;
-            margin-bottom: 30px;
-            font-size: 2.2em;
-            border-left: 5px solid #9C27B0;
-            padding-left: 15px;
-        }
-
-        .conversation {
-            margin-bottom: 40px;
-        }
-
-        .message {
-            margin-bottom: 30px;
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 4px solid #9C27B0;
-            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
-        }
-
-        .message.question {
-            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
-            border-left-color: #9C27B0;
-        }
-
-        .message.answer {
-            background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
-            border-left-color: #4CAF50;
-        }
-
-        .label {
-            font-weight: bold;
-            margin-bottom: 10px;
-            display: block;
-            color: #9C27B0;
-        }
-
-        .answer .label {
-            color: #4CAF50;
-        }
-
-        .text {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
             color: #333;
-            font-size: 1.05em;
+            line-height: 1.8;
         }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
 
         .back-link {
             display: inline-block;
-            margin-top: 20px;
-            padding: 12px 24px;
-            background: #9C27B0;
-            color: white;
+            margin-bottom: 24px;
+            color: #666;
             text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat { margin: 32px 0; }
+
+        .q {
+            background: #F3E5F5;
+            border-left: 4px solid #9C27B0;
+            padding: 20px 24px;
             border-radius: 8px;
-            transition: background 0.3s ease;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #6A1B9A;
         }
 
-        .back-link:hover {
-            background: #7B1FA2;
-        }
-
-        .formula {
-            background: #f5f5f5;
-            padding: 15px;
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
             border-radius: 8px;
-            margin: 15px 0;
-            font-family: 'Courier New', monospace;
-            border-left: 3px solid #9C27B0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
 
-        ul {
-            margin-left: 20px;
-            margin-top: 10px;
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
         }
 
-        li {
-            margin-bottom: 8px;
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
         }
 
-        strong {
-            color: #9C27B0;
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
         }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a { color: #9C27B0; text-decoration: none; }
+        .nav-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>정류 회로가 뭐야?</h1>
+        <a href="../" class="back-link">← 전자회로 목록</a>
 
-        <div class="conversation">
-            <div class="message question">
-                <span class="label">Q. AC를 DC로 어떻게 바꿔?</span>
-                <p class="text">
-                    집 콘센트는 AC(교류) 220V인데, 스마트폰은 DC(직류)를 쓰잖아요. 정류 회로가 이걸 바꾸는 건가요?
-                </p>
-            </div>
+        <header class="header">
+            <h1>정류 회로는 어떻게 작동해?</h1>
+            <p>AC를 DC로 바꾸는 마법, 모든 전원 어댑터의 핵심</p>
+        </header>
 
-            <div class="message answer">
-                <span class="label">A.</span>
-                <p class="text">
-                    정확해! <strong>정류 회로(Rectifier Circuit)</strong>는 AC를 DC로 변환하는 회로야. 다이오드의 '한쪽 방향 전류' 특성을 이용하지.
-                </p>
-                <div class="formula">
-                    AC(교류) vs DC(직류):<br>
-                    AC: 전압이 +와 - 를 왔다갔다 (초당 60번, 60Hz)<br>
-                    DC: 전압이 한쪽 방향으로만 흐름 (배터리처럼)
-                </div>
-                <p class="text" style="margin-top: 15px;">
-                    <strong>정류 회로의 종류:</strong>
-                </p>
-                <ul>
-                    <li><strong>반파 정류:</strong> 다이오드 1개 - AC의 절반만 사용</li>
-                    <li><strong>전파 정류:</strong> 다이오드 4개 (브릿지) - AC 전체를 DC로</li>
-                    <li><strong>평활 회로:</strong> 커패시터 추가 - 맥동을 부드럽게</li>
-                </ul>
-                <p class="text" style="margin-top: 15px;">
-                    스마트폰 충전기, 노트북 어댑터 안에 모두 정류 회로가 들어있어!
-                </p>
-            </div>
-
-            <div class="message question">
-                <span class="label">Q. 반파 정류는 왜 절반만 쓰나요?</span>
-                <p class="text">
-                    다이오드 1개만 써서 AC를 DC로 만든다는데, 왜 절반만 사용하나요? 나머지 절반은 버리는 건가요?
-                </p>
-            </div>
-
-            <div class="message answer">
-                <span class="label">A.</span>
-                <p class="text">
-                    맞아, 반파 정류는 <strong>AC의 양의 반주기만 통과</strong>시키고 음의 반주기는 차단해:
-                </p>
-                <div class="formula">
-                    반파 정류 회로:<br>
-                    AC 입력 ─┬─▷|─┬─ 부하(R)<br>
-              └───┘<br><br>
-                    입력 AC: ╱╲╱╲╱╲ (사인파)<br>
-                    출력 DC: ╱  ╱  ╱  (위쪽만 통과)
-                </div>
-                <p class="text" style="margin-top: 15px;">
-                    <strong>반파 정류의 단점:</strong>
-                </p>
-                <ul>
-                    <li><strong>효율 50%:</strong> AC 에너지의 절반을 버림</li>
-                    <li><strong>큰 맥동:</strong> 출력이 뚝뚝 끊김 (펄스 형태)</li>
-                    <li><strong>낮은 평균 전압:</strong> 피크 전압의 45% 정도만 얻음</li>
-                    <li><strong>불안정:</strong> LED나 간단한 장치에만 사용 가능</li>
-                </ul>
-                <p class="text" style="margin-top: 15px;">
-                    그래서 실제로는 거의 안 쓰고, <strong>전파 정류</strong>를 써! 에너지를 낭비하지 않고 AC 전체를 활용할 수 있거든.
-                </p>
-            </div>
-
-            <div class="message question">
-                <span class="label">Q. 전파 정류는 어떻게 전체를 쓰나요?</span>
-                <p class="text">
-                    다이오드 4개로 AC 전체를 DC로 바꾼다는데, 어떤 원리인가요?
-                </p>
-            </div>
-
-            <div class="message answer">
-                <span class="label">A.</span>
-                <p class="text">
-                    <strong>브릿지 정류(Bridge Rectifier)</strong>는 다이오드 4개를 다리 모양으로 배치해서, AC의 음의 반주기도 양으로 뒤집어 버려:
-                </p>
-                <div class="formula">
-                    브릿지 정류 회로:<br>
-                         D1<br>
-                         ▷|<br>
-                    AC ─┤  ├─ (+) 부하<br>
-                    ▷|  ▷|<br>
-                    D2  D3<br>
-                         |▷<br>
-                         D4<br>
-                    AC ─┴──── (-) 부하
-                </div>
-                <p class="text" style="margin-top: 15px;">
-                    <strong>동작 원리:</strong>
-                </p>
-                <ul>
-                    <li><strong>양의 반주기:</strong> D1, D3가 통과 → 전류가 (+)에서 (-)로</li>
-                    <li><strong>음의 반주기:</strong> D2, D4가 통과 → 전류를 뒤집어서 (+)에서 (-)로</li>
-                    <li><strong>결과:</strong> AC 전체가 DC로 변환됨!</li>
-                </ul>
-                <div class="formula">
-                    입력 AC: ╱╲╱╲╱╲ (사인파)<br>
-                    출력 DC: ╱╲╱╲╱╲ (전체가 위로, 절댓값 파형)
-                </div>
-                <p class="text" style="margin-top: 15px;">
-                    효율이 거의 100% (다이오드 손실 제외)라서 <strong>모든 충전기, 어댑터에 브릿지 정류를 사용</strong>해!
-                </p>
-            </div>
-
-            <div class="message question">
-                <span class="label">Q. 근데 출력이 여전히 울퉁불퉁한데요?</span>
-                <p class="text">
-                    전파 정류를 해도 출력이 파도처럼 오르락내리락하잖아요. 배터리처럼 평평한 DC로 만들려면?
-                </p>
-            </div>
-
-            <div class="message answer">
-                <span class="label">A.</span>
-                <p class="text">
-                    좋은 질문! 여기서 <strong>평활 회로(Smoothing Circuit)</strong>가 등장해. 커패시터를 추가하면 돼:
-                </p>
-                <div class="formula">
-                    평활 회로:<br>
-                    AC ─[브릿지]─┬─ 부하<br>
-                           ┴ (커패시터)<br>
-                           ─
-                </div>
-                <p class="text" style="margin-top: 15px;">
-                    <strong>커패시터의 역할:</strong>
-                </p>
-                <ul>
-                    <li><strong>충전:</strong> 전압이 높을 때 전기를 저장</li>
-                    <li><strong>방전:</strong> 전압이 낮을 때 저장한 전기를 방출</li>
-                    <li><strong>평탄화:</strong> 울퉁불퉁한 전압을 부드럽게 만듦</li>
-                </ul>
-                <div class="formula">
-                    커패시터 없음: ╱╲╱╲╱╲ (맥동 DC)<br>
-                    커패시터 있음: ───── (거의 평탄한 DC)
-                </div>
-                <p class="text" style="margin-top: 15px;">
-                    <strong>더 깨끗한 DC를 원한다면:</strong>
-                </p>
-                <ul>
-                    <li><strong>큰 커패시터:</strong> 용량 클수록 더 평탄해짐 (1000μF, 2200μF 등)</li>
-                    <li><strong>전압 레귤레이터:</strong> 7805 같은 IC로 정확히 5V 고정</li>
-                    <li><strong>스위칭 레귤레이터:</strong> 고효율로 안정적인 DC 출력</li>
-                </ul>
-                <p class="text" style="margin-top: 15px;">
-                    스마트폰 충전기는 <strong>브릿지 정류 + 커패시터 + 레귤레이터</strong> 조합으로 깨끗한 5V DC를 만들어내!
-                </p>
-            </div>
-
-            <div class="message question">
-                <span class="label">Q. 왜 집에는 AC를 공급하나요?</span>
-                <p class="text">
-                    모든 전자기기가 DC를 쓴다면, 처음부터 발전소에서 DC를 보내면 안 되나요? 왜 굳이 AC로 보내서 각 집에서 DC로 바꾸나요?
-                </p>
-            </div>
-
-            <div class="message answer">
-                <span class="label">A.</span>
-                <p class="text">
-                    역사적이면서도 기술적인 이유가 있어!
-                </p>
-                <p class="text" style="margin-top: 15px;">
-                    <strong>AC를 사용하는 이유:</strong>
-                </p>
-                <ul>
-                    <li><strong>변압 용이:</strong> 변압기로 전압을 쉽게 올리고 내릴 수 있음</li>
-                    <li><strong>송전 효율:</strong> 고전압으로 올려서 보내면 손실 감소 (P=I²R, 전류 줄어듦)</li>
-                    <li><strong>발전기 간단:</strong> 회전하는 코일에서 자연스럽게 AC 발생</li>
-                    <li><strong>모터 구동:</strong> 산업용 AC 모터가 강력하고 저렴</li>
-                </ul>
-                <div class="formula">
-                    AC 송전 시스템:<br>
-                    발전소 (20kV) → 변압기 ↑ (345kV) → 송전선<br>
-                    → 변전소 ↓ (22kV) → 주택 변압기 ↓ (220V) → 가정
-                </div>
-                <p class="text" style="margin-top: 15px;">
-                    <strong>DC 송전의 한계 (과거):</strong>
-                </p>
-                <ul>
-                    <li>변압이 어려움 (전력 전자 기술 부족했던 시절)</li>
-                    <li>저전압으로 보내면 전류 커짐 → 전선이 뜨거워짐 → 손실 엄청남</li>
-                    <li>에디슨(DC)과 테슬라(AC)의 '전류 전쟁' → AC가 승리</li>
-                </ul>
-                <p class="text" style="margin-top: 15px;">
-                    하지만 최근엔 <strong>HVDC(고전압 직류 송전)</strong>도 늘고 있어. 특히 해저 케이블, 초장거리 송전에 유리해. 그래도 가정에는 여전히 AC로 공급하고, 각 기기에서 DC로 변환하는 게 더 효율적이야!
-                </p>
+        <div class="chat">
+            <div class="q">Q. 왜 AC를 DC로 바꿔야 해?</div>
+            <div class="a">
+                <p>콘센트에서 나오는 전기는 <span class="highlight">AC 220V (교류)</span>인데, 대부분의 전자기기는 <span class="highlight">DC (직류)</span>를 사용해!</p>
+                <p>• <span class="key-point">AC (교류):</span> 전압이 +와 -로 계속 바뀜 (초당 60번)<br>
+                • <span class="key-point">DC (직류):</span> 전압이 항상 일정한 방향<br>
+                • 스마트폰: DC 5V 필요<br>
+                • 노트북: DC 19V 필요</p>
+                <p>그래서 <span class="warning">정류 회로(Rectifier)</span>로 AC를 DC로 변환해야 해!</p>
             </div>
         </div>
 
-        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+        <div class="diagram">AC vs DC
+
+AC (교류):
+  +10V ─╱╲╱╲╱╲─  시간에 따라 변함
+   0V ─────────
+ -10V ─╲╱╲╱╲╱─  (60Hz = 초당 60번)
+
+DC (직류):
+  +5V ────────  항상 일정
+   0V ────────
+
+정류의 필요성:
+콘센트 (AC 220V)
+      ↓
+   정류 회로
+      ↓
+전자기기 (DC 5V, 12V, 19V...)</div>
+
+        <div class="chat">
+            <div class="q">Q. 반파 정류와 전파 정류의 차이는?</div>
+            <div class="a">
+                <p><span class="key-point">반파 정류 (Half-Wave):</span></p>
+                <p>• 다이오드 1개 사용<br>
+                • AC의 양(+)만 통과, 음(-)은 버림<br>
+                • 효율 낮음 (50% 버림)</p>
+                <p><span class="key-point">전파 정류 (Full-Wave):</span></p>
+                <p>• 다이오드 4개 사용 (브리지 정류)<br>
+                • AC의 양(+)과 음(-)을 모두 양(+)으로 변환<br>
+                • 효율 높음 (100% 활용) → 대부분 이걸 사용!</p>
+            </div>
+        </div>
+
+        <div class="diagram">반파 정류 vs 전파 정류
+
+【반파 정류】
+회로:  AC ──▷|── DC
+
+입력 (AC):  ∿∿∿∿∿
+출력 (DC):  ∩ ∩ ∩  (양만 통과)
+
+【전파 정류 (브리지)】
+        ──▷|──
+       ╱       ╲
+   AC ●         ● DC
+       ╲       ╱
+        ──▷|──
+
+입력 (AC):  ∿∿∿∿∿
+출력 (DC):  ∩∩∩∩∩  (모두 양으로!)
+
+효율:
+• 반파: 50%
+• 전파: ~100%</div>
+
+        <div class="chat">
+            <div class="q">Q. 브리지 정류기는 어떻게 작동해?</div>
+            <div class="a">
+                <p>4개의 다이오드를 <span class="highlight">브리지(다리) 모양</span>으로 배치해서, AC의 방향이 바뀌어도 항상 같은 방향으로 전류가 흐르게 해!</p>
+                <p>• <span class="highlight">양의 반주기:</span> D1, D3 도통 → DC 출력<br>
+                • <span class="highlight">음의 반주기:</span> D2, D4 도통 → DC 출력<br>
+                → AC의 양과 음 모두 <span class="warning">DC의 양(+)</span>으로 변환!</p>
+            </div>
+        </div>
+
+        <div class="diagram">브리지 정류기 동작
+
+       D1
+    ──▷|──
+   ╱       ╲
+AC●         ●+ DC
+  │    RL   │
+AC●         ●- DC
+   ╲       ╱
+    ──▷|──
+       D3
+
+양의 반주기:
+  전류: AC+ → D1 → RL → D3 → AC-
+
+음의 반주기:
+  전류: AC- → D2 → RL → D4 → AC+
+
+결과: RL에 항상 같은 방향 전류!</div>
+
+        <div class="analogy-box">
+            <strong>비유: 브리지 정류기는 회전문</strong><br><br>
+            사람이 어느 방향에서 들어와도<br>
+            항상 같은 방향으로 나가게 하는 회전문!<br><br>
+            AC = 양쪽에서 번갈아 들어오는 사람<br>
+            다이오드 = 한쪽 방향만 통과시키는 문<br>
+            DC = 항상 같은 방향으로 나가는 출구
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 정류만 하면 DC가 되나요? 왜 커패시터가 필요해?</div>
+            <div class="a">
+                <p>정류만 하면 <span class="warning">맥동 DC</span>가 나와. 전압이 0V에서 최대값까지 계속 오르락내리락해!</p>
+                <p>그래서 <span class="highlight">커패시터</span>를 추가해서 전압을 평평하게 만들어:</p>
+                <p>• 전압 높을 때: 커패시터에 전하 저장<br>
+                • 전압 낮을 때: 커패시터가 전하 방출<br>
+                • 결과: 전압이 거의 일정하게 유지!</p>
+            </div>
+        </div>
+
+        <div class="diagram">평활 회로 (Smoothing)
+
+정류만:
+          ∩∩∩∩∩  맥동 DC
+  전압     ↑ ↑ ↑
+
+커패시터 추가:
+  ┌─ 거의 평평 ─┐
+  │  ∿∿∿∿∿    │  리플 작음
+  └─────────────┘
+
+회로:
+  브리지 → ┃┃ C → 부하
+
+동작:
+  전압↑: C 충전 ⚡
+  전압↓: C 방전 → 전압 유지!</div>
+
+        <div class="chat">
+            <div class="q">Q. 스마트폰 충전기 안에는 뭐가 들어있어?</div>
+            <div class="a">
+                <p><span class="key-point">주요 구성:</span></p>
+                <p>• <span class="highlight">변압기:</span> AC 220V → AC 12V<br>
+                • <span class="highlight">브리지 정류:</span> AC 12V → 맥동 DC<br>
+                • <span class="highlight">평활 커패시터:</span> 맥동 DC → 평평한 DC<br>
+                • <span class="highlight">레귤레이터:</span> DC 12V → 정확히 DC 5V<br>
+                • <span class="highlight">보호 회로:</span> 과전압, 과전류 보호</p>
+            </div>
+        </div>
+
+        <div class="diagram">스마트폰 충전기 내부
+
+AC 220V
+   ↓ 변압기
+AC 12V
+   ↓ 브리지 정류
+맥동 DC 12V
+   ↓ 평활 커패시터
+평평한 DC 12V
+   ↓ 레귤레이터
+정확한 DC 5V ──→ USB</div>
+
+        <div class="summary-box">
+            <h3>핵심 정리: 정류 회로</h3>
+            <ul>
+                <li><strong>정류:</strong> AC (교류)를 DC (직류)로 변환</li>
+                <li><strong>반파 정류:</strong> 다이오드 1개, 효율 50%</li>
+                <li><strong>전파 정류:</strong> 다이오드 4개, 효율 100%</li>
+                <li><strong>브리지 정류:</strong> 4개 다이오드를 다리 모양 배치</li>
+                <li><strong>평활 회로:</strong> 커패시터로 맥동 제거</li>
+                <li><strong>실제 응용:</strong> 모든 전원 어댑터, 충전기</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../04-diode/">← 이전: 다이오드는 한쪽으로만 전류가 흘러</a>
+            <a href="../06-led-light/">다음: LED는 어떻게 빛을 내? →</a>
+        </div>
     </div>
 </body>
 </html>

@@ -5,408 +5,293 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>센서는 어떻게 정보를 읽어? - 제어공학</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.8;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
             color: #333;
-            background-color: #f5f5f5;
+            line-height: 1.8;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
         }
 
-        header {
-            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
-            color: white;
-            padding: 2rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .content {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-bottom: 2rem;
-        }
-
-        .qa-container {
-            margin: 2rem 0;
-        }
-
-        .question {
-            background: #f8f9fa;
-            padding: 1.5rem;
+        .q {
+            background: #E3F2FD;
             border-left: 4px solid #607D8B;
-            margin-bottom: 1rem;
-            border-radius: 5px;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #37474F;
         }
 
-        .question h3 {
-            color: #607D8B;
-            margin-bottom: 0.5rem;
+        .a {
+            background: white;
+            border-left: 4px solid #607D8B;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
 
-        .answer {
-            padding: 1.5rem;
-            background: #fff;
-            border-left: 4px solid #90A4AE;
-            margin-bottom: 2rem;
-            border-radius: 5px;
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
         }
 
-        .answer h3 {
-            color: #455A64;
-            margin-bottom: 1rem;
+        .a p:last-child {
+            margin-bottom: 0;
         }
 
         .highlight {
-            background-color: #E3F2FD;
-            padding: 1rem;
-            border-radius: 5px;
-            margin: 1rem 0;
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
         }
 
-        .nav-buttons {
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #607D8B;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #37474F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
             display: flex;
             justify-content: space-between;
-            margin-top: 2rem;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
         }
 
-        .btn {
-            padding: 0.75rem 1.5rem;
-            background: #607D8B;
-            color: white;
+        .nav-links a {
+            color: #607D8B;
             text-decoration: none;
-            border-radius: 5px;
-            transition: background 0.3s;
+            font-weight: 500;
         }
 
-        .btn:hover {
-            background: #455A64;
-        }
-
-        code {
-            background: #f5f5f5;
-            padding: 0.2rem 0.5rem;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace;
+        .nav-links a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <header>
+        <a href="../" class="back-link">← 제어공학 목록</a>
+
+        <header class="header">
             <h1>센서는 어떻게 정보를 읽어?</h1>
-            <p>온도계, 속도계는 전기 신호로 어떻게 변환돼?</p>
+            <p>온도, 속도는 전기 신호로 어떻게 변환돼?</p>
         </header>
 
-        <div class="content">
-            <div class="qa-container">
-                <div class="question">
-                    <h3>Q1. 온도계, 속도계는 전기 신호로 어떻게 변환돼?</h3>
-                    <p>센서가 온도나 속도를 읽는다는데, 컴퓨터가 어떻게 이해하나요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A1. 물리량을 전압이나 전류로 바꿔</h3>
-                    <p>센서는 <strong>물리적 변화를 전기 신호로 변환</strong>하는 장치예요:</p>
-
-                    <div class="highlight">
-                        <strong>센서의 기본 원리:</strong>
-                        <pre>
-물리량 → 센서 → 전기 신호 → 제어기
-(온도)   (서미스터) (전압)   (마이컴)
-
-예시: 온도 센서 (서미스터)
-- 25도 → 저항 10kΩ → 전압 2.5V → 제어기 "25도구나!"
-- 30도 → 저항 8kΩ → 전압 2.1V → 제어기 "30도네!"
-                        </pre>
-
-                        <strong>대표적인 물리량 변환:</strong>
-                        <ul>
-                            <li><strong>온도 → 전압:</strong> 서미스터, 열전대</li>
-                            <li><strong>빛 → 전류:</strong> 포토다이오드, CdS</li>
-                            <li><strong>압력 → 전압:</strong> 압전 센서</li>
-                            <li><strong>거리 → 전압:</strong> 초음파, 적외선 센서</li>
-                            <li><strong>속도 → 펄스:</strong> 엔코더, 홀센서</li>
-                            <li><strong>가속도 → 전압:</strong> MEMS 가속도계</li>
-                        </ul>
-                    </div>
-
-                    <p>제어기(마이크로컨트롤러)는 아날로그 전압을 디지털 숫자로 변환(ADC)해서 계산에 사용해요.</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q2. 온도 센서는 어떻게 작동하나요?</h3>
-                    <p>서미스터는 정확히 뭐예요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A2. 온도에 따라 저항이 변하는 반도체야</h3>
-                    <p>가장 흔한 온도 센서인 <strong>서미스터(Thermistor)</strong>는 이렇게 작동해요:</p>
-
-                    <div class="highlight">
-                        <strong>서미스터의 원리:</strong>
-                        <ul>
-                            <li><strong>NTC (Negative Temperature Coefficient):</strong>
-                                <ul>
-                                    <li>온도 ↑ → 저항 ↓</li>
-                                    <li>에어컨, 냉장고에 주로 사용</li>
-                                    <li>예: 25도 10kΩ → 50도 3kΩ</li>
-                                </ul>
-                            </li>
-                            <li><strong>PTC (Positive Temperature Coefficient):</strong>
-                                <ul>
-                                    <li>온도 ↑ → 저항 ↑</li>
-                                    <li>과열 보호 장치에 사용</li>
-                                </ul>
-                            </li>
-                        </ul>
-
-                        <strong>전압으로 변환하는 회로:</strong>
-                        <pre>
-        +5V
-         |
-         R (10kΩ 고정저항)
-         |
-         ├─→ 출력전압 (여기를 ADC로 읽음)
-         |
-      서미스터 (온도에 따라 변함)
-         |
-        GND
-
-온도 낮음 → 서미스터 저항 높음 → 출력 전압 낮음
-온도 높음 → 서미스터 저항 낮음 → 출력 전압 높음
-                        </pre>
-
-                        <strong>다른 온도 센서들:</strong>
-                        <ul>
-                            <li><strong>열전대 (Thermocouple):</strong> 두 금속 접합부의 온도차로 전압 발생 (고온 측정)</li>
-                            <li><strong>RTD:</strong> 백금 저항 온도계 (매우 정밀)</li>
-                            <li><strong>DHT22:</strong> 디지털 온습도 센서 (아두이노용)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="question">
-                    <h3>Q3. 속도는 어떻게 측정해요?</h3>
-                    <p>자동차 속도계는 어떻게 작동하나요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A3. 회전하는 바퀴에서 펄스를 세어</h3>
-                    <p>속도 측정은 주로 <strong>엔코더</strong>나 <strong>홀센서</strong>를 사용해요:</p>
-
-                    <div class="highlight">
-                        <strong>로터리 엔코더 (Rotary Encoder):</strong>
-                        <ul>
-                            <li>회전축에 슬릿(구멍) 뚫린 원판 부착</li>
-                            <li>LED와 포토센서로 구멍 감지</li>
-                            <li>구멍 지나갈 때마다 펄스 발생</li>
-                            <li>예: 1바퀴에 100개 구멍 → 1초에 500펄스 → 5회전/초</li>
-                        </ul>
-
-                        <strong>홀센서 (Hall Sensor):</strong>
-                        <ul>
-                            <li>자기장을 전압으로 변환</li>
-                            <li>회전축에 자석 부착</li>
-                            <li>자석 지나갈 때마다 신호 발생</li>
-                            <li>자동차 ABS, 전동 킥보드에 사용</li>
-                        </ul>
-
-                        <strong>속도 계산 방법:</strong>
-                        <pre>
-방법 1: 일정 시간 동안 펄스 개수 세기
-  - 1초에 1000펄스 → 엔코더가 100펄스/회전 → 10회전/초
-
-방법 2: 펄스 간격 시간 측정
-  - 펄스 간격 0.01초 → 1초/0.01초 = 100펄스/초
-                        </pre>
-
-                        <strong>자동차 속도계:</strong>
-                        <ul>
-                            <li>바퀴 회전 센서 (ABS 센서와 공유)</li>
-                            <li>바퀴 1회전 = 약 2m 이동 (타이어 둘레)</li>
-                            <li>1초에 10회전 → 20m/s → 72km/h</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="question">
-                    <h3>Q4. 위치나 거리는 어떻게 측정하나요?</h3>
-                    <p>자율주행차는 장애물까지의 거리를 어떻게 알아요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A4. 초음파, 레이저, 카메라 등 다양한 방법이 있어</h3>
-                    <p>거리 측정 센서는 측정 원리에 따라 여러 종류가 있어요:</p>
-
-                    <div class="highlight">
-                        <strong>초음파 센서 (HC-SR04):</strong>
-                        <ul>
-                            <li>초음파를 발사하고 반사파가 돌아오는 시간 측정</li>
-                            <li>거리 = (음속 340m/s × 시간) / 2</li>
-                            <li>예: 0.01초 걸리면 → 340 × 0.01 / 2 = 1.7m</li>
-                            <li>범위: 2cm ~ 4m, 저렴, 아두이노에 많이 사용</li>
-                        </ul>
-
-                        <strong>적외선 거리 센서 (Sharp GP2Y):</strong>
-                        <ul>
-                            <li>적외선 LED 발사 → 반사각 측정</li>
-                            <li>거리에 따라 출력 전압 변화</li>
-                            <li>범위: 10cm ~ 80cm, 빠름, 햇빛 영향 받음</li>
-                        </ul>
-
-                        <strong>라이다 (LiDAR):</strong>
-                        <ul>
-                            <li>레이저 빛의 반사 시간 측정 (초음파와 같은 원리)</li>
-                            <li>360도 회전하며 주변 환경 3D 스캔</li>
-                            <li>자율주행차, 로봇청소기에 사용</li>
-                            <li>매우 정밀하지만 비쌈</li>
-                        </ul>
-
-                        <strong>카메라 (비전 센서):</strong>
-                        <ul>
-                            <li>2대의 카메라로 시차 측정 (스테레오 비전)</li>
-                            <li>AI로 이미지 분석해서 거리 추정</li>
-                            <li>가장 많은 정보 제공 (색상, 형태 등)</li>
-                        </ul>
-                    </div>
-
-                    <p>자율주행차는 여러 센서를 조합해서 사용해요 (센서 퓨전). 라이다 + 카메라 + 레이더로 서로 보완하죠.</p>
-                </div>
-
-                <div class="question">
-                    <h3>Q5. 드론은 자세를 어떻게 감지하나요?</h3>
-                    <p>기울기나 회전을 어떻게 알아요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A5. IMU 센서로 가속도와 각속도를 측정해</h3>
-                    <p><strong>IMU (Inertial Measurement Unit)</strong>는 관성 측정 장치예요:</p>
-
-                    <div class="highlight">
-                        <strong>IMU의 구성:</strong>
-                        <ul>
-                            <li><strong>가속도계 (Accelerometer):</strong>
-                                <ul>
-                                    <li>X, Y, Z 축 방향 가속도 측정</li>
-                                    <li>중력 방향으로 항상 1G 감지 → 기울기 계산 가능</li>
-                                    <li>예: X축 1G, Y축 0G → X축으로 90도 기울어짐</li>
-                                </ul>
-                            </li>
-                            <li><strong>자이로스코프 (Gyroscope):</strong>
-                                <ul>
-                                    <li>X, Y, Z 축 회전 각속도 측정</li>
-                                    <li>단위: 도/초 (deg/s)</li>
-                                    <li>빠른 회전 감지 가능</li>
-                                </ul>
-                            </li>
-                            <li><strong>지자기센서 (Magnetometer):</strong>
-                                <ul>
-                                    <li>나침반 기능 (절대 방향 측정)</li>
-                                    <li>북쪽 방향 기준으로 각도 계산</li>
-                                </ul>
-                            </li>
-                        </ul>
-
-                        <strong>드론 자세 제어:</strong>
-                        <pre>
-1. IMU가 0.01초마다 데이터 읽기
-2. 현재 기울기 계산 (가속도계 + 자이로 융합)
-3. 목표 자세와 비교
-4. 오차만큼 모터 출력 조정
-   - 왼쪽으로 기울면 → 왼쪽 모터 출력 높임
-5. 반복...
-                        </pre>
-
-                        <strong>대표 IMU 센서:</strong>
-                        <ul>
-                            <li><strong>MPU6050:</strong> 6축 (가속도 3 + 자이로 3), 아두이노용</li>
-                            <li><strong>MPU9250:</strong> 9축 (+ 지자기 3), 드론용</li>
-                            <li><strong>BNO055:</strong> 센서 퓨전 내장, 자세 계산 자동</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="question">
-                    <h3>Q6. 센서 데이터를 어떻게 읽어오나요?</h3>
-                    <p>아두이노로 센서 값을 어떻게 가져와요?</p>
-                </div>
-
-                <div class="answer">
-                    <h3>A6. 아날로그는 ADC로, 디지털은 통신으로 읽어</h3>
-                    <p>센서 종류에 따라 읽는 방법이 달라요:</p>
-
-                    <div class="highlight">
-                        <strong>아날로그 센서 (전압 출력):</strong>
-                        <pre>
-예: 온도 센서, 조도 센서, 가변저항
-
-코드 (아두이노):
-int 센서값 = analogRead(A0);  // 0~1023 (10비트 ADC)
-float 전압 = 센서값 * (5.0 / 1023.0);  // 전압 변환
-float 온도 = (전압 - 0.5) * 100;  // 센서마다 다름
-                        </pre>
-
-                        <strong>디지털 센서 (I2C, SPI 통신):</strong>
-                        <pre>
-예: IMU, 디지털 온습도 센서
-
-코드 (MPU6050):
-#include "Wire.h"
-Wire.begin();  // I2C 통신 시작
-Wire.requestFrom(센서주소, 6);  // 6바이트 요청
-가속도X = Wire.read();  // 데이터 읽기
-                        </pre>
-
-                        <strong>펄스 센서 (엔코더 등):</strong>
-                        <pre>
-코드 (인터럽트 사용):
-volatile int 펄스카운트 = 0;
-
-void setup() {
-  attachInterrupt(0, 카운터증가, RISING);
-}
-
-void 카운터증가() {
-  펄스카운트++;
-}
-                        </pre>
-
-                        <strong>센서 선택 팁:</strong>
-                        <ul>
-                            <li>간단한 실험 → 아날로그 센서 (바로 연결 가능)</li>
-                            <li>정밀 측정 → 디지털 센서 (노이즈 적음)</li>
-                            <li>빠른 반응 → 인터럽트 방식</li>
-                        </ul>
-                    </div>
-
-                    <p>센서 데이터시트를 보면 출력 방식, 전압 범위, 정확도 등이 나와 있어요. 이걸 보고 적절한 방법으로 읽어오면 돼요!</p>
-                </div>
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 센서가 온도나 속도를 어떻게 읽어?</div>
+            <div class="a">
+                <p><span class="highlight">물리량을 전압이나 전류로 변환</span>해!</p>
+                <p>센서는 우리가 직접 측정하기 어려운 것들을 <strong>전기 신호</strong>로 바꿔서 컴퓨터가 이해할 수 있게 만들어.</p>
+                <p>• 온도 → 전압 (서미스터)<br>
+                • 빛 → 전류 (포토다이오드)<br>
+                • 압력 → 전압 (압전 센서)<br>
+                • 거리 → 시간 (초음파)<br>
+                • 가속도 → 전압 (가속도계)</p>
             </div>
         </div>
 
-        <div class="nav-buttons">
-            <a href="../04-feedback/index.html" class="btn">이전: 피드백 제어</a>
-            <a href="../06-pid-control/index.html" class="btn">다음: PID 제어</a>
+        <!-- Diagram -->
+        <div class="diagram">센서의 기본 원리
+
+물리량 → 센서 → 전기 신호 → ADC → 디지털 값
+(온도)  (서미스터) (전압)    (변환)  (제어기)
+
+예시: 온도 센서 (서미스터)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+25도 → 저항 10kΩ → 전압 2.5V → ADC → 512
+30도 → 저항 8kΩ → 전압 2.1V → ADC → 430
+35도 → 저항 6kΩ → 전압 1.8V → ADC → 370
+
+제어기: "전압 보니까 지금 30도구나!"</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 온도 센서는 어떻게 작동해?</div>
+            <div class="a">
+                <p><strong>서미스터(Thermistor)</strong>는 <span class="highlight">온도에 따라 저항이 변하는</span> 반도체야.</p>
+                <p><strong>NTC (Negative Temperature Coefficient):</strong><br>
+                • 온도 ↑ → 저항 ↓<br>
+                • 에어컨, 냉장고에 사용<br>
+                • 예: 25도 10kΩ → 50도 3kΩ</p>
+                <p><strong>전압으로 변환:</strong><br>
+                +5V → 고정저항 10kΩ → 출력전압 → 서미스터 → GND</p>
+                <p>온도가 높아지면 서미스터 저항이 낮아져서 출력 전압이 높아져. 이 전압을 ADC로 읽어서 온도를 계산해!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 속도는 어떻게 측정해?</div>
+            <div class="a">
+                <p><span class="highlight">회전하는 바퀴에서 펄스를 세어</span>!</p>
+                <p><strong>엔코더 (Encoder):</strong><br>
+                • 회전축에 슬릿(구멍) 뚫린 원판 부착<br>
+                • LED와 포토센서로 구멍 감지<br>
+                • 구멍 지나갈 때마다 펄스 발생<br>
+                • 예: 1바퀴에 100개 구멍 → 1초에 500펄스 → 5회전/초</p>
+                <p><strong>홀센서 (Hall Sensor):</strong><br>
+                • 자기장을 전압으로 변환<br>
+                • 회전축에 자석 부착<br>
+                • 자석 지나갈 때마다 신호<br>
+                • 자동차 ABS, 전동킥보드에 사용</p>
+                <p><strong>자동차 속도계:</strong><br>
+                바퀴 1회전 = 약 2m 이동 (타이어 둘레)<br>
+                1초에 10회전 → 20m/s → 72km/h</p>
+            </div>
+        </div>
+
+        <!-- Analogy Box -->
+        <div class="analogy-box">
+            <strong>비유: 센서는 통역사</strong><br><br>
+            센서는 자연 현상과 컴퓨터 사이의 "통역사"야:<br><br>
+            자연: "지금 온도가 30도야"<br>
+            센서: "2.1V로 번역할게"<br>
+            컴퓨터: "ADC 값 430이네, 30도구나!"<br><br>
+            센서 없으면 컴퓨터는 바깥 세상을 전혀 모르는 장님이 돼.
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 거리 센서는 어떻게 작동해?</div>
+            <div class="a">
+                <p><strong>초음파 센서:</strong><br>
+                • 초음파 발사 → 반사파 돌아오는 시간 측정<br>
+                • 거리 = (음속 340m/s × 시간) / 2<br>
+                • 예: 0.01초 걸림 → 340 × 0.01 / 2 = 1.7m<br>
+                • 범위: 2cm ~ 4m, 아두이노용</p>
+                <p><strong>적외선 센서:</strong><br>
+                • 적외선 LED 발사 → 반사각 측정<br>
+                • 거리에 따라 출력 전압 변화<br>
+                • 범위: 10cm ~ 80cm, 빠름</p>
+                <p><strong>라이다 (LiDAR):</strong><br>
+                • 레이저 빛의 반사 시간 측정<br>
+                • 360도 회전하며 3D 스캔<br>
+                • 자율주행차, 로봇청소기</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 드론은 자세를 어떻게 감지해?</div>
+            <div class="a">
+                <p><span class="key-point">IMU 센서</span>로 가속도와 각속도를 측정해!</p>
+                <p><strong>IMU (Inertial Measurement Unit):</strong></p>
+                <p>• <strong>가속도계:</strong> X, Y, Z 축 가속도 측정<br>
+                &nbsp;&nbsp;→ 중력 방향으로 1G 감지 → 기울기 계산 가능</p>
+                <p>• <strong>자이로스코프:</strong> X, Y, Z 축 회전 각속도 측정<br>
+                &nbsp;&nbsp;→ 빠른 회전 감지</p>
+                <p>• <strong>지자기센서:</strong> 나침반 기능<br>
+                &nbsp;&nbsp;→ 절대 방향 측정</p>
+                <p><strong>드론 자세 제어:</strong><br>
+                1. IMU가 0.01초마다 데이터 읽기<br>
+                2. 현재 기울기 계산<br>
+                3. 목표 자세와 비교<br>
+                4. 오차만큼 모터 조정<br>
+                5. 반복...</p>
+            </div>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="summary-box">
+            <h3>핵심 정리: 센서의 원리</h3>
+            <ul>
+                <li>센서는 <strong>물리량을 전기 신호로 변환</strong>하는 장치</li>
+                <li>온도 센서(서미스터)는 <strong>저항 변화</strong>를 이용</li>
+                <li>속도 센서는 <strong>펄스를 세어서</strong> 회전수 측정</li>
+                <li>거리 센서는 <strong>빛/음파의 반사 시간</strong>을 측정</li>
+                <li>IMU는 <strong>가속도와 각속도</strong>로 자세를 계산</li>
+                <li>센서 없이는 <strong>피드백 제어가 불가능</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../04-feedback/">← 이전: 피드백 제어</a>
+            <a href="../06-pid-control/">다음: PID 제어 →</a>
         </div>
     </div>
 </body>

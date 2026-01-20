@@ -5,144 +5,350 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>안테나는 어떻게 전파를 보낼까? - 통신공학</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
             line-height: 1.8;
-            background: #f5f5f5;
-            padding: 20px;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FCE4EC;
+            border-left: 4px solid #E91E63;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #C2185B;
+        }
+
+        .a {
             background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
 
-        .nav {
-            margin-bottom: 30px;
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
         }
 
-        .nav a {
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
             color: #E91E63;
             text-decoration: none;
-            font-weight: bold;
         }
 
-        .nav a:hover {
+        .nav-links a:hover {
             text-decoration: underline;
-        }
-
-        h1 {
-            color: #E91E63;
-            margin-bottom: 30px;
-            font-size: 2.2em;
-            border-bottom: 4px solid #E91E63;
-            padding-bottom: 10px;
-        }
-
-        .conversation {
-            margin-bottom: 40px;
-        }
-
-        .exchange {
-            margin-bottom: 30px;
-            border-left: 4px solid #E91E63;
-            padding-left: 20px;
-        }
-
-        .question {
-            color: #E91E63;
-            font-weight: bold;
-            font-size: 1.2em;
-            margin-bottom: 10px;
-        }
-
-        .answer {
-            color: #333;
-            font-size: 1.05em;
-            line-height: 1.8;
-        }
-
-        .note {
-            background: #fce4ec;
-            border-left: 4px solid #E91E63;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-
-        .note-title {
-            font-weight: bold;
-            color: #E91E63;
-            margin-bottom: 8px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="nav">
-            <a href="../index.html">← 통신공학 목록으로</a>
+        <a href="../" class="back-link">← 통신공학 목록</a>
+
+        <header class="header">
+            <h1>안테나는 어떻게 전파를 보낼까?</h1>
+            <p>전기 신호를 공간으로 날리는 마법</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 전기 신호가 어떻게 공중으로 날아가?</div>
+            <div class="a">
+                <p>안테나에 <span class="highlight">고주파 전류가 흐르면</span> 주변에 변화하는 전기장과 자기장이 만들어져.</p>
+                <p>이 두 장이 <span class="key-point">서로를 만들어내면서 공간으로 전파</span>되는데, 이게 바로 전자기파야.</p>
+                <p>한번 떨어져 나간 전자기파는 안테나 없이도 계속 퍼져나가.</p>
+            </div>
         </div>
 
-        <h1>안테나는 어떻게 전파를 보낼까?</h1>
+        <!-- 다이어그램 -->
+        <div class="diagram">안테나의 전자기파 방출
 
-        <div class="conversation">
-            <div class="exchange">
-                <div class="question">Q. 전기 신호가 어떻게 공중으로 날아가?</div>
-                <div class="answer">
-                    안테나에 고주파 전류가 흐르면 주변에 변화하는 전기장과 자기장이 만들어져. 이 두 장이 서로를 만들어내면서 공간으로 전파되는데, 이게 바로 전자기파야. 한번 떨어져 나간 전자기파는 안테나 없이도 계속 퍼져나가.
-                </div>
-            </div>
+안테나 (막대):
+    |
+    | ← 고주파 전류
+    |
 
-            <div class="exchange">
-                <div class="question">Q. 안테나 길이가 왜 중요해?</div>
-                <div class="answer">
-                    안테나는 주파수(파장)에 맞는 크기일 때 효율이 최대야. 보통 파장의 1/2 또는 1/4 길이로 만들어. 예를 들어 100MHz(파장 3m)는 1.5m 또는 75cm 안테나가 좋아. 그래서 FM 라디오 안테나는 길고, 휴대폰 안테나(GHz)는 작은 거야.
-                </div>
-            </div>
+전기장 (E):        자기장 (H):
+    ↑                  ⊙
+    |                 (원형)
+    |
+안테나 주변에 장 생성
 
-            <div class="exchange">
-                <div class="question">Q. 수신 안테나는 어떻게 전파를 잡아?</div>
-                <div class="answer">
-                    전파가 수신 안테나를 지나가면 전자기장이 안테나 안의 전자를 흔들어서 전류가 유도돼. 공간의 전자기파가 다시 전기 신호로 변환되는 거야. 송신과 정확히 반대 과정이지. 같은 안테나로 송수신 모두 할 수 있어.
-                </div>
-            </div>
+시간에 따라 변화:
+t=0:  E↑ H⊙
+t=1:  E→ H⊗
+t=2:  E↓ H⊙
+t=3:  E← H⊗
 
-            <div class="exchange">
-                <div class="question">Q. 안테나 모양이 왜 다양해?</div>
-                <div class="answer">
-                    목적에 따라 다른 형태를 써. 다이폴(막대 모양)은 사방으로 보내고, 야기 안테나는 한 방향으로 집중시켜. 파라볼라는 위성 통신용으로 먼 거리를 겨냥하고, 패치 안테나는 스마트폰처럼 작은 공간에 넣을 수 있어.
-                </div>
-            </div>
+→ 전자기파로 방출!
 
-            <div class="exchange">
-                <div class="question">Q. 안테나를 더 길게 세우면 더 멀리 가?</div>
-                <div class="answer">
-                    높게 세우면 지평선 너머로 더 멀리 보낼 수 있어. 전파는 대부분 직진하니까 높을수록 가시선(line of sight)이 넓어지거든. TV 중계탑이나 휴대폰 기지국을 높은 곳에 세우는 이유야. 안테나 자체를 길게 하는 건 주파수와 맞아야 의미가 있어.
-                </div>
-            </div>
+    안테나
+      |
+     )))
+    /   \
+   /     \
+  )))   )))
+전파 전파 전파</div>
 
-            <div class="exchange">
-                <div class="question">Q. 지향성 안테나는 뭐야?</div>
-                <div class="answer">
-                    특정 방향으로만 전파를 집중해서 보내는 안테나야. 에너지가 퍼지지 않고 한 방향으로 모이니까 같은 전력으로 더 멀리 보낼 수 있어. Wi-Fi 공유기가 전 방향(omnidirectional)이라면, 위성 접시는 지향성 안테나지.
-                </div>
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 안테나 길이가 왜 중요해?</div>
+            <div class="a">
+                <p>안테나는 <span class="highlight">주파수(파장)에 맞는 크기일 때 효율이 최대</span>야.</p>
+                <p>보통 파장의 1/2 또는 1/4 길이로 만들어.</p>
+                <p>예를 들어 100MHz(파장 3m)는 1.5m 또는 75cm 안테나가 좋아.</p>
+                <p>그래서 <span class="key-point">FM 라디오 안테나는 길고, 휴대폰 안테나(GHz)는 작은 거</span>야.</p>
             </div>
+        </div>
 
-            <div class="note">
-                <div class="note-title">핵심 요약</div>
-                안테나 = 전기 신호 ↔ 전자기파 변환 장치<br>
-                효율적인 길이 ≈ 파장의 1/2 또는 1/4
+        <!-- 다이어그램 -->
+        <div class="diagram">안테나 길이와 주파수
+
+주파수 → 파장 → 안테나 길이
+
+FM 라디오 (100MHz):
+파장 = 3m
+안테나 = λ/2 = 1.5m 또는 λ/4 = 75cm
+
+Wi-Fi (2.4GHz):
+파장 = 12.5cm
+안테나 = λ/2 = 6.25cm 또는 λ/4 = 3.125cm
+
+5G (28GHz):
+파장 = 1.07cm
+안테나 = λ/2 = 0.53cm 또는 λ/4 = 0.27cm
+
+주파수 ↑ → 파장 ↓ → 안테나 작아짐
+
+공진 조건:
+안테나 길이 = λ/2 (반파장)
+           = λ/4 (1/4파장)
+→ 최대 효율!</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 수신 안테나는 어떻게 전파를 잡아?</div>
+            <div class="a">
+                <p>전파가 수신 안테나를 지나가면 <span class="highlight">전자기장이 안테나 안의 전자를 흔들어서 전류가 유도</span>돼.</p>
+                <p>공간의 전자기파가 다시 전기 신호로 변환되는 거야.</p>
+                <p><span class="key-point">송신과 정확히 반대 과정</span>이지. 같은 안테나로 송수신 모두 할 수 있어.</p>
             </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">송신과 수신
+
+송신:
+[전기 신호] → [안테나] → ))) 전자기파
+
+전류 흐름 → 전자기장 생성 → 전파 방출
+
+수신:
+((( 전자기파 → [안테나] → [전기 신호]
+
+전파 도달 → 전자기장이 전자 흔듦 → 전류 유도
+
+양방향 가능:
+    송신기     수신기
+      |          |
+     )))  →  → (((
+      안테나1   안테나2
+
+같은 안테나로 송수신 모두 가능!</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 안테나 모양이 왜 다양해?</div>
+            <div class="a">
+                <p>목적에 따라 다른 형태를 써:</p>
+                <p>• <span class="highlight">다이폴</span> (막대 모양): 사방으로 보냄<br>
+                • <span class="highlight">야기 안테나</span>: 한 방향으로 집중<br>
+                • <span class="highlight">파라볼라</span>: 위성 통신용, 먼 거리 겨냥<br>
+                • <span class="highlight">패치 안테나</span>: 스마트폰처럼 작은 공간</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 안테나를 더 길게 세우면 더 멀리 가?</div>
+            <div class="a">
+                <p><span class="highlight">높게 세우면</span> 지평선 너머로 더 멀리 보낼 수 있어.</p>
+                <p>전파는 대부분 직진하니까 높을수록 가시선(line of sight)이 넓어지거든.</p>
+                <p>TV 중계탑이나 휴대폰 기지국을 높은 곳에 세우는 이유야.</p>
+                <p><span class="key-point">안테나 자체를 길게 하는 건 주파수와 맞아야 의미가 있어</span>.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">안테나 높이와 도달거리
+
+낮은 안테나:
+     |
+    )))
+   /   \
+  지표면━━━━━━━  → 산/건물에 막힘
+     X
+
+높은 안테나:
+         |
+        )))
+       /   \
+      /     \
+     /       \
+  지표면━━━━━━━  → 가시선 확대!
+                   멀리 도달
+
+가시선 거리 (d) ≈ √(2 × 높이 × 지구반경)
+
+예: 높이 100m → 약 36km 도달</div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 지향성 안테나는 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">특정 방향으로만 전파를 집중</span>해서 보내는 안테나야.</p>
+                <p>에너지가 퍼지지 않고 한 방향으로 모이니까 같은 전력으로 더 멀리 보낼 수 있어.</p>
+                <p>Wi-Fi 공유기가 전 방향(omnidirectional)이라면, <span class="key-point">위성 접시는 지향성 안테나</span>지.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 손전등과 전구</strong><br><br>
+            전방향 안테나 = 전구<br>
+            → 사방으로 빛 퍼짐 (Wi-Fi 공유기)<br><br>
+            지향성 안테나 = 손전등<br>
+            → 한 방향으로 빛 집중 (위성 안테나)<br><br>
+            같은 에너지로 손전등이 더 멀리 비춰!
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 안테나</h3>
+            <ul>
+                <li><strong>안테나</strong>: 전기 신호 ↔ 전자기파 변환 장치</li>
+                <li>송신: 고주파 전류 → 변화하는 전자기장 → 전파 방출</li>
+                <li>수신: 전파 도달 → 전자 유도 → 전류 생성</li>
+                <li>효율적인 길이 ≈ 파장의 1/2 또는 1/4</li>
+                <li>주파수 높을수록 안테나 작아짐</li>
+                <li>높이: 가시선 확대로 도달거리 증가</li>
+                <li>지향성: 특정 방향으로 에너지 집중</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../12-wifi-wave/">← 이전: Wi-Fi는 어떻게 벽을 통과해?</a>
+            <a href="../14-5g/">다음: 5G는 4G보다 뭐가 좋아? →</a>
         </div>
     </div>
 </body>
