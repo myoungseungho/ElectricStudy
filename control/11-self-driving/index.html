@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행은 어떻게 차선을 유지해? - 제어공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #333; line-height: 1.8; }
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        .back-link { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; }
+        .back-link:hover { color: #111; }
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+        .chat { margin: 32px 0; }
+        .q { background: #E3F2FD; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; color: #37474F; }
+        .a { background: white; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+        .highlight { background: #FFF9C4; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #F57F17; }
+        .key-point { background: #C8E6C9; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #2E7D32; }
+        .warning { background: #FFCDD2; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #C62828; }
+        .analogy-box { background: linear-gradient(135deg, #607D8B 0%, #455A64 100%); color: white; padding: 24px; border-radius: 12px; margin: 24px 0; }
+        .analogy-box strong { font-size: 1.1rem; display: block; margin-bottom: 12px; }
+        .summary-box { background: #F1F8E9; border: 2px solid #607D8B; border-radius: 12px; padding: 24px; margin: 32px 0; }
+        .summary-box h3 { color: #37474F; margin-bottom: 16px; font-size: 1.3rem; }
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+        .diagram { background: #1e1e1e; border-radius: 8px; padding: 20px; margin: 20px 0; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.85rem; line-height: 1.6; color: #d4d4d4; overflow-x: auto; white-space: pre; }
+        .nav-links { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid #e0e0e0; }
+        .nav-links a { color: #607D8B; text-decoration: none; font-weight: 500; }
+        .nav-links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 제어공학 목록</a>
+        <header class="header">
+            <h1>자율주행은 어떻게 차선을 유지해?</h1>
+            <p>카메라로 본 차선을 어떻게 따라가?</p>
+        </header>
+        <div class="chat"><div class="q">Q. 차선 유지는 어떻게 해?</div><div class="a"><p><span class="highlight">카메라 + PID 제어</span>로 핸들을 조정해!</p><p>1. <strong>카메라:</strong> 차선 인식 (컴퓨터 비전)<br>2. <strong>오차 계산:</strong> 차선 중앙에서 얼마나 벗어났는지<br>3. <strong>PID 제어:</strong> 핸들 각도 조정</p></div></div><div class="diagram">차선 유지 제어
+
+1. 카메라: 차선 중앙에서 30cm 왼쪽 벗어남
+2. 오차 = 0 - (-30) = +30cm
+
+PID 계산:
+P항 = Kp × 30 = 오른쪽으로 돌려
+I항 = Ki × 누적 = 계속 왼쪽이면 보정
+D항 = Kd × 변화 = 급격히 벗어나면 강하게
+
+3. 핸들 각도 = P + I + D
+4. 결과: 차선 중앙으로 복귀!</div><div class="chat"><div class="q">Q. 곡선 도로는 어떻게 대응해?</div><div class="a"><p><strong>P 제어만으로는 곡선에서 계속 벗어남</strong><br>→ I 항이 누적되어서 보정!</p><p>D 항은 급격한 차선 변화 감지 → 갑작스런 커브 대응</p></div></div><div class="summary-box"><h3>핵심 정리: 자율주행 차선 유지</h3><ul><li><strong>카메라</strong>로 차선 인식</li><li><strong>PID 제어</strong>로 핸들 조정</li><li>I 항이 <strong>곡선 도로</strong> 대응</li><li>D 항이 <strong>급커브</strong> 대응</li></ul></div>
+        <div class="nav-links">
+            <a href="../10-drone-balance/">← 이전: 드론 균형 제어</a>
+            <a href="../12-instability/">다음: 제어 불안정 →</a>
+        </div>
+    </div>
+</body>
+</html>

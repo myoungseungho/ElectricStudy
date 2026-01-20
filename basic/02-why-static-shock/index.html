@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>왜 정전기는 따끔해? - 전기 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전기 기초 목록</a>
+
+        <header class="header">
+            <h1>왜 정전기는 따끔해?</h1>
+            <p>겨울철 찌릿한 순간의 비밀</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 겨울에 문손잡이 잡으면 왜 찌릿해?</div>
+            <div class="a">
+                <p>아! 정전기!</p>
+                <p><span class="key-point">맞아!</span> 근데 왜 겨울에만 더 심할까?</p>
+                <p>그리고 왜 <span class="warning">따끔한 걸까?</span></p>
+                <p>정전기의 정체를 파헤쳐보자.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 정전기는 어떻게 생겨?</div>
+            <div class="a">
+                <p>스웨터 벗을 때, 풍선 머리에 비빌 때 생기지?</p>
+                <p><span class="key-point">정확해!</span> 핵심은 <span class="highlight">마찰</span>이야.</p>
+                <p>물체끼리 비벼지면 <span class="highlight">전자가 이동</span>해.</p>
+                <p>• 한쪽 물체: 전자를 잃음 → <span class="highlight">+ 전하</span> 띔<br>
+                • 다른 쪽 물체: 전자를 얻음 → <span class="highlight">- 전하</span> 띔</p>
+                <p>이렇게 전하가 <span class="highlight">한쪽에 쏠려있는 상태</span>가 정전기야.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>풍선으로 이해하기</strong><br><br>
+            풍선을 머리카락에 비비면?<br>
+            → 머리카락의 전자가 풍선으로 이동<br>
+            → 풍선: (-)전하 과다<br>
+            → 머리카락: (+)전하 과다<br><br>
+            반대 전하는 서로 끌어당기니까,<br>
+            머리카락이 풍선에 달라붙어!
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 왜 "찌릿"하고 아픈 거야?</div>
+            <div class="a">
+                <p>이게 핵심이야!</p>
+                <p>네 몸에 <span class="highlight">(-) 전자가 쌓여있어</span> (정전기 상태)</p>
+                <p>금속 손잡이를 만지는 순간:</p>
+                <p>→ 쌓여있던 전자가 <span class="warning">순간적으로 확!</span> 이동<br>
+                → 이게 <span class="warning">방전</span><br>
+                → <span class="warning">순간적인 전류</span>가 손가락을 통과<br>
+                → 찌릿!</p>
+                <p>전압은 수천~수만 볼트까지 올라가지만, <span class="key-point">전류량이 아주 작고 시간이 짧아서</span> 따끔한 정도로 끝나.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">정전기 방전 과정
+
+[1단계] 마찰로 전자 축적
+당신 몸: (-)(-)(-)(-)(-)  <-- 전자 과다
+
+[2단계] 금속 손잡이 접근
+당신 손   →  |||  ← 금속 손잡이
+         (-)(-)(-)
+           ↓
+        전압 차이 발생!
+
+[3단계] 방전!
+     ⚡ 찌릿!
+(-)(-)(-)  →→→  금속으로 이동
+   0.001초 안에!</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 왜 겨울에만 심해?</div>
+            <div class="a">
+                <p>좋은 질문!</p>
+                <p><span class="highlight">건조한 공기</span>가 핵심이야.</p>
+                <p><strong>겨울 (건조):</strong><br>
+                • 공기가 건조 → 절연체 역할<br>
+                • 전자가 <span class="warning">흩어지지 못하고 계속 쌓임</span><br>
+                • 축적된 전하가 많아짐 → 강한 방전</p>
+                <p><strong>여름 (습함):</strong><br>
+                • 공기에 수분 많음 → 약간의 도체 역할<br>
+                • 전자가 <span class="key-point">조금씩 흘러나감</span><br>
+                • 축적 안 됨 → 정전기 약함</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 정전기 방지하려면?</div>
+            <div class="a">
+                <p>몇 가지 방법이 있어:</p>
+                <p><strong>1. 손잡이 잡기 전에 벽 먼저 만지기</strong><br>
+                → 콘크리트/벽지는 약한 도체<br>
+                → 전자가 <span class="key-point">천천히 흘러나감</span> (안 아픔)</p>
+                <p><strong>2. 손에 물 묻히기</strong><br>
+                → 물 = 도체<br>
+                → 전자가 서서히 빠져나감</p>
+                <p><strong>3. 금속 열쇠로 먼저 터치</strong><br>
+                → 방전은 일어나지만 <span class="key-point">손가락이 아니라 열쇠로</span><br>
+                → 안 아픔!</p>
+                <p><strong>4. 가습기 사용</strong><br>
+                → 습도 높이면 전자가 계속 흩어짐</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 정전기 불꽃이 보일 때도 있던데?</div>
+            <div class="a">
+                <p><span class="key-point">맞아!</span> 어두운 곳에서 스웨터 벗으면 보이지?</p>
+                <p>그 불꽃의 정체:</p>
+                <p>• 전압이 <span class="highlight">너무 높아지면</span><br>
+                • 공기를 뚫고 전자가 이동<br>
+                • 공기 분자와 충돌하면서 <span class="highlight">빛 발생</span><br>
+                • 이게 바로 <span class="warning">스파크</span></p>
+                <p>번개도 같은 원리야! 구름과 땅 사이의 <span class="warning">거대한 정전기 방전</span>.</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 정전기가 따끔한 이유</h3>
+            <ul>
+                <li><strong>정전기</strong>는 마찰로 인해 <span class="highlight">전자가 한쪽에 쌓인 상태</span></li>
+                <li>금속을 만지면 <strong>순간적으로 방전</strong>되며 전류가 흐름 → 찌릿!</li>
+                <li>전압은 높지만(수천V) <strong>전류량이 작고 시간이 짧아</strong> 위험하지 않음</li>
+                <li>겨울에 심한 이유: <strong>건조한 공기</strong>가 전자를 가두기 때문</li>
+                <li>방지법: 벽 먼저 만지기, 손 축이기, 금속 열쇠 사용, 가습기</li>
+                <li>불꽃이 보이면? 그건 공기를 뚫고 지나가는 <strong>스파크</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../01-have-you-seen-electricity/">← 이전: 전기를 본 적 있어?</a>
+            <a href="../03-battery-plus-minus/">다음: 건전지에는 왜 +와 -가 있어? →</a>
+        </div>
+    </div>
+</body>
+</html>

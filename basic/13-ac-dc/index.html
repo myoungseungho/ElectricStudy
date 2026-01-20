@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AC와 DC, 뭐가 다를까? - 전기 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전기 기초 목록</a>
+
+        <header class="header">
+            <h1>AC와 DC, 뭐가 다를까?</h1>
+            <p>교류와 직류의 차이</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 건전지 전기랑 콘센트 전기랑 같아?</div>
+            <div class="a">
+                <p><span class="warning">아니!</span> 완전 다른 종류야.</p>
+                <p><strong>건전지:</strong><br>
+                • <span class="highlight">DC (직류, Direct Current)</span><br>
+                • 전류가 <span class="key-point">한 방향</span>으로만 흐름<br>
+                • (+)극과 (-)극이 고정</p>
+                <p><strong>콘센트:</strong><br>
+                • <span class="highlight">AC (교류, Alternating Current)</span><br>
+                • 전류 방향이 <span class="key-point">계속 바뀜</span><br>
+                • (+)와 (-)가 1초에 60번 바뀜!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">DC vs AC
+
+[DC - 직류]
+전압
+ +
+ │  ──────────────
+ │
+0├──────────────────> 시간
+ │
+ -
+    항상 일정, 한 방향
+
+[AC - 교류]
+전압
+ +   ╱╲    ╱╲    ╱╲
+ │  ╱  ╲  ╱  ╲  ╱  ╲
+0├─────────────────────> 시간
+ │      ╲╱    ╲╱    ╲╱
+ -
+    주기적으로 방향 바뀜
+    (1초에 60회 = 60Hz)</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. DC는 정확히 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">DC = 직류 = 전류가 한 방향으로만 흐름</span></p>
+                <p><strong>특징:</strong></p>
+                <p>• 전압이 <span class="key-point">일정</span><br>
+                • (+)극과 (-)극이 <span class="key-point">고정</span><br>
+                • 시간이 지나도 방향 안 바뀜</p>
+                <p><strong>어디서 나와?</strong></p>
+                <p>• 건전지 (1.5V, 9V 등)<br>
+                • 충전지 (스마트폰, 노트북)<br>
+                • USB 전원 (5V)<br>
+                • 자동차 배터리 (12V)<br>
+                • 태양광 패널</p>
+                <p><strong>장점:</strong></p>
+                <p>• 단순하고 안정적<br>
+                • 전자기기에 적합<br>
+                • 배터리로 저장 가능</p>
+            </div>
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. AC는?</div>
+            <div class="a">
+                <p><span class="highlight">AC = 교류 = 전류 방향이 주기적으로 바뀜</span></p>
+                <p><strong>특징:</strong></p>
+                <p>• 전압이 <span class="key-point">사인파</span> 형태로 변함<br>
+                • (+)와 (-)가 <span class="key-point">계속 교대</span><br>
+                • 한국: 1초에 60번 바뀜 (60Hz)</p>
+                <p><strong>어디서 나와?</strong></p>
+                <p>• 가정용 콘센트 (220V, 60Hz)<br>
+                • 발전소 (화력, 원자력, 수력)<br>
+                • 송전선</p>
+                <p><strong>장점:</strong></p>
+                <p>• <span class="key-point">변압 쉬움</span> (220V ↔ 11만V)<br>
+                • 장거리 송전 효율 좋음<br>
+                • 발전이 쉬움 (터빈 돌리면 자동으로 AC)</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>물의 흐름으로 비유</strong><br><br>
+            <strong>DC (직류):</strong><br>
+            강물이 한 방향으로만 흐름 →→→<br>
+            = 건전지<br><br>
+            <strong>AC (교류):</strong><br>
+            파도가 왔다갔다 ←→←→←→<br>
+            = 콘센트 (1초에 60번 왔다갔다)
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 왜 콘센트는 AC를 쓰는 거야?</div>
+            <div class="a">
+                <p><span class="highlight">변압이 쉬워서!</span></p>
+                <p><strong>전기 전달 과정:</strong></p>
+                <p>1. 발전소: 2만V AC 생산<br>
+                2. 변압기: <span class="key-point">34만V로 승압</span> (송전 효율 ↑)<br>
+                3. 송전선: 멀리멀리 전달<br>
+                4. 변전소: 22,900V로 강압<br>
+                5. 주택가 변압기: <span class="key-point">220V로 강압</span><br>
+                6. 집 콘센트: 220V AC</p>
+                <p>왜 높은 전압으로?</p>
+                <p>• 전력 = V × I<br>
+                • 같은 전력 전달할 때 <span class="highlight">전압 높이면 전류 줄어듦</span><br>
+                • 전류 적으면 <span class="key-point">손실 적음</span> (발열 ↓)</p>
+                <p>DC는 변압이 어려워서 장거리 송전에 비효율!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 근데 전자기기는 왜 DC를 쓰는데?</div>
+            <div class="a">
+                <p><span class="key-point">전자회로는 DC가 필요해!</span></p>
+                <p><strong>이유:</strong></p>
+                <p>• CPU, 메모리, LED 등은 <span class="highlight">방향성 부품</span><br>
+                • AC처럼 방향 바뀌면 작동 불가<br>
+                • <span class="key-point">일정한 전압</span> 필요</p>
+                <p><strong>그래서:</strong></p>
+                <p>스마트폰 충전기 = <span class="highlight">어댑터</span><br>
+                → AC 220V → DC 5V 변환!</p>
+                <p>노트북 충전기 = <span class="highlight">어댑터</span><br>
+                → AC 220V → DC 19V 변환!</p>
+                <p>어댑터 안에 <span class="key-point">정류 회로</span>가 있어서<br>
+                AC를 DC로 바꿔줘!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 뭘 더 많이 써?</div>
+            <div class="a">
+                <p><span class="highlight">둘 다 필수!</span></p>
+                <p><strong>AC 사용:</strong></p>
+                <p>• 가정용 전기 (콘센트)<br>
+                • 송전/배전<br>
+                • 전등, 선풍기, 에어컨<br>
+                • 전기 모터 (세탁기, 냉장고)</p>
+                <p><strong>DC 사용:</strong></p>
+                <p>• 스마트폰, 노트북, 태블릿<br>
+                • LED 조명<br>
+                • 자동차 전기 시스템<br>
+                • 모든 전자 칩, 회로</p>
+                <p><strong>혼용:</strong></p>
+                <p>• TV: 콘센트(AC) → 내부 회로(DC)<br>
+                • 컴퓨터: 콘센트(AC) → 파워서플라이 → DC<br>
+                • 거의 모든 전자제품이 이렇게!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">전기의 흐름: AC → DC
+
+[발전소] ─ AC 2만V
+    ↓
+[변압기] ─ AC 34만V (승압)
+    ↓
+[송전선] ─ AC 34만V (멀리)
+    ↓
+[변전소] ─ AC 220V (강압)
+    ↓
+[집 콘센트] ─ AC 220V
+    ↓
+[어댑터] ─ DC 5V (정류)
+    ↓
+[스마트폰] ─ DC 3.7V (배터리)
+
+AC는 전달용, DC는 사용용!</div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: AC와 DC</h3>
+            <ul>
+                <li><strong>DC (직류):</strong> 전류가 한 방향, 건전지/배터리</li>
+                <li><strong>AC (교류):</strong> 전류 방향이 주기적으로 바뀜 (60Hz), 콘센트</li>
+                <li>콘센트가 AC인 이유: <strong>변압 쉬움</strong> → 장거리 송전 효율</li>
+                <li>전자기기가 DC 쓰는 이유: 회로가 <strong>일정한 방향</strong> 필요</li>
+                <li>어댑터 = AC를 DC로 변환하는 장치 (정류기)</li>
+                <li>AC는 전달용, DC는 사용용</li>
+                <li>한국: AC 220V, 60Hz</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../12-why-dangerous/">← 이전: 전기는 왜 위험한가?</a>
+            <a href="../14-why-220v/">다음: 왜 집에는 220V가 들어올까? →</a>
+        </div>
+    </div>
+</body>
+</html>

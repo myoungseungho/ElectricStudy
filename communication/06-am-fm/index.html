@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM과 FM, 뭐가 다를까? - 통신공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FCE4EC;
+            border-left: 4px solid #E91E63;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #C2185B;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #E91E63;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 통신공학 목록</a>
+
+        <header class="header">
+            <h1>AM과 FM, 뭐가 다를까?</h1>
+            <p>라디오 방송의 두 가지 변조 방식</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 라디오 주파수 돌릴 때 뭐가 바뀌는 거야?</div>
+            <div class="a">
+                <p>수신기가 받을 전파의 중심 주파수를 바꾸는 거야.</p>
+                <p>AM은 <span class="highlight">530~1710kHz</span> 대역, FM은 <span class="highlight">88~108MHz</span> 대역을 써.</p>
+                <p>각 방송국이 고유한 주파수를 할당받아서 신호를 보내고, 라디오는 그 중 하나를 골라서 듣는 거지.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. AM은 정확히 뭘 변조하는 거야?</div>
+            <div class="a">
+                <p><span class="highlight">AM은 Amplitude Modulation, 즉 진폭 변조</span>야.</p>
+                <p>음성 신호의 크기에 따라 전파의 세기(진폭)를 변화시켜.</p>
+                <p>큰 소리면 전파가 세지고, 작은 소리면 약해지는 식이지. <span class="key-point">주파수는 계속 같아</span>.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">AM (진폭 변조) 원리
+
+음성 신호 (저주파):
+    /\      /\
+   /  \    /  \
+  /    \  /    \
+ /      \/      \
+
+반송파 (고주파):
+∿∿∿∿∿∿∿∿∿∿∿∿∿∿
+
+AM 변조 신호:
+ ∿∿∿∿∿∿∿∿∿∿∿
+∿           ∿
+∿            ∿
+ ∿∿∿∿∿∿∿∿∿∿∿
+
+→ 진폭이 음성 신호에 따라 변함
+→ 주파수는 일정</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. FM은 뭐가 달라?</div>
+            <div class="a">
+                <p><span class="highlight">FM은 Frequency Modulation, 주파수 변조</span>야.</p>
+                <p>음성 신호에 따라 전파의 주파수를 살짝살짝 바꿔.</p>
+                <p>예를 들어 100MHz 방송이면 <span class="key-point">99.9~100.1MHz 사이를 오가는 거</span>야. 진폭은 일정하게 유지하고.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">FM (주파수 변조) 원리
+
+음성 신호 (저주파):
+    /\      /\
+   /  \    /  \
+  /    \  /    \
+ /      \/      \
+
+반송파 (고주파):
+∿∿∿∿∿∿∿∿∿∿∿∿∿∿
+
+FM 변조 신호:
+∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿
+        ↑고음
+
+∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿
+    ↑저음
+
+→ 주파수가 음성 신호에 따라 변함
+→ 진폭은 일정</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. FM이 음질이 더 좋다는데 왜 그래?</div>
+            <div class="a">
+                <p><span class="key-point">FM은 잡음에 강해</span>. 대부분의 잡음은 진폭을 흔들지만, FM은 주파수에 정보를 담으니까 영향을 덜 받아.</p>
+                <p>게다가 FM은 더 <span class="highlight">넓은 대역폭</span>을 쓸 수 있어서 고음질 전송이 가능해.</p>
+                <p>AM은 좁은 대역에 여러 방송을 우겨넣어야 해서 음질이 떨어져.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 왜 AM을 아직도 써?</div>
+            <div class="a">
+                <p><span class="highlight">AM 전파는 더 멀리 가고, 장애물을 잘 통과</span>해.</p>
+                <p>특히 밤에는 전리층에 반사되어 수백 km를 날아가. 긴급 방송이나 먼 거리 통신에 유리하지.</p>
+                <p>FM은 음질은 좋지만 <span class="warning">직진성이 강해서 산이나 건물에 막히면 잘 안 들려</span>.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: AM vs FM</strong><br><br>
+            AM = 말하는 사람의 목소리 크기가 달라짐<br>
+            (잡음에 약함 - 주변이 시끄러우면 못 알아들어)<br><br>
+            FM = 말하는 사람의 음높이가 달라짐<br>
+            (잡음에 강함- 주변이 시끄러워도 음높이는 구별 가능)
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 요즘은 디지털 라디오도 있다던데?</div>
+            <div class="a">
+                <p><span class="highlight">DAB(Digital Audio Broadcasting)</span>나 <span class="highlight">HD Radio</span>처럼 디지털 방식도 있어.</p>
+                <p>0과 1로 신호를 보내니까 CD급 음질에 잡음도 없고, 한 주파수로 여러 채널을 동시에 보낼 수 있어.</p>
+                <p>하지만 아직 아날로그 라디오가 더 많이 쓰여.</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: AM vs FM</h3>
+            <ul>
+                <li><strong>AM (진폭 변조)</strong>: 음성에 따라 전파의 세기를 변화</li>
+                <li>AM 장점: 멀리 감, 장애물 통과 잘함, 넓은 커버리지</li>
+                <li>AM 단점: 잡음에 약함, 음질 떨어짐</li>
+                <li><strong>FM (주파수 변조)</strong>: 음성에 따라 전파의 주파수를 변화</li>
+                <li>FM 장점: 잡음에 강함, 고음질, 스테레오 가능</li>
+                <li>FM 단점: 도달 거리 짧음, 직진성 강함</li>
+                <li>디지털 방식(DAB, HD Radio)이 점차 확대되는 추세</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../05-sampling-frequency/">← 이전: 샘플링 주파수는 왜 중요해?</a>
+            <a href="../07-modulation/">다음: 변조가 뭐야? →</a>
+        </div>
+    </div>
+</body>
+</html>

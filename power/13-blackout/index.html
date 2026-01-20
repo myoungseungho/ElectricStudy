@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>블랙아웃은 왜 일어날까? - 전력공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #00BCD4;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #B2EBF2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #00838F;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #E0F7FA;
+            border: 2px solid #00BCD4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #00838F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전력공학 목록</a>
+
+        <header class="header">
+            <h1>블랙아웃은 왜 일어날까?</h1>
+            <p>2011년 9월 15일, 그날의 기록</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 2011년 9월 15일 정전, 왜 일어났어?</div>
+            <div class="a">
+                <p><span class="warning">전력 수요 > 공급</span></p>
+                <p>그날 상황:</p>
+                <p>• 무더위 계속 (9월인데도!)<br>
+                • 에어컨 사용 급증<br>
+                • 동시에 여러 발전소 점검 중<br>
+                • <span class="highlight">예비율 3%대</span> (매우 위험)</p>
+                <p>오후 3시경:</p>
+                <p>• 수요: 약 73,000MW<br>
+                • 공급: 약 71,000MW<br>
+                • <span class="warning">2,000MW 부족!</span></p>
+                <p>결과:<br>
+                → 주파수 급락 (60Hz → 58Hz 이하)<br>
+                → 자동 <span class="highlight">순환정전</span> 발동<br>
+                → 전국 162만 가구 정전 (약 2시간)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 블랙아웃이랑 순환정전이랑 달라?</div>
+            <div class="a">
+                <p><span class="key-point">완전히 달라!</span></p>
+                <p><span class="highlight">순환정전 (Rolling Blackout)</span><br>
+                = 계획적 부분 차단</p>
+                <p>• 일부 지역만 순서대로 차단<br>
+                • 전체 시스템은 유지<br>
+                • 2011년이 이 경우</p>
+                <p><span class="warning">블랙아웃 (Blackout)</span><br>
+                = 전체 시스템 붕괴</p>
+                <p>• 전력망 전체가 다운<br>
+                • 연쇄 고장<br>
+                • 복구에 수 시간~수 일<br>
+                • 2003년 미국 북동부 (5천만 명 정전)</p>
+                <p>한국은 아직 <span class="key-point">블랙아웃 경험 없어</span>.<br>
+                2011년은 순환정전으로 막았어.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 1: 주파수 붕괴 과정 -->
+        <div class="diagram">전력망 주파수 붕괴 메커니즘 (Grid Frequency Collapse)
+
+[정상 상태]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+발전량 = 수요량
+  ↓
+터빈 회전 속도 일정
+  ↓
+주파수 60.0Hz 유지
+  ↓
+✓ 안정
+
+           주파수
+            ↑
+         60.5Hz ┼────────────  상한
+         60.0Hz ┼━━━━━━━━━━━  정상 ✓
+         59.5Hz ┼────────────  하한
+            │
+            └──→ 시간
+
+[주파수 하락 시작]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+발전량 < 수요량 (부족!)
+  ↓
+터빈이 전기적 부하에 끌려감
+  ↓
+터빈 회전 속도 감소
+  ↓
+주파수 하락 시작
+  ↓
+60.0Hz → 59.8Hz → 59.5Hz
+
+           주파수
+            ↑
+         60.5Hz ┼────────────
+         60.0Hz ┼╲
+         59.5Hz ┼─╲──────────  ⚠️ 경고!
+         59.0Hz ┼──╲─────────
+            │   ╲
+            └────╲───→ 시간
+
+[붕괴 가속 (Cascading Failure)]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+주파수 59.0Hz 이하
+  ↓
+일부 발전기 자동 차단 (보호 장치 작동)
+  ↓
+발전량 더욱 감소!
+  ↓
+주파수 더 빠르게 하락
+  ↓
+더 많은 발전기 차단
+  ↓
+연쇄 고장!
+
+           주파수
+            ↑
+         60.0Hz ┼╲
+         59.0Hz ┼─╲──────────  ⚠️ 일부 발전기 차단
+         58.0Hz ┼──╲─────────  🚨 긴급!
+         57.0Hz ┼───╲────────
+         56.0Hz ┼────╲───────  💀 블랙아웃
+            0Hz ┼─────╲──────
+            │      ╲
+            └───────╲→ 시간
+
+[3단계 방어]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1단계: 59.7Hz - 경보
+  └→ 예비 발전소 가동 준비
+
+2단계: 59.5Hz - 경고
+  └→ 대형 수요처에 절전 요청
+
+3단계: 59.3Hz - 위험
+  └→ 자동 순환정전 (UFLS)
+      일부 지역 강제 차단으로
+      나머지 지역 보호!
+
+4단계: 58.0Hz 이하 - 블랙아웃 임박
+  └→ 발전기 보호 장치 작동
+      시스템 전체 붕괴 가능
+
+[주파수와 시스템 영향]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+주파수      상태            영향
+─────────────────────────────────────────
+60.5Hz     약간 높음        발전량 과다
+60.0Hz     정상 ✓           균형
+59.7Hz     경보 ⚠️          약간 부족
+59.5Hz     경고 ⚠️          부족
+59.3Hz     위험 🚨          심각한 부족
+59.0Hz     매우 위험 💀      발전기 차단 시작
+58.0Hz     블랙아웃 임박     연쇄 고장
+57.0Hz     블랙아웃         전체 시스템 다운</div>
+
+        <!-- 다이어그램 2: 2011년 9.15 정전 타임라인 -->
+        <div class="diagram">2011년 9.15 정전 사건 타임라인
+
+14:00 - 전력 수요 급증 시작
+        에어컨 사용 증가
+        │
+        │   예비전력: 7% → 안전
+        │
+14:30 - 예비전력 5% 이하
+        경보 발령
+        │
+        │   한전: 예비 발전소 가동 시도
+        │   하지만 점검 중인 발전소 많음
+        │
+15:00 - 예비전력 3% 이하
+        ⚠️ 위험 수준!
+        │
+        │   주파수: 60.0Hz → 59.8Hz
+        │
+15:10 - 주파수 하락 시작
+        60Hz → 59.5Hz
+        │
+        │   발전소 터빈 회전수 감소
+        │   시스템 불안정
+        │
+15:15 - 주파수 58.8Hz 이하
+        🚨 자동 순환정전 (UFLS) 발동!
+        │
+        ├─ 1단계: 일부 공장 차단 (50만kW)
+        │          주파수 59.0Hz 회복
+        │
+        ├─ 2단계: 일부 상업지역 차단 (30만kW)
+        │          주파수 59.3Hz
+        │
+        └─ 3단계: 일부 주거지역 차단 (20만kW)
+                   주파수 59.5Hz 안정화
+        │
+15:30 - 162만 가구 정전
+        │
+        │   피해 지역:
+        │   - 서울 일부
+        │   - 경기도 일부
+        │   - 충청도 일부
+        │   총 100만kW 강제 차단
+        │
+16:00 - 추가 발전소 급히 가동
+        │
+        │   LNG 발전소 긴급 투입
+        │   주파수 59.8Hz
+        │
+17:00 - 순차 복구 시작
+        │
+        │   주파수 60.0Hz 회복
+        │   정전 지역 순차 복구
+        │
+18:00 - 대부분 지역 복구 완료
+        │
+        └─ 주파수 60.0Hz 정상
+
+[피해 규모]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+경제적 손실: 약 1조 원
+정전 가구: 162만 가구
+정전 시간: 평균 2시간
+산업 피해: 공장 가동 중단
+교통 혼란: 신호등 마비, 지하철 지연
+
+※ 순환정전으로 블랙아웃은 막았지만,
+   여전히 큰 피해 발생!</div>
+
+        <!-- 다이어그램 3: 블랙아웃 vs 순환정전 비교 -->
+        <div class="diagram">블랙아웃 vs 순환정전 메커니즘 비교
+
+[순환정전 (Rolling Blackout) - 2011년 한국]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+발전소 → [■■■■■■] 71GW
+         수요 [■■■■■■■] 73GW
+         부족 2GW!
+           ↓
+      주파수 하락
+      60Hz → 58.8Hz
+           ↓
+  🚨 자동 순환정전 발동!
+           ↓
+    ┌──────┴──────┐
+    │ 일부 지역 차단 │  ← 계획적 차단
+    └──────┬──────┘
+           ↓
+  발전량 = 수요량 (균형!)
+           ↓
+  나머지 지역 정상 유지 ✓
+
+지역 A: [ON ]  정상
+지역 B: [OFF]  정전 (2시간)
+지역 C: [ON ]  정상
+지역 D: [OFF]  정전 (2시간)
+
+※ 일부 희생으로 전체 시스템 보호!
+
+[블랙아웃 (Complete Blackout) - 2003년 미국]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+송전선 과부하
+      ↓
+송전선 차단
+      ↓
+전력 다른 경로로 우회
+      ↓
+다른 송전선도 과부하!
+      ↓
+연쇄 차단 (Cascading)
+      ↓
+발전소 고립
+      ↓
+주파수 급락
+      ↓
+발전기 자동 차단 (보호)
+      ↓
+💀 전체 시스템 다운!
+
+지역 A: [OFF]  정전
+지역 B: [OFF]  정전
+지역 C: [OFF]  정전
+지역 D: [OFF]  정전
+
+복구 시간: 24~72시간
+피해 인원: 5천만 명
+경제 손실: 60억 달러
+
+※ 전체 시스템 붕괴, 복구 매우 어려움!</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 예비율이 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">예비율 = (공급 능력 - 수요) / 수요 × 100</span></p>
+                <p>예시:<br>
+                공급 능력: 100,000MW<br>
+                수요: 90,000MW<br>
+                예비율 = (100,000 - 90,000) / 90,000 × 100 = <span class="key-point">11%</span></p>
+                <p>기준:</p>
+                <p>• <span class="key-point">10% 이상</span>: 안전<br>
+                • <span class="highlight">5~10%</span>: 주의<br>
+                • <span class="warning">5% 이하</span>: 경보<br>
+                • <span class="warning">3% 이하</span>: 위험 (순환정전 준비)</p>
+                <p>2011년 당일은 <span class="warning">3%대</span>까지 떨어졌어.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>🚗 비유: 고속도로 정체</strong><br><br>
+            도로 용량 = 발전 능력<br>
+            차량 수 = 전력 수요<br><br>
+            예비율 10% = 도로에 여유 있음<br>
+            → 원활한 소통<br><br>
+            예비율 3% = 거의 만차<br>
+            → 한 대만 더 들어와도 정체!<br><br>
+            블랙아웃 = 도로 완전 마비<br>
+            → 연쇄 추돌, 전체 정지<br><br>
+            순환정전 = 일부 진입로 차단<br>
+            → 전체 마비는 막음
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 블랙아웃을 어떻게 막아?</div>
+            <div class="a">
+                <p>여러 방어선이 있어:</p>
+                <p>1. <span class="highlight">충분한 예비율 확보</span><br>
+                → 평상시 10% 이상 유지<br>
+                → 발전소 정기점검 분산</p>
+                <p>2. <span class="key-point">실시간 모니터링</span><br>
+                → 전력거래소 24시간 감시<br>
+                → 주파수 0.01Hz 단위 추적</p>
+                <p>3. <span class="key-point">수요 관리</span><br>
+                → 대형 공장에 "피크 시간 줄여주세요" 요청<br>
+                → 가정에 절전 캠페인</p>
+                <p>4. <span class="highlight">자동 순환정전</span><br>
+                → 최후의 수단<br>
+                → 일부 희생으로 전체 보호</p>
+                <p>5. <span class="key-point">예비 발전소</span><br>
+                → 평소 대기 중<br>
+                → 긴급 시 15분 내 가동</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 블랙아웃 나면 얼마나 위험해?</div>
+            <div class="a">
+                <p><span class="warning">정말 심각해!</span></p>
+                <p>피해 규모:</p>
+                <p>• <span class="highlight">병원</span>: 수술 중단, 생명 위험<br>
+                • <span class="highlight">교통</span>: 신호등 마비, 지하철 정지<br>
+                • <span class="highlight">통신</span>: 기지국 다운, 연락 두절<br>
+                • <span class="highlight">산업</span>: 공장 가동 중단, 수조 원 손실<br>
+                • <span class="highlight">금융</span>: 거래 중단, 시스템 마비</p>
+                <p>역사적 사례:</p>
+                <p>• 2003년 미국 북동부: 5천만 명, 60억 달러 손실<br>
+                • 2012년 인도: 6억 명 정전 (세계 최대)<br>
+                • 2021년 텍사스: -20°C 한파 중 정전, 200명 사망</p>
+                <p>그래서 전력망 관리는 <span class="key-point">국가 안보급 사안</span>이야!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 블랙아웃</h3>
+            <ul>
+                <li>블랙아웃 = <strong>전력망 전체 붕괴</strong>, 순환정전 = <strong>계획적 부분 차단</strong></li>
+                <li>2011년 9.15 = <strong>순환정전</strong> (블랙아웃 아님)</li>
+                <li>원인: <strong>전력 수요 > 공급</strong> → 주파수 급락</li>
+                <li>예비율: <strong>10% 이상</strong> 안전, <strong>3% 이하</strong> 위험</li>
+                <li>방어: <strong>예비율 확보, 실시간 감시, 수요 관리</strong></li>
+                <li>블랙아웃 피해 = <strong>경제적 손실 + 인명 피해</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../12-renewable-energy/">← 이전: 신재생 에너지는 뭐가 다를까?</a>
+            <a href="../14-ev-charging/">다음: 전기차 충전은 어떻게 돼? →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>논리 게이트가 뭐야? - 전자회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #9C27B0;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-left: 5px solid #9C27B0;
+            padding-left: 15px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .message {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #9C27B0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+        }
+
+        .message.question {
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+            border-left-color: #9C27B0;
+        }
+
+        .message.answer {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
+            border-left-color: #4CAF50;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: #9C27B0;
+        }
+
+        .answer .label {
+            color: #4CAF50;
+        }
+
+        .text {
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #7B1FA2;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #9C27B0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #9C27B0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>논리 게이트가 뭐야?</h1>
+
+        <div class="conversation">
+            <div class="message question">
+                <span class="label">Q. AND, OR, NOT은 전기로 어떻게 만들어?</span>
+                <p class="text">
+                    논리 게이트가 디지털 회로의 기본이라는데, 실제로 AND, OR, NOT 같은 논리를 전기 회로로 어떻게 구현하나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    논리 게이트는 <strong>MOSFET 몇 개를 조합</strong>해서 만들어. 가장 기본적인 3가지부터 보자:
+                </p>
+                <div class="formula">
+                    1. NOT 게이트 (인버터):<br>
+                    입력 → [PMOS + NMOS] → 출력<br><br>
+                    진리표:<br>
+                    A | OUT<br>
+                    0 | 1<br>
+                    1 | 0<br><br>
+                    "입력을 반대로 뒤집어"
+                </div>
+                <div class="formula">
+                    2. AND 게이트:<br>
+                    A ─┐<br>
+                       ├─[NAND]─[NOT]─ OUT<br>
+                    B ─┘<br><br>
+                    진리표:<br>
+                    A | B | OUT<br>
+                    0 | 0 | 0<br>
+                    0 | 1 | 0<br>
+                    1 | 0 | 0<br>
+                    1 | 1 | 1<br><br>
+                    "둘 다 1일 때만 1"
+                </div>
+                <div class="formula">
+                    3. OR 게이트:<br>
+                    A ─┐<br>
+                       ├─[NOR]─[NOT]─ OUT<br>
+                    B ─┘<br><br>
+                    진리표:<br>
+                    A | B | OUT<br>
+                    0 | 0 | 0<br>
+                    0 | 1 | 1<br>
+                    1 | 0 | 1<br>
+                    1 | 1 | 1<br><br>
+                    "하나라도 1이면 1"
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    실제로는 <strong>NAND와 NOR이 더 기본</strong>이야. 이 둘만 있으면 모든 논리 게이트를 만들 수 있어!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. NAND와 NOR이 왜 특별한가요?</span>
+                <p class="text">
+                    NAND와 NOR이 '범용 게이트'라는데, 정말 이것만으로 모든 논리를 만들 수 있나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    맞아! NAND 게이트만으로도 <strong>모든 디지털 회로를 만들 수 있어</strong>:
+                </p>
+                <div class="formula">
+                    NAND는 "NOT AND" (AND의 반대):<br>
+                    A | B | NAND<br>
+                    0 | 0 | 1<br>
+                    0 | 1 | 1<br>
+                    1 | 0 | 1<br>
+                    1 | 1 | 0 (AND와 반대!)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>NAND로 다른 게이트 만들기:</strong>
+                </p>
+                <div class="formula">
+                    NOT: A ─┬─[NAND]─ OUT<br>
+                            └─┘ (입력 두 개 연결)<br><br>
+                    AND: A ─┐<br>
+                            ├─[NAND]─[NAND]─ OUT<br>
+                         B ─┘      └─┘ (NOT 역할)<br><br>
+                    OR: A ─[NAND]─┐<br>
+                               └─┘   ├─[NAND]─ OUT<br>
+                    B ─[NAND]─┐   ├<br>
+                          └─┘ └───┘<br><br>
+                    NOR: NAND로 OR 만들고 → NOT 추가
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>왜 NAND/NOR이 중요한가:</strong>
+                </p>
+                <ul>
+                    <li><strong>제조 효율:</strong> 한 종류 게이트만 대량 생산</li>
+                    <li><strong>회로 간단:</strong> CMOS로 4개 트랜지스터면 됨</li>
+                    <li><strong>범용성:</strong> 모든 논리를 표현 가능</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    초기 컴퓨터는 <strong>NAND 게이트만으로 전체 CPU를 만들었어</strong>!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. XOR 게이트는 뭐가 다른가요?</span>
+                <p class="text">
+                    XOR(Exclusive OR)도 자주 보는데, 일반 OR랑 뭐가 다른가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    XOR은 <strong>"배타적 논리합"</strong>이야. "둘 중 하나만 1일 때" 1이 돼:
+                </p>
+                <div class="formula">
+                    OR vs XOR:<br><br>
+                    OR (포괄적 논리합):<br>
+                    A | B | OR<br>
+                    0 | 0 | 0<br>
+                    0 | 1 | 1<br>
+                    1 | 0 | 1<br>
+                    1 | 1 | 1 (둘 다 1이어도 1)<br><br>
+                    XOR (배타적 논리합):<br>
+                    A | B | XOR<br>
+                    0 | 0 | 0<br>
+                    0 | 1 | 1<br>
+                    1 | 0 | 1<br>
+                    1 | 1 | 0 (둘 다 1이면 0!)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>XOR의 특성:</strong>
+                </p>
+                <ul>
+                    <li><strong>다름 검출:</strong> A와 B가 다르면 1, 같으면 0</li>
+                    <li><strong>토글:</strong> A XOR 1 = NOT A (반전)</li>
+                    <li><strong>덧셈:</strong> 1비트 덧셈의 합 비트</li>
+                    <li><strong>암호화:</strong> 같은 키로 XOR 두 번 = 원본</li>
+                </ul>
+                <div class="formula">
+                    XOR의 마법:<br>
+                    A XOR B XOR B = A (암호화 복호화!)<br><br>
+                    예: 데이터 5 XOR 키 3 = 6 (암호화)<br>
+                        암호 6 XOR 키 3 = 5 (복호화)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>XOR 응용:</strong>
+                </p>
+                <ul>
+                    <li><strong>가산기:</strong> Half Adder, Full Adder</li>
+                    <li><strong>패리티 체크:</strong> 오류 검출</li>
+                    <li><strong>암호화:</strong> 스트림 암호</li>
+                    <li><strong>난수 생성:</strong> LFSR (선형 피드백 시프트 레지스터)</li>
+                </ul>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 실제 가산기는 어떻게 만드나요?</span>
+                <p class="text">
+                    논리 게이트로 덧셈을 한다는 게 신기한데, 구체적으로 어떻게 만드나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    <strong>Half Adder(반가산기)</strong>와 <strong>Full Adder(전가산기)</strong>를 조합해:
+                </p>
+                <div class="formula">
+                    Half Adder (1비트 덧셈, 올림 없음):<br>
+                    입력: A, B<br>
+                    출력: Sum (합), Carry (올림)<br><br>
+                    Sum = A XOR B<br>
+                    Carry = A AND B<br><br>
+                    예시:<br>
+                    0 + 0 = 0 (Sum=0, Carry=0)<br>
+                    0 + 1 = 1 (Sum=1, Carry=0)<br>
+                    1 + 0 = 1 (Sum=1, Carry=0)<br>
+                    1 + 1 = 10 (Sum=0, Carry=1) ← 2진법!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>Full Adder (올림 포함):</strong>
+                </p>
+                <div class="formula">
+                    입력: A, B, Cin (이전 올림)<br>
+                    출력: Sum, Cout (다음 올림)<br><br>
+                    Sum = A XOR B XOR Cin<br>
+                    Cout = (A AND B) OR (Cin AND (A XOR B))<br><br>
+                    예시:<br>
+                    1 + 1 + 1 (이전 올림) = 11 (Sum=1, Cout=1)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>32비트 가산기:</strong>
+                </p>
+                <div class="formula">
+                    Full Adder 32개를 연쇄 연결 (Ripple Carry Adder):<br>
+                    A[0] ─┐<br>
+                    B[0] ─┤FA0├─ Sum[0]<br>
+                    Cin  ─┘  └─ Cout → Cin<br>
+                                        ↓<br>
+                    A[1] ─┐              │<br>
+                    B[1] ─┤FA1├─ Sum[1] │<br>
+                          └──┴─ Cout ───┘<br>
+                           ...<br>
+                    A[31]─┐<br>
+                    B[31]─┤FA31├─ Sum[31]<br>
+                          └────┴─ Overflow
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>더 빠른 가산기:</strong>
+                </p>
+                <ul>
+                    <li><strong>Carry Lookahead Adder:</strong> 올림을 미리 계산 (병렬 처리)</li>
+                    <li><strong>Carry Select Adder:</strong> 두 가지 경우를 동시 계산</li>
+                    <li><strong>Carry Save Adder:</strong> 여러 수를 동시에 더함</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    현대 CPU는 <strong>64비트 덧셈을 1 클럭 사이클에 수십 개 동시 실행</strong>해!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 곱셈과 나눗셈도 게이트로 만드나요?</span>
+                <p class="text">
+                    덧셈은 이해됐는데, 곱셈이나 나눗셈 같은 복잡한 연산도 논리 게이트로 가능한가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</label>
+                <p class="text">
+                    가능해! 하지만 훨씬 복잡해:
+                </p>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>곱셈 (Multiplication):</strong>
+                </p>
+                <div class="formula">
+                    기본 원리 (예: 5 × 3 = 15):<br>
+                    101 (5)<br>
+                    × 11 (3)<br>
+                    -----<br>
+                    101    (5 × 1, 시프트 0)<br>
+                    +1010  (5 × 1, 시프트 1)<br>
+                    -----<br>
+                    1111 (15)<br><br>
+                    → AND 게이트 + 시프트 + 가산기 조합
+                </div>
+                <ul>
+                    <li><strong>부분곱 생성:</strong> AND 게이트로 비트별 곱</li>
+                    <li><strong>시프트:</strong> 왼쪽으로 이동</li>
+                    <li><strong>합산:</strong> 여러 가산기로 부분곱 더함</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>나눗셈 (Division):</strong>
+                </p>
+                <ul>
+                    <li>가장 복잡한 연산 (뺄셈 반복)</li>
+                    <li>시프트 + 뺄셈 + 비교 조합</li>
+                    <li>하드웨어 많이 필요 (느림)</li>
+                </ul>
+                <div class="formula">
+                    연산 속도 비교 (클럭 사이클):<br>
+                    덧셈/뺄셈: 1 사이클<br>
+                    곱셈: 3~10 사이클<br>
+                    나눗셈: 20~40 사이클<br>
+                    제곱근: 50~100 사이클
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    그래서 CPU는 <strong>전용 곱셈기/나눗셈기 유닛</strong>을 따로 가지고 있어. GPU는 수천 개의 곱셈기를 병렬로 돌려서 그래픽 계산을 빠르게 해!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 실제로 논리 게이트 IC를 살 수 있나요?</span>
+                <p class="text">
+                    취미로 디지털 회로를 만들어보고 싶은데, 논리 게이트 칩을 구할 수 있나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    물론! <strong>7400 시리즈</strong>가 가장 유명해:
+                </p>
+                <div class="formula">
+                    대표적인 논리 게이트 IC:<br><br>
+                    7400: Quad 2-input NAND (NAND 4개)<br>
+                    7402: Quad 2-input NOR (NOR 4개)<br>
+                    7404: Hex Inverter (NOT 6개)<br>
+                    7408: Quad 2-input AND (AND 4개)<br>
+                    7432: Quad 2-input OR (OR 4개)<br>
+                    7486: Quad 2-input XOR (XOR 4개)<br><br>
+                    가격: 개당 100~500원
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>74 시리즈 변형:</strong>
+                </p>
+                <ul>
+                    <li><strong>74xx:</strong> 표준 TTL</li>
+                    <li><strong>74LSxx:</strong> 저전력 쇼트키 (Low-power Schottky)</li>
+                    <li><strong>74HCxx:</strong> 고속 CMOS (가장 흔함)</li>
+                    <li><strong>74ACxx:</strong> 고급 CMOS (빠름)</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>재미있는 프로젝트:</strong>
+                </p>
+                <ul>
+                    <li><strong>4비트 계산기:</strong> 가산기 + 디스플레이</li>
+                    <li><strong>카운터:</strong> 플립플롭 + 7세그먼트</li>
+                    <li><strong>간단한 CPU:</strong> Ben Eater의 8비트 컴퓨터 (수백 개 IC)</li>
+                    <li><strong>논리 프로브:</strong> LED로 0/1 표시</li>
+                </ul>
+                <div class="formula">
+                    예제: LED 깜빡이 (발진기):<br>
+                    7404 (NOT) × 3 + 저항 + 커패시터<br>
+                    → 링 오실레이터 → LED 깜빡임!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    요즘은 <strong>FPGA(Field Programmable Gate Array)</strong>로 논리 게이트를 프로그래밍해서 쓸 수도 있어. 수백만 개 게이트를 자유롭게 배치할 수 있지!
+                </p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>

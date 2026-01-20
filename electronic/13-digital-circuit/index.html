@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디지털 회로는 0과 1만 쓴다? - 전자회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #9C27B0;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-left: 5px solid #9C27B0;
+            padding-left: 15px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .message {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #9C27B0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+        }
+
+        .message.question {
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+            border-left-color: #9C27B0;
+        }
+
+        .message.answer {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
+            border-left-color: #4CAF50;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: #9C27B0;
+        }
+
+        .answer .label {
+            color: #4CAF50;
+        }
+
+        .text {
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #7B1FA2;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #9C27B0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #9C27B0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>디지털 회로는 0과 1만 쓴다?</h1>
+
+        <div class="conversation">
+            <div class="message question">
+                <span class="label">Q. 컴퓨터는 왜 아날로그 안 써?</span>
+                <p class="text">
+                    아날로그는 연속적인 값을 쓸 수 있어서 더 정밀할 것 같은데, 왜 컴퓨터는 0과 1만 쓰나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    디지털이 아날로그보다 <strong>압도적으로 유리</strong>해서야!
+                </p>
+                <div class="formula">
+                    아날로그 vs 디지털:<br><br>
+                    아날로그:<br>
+                    - 값: 연속 (0V ~ 5V 사이 무한대 값)<br>
+                    - 노이즈: 매우 민감 (조금만 흔들려도 오차)<br>
+                    - 저장: 어려움 (퇴화됨)<br>
+                    - 복사: 품질 저하<br>
+                    - 예: 카세트테이프, LP판, 아날로그 전화<br><br>
+                    디지털:<br>
+                    - 값: 이산 (0 또는 1, 두 가지만)<br>
+                    - 노이즈: 강함 (0.7V 넘으면 1로 판정)<br>
+                    - 저장: 완벽 (영구 보존)<br>
+                    - 복사: 무손실<br>
+                    - 예: MP3, CD, 디지털 통신
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>왜 0과 1인가:</strong>
+                </p>
+                <ul>
+                    <li><strong>구분 명확:</strong> 0V와 5V는 명확히 다름 (중간값 신경 안 써도 됨)</li>
+                    <li><strong>노이즈 내성:</strong> ±1V 노이즈 있어도 판별 가능</li>
+                    <li><strong>논리 연산:</strong> AND, OR, NOT 같은 연산이 간단</li>
+                    <li><strong>재현성:</strong> 완벽한 복사/전송 가능</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    LP판 복사하면 품질 떨어지지만, 디지털 MP3는 <strong>몇 번을 복사해도 완벽</strong>해!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 전압으로 0과 1을 어떻게 표현하나요?</span>
+                <p class="text">
+                    실제 회로에서 0과 1을 어떤 전압으로 구분하나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    <strong>논리 레벨(Logic Level)</strong>로 구분해. 시스템마다 다르지만 기준이 있어:
+                </p>
+                <div class="formula">
+                    TTL (Transistor-Transistor Logic, 5V 시스템):<br>
+                    - 논리 0 (Low): 0V ~ 0.8V<br>
+                    - 논리 1 (High): 2V ~ 5V<br>
+                    - 금지 구역: 0.8V ~ 2V (불명확 영역)<br><br>
+                    CMOS (3.3V 시스템):<br>
+                    - 논리 0 (Low): 0V ~ 0.8V<br>
+                    - 논리 1 (High): 2.4V ~ 3.3V<br><br>
+                    1.8V, 1.2V 시스템 (최신 CPU):<br>
+                    - 더 낮은 전압으로 저전력화
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>노이즈 마진(Noise Margin):</strong>
+                </p>
+                <ul>
+                    <li>출력 Low: 0~0.4V 보장</li>
+                    <li>입력 Low 인식: 0~0.8V</li>
+                    <li><strong>노이즈 마진 = 0.4V</strong> (이 정도 노이즈 있어도 OK)</li>
+                </ul>
+                <div class="formula">
+                    실제 디지털 신호:<br>
+                    ___     ___     ___<br>
+                    |  |   |   |   |   |<br>
+                    |  |   |   |   |   |  5V (High, 1)<br>
+                    |  |___|   |___|   |<br>
+                    |                  |  0V (Low, 0)<br>
+                    ────────────────────<br>
+                    0  1  0  1  0  1  0 (비트 패턴)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    최신 CPU 내부는 <strong>0.8V~1.2V</strong>로 동작해서 전력 소모를 줄여!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 이진법이 왜 유리한가요?</span>
+                <p class="text">
+                    0, 1, 2, 3... 10진법처럼 10가지 상태를 쓰면 더 효율적일 것 같은데, 왜 2진법을 쓰나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    10진법 회로를 만들려면 <strong>0V, 0.5V, 1V, 1.5V... 5V를 정밀하게 구분</strong>해야 해. 엄청 어려워!
+                </p>
+                <div class="formula">
+                    10진법 디지털의 문제:<br>
+                    - 0V = 0, 0.5V = 1, 1.0V = 2, ... 4.5V = 9<br>
+                    - 노이즈 0.1V만 있어도 오류 발생!<br>
+                    - 회로 복잡, 소비 전력 큼, 속도 느림<br><br>
+                    2진법의 장점:<br>
+                    - 0V = 0, 5V = 1 (구분 명확!)<br>
+                    - 노이즈 1~2V 있어도 OK<br>
+                    - 회로 단순, 고속, 저전력
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>역사적 시도:</strong>
+                </p>
+                <ul>
+                    <li>1950~60년대 3진법 컴퓨터 개발 (소련 Setun)</li>
+                    <li>이론적으로 효율적이지만 하드웨어 복잡</li>
+                    <li>결국 2진법이 압도적 승리</li>
+                </ul>
+                <div class="formula">
+                    비트 수 vs 표현 범위:<br>
+                    1비트: 0~1 (2가지)<br>
+                    2비트: 0~3 (4가지)<br>
+                    8비트: 0~255 (256가지)<br>
+                    16비트: 0~65535 (6만5천 가지)<br>
+                    32비트: 0~42억 (약 43억 가지)<br><br>
+                    비트 수만 늘리면 얼마든지 정밀해져!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    MP3 음악도 <strong>초당 44,100번 샘플링</strong>해서 아날로그보다 더 정밀하게 재현할 수 있어!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 디지털 회로의 기본 단위는 뭔가요?</span>
+                <p class="text">
+                    디지털 회로를 만드는 가장 기본적인 구성 요소는 뭔가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    <strong>논리 게이트(Logic Gate)</strong>가 기본 빌딩 블록이야:
+                </p>
+                <div class="formula">
+                    기본 논리 게이트:<br><br>
+                    NOT (인버터):<br>
+                    입력 0 → 출력 1<br>
+                    입력 1 → 출력 0<br><br>
+                    AND (논리곱):<br>
+                    0 AND 0 = 0<br>
+                    0 AND 1 = 0<br>
+                    1 AND 0 = 0<br>
+                    1 AND 1 = 1 (둘 다 1일 때만 1)<br><br>
+                    OR (논리합):<br>
+                    0 OR 0 = 0<br>
+                    0 OR 1 = 1<br>
+                    1 OR 0 = 1<br>
+                    1 OR 1 = 1 (하나라도 1이면 1)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>디지털 회로 계층 구조:</strong>
+                </p>
+                <ul>
+                    <li><strong>1층: 트랜지스터</strong> (MOSFET, 수십억 개)</li>
+                    <li><strong>2층: 논리 게이트</strong> (AND, OR, NOT 등)</li>
+                    <li><strong>3층: 조합 논리</strong> (가산기, 멀티플렉서 등)</li>
+                    <li><strong>4층: 순차 논리</strong> (플립플롭, 레지스터, 메모리)</li>
+                    <li><strong>5층: 기능 블록</strong> (ALU, 제어 장치)</li>
+                    <li><strong>6층: CPU, GPU</strong> (완전한 프로세서)</li>
+                </ul>
+                <div class="formula">
+                    예시: 1비트 가산기 (Half Adder):<br>
+                    입력: A, B (각각 0 또는 1)<br>
+                    출력: Sum (합), Carry (올림)<br><br>
+                    Sum = A XOR B (XOR 게이트)<br>
+                    Carry = A AND B (AND 게이트)<br><br>
+                    0 + 0 = 0 (Sum=0, Carry=0)<br>
+                    0 + 1 = 1 (Sum=1, Carry=0)<br>
+                    1 + 0 = 1 (Sum=1, Carry=0)<br>
+                    1 + 1 = 10 (Sum=0, Carry=1)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    이런 가산기를 32개 연결하면 <strong>32비트 덧셈 회로</strong>가 돼!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 실제로는 어떻게 만들어지나요?</span>
+                <p class="text">
+                    논리 게이트를 실제 회로로 만드는 방법은 뭔가요? 트랜지스터 몇 개면 되나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    CMOS 기술로 만들어. <strong>N-channel과 P-channel MOSFET을 조합</strong>해:
+                </p>
+                <div class="formula">
+                    CMOS NOT 게이트 (인버터):<br>
+                    VDD ──┬── PMOS (상단)<br>
+                          │     │<br>
+                    입력 ──┼─────┼── 게이트들<br>
+                          │     │<br>
+                          └── NMOS (하단)<br>
+                          │<br>
+                         GND<br><br>
+                    입력 0 → PMOS ON, NMOS OFF → 출력 1 (VDD)<br>
+                    입력 1 → PMOS OFF, NMOS ON → 출력 0 (GND)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>CMOS NAND 게이트 (2입력):</strong>
+                </p>
+                <div class="formula">
+                    VDD ──┬── PMOS_A ─┬── PMOS_B ──┬── 출력<br>
+                          │           │             │<br>
+                       입력A       입력B          │<br>
+                          │                      NMOS_A<br>
+                          └──────────────────────┤<br>
+                                               NMOS_B<br>
+                                                 │<br>
+                                                GND<br><br>
+                    A=0, B=0 → 출력 1<br>
+                    A=0, B=1 → 출력 1<br>
+                    A=1, B=0 → 출력 1<br>
+                    A=1, B=1 → 출력 0 (NOT AND)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>트랜지스터 개수:</strong>
+                </p>
+                <ul>
+                    <li><strong>NOT:</strong> 2개 (PMOS 1개 + NMOS 1개)</li>
+                    <li><strong>NAND/NOR:</strong> 4개 (2입력 기준)</li>
+                    <li><strong>AND/OR:</strong> 6개 (NAND/NOR + NOT)</li>
+                    <li><strong>XOR:</strong> 8~10개</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    현대 CPU는 <strong>수백억 개 트랜지스터</strong>로 이루어져 있어. Apple M4는 약 280억 개!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. TTL과 CMOS 차이는 뭔가요?</span>
+                <p class="text">
+                    예전엔 TTL을 쓰고 지금은 CMOS를 쓴다는데, 뭐가 다른가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    둘 다 디지털 논리를 구현하지만 <strong>내부 소자와 특성이 달라</strong>:
+                </p>
+                <div class="formula">
+                    TTL (Transistor-Transistor Logic):<br>
+                    - 소자: BJT (바이폴라 트랜지스터)<br>
+                    - 전원: 5V<br>
+                    - 속도: 빠름 (ns 단위)<br>
+                    - 소비 전력: 큼 (mW 단위)<br>
+                    - 시대: 1970~1990년대 주류<br>
+                    - 예: 7400 시리즈 (74LS00, 74HC00 등)<br><br>
+                    CMOS (Complementary MOS):<br>
+                    - 소자: MOSFET (N + P 조합)<br>
+                    - 전원: 1.2V ~ 5V (다양)<br>
+                    - 속도: 매우 빠름 (ps~ns)<br>
+                    - 소비 전력: 매우 낮음 (스위칭 시만 소모)<br>
+                    - 시대: 1990년대 이후 주류<br>
+                    - 예: 4000 시리즈, 모든 현대 CPU/메모리
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>왜 CMOS가 승리했나:</strong>
+                </p>
+                <ul>
+                    <li><strong>저전력:</strong> 정적 전류 거의 0 (배터리 기기 필수)</li>
+                    <li><strong>집적도:</strong> 작은 크기로 수십억 개 집적 가능</li>
+                    <li><strong>확장성:</strong> 미세 공정에 유리 (3nm까지 도달)</li>
+                    <li><strong>노이즈 마진:</strong> TTL보다 우수</li>
+                </ul>
+                <div class="formula">
+                    전력 소모 비교 (게이트 1개당):<br>
+                    TTL: ~10mW (항상 소모)<br>
+                    CMOS: ~1nW~1μW (스위칭할 때만)<br><br>
+                    CPU 10억 개 게이트:<br>
+                    TTL: 10,000W (불가능!)<br>
+                    CMOS: 10~100W (현실적)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    스마트폰, 노트북이 하루 종일 버티는 이유가 <strong>CMOS의 초저전력</strong> 덕분이야!
+                </p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>

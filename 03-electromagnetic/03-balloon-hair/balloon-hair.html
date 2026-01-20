@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>왜 풍선은 머리카락을 끌어당길까? - 전자기학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2196F3;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            border-bottom: 4px solid #2196F3;
+            padding-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .qa-section {
+            background: #f8f9fa;
+            border-left: 5px solid #2196F3;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+
+        .question {
+            font-size: 1.4em;
+            color: #2196F3;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .answer {
+            font-size: 1.1em;
+            color: #444;
+            line-height: 1.9;
+        }
+
+        .key-concept {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .key-concept h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .analogy {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+
+        .analogy-title {
+            color: #f57c00;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .diagram {
+            background: white;
+            border: 3px solid #2196F3;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .diagram-title {
+            color: #2196F3;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+
+        .visual-box {
+            background: #e3f2fd;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        .summary-box {
+            background: #e8f5e9;
+            border: 3px solid #4caf50;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .summary-box h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .summary-box ul {
+            list-style-position: inside;
+            color: #1b5e20;
+        }
+
+        .summary-box li {
+            margin: 10px 0;
+            font-size: 1.05em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .nav-button {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .prev-button {
+            background: #6c757d;
+            color: white;
+        }
+
+        .next-button {
+            background: #2196F3;
+            color: white;
+        }
+
+        .home-button {
+            background: #4caf50;
+            color: white;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>왜 풍선은 머리카락을 끌어당길까?</h1>
+        <p class="subtitle">옷 벗을 때 왜 찌릿찌릿해?</p>
+
+        <div class="qa-section">
+            <div class="question">Q. 풍선을 머리에 비비면 왜 머리카락이 달라붙어?</div>
+            <div class="answer">
+                이건 <strong>정전기(static electricity)</strong> 때문이야!
+                <br><br>
+                풍선을 머리카락에 문지르면, 머리카락의 전자가 풍선으로 옮겨가. 그러면:
+                <br>• 풍선: 전자를 얻어서 <strong>음(-)전하</strong>를 띠게 돼
+                <br>• 머리카락: 전자를 잃어서 <strong>양(+)전하</strong>를 띠게 돼
+                <br><br>
+                양전하와 음전하는 서로 끌어당기니까, 머리카락이 풍선에 달라붙는 거야!
+            </div>
+        </div>
+
+        <div class="analogy">
+            <div class="analogy-title">🎭 비유: 자석의 N극과 S극</div>
+            자석의 N극과 S극이 서로 끌어당기는 것처럼, 양전하(+)와 음전하(-)도 서로 끌어당겨.
+            <br><br>
+            풍선(-)과 머리카락(+)은 서로 다른 전하를 띠기 때문에 강하게 끌어당기는 거야.
+            마치 연인들이 서로를 끌어당기는 것처럼!
+        </div>
+
+        <div class="diagram">
+            <div class="diagram-title">📊 풍선과 머리카락의 전하 이동</div>
+            <div class="visual-box">
+                <strong>마찰 전</strong><br>
+                풍선 [중성] + 머리카락 [중성]<br><br>
+
+                ↓ 문지르기 (마찰) ↓<br>
+                전자(e⁻)가 머리카락 → 풍선으로 이동<br><br>
+
+                <strong>마찰 후</strong><br>
+                풍선 [- - - -] ← → [+ + + +] 머리카락<br>
+                서로 끌어당김!
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 왜 전자가 옮겨가는 거야?</div>
+            <div class="answer">
+                물체마다 전자를 붙잡는 힘이 달라!
+                <br><br>
+                이걸 <strong>대전 서열(triboelectric series)</strong>이라고 해.
+                풍선(고무)은 전자를 잘 끌어당기고, 머리카락은 전자를 쉽게 내줘.
+                <br><br>
+                그래서 둘을 문지르면:
+                <br>• 풍선이 머리카락의 전자를 빼앗아감
+                <br>• 풍선은 음전하, 머리카락은 양전하
+                <br>• 결과적으로 정전기 발생!
+                <br><br>
+                겨울에 스웨터를 벗을 때 '딱딱' 소리가 나는 것도 같은 원리야.
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 왜 겨울에 정전기가 더 심해?</div>
+            <div class="answer">
+                습도 때문이야!
+                <br><br>
+                공기 중에 수분(물)이 있으면, 전하가 물을 통해 천천히 흘러가서 자연스럽게 중성으로 돌아가.
+                <br><br>
+                하지만 겨울에는:
+                <br>• 공기가 건조함 (습도 낮음)
+                <br>• 전하가 흘러갈 곳이 없음
+                <br>• 전하가 물체에 계속 쌓임
+                <br>• 정전기가 강해짐!
+                <br><br>
+                그래서 겨울에 문손잡이 잡을 때 '찌릿' 하는 거야. 여름엔 땀과 습기 때문에 정전기가 덜해.
+            </div>
+        </div>
+
+        <div class="visual-box">
+            <strong>정전기 발생 조건</strong><br><br>
+            건조한 환경 + 마찰 = 강한 정전기<br>
+            습한 환경 + 마찰 = 약한 정전기<br><br>
+            습도 ↓ → 정전기 ↑
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 옷 벗을 때 왜 '딱딱' 소리가 나?</div>
+            <div class="answer">
+                그건 <strong>스파크(불꽃 방전)</strong>야!
+                <br><br>
+                옷을 벗으면서 마찰이 일어나면 정전기가 쌓여. 전하가 너무 많이 쌓이면:
+                <br>1. 주변 공기를 뚫고 전하가 이동하려 함
+                <br>2. 공기 분자가 전리되면서 빛과 소리 발생
+                <br>3. '딱딱' 소리와 함께 작은 불꽃이 보임
+                <br><br>
+                어두운 곳에서 옷 벗어보면 작은 불꽃이 보일 거야!
+                이건 번개가 치는 원리와 똑같아. 스케일만 작을 뿐이지.
+            </div>
+        </div>
+
+        <div class="diagram">
+            <div class="diagram-title">📊 정전기 방전 과정</div>
+            <div class="visual-box">
+                1. 전하 축적<br>
+                물체에 - - - - - 또는 + + + + +<br><br>
+
+                2. 전압 상승<br>
+                수천 볼트까지!<br><br>
+
+                3. 공기 절연 파괴<br>
+                찌릿! 스파크 발생<br><br>
+
+                4. 중성 복귀<br>
+                전하 균형 회복
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 정전기는 위험해?</div>
+            <div class="answer">
+                대부분은 안전하지만, 가끔 위험할 수 있어!
+                <br><br>
+                <strong>일상 정전기 (안전)</strong>
+                <br>• 전압은 높지만 (수천~수만 볼트)
+                <br>• 전류가 매우 작음 (마이크로암페어)
+                <br>• 순간적이라 위험하지 않음
+                <br><br>
+                <strong>위험한 경우</strong>
+                <br>• 주유소에서 정전기 → 화재 위험!
+                <br>• 반도체 공장에서 정전기 → 칩 파손
+                <br>• 화약 공장에서 정전기 → 폭발 위험
+                <br><br>
+                그래서 주유할 때는 반드시 정전기 방지 패드를 만지고, 반도체 공장에서는 정전기 방지 옷을 입어야 해!
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <h3>💡 핵심 개념</h3>
+            <p><strong>정전기</strong>는 물체가 전자를 얻거나 잃어서 대전되는 현상입니다.</p>
+            <p style="margin-top: 15px;"><strong>마찰 대전</strong>은 두 물체를 문지르면 전자가 이동하여 정전기가 발생하는 것입니다.</p>
+            <p style="margin-top: 15px;"><strong>정전기는 건조한 환경</strong>에서 더 잘 발생하며, 습한 환경에서는 전하가 흘러가 약해집니다.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>📌 핵심 요약</h3>
+            <ul>
+                <li>풍선을 머리에 비비면 전자가 이동하여 풍선은 음전하, 머리카락은 양전하를 띤다</li>
+                <li>양전하와 음전하는 서로 끌어당기므로 머리카락이 풍선에 달라붙는다</li>
+                <li>물체마다 전자를 붙잡는 힘이 달라서 마찰 시 전자가 이동한다</li>
+                <li>겨울에 정전기가 심한 이유는 건조해서 전하가 흘러가지 못하기 때문이다</li>
+                <li>정전기 방전 시 스파크가 발생하며 '딱딱' 소리와 불꽃이 생긴다</li>
+                <li>정전기는 대부분 안전하지만 주유소, 반도체 공장 등에서는 위험할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../02-electric-field/electric-field.html" class="nav-button prev-button">← 이전 주제</a>
+            <a href="../index.html" class="nav-button home-button">🏠 목록으로</a>
+            <a href="../04-like-charges-repel/like-charges-repel.html" class="nav-button next-button">다음 주제 →</a>
+        </div>
+    </div>
+</body>
+</html>

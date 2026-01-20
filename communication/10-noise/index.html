@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>노이즈는 왜 생겨? - 통신공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FCE4EC;
+            border-left: 4px solid #E91E63;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #C2185B;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #E91E63;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 통신공학 목록</a>
+
+        <header class="header">
+            <h1>노이즈는 왜 생겨?</h1>
+            <p>통신의 영원한 적, 잡음의 정체</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 잡음은 어디서 오는 거야?</div>
+            <div class="a">
+                <p>잡음의 원인은 정말 다양해.</p>
+                <p>• <span class="highlight">열잡음</span> (전자의 랜덤한 움직임)<br>
+                • 외부 전자기파 간섭 (전동기, 형광등)<br>
+                • 우주에서 오는 전파<br>
+                • 다른 통신 신호의 혼선</p>
+                <p><span class="warning">완전히 없앨 수는 없고</span> 최소화만 가능해.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">신호와 노이즈
+
+깨끗한 신호:
+  ∿∿∿∿∿∿
+ ∿      ∿
+∿        ∿
+
+노이즈가 섞인 신호:
+  ∿.∿∿:.∿
+ ∿:. .. ∿.
+∿. :  .. ∿:
+   ↑↑↑↑
+  랜덤한 잡음
+
+송신:          전송:           수신:
+[신호] → ))) 공중 전송 ((( → [신호+잡음]
+         ↑ 여기서 잡음이 추가됨</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 열잡음은 뭐야?</div>
+            <div class="a">
+                <p>모든 물질의 원자들은 <span class="highlight">온도가 0K보다 높으면 항상 움직여</span>.</p>
+                <p>도체 안의 전자들도 마찬가지로 랜덤하게 움직이면서 미세한 전류를 만들어.</p>
+                <p>이게 열잡음이고, <span class="warning">절대로 없앨 수 없는 근본적인 잡음</span>이야. 온도가 높을수록 심해져.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. SNR이 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">Signal-to-Noise Ratio, 신호 대 잡음비</span>야.</p>
+                <p>원하는 신호가 잡음보다 얼마나 큰지를 나타내. <span class="key-point">SNR이 높을수록 신호가 깨끗해</span>.</p>
+                <p>보통 데시벨(dB)로 표현하는데, 20dB면 신호가 잡음보다 10배 큰 거야.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">SNR (Signal-to-Noise Ratio)
+
+좋은 SNR (높음):
+신호: ████████████ (큼)
+잡음: ██ (작음)
+→ 신호 구별 쉬움!
+
+나쁜 SNR (낮음):
+신호: ████ (작음)
+잡음: ████████ (큼)
+→ 신호 구별 어려움
+
+SNR (dB) = 10 × log₁₀(신호 전력 / 잡음 전력)
+
+예시:
+• 30dB → 신호가 잡음보다 1000배 강함 (매우 좋음)
+• 10dB → 신호가 잡음보다 10배 강함 (보통)
+• 0dB → 신호와 잡음이 같음 (나쁨)</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 잡음을 줄이는 방법은?</div>
+            <div class="a">
+                <p>여러 가지가 있어:</p>
+                <p>1) <span class="highlight">신호 전력을 높이기</span><br>
+                2) 차폐(shielding)로 외부 간섭 막기<br>
+                3) 대역폭 좁히기 (필요한 주파수만 받기)<br>
+                4) 증폭기 개선<br>
+                5) 디지털 신호 처리<br>
+                6) 오류 정정 코드 사용</p>
+                <p>하지만 <span class="warning">열잡음은 피할 수 없어</span>.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 멀리 갈수록 왜 신호가 약해져?</div>
+            <div class="a">
+                <p>전파는 <span class="highlight">퍼져나가면서 에너지가 분산</span>돼.</p>
+                <p>거리가 2배가 되면 면적은 4배가 되니까 세기는 1/4로 줄어들어 (거리의 제곱에 반비례).</p>
+                <p>게다가 공기, 비, 장애물에 흡수되거나 반사되면서 더 약해지지.</p>
+                <p><span class="key-point">신호는 약해지는데 잡음은 그대로니까 SNR이 나빠져</span>.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">거리에 따른 신호 감쇠
+
+송신기     1m        2m        4m
+  |         |         |         |
+ )))       )))       )))       )))
+  ↓         ↓         ↓         ↓
+100%      25%       6.25%    1.56%
+(거리²에 반비례)
+
+송신:               수신:
+[강한 신호] →→→ 거리 증가 →→→ [약한 신호]
+           + 장애물, 흡수
+                ↓
+           SNR 감소 → 통신 품질 저하</div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 시끄러운 카페에서 대화</strong><br><br>
+            말하는 소리 = 신호<br>
+            주변 소음 = 잡음<br><br>
+            카페가 시끄러우면 (SNR 낮음):<br>
+            → 더 크게 말해야 함 (신호 증가)<br>
+            → 귀를 가까이 대야 함 (거리 감소)<br>
+            → 조용한 곳으로 이동 (잡음 감소)<br><br>
+            통신도 마찬가지!
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 노이즈</h3>
+            <ul>
+                <li>잡음 원인: 열잡음(필수불가결), 외부 간섭, 거리에 따른 감쇠</li>
+                <li><strong>SNR</strong> (신호 대 잡음비): 신호 크기 / 잡음 크기, 높을수록 좋음</li>
+                <li>열잡음: 절대영도가 아닌 모든 물질에서 발생, 제거 불가능</li>
+                <li>거리 증가 → 신호 감쇠 (거리²에 반비례) → SNR 감소</li>
+                <li>잡음 대응: 신호 증폭, 차폐, 필터링, 오류 정정 코드</li>
+                <li>통신 품질은 SNR에 의해 결정됨</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../09-frequency-domain/">← 이전: 주파수 영역이 뭐야?</a>
+            <a href="../11-digital-vs-noise/">다음: 디지털은 왜 노이즈에 강해? →</a>
+        </div>
+    </div>
+</body>
+</html>

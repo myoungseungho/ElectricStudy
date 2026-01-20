@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전자기파는 뭐고 빛이랑 같아? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전자기학 목록</a>
+
+        <header class="header">
+            <h1>전자기파는 뭐고 빛이랑 같아?</h1>
+            <p>라디오 전파랑 빛이랑 같은 거라고?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 전자기파가 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">전자기파(Electromagnetic Wave)</span>는 전기장과 자기장이 서로를 만들며 공간을 전파하는 파동이야!</p>
+                <p>과정:</p>
+                <p>1. 변화하는 전기장 → 자기장 생성<br>
+                2. 변화하는 자기장 → 전기장 생성<br>
+                3. 서로 만들면서 계속 전파!</p>
+                <p>놀라운 사실: 빛, 라디오, X선, 마이크로파 <span class="key-point">모두 전자기파</span>야!<br>
+                단지 <span class="highlight">주파수</span>만 다를 뿐이지.</p>
+                <p>진공에서 속도: <span class="highlight">빛의 속도 c = 3×10⁸ m/s</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 1: 전자기파 전파 -->
+        <div class="diagram">전자기파의 전파 (Electromagnetic Wave Propagation)
+
+전기장과 자기장이 수직으로 진동:
+
+   전기장 (E)
+      ↑
+      │    ∿∿∿
+      │   ╱   ╲
+      │  ╱     ╲
+   ───┼─╯───────╲─────→ 진행 방향
+      │           ╲   ╱
+      │            ╲ ╱
+      ↓             ∿
+
+
+   자기장 (B)
+      ⊙ (나를 향해)
+      │    ∿∿∿
+      │   ╱   ╲
+      │  ╱     ╲
+   ───┼─╯───────╲─────→ 진행 방향
+      │           ╲   ╱
+      │            ╲ ╱
+      ⊗ (뒤로 향해)  ∿
+
+
+3D 시각화:
+
+         전기장 ↕
+            │
+            │  ∿∿∿
+            │ ╱   ╲
+    ────────┼╯─────╲────→ 진행
+            │  ⊙⊗⊙  ╲
+            │  자기장  ╲
+            │           ∿
+
+   • 전기장 = 상하 진동
+   • 자기장 = 앞뒤 진동
+   • 진행 = 좌우로 전파
+   • 세 방향 모두 수직!
+
+
+맥스웰 방정식 (1860s):
+
+   ∇ × E = -∂B/∂t  (변하는 자기장 → 전기장)
+   ∇ × B = μ₀ε₀∂E/∂t  (변하는 전기장 → 자기장)
+
+   → 서로 만들면서 전파!
+   → 속도 = 1/√(μ₀ε₀) = c (빛의 속도!)
+
+
+에너지 전달:
+
+   전기장 에너지 + 자기장 에너지
+          ↓
+     공간을 통해 전파
+          ↓
+    수신 안테나에서 재변환</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 빛도 전자기파라고?</div>
+            <div class="a">
+                <p>맞아! 빛은 전자기파의 일종이야.</p>
+                <p>1860년대 맥스웰이 이론적으로 예측했고,<br>
+                1887년 헤르츠가 실험으로 증명했어.</p>
+                <p><span class="highlight">빛의 정체:</span></p>
+                <p>• 주파수: 약 400~800 THz (테라헤르츠)<br>
+                • 파장: 약 380~780 nm (나노미터)<br>
+                • 눈으로 볼 수 있는 유일한 전자기파!</p>
+                <p>라디오도, X선도, 감마선도 모두 같은 전자기파야.<br>
+                단지 주파수가 다를 뿐!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 전자기파의 종류는 뭐가 있어?</div>
+            <div class="a">
+                <p>주파수 순서대로 나열하면:</p>
+                <p><span class="highlight">주파수 낮음 (파장 김) ←→ 주파수 높음 (파장 짧음)</span></p>
+                <p><span class="key-point">1. 전파 (Radio)</span><br>
+                • AM/FM 라디오, TV, 휴대폰<br>
+                • 파장: m ~ km</p>
+                <p><span class="key-point">2. 마이크로파 (Microwave)</span><br>
+                • 전자레인지, Wi-Fi, 레이더<br>
+                • 파장: mm ~ cm</p>
+                <p><span class="key-point">3. 적외선 (Infrared)</span><br>
+                • 열 감지, 리모컨<br>
+                • 파장: μm</p>
+                <p><span class="key-point">4. 가시광선 (Visible Light)</span><br>
+                • 빨주노초파남보<br>
+                • 파장: 380~780 nm</p>
+                <p><span class="key-point">5. 자외선 (UV)</span><br>
+                • 살균, 선탠<br>
+                • 파장: 10~380 nm</p>
+                <p><span class="key-point">6. X선 (X-ray)</span><br>
+                • 의료 촬영<br>
+                • 파장: 0.01~10 nm</p>
+                <p><span class="key-point">7. 감마선 (Gamma)</span><br>
+                • 핵반응, 암 치료<br>
+                • 파장: 0.01 nm 이하</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2: 전자기 스펙트럼 -->
+        <div class="diagram">전자기 스펙트럼 (Electromagnetic Spectrum)
+
+주파수와 파장:
+
+   주파수 낮음 ←────────────────────→ 주파수 높음
+   파장 김     ←────────────────────→ 파장 짧음
+   에너지 약함 ←────────────────────→ 에너지 강함
+
+
+   전파    마이크로   적외선  가시광  자외선  X선  감마선
+   Radio   Micro     IR     Light   UV    X-ray Gamma
+   ═══════╦═════╦═════╦═════╦═════╦═════╦═════
+   km~m   │cm~mm│ μm  │ nm  │ nm  │ nm  │<0.01nm
+          │     │     │     │     │     │
+
+   주파수:
+   kHz    GHz   THz   PHz   PHz   EHz   >EHz
+   ───────────────────────────────────────→
+
+
+가시광선 확대:
+
+   빨강  주황  노랑  초록  파랑  남색  보라
+   Red   Orange Yellow Green Blue Indigo Violet
+   ═════╦═════╦═════╦═════╦═════╦═════╦═════
+   780nm 620  580   530   470   450   380nm
+
+   우리 눈으로 볼 수 있는 유일한 영역!
+
+
+용도별 분류:
+
+1. 전파 (Radio Wave)
+   AM 라디오: 1 MHz
+   FM 라디오: 100 MHz
+   TV: 500 MHz
+   휴대폰: 1~2 GHz
+   Wi-Fi: 2.4~5 GHz
+
+2. 마이크로파 (Microwave)
+   레이더: 10 GHz
+   위성통신: 12 GHz
+   전자레인지: 2.45 GHz
+
+3. 적외선 (Infrared)
+   열화상: 10 μm
+   리모컨: 940 nm
+   광통신: 1.5 μm
+
+4. 자외선 (UV)
+   UVA: 315~400 nm (선탠)
+   UVB: 280~315 nm (비타민D)
+   UVC: 100~280 nm (살균)
+
+5. X선 (X-ray)
+   의료 촬영: 0.01~10 nm
+   물질 투과력 강함
+
+6. 감마선 (Gamma)
+   방사선 치료
+   매우 높은 에너지
+
+
+에너지 관계:
+
+   E = h × f  (플랑크 공식)
+   • E: 에너지
+   • h: 플랑크 상수
+   • f: 주파수
+
+   주파수 높음 → 에너지 높음 → 위험!</div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 피아노 건반</strong><br><br>
+            피아노 건반의 낮은 음과 높은 음은 모두 "소리"지만 주파수가 다르지?<br><br>
+            전자기파도 똑같아! 라디오파와 X선은 모두 "전자기파"지만 주파수가 다를 뿐이야.<br>
+            우리 눈은 가시광선 주파수만 볼 수 있는 거고!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 전자기파는 어떻게 만들어?</div>
+            <div class="a">
+                <p><span class="highlight">전하를 가속시키면</span> 전자기파가 발생해!</p>
+                <p><span class="key-point">방법 1: 안테나</span></p>
+                <p>• 안테나에 AC 전류 흘림<br>
+                • 전자들이 왔다갔다 (가속 운동)<br>
+                • 전자기파 방출!<br>
+                • 라디오, TV, 휴대폰 기지국</p>
+                <p><span class="key-point">방법 2: 가열</span></p>
+                <p>• 물체를 뜨겁게 하면<br>
+                • 원자들이 열 운동<br>
+                • 전자들이 가속<br>
+                • 적외선, 가시광선 방출<br>
+                • 전구, 태양</p>
+                <p><span class="key-point">방법 3: 전자 전이</span></p>
+                <p>• 원자 내 전자가 궤도 이동<br>
+                • 에너지 차이만큼 빛 방출<br>
+                • LED, 레이저</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 전자기파는 왜 진공에서 전파돼?</div>
+            <div class="a">
+                <p>소리는 매질(공기, 물)이 필요하지만, 전자기파는 <span class="key-point">매질 없이</span>도 전파돼!</p>
+                <p>이유:</p>
+                <p>• 전기장과 자기장은 그 자체로 공간의 성질<br>
+                • 서로를 계속 만들면서 전파<br>
+                • 물질 필요 없음!</p>
+                <p>그래서:</p>
+                <p>• 태양빛이 진공의 우주 공간을 통과해서 지구에 도달<br>
+                • 우주 정거장과 통신 가능<br>
+                • 달에서는 소리 안 들리지만 빛은 보임</p>
+                <p>이게 바로 전자기파의 신기한 점!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 3: 전자기파 생성과 전파 -->
+        <div class="diagram">전자기파의 생성과 전파
+
+1. 안테나에서 전자기파 생성
+
+   AC 전원 ∿∿∿
+      ↓
+   │ 안테나 │ (전자 왕복 운동)
+   │   ↕    │
+   │   ↕    │
+      ↓
+   전자기파 방출!
+
+   시간 경과:
+   t=0:  │    전자 중앙
+   t=1:  ↑    전자 위로
+         )))  전자기파 방출
+   t=2:  │    전자 중앙
+   t=3:  ↓    전자 아래로
+         )))  전자기파 방출
+   t=4:  │    전자 중앙
+
+
+2. 진공에서 전파
+
+   지구          우주 공간         달
+   ☀ 태양   →→→→→→→→→   🌙
+            (진공!)
+
+   빛: 8분 20초 소요
+   거리: 1.5억 km
+   속도: 3×10⁸ m/s
+
+   매질 없어도 전파!
+
+
+3. 전자기파 vs 소리파
+
+   전자기파:
+   송신 [안테나]
+      )))))) 진공 OK!
+         수신 [안테나]
+
+   소리파:
+   송신 [스피커]
+      ∿∿∿∿ 공기 필요!
+         X 진공에서 전파 안 됨
+         수신 [마이크]
+
+
+4. 주파수별 생성 방법
+
+   전파 (Radio):
+   AC 회로 → 안테나 진동
+   주파수: MHz~GHz
+
+   적외선 (열):
+   분자 진동 → 열복사
+   온도: 수백 K
+
+   가시광:
+   전자 전이 → 광자 방출
+   온도: 수천 K
+
+   X선:
+   고속 전자 충돌
+   전압: kV~MV
+
+   감마선:
+   핵반응, 방사성 붕괴
+   에너지: MeV
+
+
+5. 에너지 전달 메커니즘
+
+   송신기
+      │
+      ↓ 전자 가속
+   전기장 생성
+      ↓
+   자기장 생성 (전기장 변화)
+      ↓
+   전기장 재생성 (자기장 변화)
+      ↓
+   ))) 계속 전파 )))
+      ↓
+   수신기 (역과정)</div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 전자기파</h3>
+            <ul>
+                <li>전자기파는 <strong>전기장과 자기장</strong>이 서로를 만들며 전파하는 파동이다</li>
+                <li>빛도 전자기파의 일종이며 맥스웰이 이론으로, 헤르츠가 실험으로 증명했다</li>
+                <li>전파, 마이크로파, 적외선, 가시광, 자외선, X선, 감마선 모두 전자기파다</li>
+                <li><strong>주파수(파장)</strong>만 다를 뿐 본질적으로 같은 현상이다</li>
+                <li>전하를 가속시키면 전자기파가 발생한다 (안테나, 가열, 전자전이)</li>
+                <li>소리와 달리 <strong>매질 없이 진공</strong>에서도 전파된다</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../13-wireless-charging/">← 이전: 무선충전</a>
+            <a href="../15-microwave/">다음: 전자레인지 원리 →</a>
+        </div>
+    </div>
+</body>
+</html>

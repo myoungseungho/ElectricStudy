@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웨이퍼가 뭐야? - 반도체</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 반도체 목록</a>
+
+        <header class="header">
+            <h1>웨이퍼가 뭐야?</h1>
+            <p>동그란 실리콘 판은 왜 만들어?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 웨이퍼가 정확히 뭐야?</div>
+            <div class="a">
+                <p>반도체 뉴스에 자주 나오는 그 동그란 판이요.</p>
+                <p><span class="key-point">웨이퍼(Wafer)</span>는 수백 개의 칩을 만들 수 있는 <span class="highlight">실리콘 기판</span>이야.</p>
+                <p>• 재료: 99.999999999% (11-nine) 순도의 실리콘<br>
+                • 모양: 완벽한 원형<br>
+                • 두께: 약 0.7~1mm (신용카드 정도)<br>
+                • 표면: 거울처럼 매끄러움</p>
+            </div>
+        </div>
+
+        <!-- 웨이퍼 다이어그램 -->
+        <div class="diagram">웨이퍼 구조
+
+300mm (12인치) 웨이퍼
+        ╭─────────────────────────╮
+       ╱  ┌───┐ ┌───┐ ┌───┐ ┌───┐ ╲
+      │   │칩 │ │칩 │ │칩 │ │칩 │  │
+      │   └───┘ └───┘ └───┘ └───┘  │
+     │  ┌───┐ ┌───┐ ┌───┐ ┌───┐ ┌─┐│
+     │  │칩 │ │칩 │ │칩 │ │칩 │ │칩││
+     │  └───┘ └───┘ └───┘ └───┘ └─┘│
+     │  ┌───┐ ┌───┐ ┌───┐ ┌───┐ ┌─┐│  ← 수백~수천 개 칩
+     │  │칩 │ │칩 │ │칩 │ │칩 │ │칩││
+     │  └───┘ └───┘ └───┘ └───┘ └─┘│
+      │   ┌───┐ ┌───┐ ┌───┐ ┌───┐  │
+      │   │칩 │ │칩 │ │칩 │ │칩 │  │
+       ╲  └───┘ └───┘ └───┘ └───┘ ╱
+        ╰─────────────────────────╯
+                  ▲
+                노치 (방향 표시)
+
+크기:
+• 직경: 300mm (12인치)
+• 두께: 0.7mm
+• 무게: 약 125g
+
+칩 개수 (300mm 웨이퍼 기준):
+• 대형 CPU (300mm²): ~200개
+• 중형 칩 (100mm²): ~600개
+• 소형 센서 (10mm²): ~6,000개</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 웨이퍼는 어떻게 만들어?</div>
+            <div class="a">
+                <p>모래에서 실리콘을 뽑는다는데 어떻게 하나요?</p>
+                <p><span class="highlight">초고순도 정제</span>와 <span class="highlight">단결정 성장</span>으로 만들어!</p>
+                <p>1. 모래(SiO₂)에서 실리콘 추출<br>
+                2. 화학 처리로 11-nine 순도 달성<br>
+                3. Czochralski 공정으로 잉곳 성장<br>
+                4. 다이아몬드 톱으로 얇게 절단<br>
+                5. 거울처럼 연마</p>
+            </div>
+        </div>
+
+        <!-- 잉곳에서 웨이퍼 다이어그램 -->
+        <div class="diagram">실리콘 잉곳 → 웨이퍼
+
+1. 실리콘 잉곳 (Single Crystal Ingot)
+        │││││
+        │││││  ← 높이: 1~2m
+        │││││     직경: 300mm
+        │││││     무게: 약 100kg
+        │││││     순도: 99.999999999%
+        │││││
+        │││││
+
+2. 절단 (Slicing)
+        ═════  ← 다이아몬드 톱
+        │││││
+     ─────────
+        │││││
+     ─────────  ← 두께 0.7mm로 절단
+        │││││
+     ─────────
+        │││││
+
+3. 웨이퍼 (Wafer)
+     ╭─────────╮
+    ╱           ╲  ← 한 잉곳에서
+   │   ◯◯◯◯◯   │     약 100~200장
+   │   ◯◯◯◯◯   │     웨이퍼 생산
+    ╲           ╱
+     ╰─────────╯
+
+Czochralski 공정:
+┌─────────────────────┐
+│   시드 결정 (Seed)  │
+│        ↓            │
+│   ╭─────────╮       │
+│  ╱  녹은     ╲      │  1400°C 이상
+│ │  실리콘    │      │  천천히 회전하며
+│ │   용액     │      │  당겨 올림
+│  ╲           ╱      │  (하루 수 cm)
+│   ╰─────────╯       │
+└─────────────────────┘
+→ 단결정 잉곳 완성!</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 왜 동그랗게 만들어?</div>
+            <div class="a">
+                <p>사각형이 더 효율적이지 않아?</p>
+                <p>웨이퍼는 <span class="highlight">원기둥 모양의 잉곳을 얇게 썰어서</span> 만들기 때문에 자연스럽게 원형이 돼.</p>
+                <p>단결정을 성장시킬 때 원기둥 형태가 가장 안정적이야!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 웨이퍼에 방향이 있나요?</div>
+            <div class="a">
+                <p>한쪽이 잘려 있던데요?</p>
+                <p><span class="key-point">노치(Notch)</span>라는 작은 V자 홈이 있어!</p>
+                <p>이건 <span class="highlight">결정 방향</span>을 표시하기 위한 거야:</p>
+                <p>• 실리콘은 단결정 → 원자 배열 방향이 중요<br>
+                • 식각 속도가 방향에 따라 달라<br>
+                • 장비가 웨이퍼를 정확히 배치하기 위함</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 피자 도우와 웨이퍼</strong><br><br>
+            웨이퍼는 반도체의 "도우"야.<br><br>
+            • 도우를 밀어서 평평하게 만들듯<br>
+            • 웨이퍼를 연마해서 거울처럼 만들어<br>
+            • 도우 위에 토핑을 올리듯<br>
+            • 웨이퍼 위에 트랜지스터를 만들어<br><br>
+            차이점: 웨이퍼는 원자 수준으로 완벽해야 해!<br>
+            표면 거칠기가 0.1nm(원자 1개) 이하!
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 왜 웨이퍼를 더 크게 만들려고 해?</div>
+            <div class="a">
+                <p>300mm로도 충분할 것 같은데?</p>
+                <p><span class="highlight">한 번에 더 많이 만들어서 단가를 낮추려고!</span></p>
+                <p>• 200mm → 300mm: 칩 개수 약 2.3배<br>
+                • 300mm → 450mm: 칩 개수 약 2.5배<br>
+                • 칩당 원가 30~40% 감소 가능</p>
+                <p>하지만 450mm는 장비 크기, 무게, 균일도 문제로 아직 상용화 안 됐어.</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 웨이퍼</h3>
+            <ul>
+                <li><strong>웨이퍼</strong>는 반도체 칩을 만드는 실리콘 기판</li>
+                <li>99.999999999% <strong>순도</strong>의 단결정 실리콘</li>
+                <li>원기둥 잉곳을 얇게 <strong>절단</strong>해서 제작</li>
+                <li>현재 주류는 <strong>300mm (12인치)</strong> 웨이퍼</li>
+                <li>한 웨이퍼에서 수백~수천 개 칩 생산</li>
+                <li><strong>노치</strong>로 결정 방향 표시</li>
+                <li>표면 거칠기 0.1nm 이하의 <strong>거울면</strong></li>
+                <li>Czochralski 공정으로 <strong>단결정</strong> 성장</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../03-ic-manufacturing/">← 이전: IC 제조</a>
+            <a href="../05-photolithography/">다음: 포토리소그래피 →</a>
+        </div>
+    </div>
+</body>
+</html>

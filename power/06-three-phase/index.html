@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3상 교류가 뭐야? - 전력공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #00BCD4;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #B2EBF2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #00838F;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #E0F7FA;
+            border: 2px solid #00BCD4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #00838F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전력공학 목록</a>
+
+        <header class="header">
+            <h1>3상 교류가 뭐야?</h1>
+            <p>전봇대 전선이 3개인 이유</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 왜 전봇대 전선이 3개야?</div>
+            <div class="a">
+                <p><span class="highlight">3상 교류</span> 때문이야!</p>
+                <p>집 콘센트는 단상(1개 파형)이지만,<br>
+                전봇대에서 오는 전기는 <span class="key-point">3상(3개 파형)</span>이야.</p>
+                <p>각 상(phase)마다 전선 1개씩 필요해서 총 3개!<br>
+                (+ 접지선 1개 추가되기도 함)</p>
+                <p>왜 3개로 나눠? <span class="warning">효율 때문!</span></p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 3상이 단상보다 뭐가 좋아?</div>
+            <div class="a">
+                <p>엄청 많아!</p>
+                <p>1. <span class="highlight">전력 전달 효율 1.5배</span><br>
+                → 같은 전선으로 1.5배 더 많은 전력 전달</p>
+                <p>2. <span class="key-point">전력이 끊기지 않아</span><br>
+                → 단상은 파형이 0 되는 순간 있음<br>
+                → 3상은 3개가 번갈아가며 항상 전력 공급</p>
+                <p>3. <span class="key-point">모터 회전이 부드러워</span><br>
+                → 3개 파형이 돌아가며 밀어줌<br>
+                → 공장 모터, 엘리베이터 등에 필수</p>
+                <p>4. <span class="highlight">전선 절약</span><br>
+                → 단상 3개 = 전선 6개 필요<br>
+                → 3상 1세트 = 전선 3개로 해결</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">⚡ 3상 교류 파형 시각화 (60Hz 기준)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[단상 교류 - Single Phase]
+
+전압(V)
+ +311V  ┌───┐         ┌───┐         ┌───┐
+   │    │   │         │   │         │   │
+   │    │   │         │   │         │   │
+ 0V ────┘   └─────────┘   └─────────┘   └─────→ 시간
+   │
+-311V
+
+합성 전력:  ▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▁▂▃▄▅▆▇█▇▆▅▄▃▂▁
+             ↑ 맥동(Pulsating) - 전력이 떨어지는 구간 있음!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[3상 교류 - Three Phase]
+
+         ┌ R상 (빨강) - 0°
+         │  ┌ S상 (검정) - 120° 지연
+         │  │  ┌ T상 (파랑) - 240° 지연
+         ↓  ↓  ↓
+
+전압(V)
+      ┌─┐       ┌─┐       ┌─┐
++311V │ │       │ │       │ │
+      │ │   ┌─┐ │ │   ┌─┐ │ │   ┌─┐
+ 0V ──┘ └───┘ └─┘ └───┘ └─┘ └───┘ └──→ 시간
+          └─┐       └─┐       └─┐
+-311V       └─┘       └─┘       └─┘
+
+R상: ━━━  (빨강선)
+S상: ━ ━  (검정선, 120° 뒤)
+T상: ····  (파랑선, 240° 뒤)
+
+합성 전력: ████████████████████████████████████
+           ↑ 완벽하게 일정! 끊김 없음!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 3상의 비밀: 120°씩 어긋난 3개 파형
+
+시간축 전개도:
+  0°     60°    120°   180°   240°   300°   360°
+  │      │      │      │      │      │      │
+R █████  ▁▁▁▁▁  █████  ▁▁▁▁▁  █████  ▁▁▁▁▁  █████
+S ▁▁▁▁▁  █████  ▁▁▁▁▁  █████  ▁▁▁▁▁  █████  ▁▁▁▁▁
+T █████  ▁▁▁▁▁  █████  ▁▁▁▁▁  █████  ▁▁▁▁▁  █████
+  └──┴────┴──┴────┴──┴────┴──┘
+     항상 2개 이상 전력 공급 중! ⚡⚡
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 전압 관계:
+
+선간 전압 (Line to Line):
+   R-S, S-T, T-R 사이 = 380V
+
+상 전압 (Phase):
+   R-중성선, S-중성선, T-중성선 = 220V
+
+관계식: 380V = 220V × √3 (1.732)
+
+전봇대 배선:
+   🌲
+   ━━━ R상 (빨강)
+   ━━━ S상 (검정)
+   ━━━ T상 (파랑)
+   ━━━ 중성선 (접지)
+
+집까지 연결:
+   R상 + 중성선 → 220V (우리 집)
+   또는
+   S상 + 중성선 → 220V (옆집)
+   또는
+   T상 + 중성선 → 220V (윗집)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ 3상의 장점:
+   1. 전력 효율 1.5배 (같은 전선으로!)
+   2. 전력 끊김 없음
+   3. 모터 회전 부드러움
+   4. 전선 절약 (6개 → 3개)
+   5. 전력망 안정성 ↑</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 우리 집은 왜 단상을 써?</div>
+            <div class="a">
+                <p><span class="key-point">필요 없어서!</span></p>
+                <p>집에서는:</p>
+                <p>• 큰 전력 필요 없음 (수 kW 정도)<br>
+                • 모터 거의 안 씀 (냉장고 압축기 정도)<br>
+                • 단상으로 충분</p>
+                <p>하지만 <span class="highlight">공장, 빌딩, 상가</span>는:</p>
+                <p>• 대용량 전력 필요<br>
+                • 대형 모터 많이 사용<br>
+                • 3상 필수!</p>
+                <p>전봇대에는 3상이 오지만,<br>
+                <span class="key-point">주상변압기에서 1상만 뽑아서</span> 집에 공급해.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>🚴 비유: 자전거 페달 3개</strong><br><br>
+            일반 자전거(페달 2개):<br>
+            왼발→오른발→왼발... 반복<br>
+            → 페달 위쪽/아래쪽에서 힘 안 들어가는 구간 있음<br><br>
+            3개 페달 자전거(상상):<br>
+            페달1→페달2→페달3→페달1... 반복<br>
+            → 120°씩 어긋나서 항상 힘 들어감!<br>
+            → 부드럽고 효율적!<br><br>
+            3상 교류가 바로 이거야!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. R상, S상, T상은 뭐야?</div>
+            <div class="a">
+                <p>3상의 <span class="highlight">이름</span>이야!</p>
+                <p>• <span class="warning">R상</span> (Red): 빨강 전선<br>
+                • <span class="key-point">S상</span> (Second/Black): 검정 전선<br>
+                • <span class="highlight">T상</span> (Third/Blue): 파랑 전선</p>
+                <p>각각 <span class="key-point">120° 위상차</span>를 두고 교류 신호 전달.</p>
+                <p>발전소 발전기에서:</p>
+                <p>• 자석이 회전하면서<br>
+                • 120°씩 떨어진 3개 코일 통과<br>
+                • 자동으로 3상 교류 생성!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 3상 전압은 얼마야? 단상이랑 달라?</div>
+            <div class="a">
+                <p>헷갈리는 부분!</p>
+                <p><span class="highlight">선간 전압 vs 상 전압</span></p>
+                <p>3상 시스템에서:</p>
+                <p>• <span class="key-point">선간 전압</span> (Line to Line): 380V<br>
+                → R-S 사이, S-T 사이, T-R 사이</p>
+                <p>• <span class="key-point">상 전압</span> (Phase): 220V<br>
+                → R-중성선, S-중성선, T-중성선</p>
+                <p>관계: 선간 전압 = 상 전압 × √3<br>
+                380V ≈ 220V × 1.732</p>
+                <p>집에서는 <span class="warning">한 상 + 중성선</span> 써서 220V 나와!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 3상 교류</h3>
+            <ul>
+                <li>3상 = <strong>120°씩 어긋난 3개의 교류 파형</strong></li>
+                <li>전봇대 전선 3개 = <strong>R상, S상, T상</strong></li>
+                <li>장점: <strong>효율↑, 끊김 없는 전력, 모터 회전 부드러움</strong></li>
+                <li>공장/빌딩: <strong>3상 380V</strong> 사용</li>
+                <li>가정: <strong>1상 220V</strong> 사용 (3상 중 하나만 추출)</li>
+                <li>선간 전압 380V = 상 전압 220V × <strong>√3</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../05-transmission-loss/">← 이전: 송전 중에 전기가 손실돼?</a>
+            <a href="../07-frequency-60hz/">다음: 주파수 60Hz는 무슨 의미야? →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>저항 색깔 띠는 무슨 의미야? - 회로 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #FFE0B2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #E65100;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 회로 기초 목록</a>
+
+        <header class="header">
+            <h1>저항 색깔 띠는 무슨 의미야?</h1>
+            <p>저항 컬러 코드 읽는 법</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 저항에 숫자가 안 적혀있는데 어떻게 알아?</div>
+            <div class="a">
+                <p><span class="key-point">색깔 띠로 알아!</span></p>
+                <p>저항이 너무 작아서 숫자를 인쇄하기 힘들어.</p>
+                <p>그래서 <span class="highlight">색깔 코드</span>를 사용해!</p>
+                <p>빨강-빨강-빨강-금색 같은 띠 패턴으로 저항값을 표시하는 거야.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 색깔마다 숫자가 정해져 있어?</div>
+            <div class="a">
+                <p><span class="highlight">맞아! 각 색깔이 숫자를 나타내!</span></p>
+                <p>기본 색깔 코드:<br>
+                • 검정(Black): 0<br>
+                • 갈색(Brown): 1<br>
+                • 빨강(Red): 2<br>
+                • 주황(Orange): 3<br>
+                • 노랑(Yellow): 4<br>
+                • 초록(Green): 5<br>
+                • 파랑(Blue): 6<br>
+                • 보라(Violet): 7<br>
+                • 회색(Gray): 8<br>
+                • 흰색(White): 9</p>
+                <p><span class="key-point">외우는 팁: 0부터 9까지 순서대로!</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">저항 색깔 띠 읽기 (4띠 저항)
+
+    [갈색][검정][빨강][금색]
+     ↓     ↓     ↓     ↓
+     1     0     ×100  오차±5%
+
+읽는 법:
+1. 첫 번째 띠: 첫 번째 숫자 (1)
+2. 두 번째 띠: 두 번째 숫자 (0)
+3. 세 번째 띠: 곱하기 (×100)
+4. 네 번째 띠: 오차 (±5%)
+
+결과: 10 × 100 = 1,000Ω = 1kΩ
+
+오차 색깔:
+금색(Gold): ±5%
+은색(Silver): ±10%</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 어떻게 읽는 순서를 알아?</div>
+            <div class="a">
+                <p><span class="highlight">금색이나 은색 띠가 끝 쪽!</span></p>
+                <p>저항을 잡을 때:<br>
+                • <span class="key-point">금색/은색 띠를 오른쪽</span>으로<br>
+                • 왼쪽부터 읽기 시작</p>
+                <p>만약 금색/은색이 없으면?<br>
+                띠가 더 <span class="highlight">가장자리에 가까운 쪽</span>부터 읽어.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>무지개 색깔 외우기</strong><br><br>
+            빨주노초파남보 = 무지개 순서<br>
+            검갈빨주노초파보회흰 = 0~9 순서<br><br>
+            영어 암기 문장:<br>
+            "Bad Boys Rape Our Young Girls,<br>
+            But Violet Gives Willingly"<br>
+            (Black Brown Red Orange Yellow Green Blue Violet Gray White)
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 5띠 저항은 뭐가 달라?</div>
+            <div class="a">
+                <p><span class="key-point">더 정밀해!</span></p>
+                <p>4띠: 2자리 숫자 (예: 10 × 100)<br>
+                5띠: <span class="highlight">3자리 숫자</span> (예: 100 × 10)</p>
+                <p>읽는 법:<br>
+                1. 첫 번째 숫자<br>
+                2. 두 번째 숫자<br>
+                3. <span class="highlight">세 번째 숫자</span><br>
+                4. 곱하기<br>
+                5. 오차</p>
+                <p>정밀 회로에서 사용!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">색깔 코드 예시들
+
+예시 1: [갈색][검정][빨강][금색]
+→ 1-0-×100 = 1,000Ω = 1kΩ ±5%
+
+예시 2: [노랑][보라][주황][금색]
+→ 4-7-×1,000 = 47,000Ω = 47kΩ ±5%
+
+예시 3: [빨강][빨강][빨강][금색]
+→ 2-2-×100 = 2,200Ω = 2.2kΩ ±5%
+
+예시 4 (5띠): [갈색][검정][검정][빨강][갈색]
+→ 1-0-0-×100 = 10,000Ω = 10kΩ ±1%
+
+곱하기 띠 특수 경우:
+금색: ×0.1
+은색: ×0.01</div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 외우기 너무 어려운데?</div>
+            <div class="a">
+                <p><span class="highlight">처음엔 표를 보고, 자주 쓰다 보면 외워져!</span></p>
+                <p>꿀팁:<br>
+                • 스마트폰 앱 사용 (저항 계산기)<br>
+                • 멀티미터로 직접 측정<br>
+                • 자주 쓰는 값만 외우기 (220Ω, 1kΩ, 10kΩ 등)</p>
+                <p><span class="key-point">무조건 외울 필요 없어!</span> 찾아보면서 익히면 돼.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 오차 띠는 왜 필요해?</div>
+            <div class="a">
+                <p><span class="highlight">저항은 정확히 그 값이 아니야!</span></p>
+                <p>1kΩ ±5% 저항은:<br>
+                • 950Ω ~ 1,050Ω 사이 어딘가</p>
+                <p>오차가 작을수록:<br>
+                • <span class="key-point">더 정밀</span><br>
+                • 더 비쌈<br>
+                • 정밀 회로에 필요</p>
+                <p>일반적인 용도는 ±5%(금색)로 충분해!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 저항 색깔 코드</h3>
+            <ul>
+                <li>저항값은 <span class="highlight">색깔 띠로 표시</span></li>
+                <li>각 색깔은 <strong>0~9까지 숫자</strong>를 나타냄</li>
+                <li>4띠 저항: 숫자-숫자-곱하기-오차</li>
+                <li>5띠 저항: 숫자-숫자-숫자-곱하기-오차 (더 정밀)</li>
+                <li><span class="key-point">금색/은색 띠를 오른쪽</span>으로 놓고 읽기</li>
+                <li>처음엔 표를 참고하고, 자주 쓰다 보면 자연스럽게 외워짐</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../05-resistor/">← 이전: 저항은 전기를 어떻게 막을까?</a>
+            <a href="../07-led-resistor/">다음: LED는 왜 저항 없이 못 쓸까? →</a>
+        </div>
+    </div>
+</body>
+</html>

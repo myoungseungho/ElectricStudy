@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서보모터는 왜 정확해? - 제어공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #333; line-height: 1.8; }
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        .back-link { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; }
+        .back-link:hover { color: #111; }
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+        .chat { margin: 32px 0; }
+        .q { background: #E3F2FD; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; color: #37474F; }
+        .a { background: white; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+        .highlight { background: #FFF9C4; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #F57F17; }
+        .key-point { background: #C8E6C9; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #2E7D32; }
+        .warning { background: #FFCDD2; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #C62828; }
+        .analogy-box { background: linear-gradient(135deg, #607D8B 0%, #455A64 100%); color: white; padding: 24px; border-radius: 12px; margin: 24px 0; }
+        .analogy-box strong { font-size: 1.1rem; display: block; margin-bottom: 12px; }
+        .summary-box { background: #F1F8E9; border: 2px solid #607D8B; border-radius: 12px; padding: 24px; margin: 32px 0; }
+        .summary-box h3 { color: #37474F; margin-bottom: 16px; font-size: 1.3rem; }
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+        .diagram { background: #1e1e1e; border-radius: 8px; padding: 20px; margin: 20px 0; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.85rem; line-height: 1.6; color: #d4d4d4; overflow-x: auto; white-space: pre; }
+        .nav-links { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid #e0e0e0; }
+        .nav-links a { color: #607D8B; text-decoration: none; font-weight: 500; }
+        .nav-links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 제어공학 목록</a>
+        <header class="header">
+            <h1>서보모터는 왜 정확해?</h1>
+            <p>각도를 어떻게 정밀하게 제어해?</p>
+        </header>
+        <div class="chat">
+            <div class="q">Q. 서보모터는 어떻게 정확해?</div>
+            <div class="a">
+                <p><span class="highlight">내부에 위치 센서 + PID 제어기 내장</span>!</p>
+                <p><strong>구성:</strong><br>
+                1. DC 모터<br>
+                2. 기어박스 (감속)<br>
+                3. 포텐쇼미터 (각도 센서)<br>
+                4. 제어 회로 (PID)</p>
+            </div>
+        </div>
+        <div class="diagram">서보모터 제어
+
+1. PWM: 1.5ms → 목표 90도
+2. 포텐쇼미터: 현재 45도
+3. 오차: 90 - 45 = 45도
+4. PID: 강하게 회전
+5. 45 → 60 → 75 → 90도
+6. 도달! 정지
+
+PWM 펄스폭:
+1.0ms → 0도
+1.5ms → 90도
+2.0ms → 180도</div>
+        <div class="chat">
+            <div class="q">Q. 아두이노로 서보 제어는?</div>
+            <div class="a">
+                <p>Servo 라이브러리!</p>
+                <p>Servo 서보;<br>
+                서보.attach(9);<br>
+                서보.write(90); // 90도</p>
+            </div>
+        </div>
+        <div class="analogy-box">
+            <strong>서보모터 = 스마트 모터</strong><br><br>
+            DC 모터: "빨리 돌려!" (개루프)<br>
+            서보모터: "90도로 가!" (폐루프)<br><br>
+            내장 센서와 제어기가 알아서 정확히 이동!
+        </div>
+        <div class="summary-box">
+            <h3>핵심 정리: 서보모터</h3>
+            <ul>
+                <li>센서 + PID 제어 내장</li>
+                <li>PWM 펄스 폭으로 각도 지정</li>
+                <li>0~180도, ±1도 정확도</li>
+                <li>로봇 관절, 카메라 제어</li>
+                <li>제어공학의 완성품!</li>
+            </ul>
+        </div>
+        <div class="nav-links">
+            <a href="../14-pwm/">← 이전: PWM 모터 제어</a>
+            <a href="../">다음: 목록으로 →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PID 제어가 뭐야? - 제어공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #607D8B;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #37474F;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #607D8B;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #607D8B;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #37474F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #607D8B;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 제어공학 목록</a>
+
+        <header class="header">
+            <h1>PID 제어가 뭐야?</h1>
+            <p>P, I, D는 뭘 의미해?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. PID가 정확히 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">비례(P), 적분(I), 미분(D)을 조합한 제어 방식</span>이야!</p>
+                <p><strong>P (Proportional):</strong> 비례 제어<br>
+                • "지금 얼마나 벗어났는가?"<br>
+                • 현재 오차에 비례해서 출력</p>
+                <p><strong>I (Integral):</strong> 적분 제어<br>
+                • "계속 부족했던 게 얼마나 쌓였는가?"<br>
+                • 과거 오차의 누적에 비례해서 출력</p>
+                <p><strong>D (Derivative):</strong> 미분 제어<br>
+                • "얼마나 빠르게 변하고 있는가?"<br>
+                • 오차의 변화율에 비례해서 출력</p>
+            </div>
+        </div>
+
+        <!-- Diagram -->
+        <div class="diagram">PID 제어 수식
+
+출력(t) = Kp × 오차(t) + Ki × ∫오차(t)dt + Kd × d오차(t)/dt
+
+쉽게 말하면:
+출력 = (현재 오차 × Kp) + (오차 누적 × Ki) + (오차 변화 × Kd)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+예시: 온도 제어 (목표 25도, 현재 20도)
+
+오차 = 25 - 20 = 5도
+
+P항 = Kp × 5 = 2 × 5 = 10   (현재 오차)
+I항 = Ki × 누적 = 0.1 × 30 = 3   (계속 부족했던 것)
+D항 = Kd × 변화율 = 0.5 × 2 = 1   (빠르게 접근 중)
+
+총 출력 = 10 + 3 + 1 = 14</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 왜 세 가지를 다 써야 해?</div>
+            <div class="a">
+                <p>각각이 <span class="highlight">다른 문제를 해결</span>하기 때문이야!</p>
+                <p><strong>P만 쓸 때 문제:</strong><br>
+                • 목표에 가까워질수록 출력 약해짐<br>
+                • <span class="warning">정상상태 오차</span> 발생 (목표에 딱 못 붙음)</p>
+                <p><strong>I 추가하면:</strong><br>
+                • 계속 부족한 만큼 누적해서 보상<br>
+                • <span class="key-point">정상상태 오차 제거!</span><br>
+                • 하지만 너무 누적되면 오버슈트 발생</p>
+                <p><strong>D 추가하면:</strong><br>
+                • 빠르게 변하면 미리 브레이크<br>
+                • <span class="key-point">오버슈트 방지, 진동 감소</span><br>
+                • 하지만 노이즈에 민감</p>
+            </div>
+        </div>
+
+        <!-- Analogy Box -->
+        <div class="analogy-box">
+            <strong>비유: 주차하는 상황</strong><br><br>
+            <strong>P:</strong> 주차 공간까지 거리에 비례해서 속도 조절<br>
+            • 멀면 빠르게, 가까우면 천천히<br>
+            • 문제: 딱 붙지 못하고 10cm 앞에서 멈춤<br><br>
+            <strong>I:</strong> "아직도 10cm 부족해..."를 계속 기억<br>
+            • 조금씩 더 전진해서 딱 붙음<br>
+            • 문제: 너무 밀면 벽에 부딪힘<br><br>
+            <strong>D:</strong> 빠르게 다가가면 미리 브레이크<br>
+            • 충돌 방지, 부드러운 정지
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. PID 코드는 어렵지 않아?</div>
+            <div class="a">
+                <p>의외로 <span class="key-point">20줄 이내로 간단</span>해!</p>
+                <p><strong>기본 PID 코드:</strong></p>
+                <p>이전오차 = 0<br>
+                오차누적 = 0</p>
+                <p>loop() {<br>
+                &nbsp;&nbsp;현재값 = 센서.읽기()<br>
+                &nbsp;&nbsp;오차 = 목표값 - 현재값</p>
+                <p>&nbsp;&nbsp;P항 = Kp × 오차<br>
+                &nbsp;&nbsp;I항 = Ki × 오차누적<br>
+                &nbsp;&nbsp;D항 = Kd × (오차 - 이전오차)</p>
+                <p>&nbsp;&nbsp;출력 = P항 + I항 + D항<br>
+                &nbsp;&nbsp;모터.제어(출력)</p>
+                <p>&nbsp;&nbsp;이전오차 = 오차<br>
+                &nbsp;&nbsp;오차누적 += 오차<br>
+                }</p>
+                <p>핵심은 <span class="highlight">게인값 튜닝</span>이야. Kp, Ki, Kd를 시스템에 맞게 조절하는 게 중요해!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. PID는 어디에 쓰여?</div>
+            <div class="a">
+                <p><span class="key-point">거의 모든 자동 제어 시스템</span>에 쓰여!</p>
+                <p>• <strong>온도 제어:</strong> 에어컨, 냉장고, 3D 프린터<br>
+                • <strong>모터 제어:</strong> 서보모터, CNC, 로봇 팔<br>
+                • <strong>자세 제어:</strong> 드론, 밸런싱 로봇<br>
+                • <strong>자동차:</strong> 크루즈 컨트롤, 차선 유지<br>
+                • <strong>산업:</strong> 화학 공정, 압력/유량 제어</p>
+                <p>산업계 제어 시스템의 약 <span class="highlight">95%</span>가 PID 또는 그 변형을 사용해. 간단하지만 강력하거든!</p>
+            </div>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="summary-box">
+            <h3>핵심 정리: PID 제어</h3>
+            <ul>
+                <li><strong>P</strong>는 현재 오차, <strong>I</strong>는 누적 오차, <strong>D</strong>는 변화율</li>
+                <li>P만으로는 <strong>정상상태 오차</strong> 발생</li>
+                <li>I를 추가하면 <strong>정상상태 오차 제거</strong></li>
+                <li>D를 추가하면 <strong>오버슈트 방지, 안정화</strong></li>
+                <li>코드는 간단하지만 <strong>게인 튜닝이 핵심</strong></li>
+                <li>산업계에서 <strong>가장 많이 사용</strong>되는 제어 방식</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../05-sensor/">← 이전: 센서의 원리</a>
+            <a href="../07-proportional/">다음: 비례(P) 제어 →</a>
+        </div>
+    </div>
+</body>
+</html>

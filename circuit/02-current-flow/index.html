@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회로에서 전류는 어디로 가? - 회로 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #FFE0B2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #E65100;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 회로 기초 목록</a>
+
+        <header class="header">
+            <h1>회로에서 전류는 어디로 가?</h1>
+            <p>전류의 흐름과 경로를 이해하자</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 전류가 한 방향으로만 흘러? 여러 갈림길 있으면?</div>
+            <div class="a">
+                <p><span class="key-point">갈림길이 있으면 전류가 나뉘어!</span></p>
+                <p>회로에 분기점이 있으면 전류는 <span class="highlight">모든 경로로 동시에 흘러</span>.</p>
+                <p>마치 강물이 갈라지듯이, 전류도 여러 갈래로 나뉘어 흘러가.</p>
+                <p>단, 각 경로로 흐르는 전류의 양은 <span class="highlight">저항에 따라 달라져</span>.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 전류는 항상 돌아와야 해?</div>
+            <div class="a">
+                <p><span class="highlight">무조건 돌아와야 해!</span></p>
+                <p>전류는 <span class="key-point">폐회로(Closed Circuit)</span>에서만 흘러.</p>
+                <p>배터리 +극에서 나온 전류는 반드시 -극으로 돌아가야 해.</p>
+                <p>만약 경로가 끊기면(스위치 OFF)? <span class="warning">전류가 안 흘러</span>.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">전류의 흐름 (단순 회로)
+
+        스위치 ON (폐회로)
+            ┌───[스위치]───┐
+            │              │
+         [+]─→  전류 흐름  ─→ [전구 💡]
+            │              │
+         [-]←──────────────┘
+            ↑              ↓
+          배터리        전류는 반드시 돌아옴!
+
+
+        스위치 OFF (개방 회로)
+            ┌───[ / ]─────┐  ← 경로 끊김
+            │              │
+         [+]    전류 X     [전구 꺼짐]
+            │              │
+         [-]───────────────┘</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 전류가 어느 쪽으로 흐르는지 어떻게 알아?</div>
+            <div class="a">
+                <p><span class="highlight">전압이 높은 곳 → 낮은 곳</span>으로 흘러!</p>
+                <p>배터리 기준으로:<br>
+                • <span class="key-point">+극(높은 전압)</span> → 전류가 나감<br>
+                • <span class="key-point">-극(낮은 전압)</span> → 전류가 들어옴</p>
+                <p>물이 높은 곳에서 낮은 곳으로 흐르듯, 전류도 전압 차이를 따라 흘러.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>물의 순환 vs 전류의 순환</strong><br><br>
+            물:<br>
+            펌프(위로) → 파이프 → 수차(일함) → 다시 펌프로<br><br>
+            전류:<br>
+            배터리(전압) → 전선 → 전구(일함) → 다시 배터리로<br><br>
+            물이 순환하듯 전류도 순환해야 작동!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 전류가 분기되면 어떻게 돼?</div>
+            <div class="a">
+                <p><span class="key-point">키르히호프의 전류 법칙</span>이 적용돼!</p>
+                <p>간단히 말하면: <span class="highlight">들어오는 전류 = 나가는 전류</span></p>
+                <p>예를 들어:<br>
+                • 분기점에 3A가 들어오면<br>
+                • 나가는 전류의 합도 3A (예: 1A + 2A)</p>
+                <p>전류는 <span class="warning">생성되거나 소멸되지 않아</span>. 항상 보존돼!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">전류의 분기
+
+                  ┌──[LED 1]──┐  1A
+                  │           │
+         [+] 3A ──┤           ├── 3A [−]
+                  │           │
+                  └──[LED 2]──┘  2A
+
+분기점:
+  들어오는 전류: 3A
+  나가는 전류: 1A + 2A = 3A  ✓
+
+전류는 저항이 작은 쪽으로 더 많이 흘러!</div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 전류는 어느 경로를 더 선호해?</div>
+            <div class="a">
+                <p><span class="highlight">저항이 작은 경로를 더 선호해!</span></p>
+                <p>전류는 <span class="key-point">저항이 작은 길로 더 많이 흘러</span>.</p>
+                <p>예시:<br>
+                • 저항 10Ω 경로 → 전류가 많이 흐름<br>
+                • 저항 100Ω 경로 → 전류가 적게 흐름</p>
+                <p>만약 한쪽 경로의 저항이 거의 0이면? <span class="warning">그쪽으로 거의 모든 전류가 흘러</span> (단락 위험!)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 회로가 복잡하면 전류 경로를 어떻게 찾아?</div>
+            <div class="a">
+                <p><span class="highlight">항상 배터리(전원)에서 시작해!</span></p>
+                <p>1. <span class="key-point">+극에서 출발</span><br>
+                2. 전선과 부품을 따라 이동<br>
+                3. 분기점이 있으면 모든 경로를 추적<br>
+                4. 최종적으로 -극으로 돌아오는지 확인</p>
+                <p>끊긴 곳이 있으면? 그 경로는 전류가 안 흘러!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 전류의 흐름</h3>
+            <ul>
+                <li>전류는 <span class="highlight">폐회로</span>에서만 흐르며, 반드시 돌아와야 함</li>
+                <li>전압이 <strong>높은 곳 → 낮은 곳</strong>으로 흐름 (배터리 + → -)</li>
+                <li>갈림길에서는 <strong>모든 경로로 동시에</strong> 전류가 흐름</li>
+                <li>들어오는 전류 = 나가는 전류 (<span class="key-point">전류 보존</span>)</li>
+                <li>전류는 <strong>저항이 작은 경로</strong>로 더 많이 흐름</li>
+                <li>회로 분석은 <strong>배터리 +극에서 시작</strong>해서 경로 추적</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../01-circuit-symbols/">← 이전: 회로도는 왜 저렇게 생겼어?</a>
+            <a href="../03-series-connection/">다음: 직렬 연결하면 뭐가 달라져? →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메모리는 어떻게 0과 1을 저장해? - 반도체</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 반도체 목록</a>
+
+        <header class="header">
+            <h1>메모리는 어떻게 0과 1을 저장해?</h1>
+            <p>데이터를 기억하는 원리</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 메모리가 정확히 뭐야?</div>
+            <div class="a">
+                <p>RAM, ROM, SSD... 다 메모리야?</p>
+                <p><span class="key-point">메모리</span>는 <span class="highlight">데이터를 저장하는 반도체</span>야!</p>
+                <p>• <span class="key-point">DRAM (RAM)</span>: 휘발성, 빠름, 임시 작업 공간<br>
+                • <span class="key-point">Flash (SSD)</span>: 비휘발성, 느림, 영구 저장<br>
+                • <span class="key-point">SRAM (캐시)</span>: 휘발성, 매우 빠름, 비쌈</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 어떻게 0과 1을 저장해?</div>
+            <div class="a">
+                <p>실제로는 뭘 이용하는 거야?</p>
+                <p>메모리 타입마다 다른 방식을 써!</p>
+                <p>• <span class="highlight">DRAM</span>: 커패시터에 전하 충전 (전압 유무)<br>
+                • <span class="highlight">SRAM</span>: 플립플롭 회로 상태 (전류 방향)<br>
+                • <span class="highlight">Flash</span>: 플로팅 게이트에 전자 가둠</p>
+            </div>
+        </div>
+
+        <!-- 메모리 셀 다이어그램 -->
+        <div class="diagram">메모리 셀 구조 비교
+
+1. DRAM 셀 (1 트랜지스터 + 1 커패시터)
+                   비트라인 (BL)
+                       │
+                       │
+         워드라인 ─────┤
+         (WL)         │\
+                      │ \  트랜지스터
+                      │  │
+                      ├──┤
+                      │  │
+                     ╔╧══╧╗  ← 커패시터
+                     ║충전 ║    (전하 저장)
+                     ║상태 ║
+                     ╚════╝
+                       │
+                      GND
+
+0 저장: 커패시터 방전 (낮은 전압)
+1 저장: 커패시터 충전 (높은 전압)
+문제: 시간이 지나면 방전 → 주기적 리프레시 필요!
+
+2. SRAM 셀 (6 트랜지스터)
+       BL    BL'
+        │     │
+    ┌───┴─────┴───┐
+    │  ╱╲     ╱╲  │
+    │ ╱  ╲   ╱  ╲ │
+    │ ────┬─┬──── │
+    │     │ │     │
+    │     ╳ ╳     │  ← 교차 결합
+    │     │ │     │
+    │ ────┴─┴──── │
+    └──────────────┘
+
+0 저장: 왼쪽 HIGH, 오른쪽 LOW
+1 저장: 왼쪽 LOW, 오른쪽 HIGH
+장점: 빠름, 리프레시 불필요
+단점: 면적 크고 비쌈
+
+3. Flash 셀 (플로팅 게이트 트랜지스터)
+    Control Gate (제어 게이트)
+          ║
+    ╔═════╩═════╗
+    ║  절연체   ║
+    ╠═══════════╣
+    ║ Floating  ║  ← 전자 갇힘
+    ║  Gate     ║     (절연 상태)
+    ╠═══════════╣
+    ║  절연체   ║
+    ╚═══════════╝
+         │
+      채널 (Si)
+
+0 저장: 플로팅 게이트에 전자 있음
+1 저장: 플로팅 게이트 비어있음
+장점: 전원 꺼도 유지 (비휘발성)
+단점: 쓰기 느림, 수명 제한</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. DRAM은 왜 계속 리프레시해야 해?</div>
+            <div class="a">
+                <p>전원이 켜져 있는데도 데이터가 사라져?</p>
+                <p><span class="warning">커패시터에서 전하가 누설되기 때문</span>이야!</p>
+                <p>• 커패시터는 완벽한 절연체가 아니야<br>
+                • 수 밀리초마다 전하가 새어나감<br>
+                • <span class="key-point">64ms마다 리프레시</span> (재충전) 필요<br>
+                • 이 과정에서 메모리 접근 불가 (성능 저하)</p>
+            </div>
+        </div>
+
+        <!-- 메모리 계층 다이어그램 -->
+        <div class="diagram">메모리 계층 구조
+
+속도와 용량의 트레이드오프:
+
+┌────────────────┐
+│   CPU 레지스터  │  ← 가장 빠름 (0.3ns)
+│    (~1KB)      │     가장 작음
+└───────┬────────┘     가장 비쌈
+        │
+┌───────┴────────┐
+│  L1 캐시 (SRAM) │  ← 매우 빠름 (1ns)
+│    (~256KB)    │     작음
+└───────┬────────┘     매우 비쌈
+        │
+┌───────┴────────┐
+│  L2 캐시 (SRAM) │  ← 빠름 (3ns)
+│    (~1MB)      │     중간
+└───────┬────────┘     비쌈
+        │
+┌───────┴────────┐
+│  L3 캐시 (SRAM) │  ← 빠름 (10ns)
+│    (~32MB)     │     중간
+└───────┬────────┘     비쌈
+        │
+┌───────┴────────┐
+│  RAM (DRAM)    │  ← 보통 (50ns)
+│   (8~128GB)    │     큼
+└───────┬────────┘     저렴
+        │
+┌───────┴────────┐
+│  SSD (Flash)   │  ← 느림 (100μs)
+│  (256GB~4TB)   │     매우 큼
+└───────┬────────┘     저렴
+        │
+┌───────┴────────┐
+│   HDD (자기)    │  ← 매우 느림 (5ms)
+│  (1TB~20TB)    │     매우 큼
+└────────────────┘     매우 저렴
+
+데이터 흐름:
+• 자주 쓰는 데이터 → 위로 이동 (캐싱)
+• 안 쓰는 데이터 → 아래로 이동
+• CPU는 항상 위에서부터 찾음</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 왜 메모리가 이렇게 많이 필요해?</div>
+            <div class="a">
+                <p>스마트폰 RAM 16GB가 왜 필요해?</p>
+                <p>프로그램과 데이터가 점점 커지고 있어!</p>
+                <p>• 4K 영상 편집: 수십 GB<br>
+                • 게임: 10~20GB<br>
+                • AI 모델: 수십 GB<br>
+                • 멀티태스킹: 동시에 여러 앱</p>
+                <p><span class="key-point">메모리가 부족하면?</span><br>
+                → SSD를 가상 메모리로 사용 (매우 느림!)</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 도서관과 책상</strong><br><br>
+            • CPU (사람): 일하는 주체<br>
+            • 레지스터 (손): 지금 보고 있는 책 (KB)<br>
+            • 캐시 (책상): 자주 보는 책들 (MB)<br>
+            • RAM (책장): 오늘 쓸 책들 (GB)<br>
+            • SSD (도서관): 보관 중인 모든 책 (TB)<br><br>
+            책상이 작으면 매번 도서관 왔다갔다!<br>
+            (RAM이 작으면 매번 SSD 읽기 → 느림)
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 앞으로 메모리는 어떻게 발전해?</div>
+            <div class="a">
+                <p>더 빠르고 크게 만들 수 있어?</p>
+                <p><span class="highlight">차세대 메모리 기술</span>이 개발 중이야!</p>
+                <p>• <span class="key-point">HBM</span>: 메모리를 3D로 적층 (AI 가속기용)<br>
+                • <span class="key-point">DDR5/6</span>: 더 빠른 DRAM<br>
+                • <span class="key-point">CXL</span>: CPU-메모리 연결 혁신<br>
+                • <span class="key-point">MRAM</span>: 비휘발성 + 빠른 속도<br>
+                • <span class="key-point">ReRAM</span>: 저전력 차세대 메모리</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 메모리 저장 원리</h3>
+            <ul>
+                <li><strong>DRAM</strong>: 커패시터 전하로 저장 (휘발성, 리프레시 필요)</li>
+                <li><strong>SRAM</strong>: 플립플롭 회로 상태로 저장 (빠름, 비쌈)</li>
+                <li><strong>Flash</strong>: 플로팅 게이트 전자로 저장 (비휘발성)</li>
+                <li>메모리 계층: 레지스터 → 캐시 → RAM → SSD → HDD</li>
+                <li>위로 갈수록 <strong>빠르고 작고 비쌈</strong></li>
+                <li>DRAM은 64ms마다 <strong>리프레시</strong> 필요</li>
+                <li>차세대: HBM (3D 적층), MRAM, ReRAM</li>
+                <li>메모리 부족 시 <strong>가상 메모리</strong> 사용 (느림)</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../07-7nm-process/">← 이전: 7nm 공정</a>
+            <a href="../09-dram-sram/">다음: DRAM vs SRAM →</a>
+        </div>
+    </div>
+</body>
+</html>

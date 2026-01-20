@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전자가 뭐고 전하가 뭐야? - 전기 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전기 기초 목록</a>
+
+        <header class="header">
+            <h1>전자가 뭐고 전하가 뭐야?</h1>
+            <p>전기의 진짜 주인공</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 원자 기억나? 그 안에 뭐가 있지?</div>
+            <div class="a">
+                <p>중학교 과학 시간에 배웠지!</p>
+                <p><strong>원자의 구조:</strong></p>
+                <p>• 중심: <span class="highlight">원자핵</span> (양성자 + 중성자)<br>
+                • 주변: <span class="highlight">전자</span>들이 빙글빙글</p>
+                <p>이 중에서 <span class="key-point">전자</span>가 전기의 주인공이야!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">원자 구조 (간단 버전)
+
+           전자 (-)
+              ↓
+        (-)  ●  (-)
+             │
+          ┌──┴──┐
+          │ 핵  │  ← 양성자 (+)
+          └─────┘     중성자 (0)
+        (-)     (-)
+
+전자는 (-) 전하를 가짐
+양성자는 (+) 전하를 가짐</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 전하가 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">전하 = 전기를 띠는 성질</span></p>
+                <p>두 종류가 있어:</p>
+                <p><strong>1. 양전하 (+)</strong><br>
+                • 양성자가 가진 전하<br>
+                • 원자핵에 고정되어 있음 (잘 안 움직임)</p>
+                <p><strong>2. 음전하 (-)</strong><br>
+                • 전자가 가진 전하<br>
+                • 비교적 자유롭게 움직일 수 있음</p>
+                <p><span class="key-point">중요!</span> 전기가 흐른다 = <span class="highlight">전자(음전하)가 이동한다</span></p>
+            </div>
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 왜 전자만 움직여?</div>
+            <div class="a">
+                <p>좋은 질문!</p>
+                <p><strong>양성자:</strong><br>
+                • 원자핵 안에 <span class="warning">꽉 묶여있음</span><br>
+                • 거의 움직이지 못함</p>
+                <p><strong>전자:</strong><br>
+                • 원자핵 주변을 <span class="key-point">빙글빙글</span><br>
+                • 특히 바깥쪽 전자는 <span class="highlight">쉽게 떨어져 나갈 수 있음</span><br>
+                • 이게 바로 "자유전자"!</p>
+                <p>그래서 전기 = <span class="highlight">전자의 이동</span>인 거야.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>태양계 비유</strong><br><br>
+            원자핵 = 태양 (무거워서 가만히 있음)<br>
+            전자 = 행성 (빙글빙글 돌고 있음)<br><br>
+            특히 바깥쪽 행성(전자)은<br>
+            태양 인력이 약해서 쉽게 떨어져 나갈 수 있어.<br><br>
+            이렇게 떨어져 나온 전자들이<br>
+            전선 안을 돌아다니는 거야!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 전하량은 얼마나 작아?</div>
+            <div class="a">
+                <p>엄청나게 작아!</p>
+                <p>전자 하나의 전하량:</p>
+                <p><span class="highlight">-1.6 × 10⁻¹⁹ 쿨롱</span></p>
+                <p>이게 얼마나 작은지 감이 안 오지?</p>
+                <p>1암페어(A)의 전류 = <span class="key-point">매초 6,250,000,000,000,000,000개의 전자</span>가 지나감!</p>
+                <p>우리가 쓰는 전기는 <span class="warning">엄청나게 많은 전자들의 집단 행동</span>이야.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 평소에는 원자가 중성이잖아?</div>
+            <div class="a">
+                <p><span class="key-point">정확해!</span></p>
+                <p>평소 원자:</p>
+                <p>• 양성자 개수 = 전자 개수<br>
+                • (+) 전하량 = (-) 전하량<br>
+                • 결과: <span class="highlight">전기적으로 중성</span></p>
+                <p>하지만 전자를 잃거나 얻으면:</p>
+                <p><strong>전자 잃음:</strong><br>
+                → 양성자가 더 많아짐 → <span class="highlight">(+) 이온</span></p>
+                <p><strong>전자 얻음:</strong><br>
+                → 전자가 더 많아짐 → <span class="highlight">(-) 이온</span></p>
+                <p>이게 바로 정전기나 배터리의 원리!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 전하는 사라지거나 생기기도 해?</div>
+            <div class="a">
+                <p><span class="warning">절대 안 돼!</span></p>
+                <p><span class="highlight">전하량 보존 법칙:</span></p>
+                <p>• 전하는 생성되거나 소멸되지 않음<br>
+                • 다만 <span class="key-point">이동할 뿐</span></p>
+                <p>예를 들어 정전기:</p>
+                <p>• 풍선과 머리카락을 비비면<br>
+                • 머리카락에서 풍선으로 전자 <span class="highlight">이동</span><br>
+                • 전체 전하량은 변화 없음<br>
+                • 단지 <span class="key-point">재배치</span>된 것!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 전자와 전하</h3>
+            <ul>
+                <li><strong>원자</strong>는 양성자(+), 중성자(0), 전자(-)로 구성</li>
+                <li><strong>전하</strong>는 전기를 띠는 성질 (양전하 +, 음전하 -)</li>
+                <li><strong>전자</strong>만 쉽게 움직일 수 있음 (양성자는 핵에 고정)</li>
+                <li>전기가 흐른다 = <strong>전자가 이동</strong>한다</li>
+                <li>전자 하나는 매우 작지만, <strong>수십억 개가 함께</strong> 움직임</li>
+                <li>전하량은 <strong>보존</strong>됨 (생성/소멸 안 됨, 이동만 가능)</li>
+                <li>원자가 전자를 잃거나 얻으면 <strong>이온</strong>이 됨</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../03-battery-plus-minus/">← 이전: 건전지에는 왜 +와 -가 있어?</a>
+            <a href="../05-free-electron/">다음: 자유전자는 뭐가 자유로워? →</a>
+        </div>
+    </div>
+</body>
+</html>

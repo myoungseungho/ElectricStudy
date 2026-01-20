@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>발전소는 전기를 어떻게 만들까? - 전력공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #00BCD4;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #B2EBF2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #00838F;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #E0F7FA;
+            border: 2px solid #00BCD4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #00838F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전력공학 목록</a>
+
+        <header class="header">
+            <h1>발전소는 전기를 어떻게 만들까?</h1>
+            <p>석탄에서 전기가 나오는 마법의 비밀</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 석탄 태우면 어떻게 전기가 나와?</div>
+            <div class="a">
+                <p>직접 나오는 건 아니야!</p>
+                <p><span class="highlight">핵심은 "터빈 돌리기"</span>야.</p>
+                <p>석탄 태움 → 물 끓임 → 증기 발생 → <span class="key-point">증기로 터빈 회전</span> → 발전기 회전 → 전기 생성</p>
+                <p>결국 <span class="warning">화력발전은 거대한 주전자+선풍기</span>라고 보면 돼!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 터빈이 돌면 왜 전기가 만들어져?</div>
+            <div class="a">
+                <p><span class="highlight">전자기 유도</span> 때문이야!</p>
+                <p>중학교 때 배운 거 기억나? 자석을 코일 근처에서 움직이면 전류가 흘러.</p>
+                <p>발전기 = <span class="key-point">초대형 자석을 회전</span>시켜서 주변 코일에 전류를 유도하는 장치</p>
+                <p>터빈 회전 → 자석 회전 → 코일에 전류 유도 → <span class="highlight">전기 생성!</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">🔥 화력발전소 상세 작동 원리 (석탄→전기)
+
+┌══════════════════════════════════════════════════════════════════════┐
+║  [1단계] 연료 연소 🔥                                                 ║
+║  ┌──────────┐                                                        ║
+║  │ 석탄/가스 │ → 🔥🔥🔥 연소!                                        ║
+║  └──────────┘                                                        ║
+║       ↓                                                               ║
+║  💥 엄청난 열 발생 (약 600~1000°C)                                   ║
+└══════════════════════════════════════════════════════════════════════┘
+       ↓
+┌══════════════════════════════════════════════════════════════════════┐
+║  [2단계] 보일러 (열교환기) 💧→💨                                      ║
+║                                                                       ║
+║  물 탱크 💧💧💧                                                       ║
+║      ↓                                                                ║
+║  열 전달 🔥🔥🔥                                                       ║
+║      ↓                                                                ║
+║  고온고압 증기 💨💨💨 (약 540°C, 250기압!)                           ║
+║                                                                       ║
+║  💡 이 증기가 엄청난 에너지를 가지고 있어!                           ║
+└══════════════════════════════════════════════════════════════════════┘
+       ↓
+┌══════════════════════════════════════════════════════════════════════┐
+║  [3단계] 증기 터빈 🌀                                                 ║
+║                                                                       ║
+║          증기 분사 💨💨💨                                             ║
+║              ↓↓↓                                                     ║
+║     ┌─────────────────────┐                                          ║
+║     │   터빈 날개 회전!    │   ⟲⟲⟲ 3600 RPM                         ║
+║     │  (수십 개 날개)      │   (1분에 3600바퀴!)                     ║
+║     └─────────────────────┘                                          ║
+║              ↓                                                        ║
+║        회전 축 연결                                                  ║
+║                                                                       ║
+║  💡 증기 압력 → 기계 회전 에너지 변환!                              ║
+└══════════════════════════════════════════════════════════════════════┘
+       ↓
+┌══════════════════════════════════════════════════════════════════════┐
+║  [4단계] 발전기 (전자기 유도) ⚡                                      ║
+║                                                                       ║
+║     터빈 축 ════ 발전기 축 (직결)                                    ║
+║                     ↓                                                 ║
+║              ┌────────────┐                                           ║
+║              │   자석 회전 │  🧲 ⟲⟲⟲                                 ║
+║              └────────────┘                                           ║
+║                     ↓                                                 ║
+║              주변 코일에                                             ║
+║              전자기 유도 발생!                                       ║
+║                     ↓                                                 ║
+║              ⚡⚡⚡ 전류 생성! ⚡⚡⚡                                  ║
+║              22,000V (22kV) 출력                                      ║
+║                                                                       ║
+║  💡 패러데이 전자기 유도 법칙의 응용!                               ║
+└══════════════════════════════════════════════════════════════════════┘
+       ↓
+┌══════════════════════════════════════════════════════════════════════┐
+║  [5단계] 냉각 순환 시스템 ❄️                                         ║
+║                                                                       ║
+║  사용한 증기 💨 (온도 낮아짐)                                         ║
+║       ↓                                                               ║
+║  냉각탑 🏢 (차가운 물로 식힘)                                         ║
+║       ↓                                                               ║
+║  물로 복귀 💧                                                         ║
+║       ↓                                                               ║
+║  다시 보일러로 순환 ↻                                                ║
+║                                                                       ║
+║  💡 물을 재사용해서 효율적!                                          ║
+└══════════════════════════════════════════════════════════════════════┘
+
+📊 에너지 변환 과정:
+   화학 에너지 (석탄) → 열 에너지 (연소) →
+   기계 에너지 (터빈 회전) → 전기 에너지 (발전기) ⚡
+
+⚠️ 효율: 약 40~50% (나머지는 열로 손실)</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 모든 발전소가 증기로 터빈 돌려?</div>
+            <div class="a">
+                <p>거의 맞아!</p>
+                <p>• <span class="key-point">화력</span>: 석탄/가스 태워서 증기 생성<br>
+                • <span class="key-point">원자력</span>: 핵분열 열로 증기 생성<br>
+                • <span class="key-point">수력</span>: 물의 낙차로 터빈 <span class="warning">직접 회전</span> (증기 X)<br>
+                • <span class="key-point">풍력</span>: 바람으로 터빈 <span class="warning">직접 회전</span> (증기 X)<br>
+                • <span class="key-point">태양광</span>: 빛→전기 <span class="warning">직접 변환</span> (터빈 X)</p>
+                <p>화력+원자력이 전체 80% 이상이니까, 대부분은 <span class="highlight">"증기 터빈"</span> 방식이야.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>💡 비유: 자전거 라이트</strong><br><br>
+            자전거 바퀴에 붙은 발전기 기억나?<br>
+            바퀴가 돌면 발전기 안 자석이 돌아서 전구에 불이 켜져.<br><br>
+            발전소도 똑같아!<br>
+            바퀴(바람/물/증기) → 터빈 회전 → 자석 회전 → 전기 생성<br><br>
+            크기만 수천 배 크고, 출력이 수백만 배 클 뿐!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 발전기는 얼마나 큰 전기를 만들어?</div>
+            <div class="a">
+                <p>상상을 초월해!</p>
+                <p>대형 화력발전소 1기:</p>
+                <p>• 출력: <span class="highlight">500~1000 MW (메가와트)</span><br>
+                • 1 MW = 1,000,000 W<br>
+                • 일반 가정 소비 전력: 약 3~5 kW</p>
+                <p>계산해보면 발전소 1기가 <span class="warning">약 20만 가구에 전기 공급</span> 가능!</p>
+                <p>터빈 크기도 어마어마해. 높이 수 미터짜리 날개가 초당 수십 번 회전해.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 왜 직접 전기로 안 바꾸고 증기를 거쳐?</div>
+            <div class="a">
+                <p><span class="key-point">에너지 변환 효율 때문!</span></p>
+                <p>열에너지 → 기계에너지(회전) → 전기에너지가 가장 효율적인 경로야.</p>
+                <p>증기는:</p>
+                <p>• 고온고압 증기 = <span class="highlight">엄청난 압력</span><br>
+                • 터빈 날개에 분사 → 강력한 회전력<br>
+                • 회전력 → 자석 회전 → 전기</p>
+                <p>현대 화력발전소의 효율은 약 <span class="highlight">40~50%</span> 정도야.<br>
+                (나머지는 열로 손실)</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 발전의 원리</h3>
+            <ul>
+                <li>거의 모든 발전은 <strong>터빈 회전 → 발전기 회전 → 전기 생성</strong></li>
+                <li>발전기는 <strong>전자기 유도</strong> 원리로 전기 생성 (자석 회전 → 코일에 전류)</li>
+                <li>화력발전: <strong>연료 연소 → 증기 → 터빈</strong></li>
+                <li>원자력발전: <strong>핵분열 열 → 증기 → 터빈</strong></li>
+                <li>수력/풍력: <strong>물/바람이 터빈 직접 회전</strong></li>
+                <li>대형 발전소 1기 = <strong>수십만 가구 전기 공급</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../01-where-from/">← 이전: 전기는 어디서 만들어져?</a>
+            <a href="../03-thermal-hydro-nuclear/">다음: 화력, 수력, 원자력 뭐가 달라? →</a>
+        </div>
+    </div>
+</body>
+</html>

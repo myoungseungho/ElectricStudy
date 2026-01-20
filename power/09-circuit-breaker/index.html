@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>집 전기 차단기는 어떻게 작동해? - 전력공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #00BCD4;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #B2EBF2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #00838F;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #E0F7FA;
+            border: 2px solid #00BCD4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #00838F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전력공학 목록</a>
+
+        <header class="header">
+            <h1>집 전기 차단기는 어떻게 작동해?</h1>
+            <p>두꺼비집의 비밀</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 두꺼비집이 왜 떨어져?</div>
+            <div class="a">
+                <p><span class="highlight">과부하</span> 또는 <span class="highlight">단락</span> 때문!</p>
+                <p>"두꺼비집" = 옛날 식 이름<br>
+                정확한 이름은 <span class="key-point">배선용 차단기 (MCB, MCCB)</span></p>
+                <p>차단되는 이유:</p>
+                <p>1. <span class="warning">과부하(Overload)</span><br>
+                → 너무 많은 기기 동시 사용<br>
+                → 전류가 정격 초과</p>
+                <p>2. <span class="warning">단락(Short Circuit)</span><br>
+                → 합선 발생<br>
+                → 순간적으로 엄청난 전류</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 어떻게 자동으로 끊어져?</div>
+            <div class="a">
+                <p>두 가지 보호 장치가 있어:</p>
+                <p>1. <span class="highlight">열동식(Thermal)</span><br>
+                → 바이메탈 이용<br>
+                → 과부하 시 천천히 가열<br>
+                → 휘어지면서 스위치 차단</p>
+                <p>2. <span class="key-point">전자식(Magnetic)</span><br>
+                → 전자석 이용<br>
+                → 단락 시 순간 큰 전류<br>
+                → 전자석이 강하게 당김 → 즉시 차단</p>
+                <p>과부하 = 천천히 차단 (수 초~수 분)<br>
+                단락 = 즉시 차단 (0.01초 이내)</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">⚡ 차단기 작동 원리 - 이중 보호 시스템
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[정상 상태] ✅ 전기 흐름
+
+전원 ━━━━━━┬━━━━━━━ 부하 (가전제품들)
+           │
+      ┌────┴────┐
+      │ 차단기  │ ON 상태
+      │  ━━━━  │ 접점 연결
+      └────┬────┘
+           │
+      [내부 구조]
+      ┌──────────────────────┐
+      │ 1. 바이메탈 판       │
+      │    ━━━━━━━━━━━━     │  직선 상태
+      │    (상온)            │
+      │                      │
+      │ 2. 전자석 코일       │
+      │    〰〰〰〰〰〰〰      │  약한 자력
+      │    (정상 전류)       │
+      └──────────────────────┘
+
+전류: 20A (정격 이하) → 안전 ✓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[시나리오 1] 과부하 발생! ⚠️ (천천히 차단)
+
+원인: 에어컨 + 전기레인지 + 전자레인지 동시 사용
+      ↓
+전류 증가: 20A → 25A → 30A ...
+      ↓
+┌───────────────────────────────────────────┐
+│ [열동식 보호 작동] 🔥                     │
+│                                           │
+│ T=0초                                     │
+│ 바이메탈: ━━━━━━━━━━━━ (직선)            │
+│          정상 온도                        │
+│                                           │
+│ T=10초                                    │
+│ 바이메탈: ━━━━━━━━╱                      │
+│          🔥 서서히 가열...                │
+│          구리층과 철층 팽창률 차이!       │
+│                                           │
+│ T=30초                                    │
+│ 바이메탈: ━━━━━╱╱                        │
+│          🔥🔥 더 휘어짐                   │
+│                                           │
+│ T=60초 (임계점!)                          │
+│ 바이메탈: ━━╱╱╱                          │
+│          🔥🔥🔥 완전히 휘어짐!            │
+│          ↓                                │
+│        ┌───┐                              │
+│        │스위치│ 밀림!                     │
+│        └───┘                              │
+│          ↓                                │
+│     접점 분리! 딸깍! 💥                  │
+└───────────────────────────────────────────┘
+      ↓
+전기 차단! (약 30초~2분 소요)
+      ↓
+화재 예방 성공! ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[시나리오 2] 단락(합선) 발생! 🚨 (즉시 차단)
+
+원인: 전선 피복 벗겨져서 +선과 -선 접촉!
+      ↓
+전류 폭증: 20A → 1000A! 💥
+      ↓
+┌───────────────────────────────────────────┐
+│ [전자식 보호 작동] ⚡                     │
+│                                           │
+│ T=0.000초 (합선 발생!)                    │
+│ 전자석 코일: 〰〰〰〰 약한 자력            │
+│                                           │
+│ T=0.001초                                 │
+│ 전류 1000A 흐름!                          │
+│ 전자석 코일: ████████ 강력한 자력!        │
+│             (전류 ∝ 자력)                 │
+│             ↓                             │
+│           🧲🧲🧲                          │
+│             ↓                             │
+│        철심이 빨려 들어감!                │
+│             ↓                             │
+│     ┌───────────┐                         │
+│     │ 철심 ⇧⇧⇧ │                         │
+│     └───────────┘                         │
+│             ↓                             │
+│        레버 당겨짐!                       │
+│             ↓                             │
+│     접점 강제 분리! 💥💥💥              │
+└───────────────────────────────────────────┘
+      ↓
+전기 즉시 차단! (0.01초 이내!)
+      ↓
+화재/감전 예방 성공! ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 차단 속도 비교:
+
+과부하 (25A):
+├──────┬──────┬──────┬──────┬─💥 차단
+0초    15초   30초   45초   60초
+🔥 천천히 가열 → 바이메탈 휘어짐 → 차단
+
+단락 (1000A):
+├💥 차단
+0초 0.01초
+⚡ 즉시 전자석 작동 → 강제 차단
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 차단기 종류와 정격:
+
+┌─────────────────────────────────────┐
+│ MCB (Molded Case Breaker)          │
+│ • 가정용 배선차단기                │
+│ • 정격: 15A, 20A, 30A, 50A         │
+│ • 크기: 작음 (손바닥 크기)         │
+│ • 차단 용량: ~10kA                 │
+└─────────────────────────────────────┘
+
+┌─────────────────────────────────────┐
+│ MCCB (Molded Case Circuit Breaker) │
+│ • 상업/공업용                      │
+│ • 정격: 50A ~ 1000A                │
+│ • 크기: 중간                       │
+│ • 차단 용량: ~50kA                 │
+│ • 조정 가능                        │
+└─────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 정격 전류의 의미 (예: 20A 차단기)
+
+  0A ────┬──────────┬─────┬───→ 전류
+         │          │     │
+        정상       과부하  단락
+       (0~20A)   (20~100A) (100A+)
+         │          │     │
+         ✅        ⚠️     🚨
+       그대로    천천히   즉시
+                차단     차단</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 정격 용량은 뭐야? (20A, 30A...)</div>
+            <div class="a">
+                <p><span class="highlight">견딜 수 있는 최대 전류</span>야!</p>
+                <p>예를 들어 <span class="key-point">20A 차단기</span>:</p>
+                <p>• 정상: ~20A까지 OK<br>
+                • 20~25A: 천천히 차단 (과부하)<br>
+                • 100A 이상: 즉시 차단 (단락)</p>
+                <p>집 전체 메인 차단기: 보통 <span class="highlight">50~60A</span><br>
+                각 방 분기 차단기: 보통 <span class="highlight">15~20A</span></p>
+                <p>전력(W) = 전압(V) × 전류(A)<br>
+                220V × 20A = <span class="warning">4400W까지 사용 가능</span></p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>🚰 비유: 수도관의 안전밸브</strong><br><br>
+            수압이 너무 높으면?<br>
+            → 파이프 터질 수 있음<br>
+            → 안전밸브가 자동으로 물 차단!<br><br>
+            전기도 똑같아:<br>
+            전류가 너무 많으면?<br>
+            → 전선 과열, 화재 위험<br>
+            → 차단기가 자동으로 전기 차단!<br><br>
+            차단기 = 전기 회로의 "안전밸브"
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 차단기가 자주 내려가면?</div>
+            <div class="a">
+                <p>두 가지 가능성:</p>
+                <p>1. <span class="warning">과부하</span> (가장 흔함)<br>
+                → 한꺼번에 너무 많은 기기 사용<br>
+                → 에어컨 + 전기레인지 + 전자레인지 동시 사용<br>
+                → 해결: 분산해서 사용 또는 용량 큰 차단기 교체</p>
+                <p>2. <span class="warning">누전 또는 노후</span><br>
+                → 전선 절연 불량<br>
+                → 차단기 자체 고장<br>
+                → 해결: 전기 기사 점검 필요</p>
+                <p><span class="highlight">절대 차단기를 더 큰 용량으로 무작정 교체하지 마!</span><br>
+                전선이 그 용량을 못 견디면 <span class="danger">화재</span> 위험!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 차단기 올릴 때 주의할 점은?</div>
+            <div class="a">
+                <p><span class="key-point">원인 파악 먼저!</span></p>
+                <p>차단기 내려간 후:</p>
+                <p>1. <span class="highlight">모든 기기 끄기</span><br>
+                2. 차단기 올리기<br>
+                3. 기기 하나씩 켜보기<br>
+                4. 다시 내려가면 → 그 기기가 문제!</p>
+                <p>만약:</p>
+                <p>• 기기 안 켜도 내려가면 → <span class="warning">누전 의심</span><br>
+                • 특정 기기 켜면 내려가면 → 그 기기 고장<br>
+                • 여러 기기 동시 켜면 내려가면 → 과부하</p>
+                <p><span class="warning">원인 모를 때 계속 올리지 말고 전기 기사 호출!</span></p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 차단기의 원리</h3>
+            <ul>
+                <li>차단기 = <strong>과부하/단락 시 자동 차단</strong>하는 안전장치</li>
+                <li>열동식: <strong>과부하</strong> 감지 (바이메탈, 천천히)</li>
+                <li>전자식: <strong>단락</strong> 감지 (전자석, 즉시)</li>
+                <li>정격 용량: 견딜 수 있는 <strong>최대 전류</strong> (예: 20A)</li>
+                <li>자주 내려가면: <strong>원인 파악</strong> 후 조치</li>
+                <li>무작정 큰 용량 교체 금지 → <strong>화재 위험</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../08-substation/">← 이전: 변전소는 왜 필요해?</a>
+            <a href="../10-gfci/">다음: 누전차단기는 어떻게 목숨을 구해? →</a>
+        </div>
+    </div>
+</body>
+</html>

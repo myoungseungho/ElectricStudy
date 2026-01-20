@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>통신공학 - 전기 공부</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .topics {
+            display: grid;
+            gap: 15px;
+        }
+
+        .topic-card {
+            border: 2px solid #E91E63;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .topic-card:hover {
+            background: #fce4ec;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(233, 30, 99, 0.2);
+        }
+
+        .topic-number {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .topic-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .topic-subtitle {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 전체 카테고리로 돌아가기</a>
+        </div>
+
+        <h1>통신공학</h1>
+        <p class="subtitle">신호가 전달되는 원리를 이해해보자</p>
+
+        <div class="topics">
+            <a href="01-sound-to-electric/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">01</div>
+                    <div class="topic-title">소리를 전기로 어떻게 바꿔?</div>
+                    <div class="topic-subtitle">Q. 마이크 안에는 뭐가 들어있어?</div>
+                </div>
+            </a>
+
+            <a href="02-analog-signal/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">02</div>
+                    <div class="topic-title">아날로그 신호가 뭐야?</div>
+                    <div class="topic-subtitle">Q. 연속적인 신호라는 게 무슨 뜻이야?</div>
+                </div>
+            </a>
+
+            <a href="03-digital-signal/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">03</div>
+                    <div class="topic-title">디지털 신호는 왜 0과 1이야?</div>
+                    <div class="topic-subtitle">Q. 전압을 숫자로 바꾼다는 게 뭐야?</div>
+                </div>
+            </a>
+
+            <a href="04-sampling/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">04</div>
+                    <div class="topic-title">샘플링은 어떻게 하는 거야?</div>
+                    <div class="topic-subtitle">Q. 연속 신호를 어떻게 숫자로 만들어?</div>
+                </div>
+            </a>
+
+            <a href="05-sampling-frequency/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">05</div>
+                    <div class="topic-title">샘플링 주파수는 왜 중요해?</div>
+                    <div class="topic-subtitle">Q. 얼마나 자주 샘플링해야 원본이 보존돼?</div>
+                </div>
+            </a>
+
+            <a href="06-am-fm/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">06</div>
+                    <div class="topic-title">AM과 FM, 뭐가 다를까?</div>
+                    <div class="topic-subtitle">Q. 라디오 주파수 돌릴 때 뭐가 바뀌는 거야?</div>
+                </div>
+            </a>
+
+            <a href="07-modulation/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">07</div>
+                    <div class="topic-title">변조가 뭐야?</div>
+                    <div class="topic-subtitle">Q. 왜 신호를 고주파에 실어 보내?</div>
+                </div>
+            </a>
+
+            <a href="08-fourier/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">08</div>
+                    <div class="topic-title">푸리에 변환이 왜 중요해?</div>
+                    <div class="topic-subtitle">Q. 복잡한 파형을 단순한 파동으로 쪼갤 수 있어?</div>
+                </div>
+            </a>
+
+            <a href="09-frequency-domain/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">09</div>
+                    <div class="topic-title">주파수 영역이 뭐야?</div>
+                    <div class="topic-subtitle">Q. 시간 그래프 말고 다른 방법은?</div>
+                </div>
+            </a>
+
+            <a href="10-noise/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">10</div>
+                    <div class="topic-title">노이즈는 왜 생겨?</div>
+                    <div class="topic-subtitle">Q. 잡음은 어디서 오는 거야?</div>
+                </div>
+            </a>
+
+            <a href="11-digital-vs-noise/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">11</div>
+                    <div class="topic-title">디지털은 왜 노이즈에 강해?</div>
+                    <div class="topic-subtitle">Q. 아날로그 녹음테이프는 왜 쉭쉭거려?</div>
+                </div>
+            </a>
+
+            <a href="12-wifi-wave/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">12</div>
+                    <div class="topic-title">Wi-Fi는 어떻게 벽을 통과해?</div>
+                    <div class="topic-subtitle">Q. 전파는 뭐고 빛이랑 뭐가 달라?</div>
+                </div>
+            </a>
+
+            <a href="13-antenna/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">13</div>
+                    <div class="topic-title">안테나는 어떻게 전파를 보낼까?</div>
+                    <div class="topic-subtitle">Q. 전기 신호가 어떻게 공중으로 날아가?</div>
+                </div>
+            </a>
+
+            <a href="14-5g/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">14</div>
+                    <div class="topic-title">5G는 4G보다 뭐가 좋아?</div>
+                    <div class="topic-subtitle">Q. 주파수가 높으면 뭐가 좋은데?</div>
+                </div>
+            </a>
+
+            <a href="15-optical/index.html">
+                <div class="topic-card">
+                    <div class="topic-number">15</div>
+                    <div class="topic-title">광통신은 왜 빠를까?</div>
+                    <div class="topic-subtitle">Q. 전기 신호 대신 빛을 쓴다고?</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

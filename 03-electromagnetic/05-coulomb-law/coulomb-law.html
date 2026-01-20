@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>쿨롱의 법칙이 뭐야? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            line-height: 1.8; color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px; margin: 0 auto; background: white;
+            padding: 40px; border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2196F3; margin-bottom: 10px; font-size: 2.5em;
+            border-bottom: 4px solid #2196F3; padding-bottom: 15px;
+        }
+        .subtitle { color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .qa-section {
+            background: #f8f9fa; border-left: 5px solid #2196F3;
+            padding: 25px; margin: 30px 0; border-radius: 10px;
+        }
+        .question {
+            font-size: 1.4em; color: #2196F3;
+            font-weight: bold; margin-bottom: 15px;
+        }
+        .answer { font-size: 1.1em; color: #444; line-height: 1.9; }
+        .key-concept {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 25px; border-radius: 15px; margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        .key-concept h3 { margin-bottom: 15px; font-size: 1.5em; }
+        .analogy {
+            background: #fff3cd; border-left: 5px solid #ffc107;
+            padding: 20px; margin: 25px 0; border-radius: 10px;
+        }
+        .analogy-title {
+            color: #f57c00; font-weight: bold;
+            font-size: 1.2em; margin-bottom: 10px;
+        }
+        .visual-box {
+            background: #e3f2fd; padding: 30px; border-radius: 10px;
+            margin: 20px 0; font-family: 'Courier New', monospace;
+            font-size: 1.1em; text-align: center;
+        }
+        .summary-box {
+            background: #e8f5e9; border: 3px solid #4caf50;
+            border-radius: 15px; padding: 25px; margin: 30px 0;
+        }
+        .summary-box h3 { color: #2e7d32; margin-bottom: 15px; }
+        .summary-box ul { list-style-position: inside; color: #1b5e20; }
+        .summary-box li { margin: 10px 0; font-size: 1.05em; }
+        .nav-buttons {
+            display: flex; justify-content: space-between;
+            margin-top: 40px; gap: 20px;
+        }
+        .nav-button {
+            flex: 1; padding: 15px 30px; border: none; border-radius: 25px;
+            font-size: 1.1em; font-weight: bold; cursor: pointer;
+            transition: all 0.3s ease; text-align: center;
+            text-decoration: none; display: inline-block;
+        }
+        .prev-button { background: #6c757d; color: white; }
+        .next-button { background: #2196F3; color: white; }
+        .home-button { background: #4caf50; color: white; }
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>쿨롱의 법칙이 뭐야?</h1>
+        <p class="subtitle">거리가 2배 멀어지면 힘은 얼마나 약해져?</p>
+
+        <div class="qa-section">
+            <div class="question">Q. 쿨롱의 법칙이 정확히 뭐야?</div>
+            <div class="answer">
+                쿨롱의 법칙은 <strong>두 전하 사이에 작용하는 힘의 크기</strong>를 계산하는 공식이야!
+                <br><br>
+                <strong>F = k × (q₁ × q₂) / r²</strong>
+                <br><br>
+                여기서:
+                <br>• F: 전기력 (뉴턴, N)
+                <br>• k: 쿨롱 상수 (9 × 10⁹ N·m²/C²)
+                <br>• q₁, q₂: 두 전하의 양 (쿨롱, C)
+                <br>• r: 두 전하 사이의 거리 (미터, m)
+                <br><br>
+                이 공식은 중력 법칙 F = G×(m₁×m₂)/r² 와 똑같은 형태야!
+            </div>
+        </div>
+
+        <div class="analogy">
+            <div class="analogy-title">🎭 비유: 손전등 빛</div>
+            손전등에서 멀어질수록 빛이 어두워지지? 거리가 2배 멀어지면 밝기는 1/4이 돼.
+            <br><br>
+            전기력도 똑같아! 거리가 2배 멀어지면 힘은 1/4로 약해져. 3배 멀어지면? 1/9로 약해져!
+            이게 바로 "거리의 제곱에 반비례"한다는 뜻이야.
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 거리가 2배 멀어지면 힘은 얼마나 약해져?</div>
+            <div class="answer">
+                <strong>1/4배</strong>로 약해져!
+                <br><br>
+                예를 들어 계산해보자:
+                <br><br>
+                처음 거리 r에서 힘이 F라면,
+                <br>거리 2r에서 힘은: F ÷ (2²) = F ÷ 4 = F/4
+                <br><br>
+                거리별 힘의 변화:
+                <br>• 거리 1배 → 힘 1배 (기준)
+                <br>• 거리 2배 → 힘 1/4배
+                <br>• 거리 3배 → 힘 1/9배
+                <br>• 거리 10배 → 힘 1/100배
+                <br><br>
+                거리가 멀어지면 힘이 급격히 약해지는 거지!
+            </div>
+        </div>
+
+        <div class="visual-box">
+            <strong>거리와 힘의 관계</strong><br><br>
+            거리 r → 힘 F<br>
+            거리 2r → 힘 F/4 (1/4배)<br>
+            거리 3r → 힘 F/9 (1/9배)<br>
+            거리 4r → 힘 F/16 (1/16배)<br><br>
+            거리² ↑ → 힘 ↓↓
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 전하가 2배 커지면 힘은 얼마나 강해져?</div>
+            <div class="answer">
+                한쪽 전하만 2배 커지면 힘도 <strong>2배</strong>가 돼.
+                <br>양쪽 전하가 모두 2배 커지면? 힘은 <strong>4배</strong>가 돼!
+                <br><br>
+                이유는 간단해. 공식을 보면:
+                <br>F = k × (q₁ × q₂) / r²
+                <br><br>
+                q₁을 2배로 → F는 2배
+                <br>q₂를 2배로 → F는 2배
+                <br>둘 다 2배로 → F는 2×2 = 4배
+                <br><br>
+                전하량에 비례하니까 전하가 클수록 힘이 강해지는 거야!
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 쿨롱은 어떻게 이 법칙을 발견했어?</div>
+            <div class="answer">
+                1785년, 샤를 쿨롱은 <strong>비틀림 저울</strong>이라는 정밀한 실험 장치를 만들었어.
+                <br><br>
+                실험 방법:
+                <br>1. 가는 실에 막대를 매달음
+                <br>2. 막대 양 끝에 대전된 구슬 부착
+                <br>3. 다른 대전 구슬을 가까이 함
+                <br>4. 전기력으로 실이 비틀림
+                <br>5. 비틀림 각도로 힘을 측정
+                <br><br>
+                여러 거리와 전하량을 바꿔가며 실험한 결과,
+                힘이 거리의 제곱에 반비례하고 전하량에 비례한다는 걸 발견했어!
+            </div>
+        </div>
+
+        <div class="visual-box">
+            <strong>쿨롱의 법칙 정리</strong><br><br>
+            힘 ∝ 전하량₁ × 전하량₂ (비례)<br>
+            힘 ∝ 1/거리² (반비례)<br><br>
+            F = k × (q₁q₂)/r²
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 쿨롱 상수 k는 왜 그렇게 큰 값이야?</div>
+            <div class="answer">
+                k = 9 × 10⁹ N·m²/C² 인데, 엄청 큰 숫자지?
+                <br><br>
+                이건 <strong>1쿨롱(C)이라는 전하량이 엄청나게 크기</strong> 때문이야!
+                <br><br>
+                1쿨롱은 대략 전자 6.24 × 10¹⁸개의 전하량이야.
+                엄청난 숫자지? 일상에서는 마이크로쿨롱(μC, 10⁻⁶C)이나 나노쿨롱(nC, 10⁻⁹C) 수준이야.
+                <br><br>
+                그래서 k 값이 크지만, 실제 전하량이 작아서 계산하면 적당한 힘이 나와.
+                <br><br>
+                참고로 진공에서 정확한 k 값은:
+                <br>k = 1/(4πε₀) = 8.99 × 10⁹ N·m²/C²
+                <br>(ε₀는 진공의 유전율)
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <h3>💡 핵심 개념</h3>
+            <p><strong>쿨롱의 법칙</strong>: F = k(q₁q₂)/r² - 전하 사이의 힘을 계산하는 공식입니다.</p>
+            <p style="margin-top: 15px;">힘은 전하량에 비례하고, 거리의 제곱에 반비례합니다.</p>
+            <p style="margin-top: 15px;">거리가 2배 멀어지면 힘은 1/4배로 약해집니다.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>📌 핵심 요약</h3>
+            <ul>
+                <li>쿨롱의 법칙: F = k(q₁q₂)/r² 로 두 전하 사이의 힘을 계산한다</li>
+                <li>거리가 2배 멀어지면 힘은 1/4배로 약해진다 (거리² 반비례)</li>
+                <li>전하량이 2배 커지면 힘도 2배 강해진다 (전하량 비례)</li>
+                <li>쿨롱 상수 k = 9×10⁹ N·m²/C² 는 매우 큰 값이다</li>
+                <li>1785년 샤를 쿨롱이 비틀림 저울 실험으로 발견했다</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../04-like-charges-repel/like-charges-repel.html" class="nav-button prev-button">← 이전 주제</a>
+            <a href="../index.html" class="nav-button home-button">🏠 목록으로</a>
+            <a href="../06-magnet-electricity/magnet-electricity.html" class="nav-button next-button">다음 주제 →</a>
+        </div>
+    </div>
+</body>
+</html>

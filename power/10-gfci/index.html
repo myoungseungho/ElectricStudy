@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>누전차단기는 어떻게 목숨을 구해? - 전력공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #00BCD4;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #B2EBF2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #00838F;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #E0F7FA;
+            border: 2px solid #00BCD4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #00838F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전력공학 목록</a>
+
+        <header class="header">
+            <h1>누전차단기는 어떻게 목숨을 구해?</h1>
+            <p>0.03초 안에 당신을 구하는 장치</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 감전사고는 어떻게 막아?</div>
+            <div class="a">
+                <p><span class="highlight">누전차단기</span>가 핵심이야!</p>
+                <p>영어로 <span class="key-point">GFCI (Ground Fault Circuit Interrupter)</span><br>
+                또는 RCD (Residual Current Device)</p>
+                <p>일반 차단기는:</p>
+                <p>• 과부하 감지<br>
+                • 단락(합선) 감지</p>
+                <p>하지만 <span class="warning">누전은 못 잡아!</span></p>
+                <p>누전차단기는:</p>
+                <p>• <span class="highlight">들어가는 전류 ≠ 나오는 전류</span> 감지<br>
+                • 차이 발생 → 즉시 차단!<br>
+                • <span class="key-point">0.03초 이내</span> 차단</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 어떻게 누전을 감지해?</div>
+            <div class="a">
+                <p><span class="highlight">영상변류기(ZCT)</span>를 써!</p>
+                <p>원리:</p>
+                <p>정상 상태:<br>
+                들어가는 전류 = 나오는 전류<br>
+                → 자기장 상쇄 → 감지 안 됨</p>
+                <p>누전 발생:<br>
+                들어가는 전류 > 나오는 전류<br>
+                (일부가 사람 몸이나 땅으로 샘)<br>
+                → 자기장 불균형 → <span class="warning">감지!</span><br>
+                → 0.03초 이내 차단</p>
+                <p>감도: 보통 <span class="key-point">30mA (0.03A)</span><br>
+                이 정도면 사람이 감전돼도 생명 위험은 없어.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">⚡ 누전차단기(GFCI) 작동 원리 - 생명을 구하는 0.03초
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[정상 상태] ✅ 안전한 전기 사용
+
+전원 ━━━━→ [누전차단기] ━━━━→ 세탁기 ━━━━→ 복귀
+        │                              │
+       들어감                         나옴
+       10.0A                          10.0A
+
+┌──────────────────────────────────────────────┐
+│ [영상변류기 (ZCT) 내부]                      │
+│                                              │
+│     들어가는 선 (화선)                       │
+│     ━━━━━━→ 10A                             │
+│        │                                     │
+│        ▼ 자기장 발생 (시계방향)              │
+│     ╔═══════════╗                            │
+│     ║  링 형태  ║  도넛 모양 코일            │
+│     ║  코일     ║                            │
+│     ╚═══════════╝                            │
+│        ▲ 자기장 발생 (반시계방향)            │
+│        │                                     │
+│     ←━━━━━━ 10A                             │
+│     나가는 선 (중성선)                       │
+│                                              │
+│  🔄 두 자기장이 정확히 상쇄!                │
+│  결과: 코일에 전류 유도 없음 = 정상!        │
+└──────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[누전 발생!] 🚨 위험한 상황
+
+시나리오: 세탁기 내부 전선 피복 벗겨짐
+         → 금속 외함에 전기 흐름
+         → 사람이 세탁기 만짐!
+
+전원 ━━━━→ [누전차단기] ━━━━→ 세탁기 (고장)
+        │                      │
+       들어감                  │ 7A만 복귀
+       10.0A                   │
+                               ↓ 3A는?
+                            [세탁기 외함]
+                               ↓
+                            사람 손 👋
+                               ↓
+                            사람 몸 통해
+                               ↓
+                            땅으로 누전! ⚡
+
+┌──────────────────────────────────────────────┐
+│ [영상변류기 (ZCT) 감지!]                     │
+│                                              │
+│     들어가는 선 (화선)                       │
+│     ━━━━━━→ 10A                             │
+│        │                                     │
+│        ▼ 자기장 발생 (시계방향) 🔴🔴🔴      │
+│     ╔═══════════╗                            │
+│     ║  링 형태  ║                            │
+│     ║  코일     ║ ⚡ 불균형 자기장 감지!     │
+│     ╚═══════════╝ ⚡ 코일에 전류 유도!       │
+│        ▲ 자기장 발생 (반시계방향) 🔵🔵      │
+│        │                                     │
+│     ←━━━━━━ 7A (3A 부족!)                  │
+│     나가는 선 (중성선)                       │
+│                                              │
+│  ⚠️ 차이: 10A - 7A = 3A                     │
+│  ⚠️ 기준치(30mA) 초과!                      │
+│                                              │
+│     ↓                                        │
+│  유도 전류 → 릴레이 작동                    │
+│     ↓                                        │
+│  접점 강제 분리! 💥                         │
+└──────────────────────────────────────────────┘
+
+      ↓
+⚡⚡⚡ 즉시 차단! (0.03초 이내) ⚡⚡⚡
+      ↓
+🎉 생명 구조 성공! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 일반 차단기 vs 누전차단기 비교
+
+[일반 차단기 (MCB)]
+┌────────────────────────────────────┐
+│ 감지 대상: 전류 크기              │
+│                                    │
+│ 10A 흐름 → ✅ OK                   │
+│ 7A 흐름 → ✅ OK (정격 이하)        │
+│ 100A 흐름 → 🚨 과부하! 차단       │
+│                                    │
+│ ❌ 누전은 못 잡음!                 │
+│    (들어가는 전류 = 나가는 전류    │
+│     비교를 안 함)                  │
+└────────────────────────────────────┘
+
+[누전차단기 (GFCI/RCD)]
+┌────────────────────────────────────┐
+│ 감지 대상: 전류 차이              │
+│                                    │
+│ 들어감(10A) = 나옴(10A)            │
+│ → ✅ OK                            │
+│                                    │
+│ 들어감(10A) ≠ 나옴(7A)             │
+│ 차이 3A > 30mA                     │
+│ → 🚨 누전! 즉시 차단!              │
+│                                    │
+│ ✅ 감전 사고 예방!                 │
+│    (0.03초 이내 차단)              │
+└────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ 인체 감전 전류와 위험도
+
+  전류        증상                    누전차단기
+  ────────────────────────────────────────
+  1 mA       찌릿 (느껴짐)                ✅
+  5 mA       고통                         ✅
+  10 mA      근육 경련 (손 못 뗌)         ✅
+  30 mA      호흡 곤란 ←── 기준선!        ⚡ 차단!
+  50 mA      심실세동 (치명적)            ❌ 위험
+  100 mA     사망 가능                    ❌ 위험
+
+💡 30mA 기준 = 치명적 손상 전에 차단!
+   0.03초 = 심각한 피해 발생 전!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧪 TEST 버튼의 비밀
+
+┌─────────────────────────────────────────┐
+│ [TEST] 버튼 누르면?                     │
+│                                         │
+│  ┌──────────┐                           │
+│  │   TEST   │ 버튼                      │
+│  └────┬─────┘                           │
+│       │                                 │
+│       ↓                                 │
+│  인위적으로 누전 상황 만듦              │
+│       │                                 │
+│       ↓                                 │
+│  내부 저항 통해 전류 우회              │
+│  (들어감 ≠ 나옴 상태 생성)             │
+│       │                                 │
+│       ↓                                 │
+│  차단기 작동하면 → ✅ 정상!            │
+│  안 떨어지면 → ❌ 고장! 즉시 교체!     │
+└─────────────────────────────────────────┘
+
+⚠️ 월 1회 테스트 필수!
+   생명을 지키는 간단한 습관!</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 왜 30mA가 기준이야?</div>
+            <div class="a">
+                <p><span class="highlight">사람의 감전 한계치</span> 때문!</p>
+                <p>인체 통과 전류:</p>
+                <p>• <span class="key-point">1mA</span>: 느껴짐 (찌릿)<br>
+                • <span class="key-point">5mA</span>: 고통<br>
+                • <span class="key-point">10mA</span>: 근육 경련 (손 못 뗌)<br>
+                • <span class="warning">30mA</span>: 호흡 곤란<br>
+                • <span class="warning">50mA</span>: 심실세동 (위험!)<br>
+                • <span class="warning">100mA</span>: 사망 가능</p>
+                <p>그래서 <span class="highlight">30mA</span>를 기준으로 설정!</p>
+                <p>이 이상 흐르면 위험하니까<br>
+                30mA 감지되면 <span class="key-point">0.03초 이내 차단</span>해서<br>
+                심각한 피해 전에 막아.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>💧 비유: 수도 누수 감지</strong><br><br>
+            수도관에 물 10L/분 보냄<br>
+            정상: 10L/분 돌아옴<br><br>
+            누수: 7L/분만 돌아옴<br>
+            → 3L/분이 어딘가 샘!<br>
+            → 수도 자동 차단!<br><br>
+            전기도 똑같아:<br>
+            10A 보냈는데 7A만 돌아오면<br>
+            3A가 어딘가 샘 (누전!)<br>
+            → 0.03초 만에 차단!<br><br>
+            이게 누전차단기의 원리!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 테스트 버튼은 뭐야?</div>
+            <div class="a">
+                <p>누전차단기에 보면 <span class="highlight">"TEST" 버튼</span> 있지?</p>
+                <p>이거 누르면:</p>
+                <p>• 인위적으로 누전 상황 만듦<br>
+                • 차단기가 제대로 작동하는지 확인<br>
+                • 정상이면 → 딸깍! 차단됨</p>
+                <p><span class="key-point">한 달에 한 번 테스트 권장!</span></p>
+                <p>만약 테스트 버튼 눌러도 안 떨어지면?<br>
+                → 누전차단기 고장!<br>
+                → <span class="warning">즉시 교체 필요!</span></p>
+                <p>안전을 위해 정기적으로 확인하자.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 집에 꼭 필요해?</div>
+            <div class="a">
+                <p><span class="warning">절대 필수!</span></p>
+                <p>현재 법적으로:</p>
+                <p>• 욕실, 주방 등 <span class="highlight">물 닿는 곳 필수</span><br>
+                • 신축 건물 전체 설치 의무<br>
+                • 구형 주택도 교체 강력 권장</p>
+                <p>누전차단기가 없으면:</p>
+                <p>• 세탁기 누전 → 감전<br>
+                • 젖은 손으로 전기기기 → 감전<br>
+                • 전선 노후 → 감전</p>
+                <p>일반 차단기로는 이런 사고 못 막아!</p>
+                <p><span class="key-point">가격: 2~5만원</span><br>
+                생명을 지키는데 이 정도는 투자 필수!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 누전차단기</h3>
+            <ul>
+                <li>누전차단기 = <strong>들어가는 전류 ≠ 나오는 전류</strong> 감지</li>
+                <li>감도: <strong>30mA (0.03A)</strong> 차이 발생 시 작동</li>
+                <li>동작 시간: <strong>0.03초 이내</strong> 차단</li>
+                <li>30mA 기준 = <strong>사람 안전 한계치</strong></li>
+                <li><strong>월 1회 TEST 버튼</strong>으로 정상 작동 확인</li>
+                <li>욕실, 주방 등 <strong>물 닿는 곳 필수 설치</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../09-circuit-breaker/">← 이전: 집 전기 차단기는 어떻게 작동해?</a>
+            <a href="../11-electric-bill/">다음: 전력 요금은 어떻게 계산돼? →</a>
+        </div>
+    </div>
+</body>
+</html>

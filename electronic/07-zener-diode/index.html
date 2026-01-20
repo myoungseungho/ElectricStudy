@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제너 다이오드는 뭐가 특별해? - 전자회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #9C27B0;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-left: 5px solid #9C27B0;
+            padding-left: 15px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .message {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #9C27B0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+        }
+
+        .message.question {
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+            border-left-color: #9C27B0;
+        }
+
+        .message.answer {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
+            border-left-color: #4CAF50;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: #9C27B0;
+        }
+
+        .answer .label {
+            color: #4CAF50;
+        }
+
+        .text {
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #7B1FA2;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #9C27B0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #9C27B0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>제너 다이오드는 뭐가 특별해?</h1>
+
+        <div class="conversation">
+            <div class="message question">
+                <span class="label">Q. 전압을 일정하게 유지하려면?</span>
+                <p class="text">
+                    일반 다이오드는 역방향 전압을 막는데, 제너 다이오드는 역방향으로 쓴다고 하던데 어떻게 가능한가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    제너 다이오드(Zener Diode)는 <strong>일정 역전압에서 의도적으로 전류를 흐르게</strong> 만든 특수 다이오드야!
+                </p>
+                <div class="formula">
+                    일반 다이오드 vs 제너 다이오드:<br><br>
+                    일반: 역방향 → 전류 차단 (항복 전압까지)<br>
+                    제너: 역방향 → 제너 전압에서 전류 통과!<br><br>
+                    제너 전압(Vz): 2.4V, 5.1V, 12V, 15V 등 다양
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>제너 항복(Zener Breakdown) 원리:</strong>
+                </p>
+                <ul>
+                    <li><strong>강한 전기장:</strong> 역전압이 높아지면 공핍층에 강한 전기장 형성</li>
+                    <li><strong>터널링 효과:</strong> 전자가 양자역학적으로 장벽을 뚫고 지나감</li>
+                    <li><strong>일정 전압 유지:</strong> 제너 전압 이상에서 계속 같은 전압 유지</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    이 특성 덕분에 <strong>'전압 레귤레이터'</strong>로 쓸 수 있어!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 어떻게 전압을 일정하게 유지하나요?</span>
+                <p class="text">
+                    제너 다이오드로 전압을 안정화시킨다는 게 구체적으로 무슨 뜻인가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    제너 다이오드는 <strong>입력 전압이 변해도 출력 전압을 고정</strong>시켜줘:
+                </p>
+                <div class="formula">
+                    기본 제너 레귤레이터 회로:<br>
+                    입력(10~15V) ─[저항 Rs]─┬─ 출력(5.1V 고정)<br>
+                                         ▷|┐<br>
+                                         ──┴── GND<br>
+                                      (5.1V 제너)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>동작 원리:</strong>
+                </p>
+                <ul>
+                    <li><strong>입력 전압 상승:</strong> 제너 다이오드 전류 증가 → Rs 전압 강하 증가 → 출력 전압 일정</li>
+                    <li><strong>입력 전압 하강:</strong> 제너 다이오드 전류 감소 → Rs 전압 강하 감소 → 출력 전압 일정</li>
+                    <li><strong>부하 변동:</strong> 제너가 전류를 흡수/방출하며 전압 유지</li>
+                </ul>
+                <div class="formula">
+                    예시:<br>
+                    입력 10V → 5.1V 제너 → 출력 5.1V<br>
+                    입력 15V → 5.1V 제너 → 출력 5.1V<br>
+                    입력 변해도 출력은 5.1V로 고정!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    간단한 센서 회로나 기준 전압이 필요한 곳에서 많이 써!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 제너 다이오드 선택은 어떻게 하나요?</span>
+                <p class="text">
+                    5V가 필요하면 5V 제너를 고르면 되나요? 다른 고려사항은 없나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    전압뿐만 아니라 <strong>정격 전력(Wattage)</strong>도 중요해:
+                </p>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>제너 다이오드 사양:</strong>
+                </p>
+                <ul>
+                    <li><strong>제너 전압(Vz):</strong> 2.4V, 3.3V, 5.1V, 12V, 15V, 24V 등</li>
+                    <li><strong>정격 전력(Pz):</strong> 0.5W, 1W, 5W 등</li>
+                    <li><strong>최소 전류(Iz_min):</strong> 제너 동작에 필요한 최소 전류 (보통 5~10mA)</li>
+                    <li><strong>최대 전류(Iz_max):</strong> Pz / Vz로 계산</li>
+                </ul>
+                <div class="formula">
+                    전력 계산:<br>
+                    P = Vz × Iz<br><br>
+                    예: 5.1V 제너에 50mA 흐르면<br>
+                    P = 5.1V × 0.05A = 0.255W<br>
+                    → 0.5W 이상 제너 사용해야 안전
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>직렬 저항 계산:</strong>
+                </p>
+                <div class="formula">
+                    Rs = (Vin - Vz) / (Iz + IL)<br><br>
+                    예: 12V → 5.1V 변환, 부하 20mA, 제너 10mA<br>
+                    Rs = (12 - 5.1) / (0.01 + 0.02) = 230Ω<br>
+                    → 220Ω 또는 270Ω 저항 사용
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    저항값이 너무 작으면 제너가 과열되고, 너무 크면 전압 조절이 안 돼!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 제너 다이오드의 한계는 뭔가요?</span>
+                <p class="text">
+                    그럼 모든 전원 장치를 제너 다이오드로 만들면 되지 않나요? 왜 복잡한 레귤레이터 IC를 쓰나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    제너 다이오드는 간단하지만 한계가 있어:
+                </p>
+                <ul>
+                    <li><strong>낮은 효율:</strong> 초과 전력을 열로 버림 (손실 큼)</li>
+                    <li><strong>전류 용량 작음:</strong> 보통 수십 mA 정도만 공급 가능</li>
+                    <li><strong>정밀도 낮음:</strong> ±5% 오차, 온도에 따라 변함</li>
+                    <li><strong>노이즈:</strong> 제너 잡음(Zener Noise)이 있음</li>
+                </ul>
+                <div class="formula">
+                    제너 vs IC 레귤레이터:<br><br>
+                    제너 다이오드:<br>
+                    - 장점: 저렴(100원), 간단, 부품 2개(저항+제너)<br>
+                    - 단점: 효율 낮음, 전류 작음, 정밀도 낮음<br><br>
+                    IC 레귤레이터 (7805, LM317 등):<br>
+                    - 장점: 고효율, 대전류(1A+), 정밀(±2%), 과전류 보호<br>
+                    - 단점: 비쌈(1000원), 복잡
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>제너 다이오드 사용처:</strong>
+                </p>
+                <ul>
+                    <li>기준 전압 생성 (ADC, 비교기)</li>
+                    <li>과전압 보호 (TVS 다이오드)</li>
+                    <li>간단한 전압 조절 (센서 전원)</li>
+                    <li>ESD 보호 (정전기 방전)</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    메인 전원은 IC 레귤레이터 쓰고, 기준 전압이나 보호 회로엔 제너 다이오드를 써!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. TVS 다이오드는 제너 다이오드랑 다른가요?</span>
+                <p class="text">
+                    과전압 보호용으로 TVS(Transient Voltage Suppressor) 다이오드가 있던데, 제너 다이오드랑 같은 건가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    TVS 다이오드는 <strong>고속 과전압 보호에 최적화된 특수 제너 다이오드</strong>야!
+                </p>
+                <div class="formula">
+                    제너 다이오드 vs TVS 다이오드:<br><br>
+                    제너: 정상 동작용, 연속 전류, 느린 응답<br>
+                    TVS: 보호 전용, 펄스 전류, 초고속 응답(ps 단위)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>TVS 다이오드 특징:</strong>
+                </p>
+                <ul>
+                    <li><strong>초고속 응답:</strong> 피코초(ps) 단위로 과전압 흡수</li>
+                    <li><strong>높은 피크 전력:</strong> 수백~수천 W 순간 흡수 가능</li>
+                    <li><strong>낮은 누설 전류:</strong> 정상 동작 시 거의 영향 없음</li>
+                    <li><strong>양방향/단방향:</strong> AC/DC 회로 모두 보호 가능</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>TVS 사용 예:</strong>
+                </p>
+                <ul>
+                    <li><strong>ESD 보호:</strong> USB 포트, HDMI 포트 (정전기 방전)</li>
+                    <li><strong>번개 보호:</strong> 통신선, 전원선</li>
+                    <li><strong>서지 보호:</strong> 자동차 전자장치 (배터리 서지)</li>
+                </ul>
+                <div class="formula">
+                    보호 회로 예시:<br>
+                    USB 신호선 ─┬─ IC 입력<br>
+                              TVS (5.5V)<br>
+                               ┴<br>
+                              GND<br><br>
+                    정전기(15kV) 발생 → TVS가 즉시 흡수 → IC 보호!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    스마트폰, 노트북 같은 전자기기는 모든 포트에 TVS 다이오드가 들어가 있어. 정전기로부터 칩을 보호하는 거야!
+                </p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>

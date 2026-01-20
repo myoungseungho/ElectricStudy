@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>왜 초고압으로 송전할까? - 전력공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #00BCD4;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #B2EBF2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #00838F;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #E0F7FA;
+            border: 2px solid #00BCD4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #00838F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전력공학 목록</a>
+
+        <header class="header">
+            <h1>왜 초고압으로 송전할까?</h1>
+            <p>765,000V의 비밀을 풀다</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 집은 220V인데 송전탑은 왜 수십만 볼트야?</div>
+            <div class="a">
+                <p><span class="highlight">손실을 줄이기 위해서!</span></p>
+                <p>전기는 전선을 타고 가면서 <span class="warning">열로 손실</span>돼.<br>
+                이걸 줄이려면 <span class="key-point">전류를 줄여야</span> 해.</p>
+                <p>근데 전력(P) = 전압(V) × 전류(I)니까,<br>
+                같은 전력을 보내려면 <span class="highlight">전압을 높이면 전류가 줄어들어</span>.</p>
+                <p>예: 100kW를 보낼 때<br>
+                • 220V → 전류 454A 필요<br>
+                • 22,000V → 전류 4.54A 필요 (1/100!)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 전류가 줄면 왜 손실이 줄어?</div>
+            <div class="a">
+                <p><span class="key-point">옴의 법칙과 전력 손실 공식</span> 때문!</p>
+                <p>전선에는 저항(R)이 있어. 전류가 흐르면 열이 발생해.</p>
+                <p><span class="highlight">손실 전력 = I² × R</span></p>
+                <p>주목! <span class="warning">전류의 제곱</span>에 비례해!</p>
+                <p>전류가 1/10로 줄면 → 손실은 1/100로 줄어!<br>
+                전류가 1/100로 줄면 → 손실은 1/10,000로 줄어!</p>
+                <p>이게 바로 <span class="highlight">초고압 송전의 핵심</span>이야.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">⚡ 전압별 송전 효율 비교 (100MW 송전 기준)
+
+💡 핵심 공식:
+   • 전력(P) = 전압(V) × 전류(I)
+   • 손실(P_loss) = I² × R  ⚠️ 전류의 제곱!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[시나리오 1] 220V로 송전한다면? (가정용 전압)
+┌─────────────────────────────────────────────────┐
+│ 전력: 100MW (100,000,000W)                      │
+│ 전압: 220V                                      │
+│ 전류: 100,000,000 ÷ 220 = 454,545A 😱          │
+│                                                 │
+│ 손실: (454,545)² × R                            │
+│     = 206,611,111,025 × R                       │
+│     = 💥💥💥 엄청난 손실! 💥💥💥              │
+│                                                 │
+│ 결과: ❌ 완전히 불가능!                         │
+│       전선이 녹아버림! 🔥🔥🔥                   │
+└─────────────────────────────────────────────────┘
+
+[시나리오 2] 22kV로 송전한다면? (배전 전압)
+┌─────────────────────────────────────────────────┐
+│ 전력: 100MW                                     │
+│ 전압: 22,000V (220V의 100배)                    │
+│ 전류: 100,000,000 ÷ 22,000 = 4,545A            │
+│                                                 │
+│ 손실: (4,545)² × R                              │
+│     = 20,657,025 × R                            │
+│     = ⚠️ 상당한 손실 (약 10~20%)               │
+│                                                 │
+│ 결과: △ 단거리(수 km)만 가능                    │
+└─────────────────────────────────────────────────┘
+
+[시나리오 3] 345kV로 송전한다면? (고압 송전)
+┌─────────────────────────────────────────────────┐
+│ 전력: 100MW                                     │
+│ 전압: 345,000V (220V의 1,568배!)                │
+│ 전류: 100,000,000 ÷ 345,000 = 290A             │
+│                                                 │
+│ 손실: (290)² × R                                │
+│     = 84,100 × R                                │
+│     = ✓ 적은 손실 (약 2~4%)                    │
+│                                                 │
+│ 결과: ✅ 장거리(100~200km) 가능!                │
+└─────────────────────────────────────────────────┘
+
+[시나리오 4] 765kV로 송전한다면? (초고압 송전)
+┌─────────────────────────────────────────────────┐
+│ 전력: 100MW                                     │
+│ 전압: 765,000V (220V의 3,477배!)                │
+│ 전류: 100,000,000 ÷ 765,000 = 131A             │
+│                                                 │
+│ 손실: (131)² × R                                │
+│     = 17,161 × R                                │
+│     = ✓✓ 매우 적은 손실 (약 1~2%)              │
+│                                                 │
+│ 결과: ✅✅ 초장거리(300km+) 가능!               │
+└─────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 손실 비교 (상대적):
+   220V  손실: 206,611,111,025 × R  (기준)
+   22kV  손실:     20,657,025 × R  (1/10,000)
+   345kV 손실:         84,100 × R  (1/2,456,068) ⭐
+   765kV 손실:         17,161 × R  (1/12,037,945) ⭐⭐
+
+💡 결론: 전압을 3,477배 높이면 → 손실이 1,200만 배 줄어든다!
+
+⚠️ 그럼 왜 더 높이지 않아?
+   → 절연 거리, 송전탑 크기, 건설비 문제!</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 왜 처음부터 765kV로 안 보내?</div>
+            <div class="a">
+                <p><span class="warning">위험하고 비싸!</span></p>
+                <p>전압이 높을수록:</p>
+                <p>• 절연 거리 필요 (전선 간격 넓어야 함)<br>
+                • 송전탑이 커짐<br>
+                • 건설비 증가<br>
+                • 변압 설비 복잡</p>
+                <p>그래서 <span class="key-point">거리에 따라 전압 선택</span>:</p>
+                <p>• 발전소 → 먼 변전소: <span class="highlight">765kV, 345kV</span><br>
+                • 지역 간: <span class="highlight">154kV</span><br>
+                • 도시 배전: <span class="highlight">22.9kV</span><br>
+                • 집 앞 전봇대: <span class="key-point">220V로 변압</span></p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>🚚 비유: 택배 운송</strong><br><br>
+            소포 1000개를 서울→부산 보낸다면?<br><br>
+            방법1: 오토바이 1000대로 하나씩 배달<br>
+            → 연료비 폭탄! (전류 多 = 손실 多)<br><br>
+            방법2: 대형 트럭 10대에 100개씩<br>
+            → 연료비 효율적! (전류 少 = 손실 少)<br><br>
+            초고압 송전 = 전기를 "대형 트럭"에 실어 보내는 것!<br>
+            (전압↑ = 전류↓ = 손실↓)
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 실제로 손실이 얼마나 돼?</div>
+            <div class="a">
+                <p>한국 송배전 손실률: 약 <span class="highlight">3~4%</span></p>
+                <p>발전소에서 100의 전기를 만들면,<br>
+                우리 집에 도착하는 건 약 96~97 정도.</p>
+                <p>만약 초고압 송전 안 했으면?<br>
+                <span class="warning">50% 이상 손실</span>됐을 거야!</p>
+                <p>765kV 송전 기술 덕분에:</p>
+                <p>• 먼 거리 송전 가능<br>
+                • 손실 최소화<br>
+                • 전기요금 절감</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 송전탑 근처는 위험하지 않아?</div>
+            <div class="a">
+                <p><span class="key-point">전자기장 논란</span>이 있어.</p>
+                <p>초고압 송전선 주변에는:</p>
+                <p>• 강한 전기장<br>
+                • 강한 자기장 발생</p>
+                <p>WHO 기준으로는 <span class="highlight">"확정적 위험 없음"</span>이지만,<br>
+                장기 영향은 아직 연구 중이야.</p>
+                <p>그래서 송전탑은:</p>
+                <p>• 주거지역과 거리 확보<br>
+                • 일정 안전거리 유지<br>
+                • 지하 매설도 고려 (비용 10배 이상)</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 초고압 송전의 원리</h3>
+            <ul>
+                <li>전력 손실 = <strong>I² × R</strong> (전류의 제곱에 비례!)</li>
+                <li>같은 전력 전송 시 <strong>전압↑ → 전류↓ → 손실↓</strong></li>
+                <li>765kV 송전 시 220V 대비 손실 <strong>수백만 배 감소</strong></li>
+                <li>한국 송전 손실률: <strong>3~4%</strong> (초고압 덕분)</li>
+                <li>거리별 최적 전압: <strong>765kV → 154kV → 22.9kV → 220V</strong></li>
+                <li>초고압 송전 = 전기 운송의 <strong>"고속도로"</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../03-thermal-hydro-nuclear/">← 이전: 화력, 수력, 원자력 뭐가 달라?</a>
+            <a href="../05-transmission-loss/">다음: 송전 중에 전기가 손실돼? →</a>
+        </div>
+    </div>
+</body>
+</html>

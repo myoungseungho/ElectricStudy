@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>증폭기는 어떻게 신호를 키울까? - 전자회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #9C27B0;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-left: 5px solid #9C27B0;
+            padding-left: 15px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .message {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #9C27B0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+        }
+
+        .message.question {
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+            border-left-color: #9C27B0;
+        }
+
+        .message.answer {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
+            border-left-color: #4CAF50;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: #9C27B0;
+        }
+
+        .answer .label {
+            color: #4CAF50;
+        }
+
+        .text {
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #7B1FA2;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #9C27B0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #9C27B0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>증폭기는 어떻게 신호를 키울까?</h1>
+
+        <div class="conversation">
+            <div class="message question">
+                <span class="label">Q. 마이크 소리를 스피커로 크게 만드는 법은?</span>
+                <p class="text">
+                    마이크는 작은 전기 신호를 만드는데, 이걸 스피커로 크게 들으려면 증폭기가 필요하다고 하던데 어떻게 작동하나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    증폭기(Amplifier)는 <strong>작은 신호를 큰 신호로 복사</strong>하는 회로야. 트랜지스터의 '선형 영역'을 활용하지!
+                </p>
+                <div class="formula">
+                    증폭기 기본 개념:<br>
+                    입력 신호 (mV) → [증폭기 × 100] → 출력 신호 (V)<br><br>
+                    예: 마이크 10mV → 증폭기 100배 → 스피커 1V
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>에너지는 어디서 나올까?</strong>
+                </p>
+                <ul>
+                    <li><strong>입력 신호:</strong> 작은 전력 (μW 수준)</li>
+                    <li><strong>전원 공급:</strong> DC 전원에서 큰 에너지 공급 (W 수준)</li>
+                    <li><strong>트랜지스터:</strong> 입력 신호로 전원의 에너지를 조절</li>
+                    <li><strong>출력 신호:</strong> 입력과 같은 파형, 더 큰 진폭</li>
+                </ul>
+                <div class="formula">
+                    증폭 = 복사 + 에너지 추가<br>
+                    입력 파형을 전원 에너지로 확대 재현!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    마치 <strong>작은 붓으로 밑그림 그리면, 큰 붓이 따라 그리는 것</strong>과 비슷해!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 공통 이미터 증폭기가 뭔가요?</span>
+                <p class="text">
+                    트랜지스터로 증폭기를 만든다는데, 가장 기본적인 회로는 어떻게 생겼나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    <strong>공통 이미터(Common Emitter) 증폭기</strong>가 가장 기본이야:
+                </p>
+                <div class="formula">
+                    공통 이미터 증폭기:<br>
+                    VCC ─[RC]─ 컬렉터(C)<br>
+                                  │<br>
+                    입력 ─[CB]─ 베이스(B)<br>
+                         [RB]      │<br>
+                          │    이미터(E) ─[RE]─ GND<br>
+                         GND       │<br>
+                                 [CE]<br>
+                                   │<br>
+                                  GND
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>부품 역할:</strong>
+                </p>
+                <ul>
+                    <li><strong>RB:</strong> 베이스 바이어스 전류 설정 (DC 동작점)</li>
+                    <li><strong>RC:</strong> 컬렉터 부하 저항 (전압 변화 생성)</li>
+                    <li><strong>RE:</strong> 이미터 저항 (안정화)</li>
+                    <li><strong>CB:</strong> 입력 커플링 커패시터 (DC 차단, AC만 통과)</li>
+                    <li><strong>CE:</strong> 이미터 바이패스 커패시터 (AC 접지)</li>
+                </ul>
+                <div class="formula">
+                    전압 증폭도 (Av):<br>
+                    Av = -RC / RE<br><br>
+                    예: RC = 10kΩ, RE = 1kΩ<br>
+                    → Av = -10 (10배 증폭, 위상 반전)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>동작 원리:</strong>
+                </p>
+                <ul>
+                    <li>입력 전압 ↑ → 베이스 전류 ↑ → 컬렉터 전류 ↑</li>
+                    <li>컬렉터 전류 ↑ → RC 전압 강하 ↑ → 출력 전압 ↓</li>
+                    <li>결과: 입력과 출력이 <strong>위상 반전 (180°)</strong></li>
+                </ul>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 바이어스가 왜 필요한가요?</span>
+                <p class="text">
+                    증폭기에서 'DC 바이어스'라는 말을 자주 듣는데, 이게 정확히 뭔가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    바이어스(Bias)는 <strong>트랜지스터를 선형 영역에서 동작시키기 위한 DC 전압/전류</strong>야:
+                </p>
+                <div class="formula">
+                    바이어스 없으면:<br>
+                    입력 0V → 트랜지스터 OFF → 출력 VCC<br>
+                    입력 +0.1V → 트랜지스터 OFF (VBE < 0.6V)<br>
+                    → 증폭 안 됨! (차단 영역)<br><br>
+                    바이어스 있으면:<br>
+                    DC 바이어스로 VBE = 0.7V (중간 동작점)<br>
+                    입력 +0.1V → VBE = 0.8V → IC 증가<br>
+                    입력 -0.1V → VBE = 0.6V → IC 감소<br>
+                    → 양방향 증폭 가능!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>Class A 바이어스 (가장 흔함):</strong>
+                </p>
+                <ul>
+                    <li>트랜지스터를 <strong>항상 ON 상태</strong>로 유지</li>
+                    <li>동작점을 부하선(Load Line) 중앙에 설정</li>
+                    <li>왜곡 없이 선형 증폭 가능</li>
+                    <li>단점: 효율 낮음 (50% 이하)</li>
+                </ul>
+                <div class="formula">
+                    동작점 설정:<br>
+                    VCE = VCC / 2 (예: VCC=12V → VCE=6V)<br>
+                    IC = (VCC - VCE) / RC<br>
+                    IB = IC / β
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    동작점이 너무 높거나 낮으면 <strong>클리핑(Clipping)</strong> 발생 - 신호가 잘려서 왜곡돼!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. Class A, B, AB, D는 뭐가 다른가요?</span>
+                <p class="text">
+                    오디오 앰프를 보면 Class A, Class D 같은 표시가 있던데, 이게 뭔가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    증폭기 클래스는 <strong>트랜지스터 동작 방식과 효율</strong>을 나타내:
+                </p>
+                <div class="formula">
+                    Class A (단일 트랜지스터, 항상 ON):<br>
+                    - 효율: ~25~50%<br>
+                    - 왜곡: 최소 (고품질)<br>
+                    - 발열: 많음<br>
+                    - 용도: 고급 오디오, 기타 앰프<br><br>
+                    Class B (푸시풀, 반주기만 ON):<br>
+                    - 효율: ~78%<br>
+                    - 왜곡: 크로스오버 왜곡<br>
+                    - 발열: 보통<br>
+                    - 용도: 거의 안 씀<br><br>
+                    Class AB (Class A + B 혼합):<br>
+                    - 효율: ~50~70%<br>
+                    - 왜곡: 낮음<br>
+                    - 발열: 중간<br>
+                    - 용도: 대부분의 오디오 앰프<br><br>
+                    Class D (PWM 스위칭):<br>
+                    - 효율: ~90~95%<br>
+                    - 왜곡: 중간 (필터로 개선)<br>
+                    - 발열: 매우 적음<br>
+                    - 용도: 서브우퍼, 스마트폰, 전기차
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>Class AB 푸시풀 회로:</strong>
+                </p>
+                <div class="formula">
+                    VCC ─ NPN (상단) ─┬─ 출력<br>
+                                      │<br>
+                    입력 신호 ─────────┤<br>
+                                      │<br>
+                    GND ─ PNP (하단) ─┴
+                </div>
+                <ul>
+                    <li>양의 신호: NPN 트랜지스터가 증폭</li>
+                    <li>음의 신호: PNP 트랜지스터가 증폭</li>
+                    <li>둘이 번갈아 가며 동작 → 고효율</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>Class D (디지털 앰프):</strong>
+                </p>
+                <ul>
+                    <li>입력 신호를 PWM으로 변환 (수백 kHz)</li>
+                    <li>MOSFET으로 ON/OFF 스위칭 (효율 극대화)</li>
+                    <li>출력에 LC 필터로 다시 아날로그로</li>
+                    <li>블루투스 스피커 대부분이 Class D</li>
+                </ul>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 음의 피드백이 왜 중요한가요?</span>
+                <p class="text">
+                    증폭기에 '네거티브 피드백'을 넣으면 왜곡이 줄어든다는데, 출력을 다시 입력으로 보내는 게 왜 좋은 건가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    <strong>음의 피드백(Negative Feedback)</strong>은 출력의 일부를 입력에서 빼서, 자동으로 오차를 보정하는 거야:
+                </p>
+                <div class="formula">
+                    피드백 없음:<br>
+                    입력 → [증폭기 × 100] → 출력<br>
+                    왜곡 크고, 불안정<br><br>
+                    피드백 있음:<br>
+                    입력 -(피드백)→ [증폭기 × 1000] → 출력<br>
+                                ↑_______[× 0.1]_______|<br>
+                    왜곡 작고, 안정적
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>피드백의 효과:</strong>
+                </p>
+                <ul>
+                    <li><strong>왜곡 감소:</strong> 비선형성이 보정됨 (THD 0.1% → 0.001%)</li>
+                    <li><strong>대역폭 증가:</strong> 주파수 특성 평탄해짐</li>
+                    <li><strong>안정성:</strong> 온도, 전원 변동에 강함</li>
+                    <li><strong>입출력 임피던스 개선:</strong> 부하 변화에 둔감</li>
+                </ul>
+                <div class="formula">
+                    피드백 증폭도:<br>
+                    Af = A / (1 + A×β)<br><br>
+                    A = 개방 이득 (1000)<br>
+                    β = 피드백 비율 (0.1)<br>
+                    → Af = 1000 / (1 + 100) ≈ 10<br><br>
+                    이득은 줄지만, 품질은 100배 향상!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    고급 오디오 앰프는 <strong>다단 증폭 + 글로벌 피드백</strong>으로 초저왜곡을 달성해!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 실제 앰프는 어떻게 생겼나요?</span>
+                <p class="text">
+                    스테레오 앰프나 기타 앰프 같은 실제 제품은 어떤 구조인가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    실제 앰프는 <strong>여러 단계를 거쳐 신호를 증폭</strong>해:
+                </p>
+                <div class="formula">
+                    일반적인 오디오 앰프 구조:<br><br>
+                    입력 (마이크/악기)<br>
+                    ↓<br>
+                    1단: 입력 버퍼 (임피던스 변환)<br>
+                    ↓<br>
+                    2단: 전압 증폭 (작은 신호 × 100~1000)<br>
+                    ↓<br>
+                    3단: 톤 컨트롤 (Bass, Mid, Treble)<br>
+                    ↓<br>
+                    4단: 파워 증폭 (전류 증폭, Class AB)<br>
+                    ↓<br>
+                    출력 (스피커 8Ω, 수십 W)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>고급 기능:</strong>
+                </p>
+                <ul>
+                    <li><strong>프리앰프:</strong> 마이크/픽업 신호를 라인 레벨로 증폭 (수 mV → 1V)</li>
+                    <li><strong>이퀄라이저:</strong> 주파수별 이득 조절 (그래픽 EQ, 파라메트릭 EQ)</li>
+                    <li><strong>컴프레서:</strong> 큰 소리 억제, 작은 소리 증폭 (다이나믹 레인지 압축)</li>
+                    <li><strong>리미터:</strong> 과도한 신호 클리핑 방지</li>
+                </ul>
+                <div class="formula">
+                    기타 앰프 예시 (Marshall, Fender):<br>
+                    - 입력: 기타 픽업 ~100mV<br>
+                    - 프리앰프: 진공관 12AX7 (이득 100배)<br>
+                    - 톤 스택: LC 필터로 주파수 조절<br>
+                    - 파워 앰프: 진공관 EL34 또는 6L6 (50W~100W)<br>
+                    - 출력 트랜스: 수천 Ω → 8Ω 변환<br>
+                    - 스피커: 12인치, 50W~100W
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    요즘 디지털 앰프는 <strong>DSP(Digital Signal Processor)</strong>로 모든 효과를 처리하고, Class D 파워 앰프로 출력해. 크기도 작고 효율도 높아!
+                </p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>

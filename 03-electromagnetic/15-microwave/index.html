@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전자레인지는 음식을 어떻게 데워? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전자기학 목록</a>
+
+        <header class="header">
+            <h1>전자레인지는 음식을 어떻게 데워?</h1>
+            <p>불도 안 나는데 왜 뜨거워져?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 전자레인지는 어떻게 음식을 데워?</div>
+            <div class="a">
+                <p>전자레인지는 <span class="highlight">마이크로파</span>라는 전자기파를 써서 음식 속 물 분자를 진동시켜!</p>
+                <p><span class="key-point">작동 원리:</span></p>
+                <p>1. 마그네트론이 마이크로파 생성 (주파수: 2.45 GHz)<br>
+                2. 마이크로파가 음식에 침투<br>
+                3. 물 분자(H₂O)가 마이크로파에 반응<br>
+                4. 물 분자가 초당 24억 5천만 번 회전!<br>
+                5. 마찰열 발생 → 음식이 뜨거워짐</p>
+                <p>불을 사용하지 않고 <span class="highlight">물 분자 자체를 진동</span>시켜서 데우는 거야!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 1: 전자레인지 가열 원리 -->
+        <div class="diagram">전자레인지 가열 메커니즘
+
+전체 시스템:
+
+   ┌──────────────────────────────┐
+   │  전자레인지                  │
+   │                              │
+   │  [마그네트론]                │
+   │       │                      │
+   │       ↓ 마이크로파 2.45GHz   │
+   │      )))                     │
+   │     )) ))                    │
+   │    ))   ))                   │
+   │   ))     ))                  │
+   │  ))  🍲  ))  음식            │
+   │   ))     ))                  │
+   │    ))   ))   회전 접시 ↻     │
+   │     )) ))                    │
+   │      )))                     │
+   └──────────────────────────────┘
+
+
+마이크로파 발생 (마그네트론):
+
+   [고압 전원] ~4000V
+        ↓
+   ┌──────────┐
+   │ 마그네트론│
+   │  [자석]  │  전자 가속
+   │ 전자 나선│  + 자기장
+   │  운동    │  = 2.45GHz
+   └────┬─────┘
+        ↓
+      ))) 마이크로파 방출
+
+
+음식 속 물 분자 가열:
+
+   마이크로파 ∿∿∿ (2.45 GHz)
+        ↓
+   ┌──────────┐
+   │   음식   │
+   │          │
+   │  H₂O     │  물 분자
+   │  H₂O     │
+   │  H₂O     │
+   │          │
+   └──────────┘
+        ↓
+   물 분자 회전 ↻↺↻↺
+        ↓
+   마찰열 발생 🔥
+        ↓
+   음식 온도 상승!
+
+
+주파수 2.45 GHz 선택 이유:
+   • 물 분자 공진 주파수에 가까움
+   • ISM 밴드 (산업/과학/의료 무료 사용)
+   • 효율적 에너지 전달
+   • 안전한 파장 (피부 침투 얕음)</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 왜 물 분자가 회전해?</div>
+            <div class="a">
+                <p>물 분자는 <span class="highlight">극성 분자</span>라서 전기장에 반응해!</p>
+                <p><span class="key-point">물 분자의 구조:</span></p>
+                <p>• 산소(O) 쪽: 약간 음전하 (δ-)<br>
+                • 수소(H) 쪽: 약간 양전하 (δ+)<br>
+                • 전기 쌍극자처럼 작동</p>
+                <p><span class="key-point">마이크로파가 오면:</span></p>
+                <p>1. 전기장 방향 → : H쪽이 당겨짐<br>
+                2. 전기장 방향 ← : O쪽이 당겨짐<br>
+                3. 전기장이 초당 24억 번 바뀜!<br>
+                4. 물 분자도 24억 번 회전<br>
+                5. 주변 분자와 부딪혀 → 열 발생!</p>
+                <p>마치 손을 비비면 따뜻해지는 것처럼, 물 분자가 엄청나게 빨리 움직여서 뜨거워지는 거야!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2: 물 분자 회전 메커니즘 -->
+        <div class="diagram">물 분자의 극성과 회전
+
+물 분자 구조 (H₂O):
+
+        H⁺
+       ╱
+      O⁻
+       ╲
+        H⁺
+
+   δ-  ┌─ O ─┐  δ-  (산소: 약간 음)
+       │     │
+   δ+  H     H  δ+  (수소: 약간 양)
+
+   전기 쌍극자! (+ 와 - 분리)
+
+
+마이크로파 전기장에서 회전:
+
+시간 t=0 (전기장 →):
+   전기장 E →→→→
+
+   H⁺ ← 당김
+    ╲
+     O⁻ → 밀림
+    ╱
+   H⁺
+
+   분자가 시계방향 회전 ↻
+
+
+시간 t=1/2T (전기장 ←):
+   전기장 E ←←←←
+
+   H⁺ → 밀림
+    ╲
+     O⁻ ← 당김
+    ╱
+   H⁺
+
+   분자가 반시계방향 회전 ↺
+
+
+초당 회전 횟수:
+   주파수 = 2.45 GHz
+   = 2,450,000,000 Hz
+   = 24억 5천만 번/초!
+
+
+마찰열 발생:
+
+   H₂O ↻  ↺  ↻  충돌!
+     ╲  ╱  ╲  ╱
+      ╲╱    ╲╱
+      ╱╲    ╱╲
+     ╱  ╲  ╱  ╲
+   H₂O ↺  ↻  ↺  충돌!
+
+   운동 에너지 → 열 에너지
+   분자들 충돌 → 온도 상승!
+
+
+온도 상승 과정:
+
+   0초:  H₂O  H₂O  (20°C)
+         정지 상태
+
+   10초: ↻H₂O↺ ↻H₂O↺ (40°C)
+         회전 시작
+
+   30초: ↻↺H₂O↻↺ ↻↺H₂O↻↺ (60°C)
+         격렬한 회전
+
+   60초: ⚡H₂O⚡ ⚡H₂O⚡ (100°C)
+         끓음!</div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 손 비비기</strong><br><br>
+            손을 빨리 비비면 마찰열로 따뜻해지지?<br><br>
+            전자레인지도 똑같아! 마이크로파가 물 분자를 초고속으로 회전시켜서,<br>
+            분자들끼리 부딪히고 마찰이 생겨서 열이 나는 거야.
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 왜 금속은 넣으면 안 돼?</div>
+            <div class="a">
+                <p>금속은 마이크로파를 <span class="warning">반사</span>하고 <span class="warning">전기를 잘 흘리기</span> 때문이야!</p>
+                <p><span class="highlight">금속을 넣으면:</span></p>
+                <p>1. 마이크로파가 금속 표면에 부딪혀 반사<br>
+                2. 금속 내부 자유 전자들이 급격히 움직임<br>
+                3. 강한 전류 발생<br>
+                4. 뾰족한 부분(포크 끝)에 전하 집중<br>
+                5. 공기 절연 파괴 → 스파크!<br>
+                6. 최악의 경우 화재 발생</p>
+                <p><span class="highlight">알루미늄 호일이 위험한 이유:</span></p>
+                <p>• 얇아서 쉽게 과열<br>
+                • 구겨진 부분이 뾰족해서 스파크<br>
+                • 전자레인지 고장 또는 화재</p>
+                <p>금속 그릇 대신 <span class="key-point">유리, 도자기, 플라스틱(전자레인지용)</span> 사용!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 3: 금속의 위험성 -->
+        <div class="diagram">금속이 위험한 이유
+
+마이크로파와 금속의 상호작용:
+
+1. 금속 반사
+   마이크로파 ))) → [금속]
+                     ↓ 반사
+                   ))) ←
+   에너지가 돌아와서 마그네트론 손상!
+
+
+2. 자유 전자 이동
+   [금속판]
+    e⁻ e⁻ e⁻ e⁻  자유 전자
+    → → → →     마이크로파에 의해
+                급격히 이동!
+    강한 전류 발생
+
+
+3. 뾰족한 부분에 전하 집중
+   포크:
+        │  전하 밀도 낮음
+        │
+        ├  전하 밀도 중간
+       ╱ ╲
+      ╱   ╲ 전하 밀도 높음
+     ▽     ▽ 뾰족한 끝!
+     ⚡    ⚡ 스파크 발생!
+
+
+4. 공기 절연 파괴
+   [포크 끝]
+      ⚡ ← 강한 전기장
+     ╱ ╲
+    ╱   ╲  공기 이온화
+   ╱ ⚡⚡ ╲
+   플라즈마 발생!
+   위험!!!
+
+
+안전한 재료 vs 위험한 재료:
+
+✓ 안전:
+   [유리]    투과 ✓
+   [도자기]  투과 ✓
+   [종이]    투과 ✓
+   [플라스틱] 투과 ✓ (전자레인지용)
+
+✗ 위험:
+   [금속]     반사 + 스파크 ✗
+   [알루미늄] 스파크 ✗
+   [금박]     스파크 ✗
+
+
+실제 사고 시나리오:
+
+   t=0초:  포크 넣음
+           └─ ⚡─┘
+
+   t=5초:  스파크 발생
+           ⚡⚡⚡
+           └─ ⚡─┘
+
+   t=10초: 마그네트론 과부하
+           💥 고장!
+
+   t=15초: 화재 위험
+           🔥🔥🔥</diagram>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 왜 음식이 고르게 안 데워져?</div>
+            <div class="a">
+                <p>마이크로파가 음식 속에서 <span class="warning">불균일하게 분포</span>하기 때문이야!</p>
+                <p><span class="highlight">불균일 가열의 원인:</span></p>
+                <p><span class="key-point">1. 정상파 형성</span><br>
+                • 마이크로파가 내부에서 간섭<br>
+                • 어떤 곳은 강하게, 어떤 곳은 약하게<br>
+                • "핫스팟"과 "콜드스팟" 생성</p>
+                <p><span class="key-point">2. 침투 깊이 제한</span><br>
+                • 마이크로파는 약 2~3cm만 침투<br>
+                • 안쪽은 열전도로 천천히 데워짐</p>
+                <p><span class="key-point">3. 수분 함량 차이</span><br>
+                • 수분 많은 곳 → 빨리 뜨거워짐<br>
+                • 수분 적은 곳 → 천천히</p>
+                <p><span class="highlight">해결책:</span></p>
+                <p>• 회전 접시 사용 (균일하게)<br>
+                • 중간에 한 번 저어주기<br>
+                • 대기 시간 두기 (열 확산)</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 4: 불균일 가열과 해결책 -->
+        <div class="diagram">불균일 가열 문제와 해결
+
+1. 정상파 (Standing Wave) 문제
+
+   전자레인지 내부:
+   ┌────────────────┐
+   │ )))  )))  )))  │ 마이크로파
+   │  │    │    │   │
+   │ 🔥   ❄   🔥   │
+   │핫스팟 콜드 핫스팟│
+   │      스팟       │
+   └────────────────┘
+
+   간섭 패턴 → 불균일!
+
+
+2. 침투 깊이 제한
+
+   표면:  ))) 마이크로파
+          ↓
+   1cm:  🔥🔥🔥 (빨리 가열)
+   2cm:  🔥🔥   (중간)
+   3cm:  🔥     (천천히)
+   5cm:  ─      (열전도만)
+
+   큰 음식 → 중심부 차가움!
+
+
+3. 수분 함량 차이
+
+   [음식]
+   ├─ 물 많음 💧💧💧 → 🔥🔥🔥 (뜨거움)
+   ├─ 물 중간 💧💧   → 🔥🔥   (따뜻)
+   └─ 물 적음 💧     → 🔥     (미지근)
+
+   수분 분포 → 온도 차이!
+
+
+해결 방법:
+
+1. 회전 접시
+
+   정지:        회전 ↻:
+   🍲           🍲
+   🔥 ❄        회전하면서
+   불균일!      골고루 가열 ✓
+
+
+2. 중간에 저어주기
+
+   0분:  🔥🔥 ❄❄   (불균일)
+         ↓ 저어주기
+   1분:  🔥 🔥 🔥 🔥 (균일!)
+
+
+3. 대기 시간
+
+   가열 직후:     3분 후:
+   🔥🔥          🔥🔥
+   🔥❄          🔥🔥
+   표면 뜨거움    열전도로 균일
+
+
+4. 음식 배치
+
+   나쁨:        좋음:
+   [    🍲    ]  [🍲  🍲]
+   [  중앙    ]  [  링  ]
+   가운데 → X    가장자리 배치 ✓
+
+
+5. 뚜껑 사용
+
+   뚜껑 X:      뚜껑 O:
+   🍲           [뚜껑]
+   ↑ 수분 증발  🍲 수분 유지
+   건조함       촉촉 ✓</div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 전자레인지는 몸에 해로워?</div>
+            <div class="a">
+                <p><span class="key-point">제대로 사용하면 안전해!</span></p>
+                <p><span class="highlight">마이크로파의 특성:</span></p>
+                <p>• 비이온화 방사선 (DNA 손상 안 함)<br>
+                • X선이나 감마선과 달리 에너지 낮음<br>
+                • 빛이나 라디오파와 비슷한 수준</p>
+                <p><span class="highlight">안전 장치:</span></p>
+                <p>• 금속 그물망 (파장보다 작은 구멍)<br>
+                • 문 열면 자동 정지<br>
+                • 외부 누출 < 5 mW/cm² (안전 기준)</p>
+                <p><span class="highlight">주의사항:</span></p>
+                <p>• 문 손상되면 수리할 것<br>
+                • 밀폐 용기 사용 금지 (폭발 위험)<br>
+                • 아기 우유 가열 시 잘 섞기 (핫스팟)</p>
+                <p>정상적으로 사용하면 일반 조리 기구만큼 안전해!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 전자레인지 원리</h3>
+            <ul>
+                <li>전자레인지는 <strong>마이크로파(2.45 GHz)</strong>로 물 분자를 진동시켜 가열한다</li>
+                <li>물 분자는 극성이 있어 전기장 변화에 따라 <strong>초당 24억 번 회전</strong>하며 마찰열을 낸다</li>
+                <li>금속은 마이크로파를 반사하고 스파크를 일으켜 <strong>넣으면 안 된다</strong></li>
+                <li>정상파 형성, 침투 깊이 제한으로 <strong>불균일하게 가열</strong>된다</li>
+                <li>회전 접시, 중간 저어주기로 균일 가열을 개선할 수 있다</li>
+                <li>제대로 사용하면 안전하며 <strong>비이온화 방사선</strong>이라 DNA 손상 없다</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../14-electromagnetic-wave/">← 이전: 전자기파</a>
+            <a href="../">전자기학 목록으로 →</a>
+        </div>
+    </div>
+</body>
+</html>

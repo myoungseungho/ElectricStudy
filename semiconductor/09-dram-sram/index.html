@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRAM vs SRAM 뭐가 달라? - 반도체</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #7C3AED;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #7C3AED;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #7C3AED;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #7C3AED;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 반도체 목록</a>
+
+        <header class="header">
+            <h1>DRAM vs SRAM 뭐가 달라?</h1>
+            <p>왜 캐시는 비싸고 적어?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. DRAM과 SRAM, 둘 다 RAM인데 뭐가 다른 거야?</div>
+            <div class="a">
+                <p>둘 다 <span class="highlight">휘발성 RAM</span>이지만 구조가 완전히 달라!</p>
+                <p><strong>DRAM (Dynamic RAM):</strong><br>
+                • 구조: <span class="key-point">트랜지스터 1개 + 커패시터 1개</span><br>
+                • 저장: 커패시터에 전하 충전<br>
+                • 속도: 중간 (50~100ns)<br>
+                • 용도: 메인 메모리 (8GB, 16GB 등)</p>
+                <p><strong>SRAM (Static RAM):</strong><br>
+                • 구조: <span class="key-point">트랜지스터 6개</span>로 플립플롭<br>
+                • 저장: 트랜지스터 회로의 안정 상태<br>
+                • 속도: 매우 빠름 (1~10ns)<br>
+                • 용도: CPU 캐시 (L1, L2, L3)</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">DRAM vs SRAM 구조 비교
+
+DRAM 셀 (1T1C):
+                ┌──────────────┐
+  Word Line ────┤게이트         │
+                │   [T]        │  ← 트랜지스터 1개
+  Bit Line ─────┤    │         │
+                │   [C]        │  ← 커패시터 1개
+                │    │         │     (전하 저장)
+                └────┴─────────┘
+                    GND
+
+장점: 간단! 밀도 높음!
+단점: 전하가 새서 리프레시 필요 😓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SRAM 셀 (6T):
+         VDD
+          │
+    ┌─────┼─────┐
+    │    [T1]   │
+    │     │     │
+  ──┤────[T3]───┤──  Word Line
+    │     │     │
+    │    [T5]   │
+    │     │╲ ╱│ │
+    │     │ X │ │  ← 크로스 커플링
+    │     │╱ ╲│ │     (상태 유지)
+    │    [T6]  │
+  ──┤────[T4]──┤──
+    │     │    │
+    │    [T2]  │
+    └─────┼────┘
+         GND
+
+장점: 빠름! 리프레시 불필요!
+단점: 복잡! 면적 30배! 💸</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. DRAM은 왜 리프레시가 필요해?</div>
+            <div class="a">
+                <p>커패시터가 <span class="warning">완벽한 절연체가 아니라서</span> 전하가 새!</p>
+                <p><strong>DRAM의 문제:</strong><br>
+                • 누설 전류: 전하가 조금씩 방전<br>
+                • 시간: 수십 밀리초 안에 소실<br>
+                • 리프레시: <span class="highlight">64ms마다 모든 셀 재충전</span><br>
+                • 오버헤드: 성능의 약 5% 소모</p>
+                <p><strong>리프레시 과정:</strong><br>
+                1. 메모리 컨트롤러가 주기적으로 읽기 명령<br>
+                2. 각 셀의 값을 읽음<br>
+                3. 읽은 값을 다시 쓰기 (재충전)<br>
+                4. 리프레시 중엔 다른 작업 불가!</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>💧 비유: 양동이의 물</strong><br><br>
+            DRAM = 물이 새는 양동이<br>
+            계속 물을 부어야 (리프레시) 유지돼.<br>
+            간단하지만 손이 많이 가.<br><br>
+            SRAM = 물이 안 새는 튼튼한 통<br>
+            한번 채우면 그대로 유지.<br>
+            비싸지만 편해!
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. SRAM은 어떻게 그렇게 빨라?</div>
+            <div class="a">
+                <p><span class="key-point">리프레시가 없고 전기 신호만으로 즉시 읽기</span> 가능!</p>
+                <p><strong>SRAM의 속도 비밀:</strong><br>
+                • 안정 상태: 플립플롭이 0 또는 1 상태 유지<br>
+                • 즉시 읽기: 전압만 측정하면 끝<br>
+                • 대기 시간 없음: 리프레시 불필요<br>
+                • 낮은 지연: 1~3ns (DRAM의 10~50배 빠름!)</p>
+                <p><strong>플립플롭 구조:</strong><br>
+                • 크로스 커플링: 두 쌍의 트랜지스터가 서로 고정<br>
+                • 양방향 안정: 0이나 1 상태에서 안정<br>
+                • 전원 유지: 전원 있으면 상태 유지<br>
+                • 빠른 전환: 상태 변경도 빠름</p>
+                <p><span class="highlight">그래서 CPU 내부 L1, L2, L3 캐시는 모두 SRAM!</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">메모리 계층 구조 (속도 vs 용량)
+
+CPU Core
+  │
+  ├─ L1 캐시 (SRAM)
+  │   32~64KB, 1ns ⚡⚡⚡
+  │   코어마다 독립
+  │
+  ├─ L2 캐시 (SRAM)
+  │   256KB~1MB, 3~5ns ⚡⚡
+  │   코어마다 독립
+  │
+  ├─ L3 캐시 (SRAM)
+  │   8~32MB, 10~20ns ⚡
+  │   모든 코어 공유
+  │
+  └─ RAM (DRAM)
+      8~64GB, 50~100ns 🐢
+      메인 메모리
+
+빠름 ↑              작음 ↑
+비쌈 ↑
+
+느림 ↓              큼 ↓
+저렴 ↓</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 왜 캐시는 용량이 작고 비싸?</div>
+            <div class="a">
+                <p>SRAM은 <span class="warning">면적이 크고 비용이 매우 높아</span>!</p>
+                <p><strong>면적 비교:</strong><br>
+                • DRAM 1비트: 트랜지스터 1개 + 커패시터 1개<br>
+                • SRAM 1비트: 트랜지스터 6개<br>
+                • 면적 차이: <span class="highlight">SRAM이 약 30배 큼!</span><br>
+                • 결과: 같은 면적에 1/30만 저장</p>
+                <p><strong>비용 비교:</strong><br>
+                • DRAM 16GB: 약 5~10만 원<br>
+                • SRAM 16GB: 수천만 원 (거의 불가능)<br>
+                • CPU 캐시: L1 32KB, L2 256KB, L3 32MB (작음!)</p>
+                <p><strong>현실적 균형:</strong><br>
+                • 빠르게 자주 쓰는 데이터 → SRAM 캐시 (MB 단위)<br>
+                • 큰 작업 공간 → DRAM (GB 단위)<br>
+                • 영구 저장 → Flash/SSD (TB 단위)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 캐시는 어떻게 작동해? 작은데 왜 효과적이야?</div>
+            <div class="a">
+                <p><span class="key-point">지역성 원리</span> 덕분에 90% 이상 캐시에서 찾아!</p>
+                <p><strong>지역성 원리 (Locality):</strong><br>
+                • 시간적 지역성: 최근 사용한 데이터를 다시 사용<br>
+                • 공간적 지역성: 인접한 데이터를 함께 사용<br>
+                • 결과: 전체 데이터 중 <span class="highlight">일부만 반복 접근</span></p>
+                <p><strong>실제 동작 (예시):</strong><br>
+                1. CPU가 데이터 요청<br>
+                2. L1 확인 → 90% 확률로 발견 (Cache Hit)<br>
+                3. 없으면 L2 확인 → 5% 확률로 발견<br>
+                4. 없으면 L3 확인 → 4% 확률로 발견<br>
+                5. 없으면 RAM에서 가져옴 → 1% (Cache Miss)<br>
+                6. RAM에서 가져온 데이터를 캐시에도 저장</p>
+                <p><span class="highlight">효과:</span> 90%가 1~10ns 캐시에서 처리되니 평균 접근 시간 5~10ns!<br>
+                RAM만 쓰면 100ns인데 <strong>10배 이상 빨라져!</strong></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">캐시 동작 원리
+
+CPU 요청: "주소 0x1234의 데이터 읽어줘!"
+
+┌─────────────────────────────────────┐
+│  L1 캐시 확인 (32KB)                │
+│  ┌──────────────────────────────┐  │
+│  │ 0x1234 찾기...               │  │
+│  │ ❌ 없음!                      │  │
+│  └──────────────────────────────┘  │
+└─────────────────────────────────────┘
+            ↓ Cache Miss (10% 확률)
+
+┌─────────────────────────────────────┐
+│  L2 캐시 확인 (512KB)               │
+│  ┌──────────────────────────────┐  │
+│  │ 0x1234 찾기...               │  │
+│  │ ✅ 발견! (3ns)                │  │
+│  └──────────────────────────────┘  │
+└─────────────────────────────────────┘
+            ↓ Cache Hit!
+
+데이터 전달 + L1에 복사
+            ↓
+
+다음 번엔 L1에서 1ns에 찾음! ⚡
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+캐시 없으면:
+모든 접근 100ns (RAM)
+
+캐시 있으면:
+90% × 1ns + 10% × 100ns = 10.9ns
+→ 약 9배 빠름! 🚀</div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 캐시가 부족하면 어떻게 돼?</div>
+            <div class="a">
+                <p><span class="warning">Cache Miss</span>가 증가해서 성능이 떨어져!</p>
+                <p><strong>Cache Miss 종류:</strong><br>
+                • Compulsory Miss: 처음 접근 (피할 수 없음)<br>
+                • Capacity Miss: 캐시 용량 부족<br>
+                • Conflict Miss: 캐시 매핑 충돌</p>
+                <p><strong>실제 영향:</strong><br>
+                • 게임 로딩: 캐시 부족 시 버벅임<br>
+                • 동영상 편집: 메모리 부족 시 느려짐<br>
+                • 코딩: 대용량 컴파일 시 차이 큼</p>
+                <p><strong>왜 더 많은 캐시가 비싼가?</strong><br>
+                • 32MB L3 캐시 vs 64MB L3 캐시<br>
+                • CPU 가격 차이: 10~20만 원<br>
+                • 하지만 체감 성능: 5~10% 차이</p>
+                <p><span class="key-point">게임, 영상 편집엔 큰 캐시가 좋지만 일반 사용엔 큰 차이 없어!</span></p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: DRAM vs SRAM</h3>
+            <ul>
+                <li><strong>DRAM:</strong> 1T+1C 구조, 간단, 저렴, 느림 (50~100ns), 리프레시 필요 → <span class="highlight">메인 메모리용</span></li>
+                <li><strong>SRAM:</strong> 6T 구조, 복잡, 비쌈, 빠름 (1~10ns), 리프레시 불필요 → <span class="highlight">캐시용</span></li>
+                <li>면적 차이: SRAM이 DRAM보다 <strong>약 30배 큼</strong></li>
+                <li>캐시는 <span class="key-point">지역성 원리</span>로 작은 용량으로도 90% 이상 적중</li>
+                <li>L1 (가장 빠름, 가장 작음) → L2 → L3 → RAM (가장 느림, 가장 큼)</li>
+                <li>캐시 덕분에 평균 메모리 접근 시간 <strong>10배 이상 단축!</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../08-memory-storage/">← 이전: 메모리는 어떻게 저장해?</a>
+            <a href="../10-flash-memory/">다음: 플래시 메모리는 어떻게 저장해? →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>왜 금속은 전기가 통할까? - 전기 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전기 기초 목록</a>
+
+        <header class="header">
+            <h1>왜 금속은 전기가 통할까?</h1>
+            <p>도체의 비밀</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 나무젓가락과 쇠젓가락, 뭐가 다를까?</div>
+            <div class="a">
+                <p>둘 다 젓가락인데:</p>
+                <p><strong>나무젓가락:</strong><br>
+                • 전기가 <span class="warning">안 통함</span><br>
+                • 감전 위험 없음</p>
+                <p><strong>쇠젓가락 (금속):</strong><br>
+                • 전기가 <span class="key-point">잘 통함</span><br>
+                • 콘센트에 넣으면 위험!</p>
+                <p>왜 이런 차이가 생길까?</p>
+                <p>비밀은 <span class="highlight">전자의 자유도</span>에 있어!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 금속의 특별한 점이 뭐야?</div>
+            <div class="a">
+                <p>금속은 <span class="highlight">자유전자</span>가 엄청 많아!</p>
+                <p><strong>금속의 구조:</strong></p>
+                <p>• 원자핵들이 규칙적으로 배열 (금속 결정)<br>
+                • 바깥쪽 전자들이 <span class="key-point">원자에서 떨어져 나옴</span><br>
+                • 이 전자들이 금속 전체를 <span class="highlight">자유롭게 돌아다님</span></p>
+                <p>비유:</p>
+                <p>• 나무: 사람들이 각자 집에 갇혀있음 (전자가 묶여있음)<br>
+                • 금속: 사람들이 도시 전체를 자유롭게 돌아다님 (자유전자)</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">금속 vs 비금속
+
+[금속 - 구리]
+  ⊕  ⊕  ⊕  ⊕  원자핵 (고정)
+   e⁻ e⁻ e⁻ e⁻  자유전자 (자유롭게!)
+  ⊕  ⊕  ⊕  ⊕
+e⁻   e⁻   e⁻    전압 걸면 → 이동 가능!
+  ⊕  ⊕  ⊕  ⊕
+
+[비금속 - 플라스틱]
+  ⊕─(e⁻)  ⊕─(e⁻)  전자가 원자에 묶임
+
+  ⊕─(e⁻)  ⊕─(e⁻)  전압 걸어도 → 못 움직임!
+
+자유전자의 유무가 핵심!</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 어떤 금속이 가장 전기를 잘 통해?</div>
+            <div class="a">
+                <p>순서대로:</p>
+                <p><strong>1위: 은 (Ag)</strong><br>
+                • 가장 전기 전도성 좋음<br>
+                • 하지만 <span class="warning">비싸!</span></p>
+                <p><strong>2위: 구리 (Cu)</strong><br>
+                • 전도성 매우 좋음<br>
+                • 가격 적당<br>
+                • <span class="key-point">전선으로 가장 많이 사용</span></p>
+                <p><strong>3위: 금 (Au)</strong><br>
+                • 전도성 좋고<br>
+                • <span class="highlight">녹슬지 않음</span><br>
+                • 고급 전자제품 커넥터에 사용</p>
+                <p><strong>4위: 알루미늄 (Al)</strong><br>
+                • 전도성 괜찮고<br>
+                • 가볍고 저렴<br>
+                • 송전선에 많이 사용</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>고속도로 비유</strong><br><br>
+            <strong>금속 (도체):</strong><br>
+            넓고 쾌적한 고속도로<br>
+            → 차(전자)들이 쌩쌩 달림<br>
+            → 전기가 잘 흐름<br><br>
+            <strong>비금속 (절연체):</strong><br>
+            막힌 길, 도로 없음<br>
+            → 차(전자)가 못 지나감<br>
+            → 전기가 안 흐름<br><br>
+            도로의 넓이 = 자유전자의 양!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 왜 구리선은 굵기가 다양해?</div>
+            <div class="a">
+                <p>전선의 굵기 = <span class="highlight">전류 용량</span></p>
+                <p><strong>얇은 전선:</strong><br>
+                • 자유전자가 지나갈 "통로"가 좁음<br>
+                • <span class="warning">적은 전류</span>만 흐를 수 있음<br>
+                • 큰 전류 흐르면 과열! (위험)</p>
+                <p><strong>굵은 전선:</strong><br>
+                • 통로가 넓음<br>
+                • <span class="key-point">많은 전류</span> 흐를 수 있음<br>
+                • 발열 적음</p>
+                <p>비유:</p>
+                <p>• 좁은 호스 → 물 조금만 흐름<br>
+                • 굵은 호스 → 물 많이 흐름</p>
+                <p>그래서 에어컨, 전기렌지는 <span class="highlight">굵은 전선</span> 사용!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 전기가 통하면 금속이 뜨거워지는 이유는?</div>
+            <div class="a">
+                <p>자유전자가 움직이면서:</p>
+                <p>• 자유전자들이 <span class="highlight">원자핵과 충돌</span><br>
+                • 충돌할 때마다 <span class="key-point">에너지를 전달</span><br>
+                • 원자핵이 진동 → <span class="highlight">열 발생!</span></p>
+                <p>이게 바로 <span class="warning">저항에 의한 발열</span>이야.</p>
+                <p><strong>실생활 예시:</strong></p>
+                <p>• 전기장판: 전류 흘려서 발열<br>
+                • 전구 필라멘트: 열 + 빛 발생<br>
+                • 전선 과열: 전류가 너무 많으면 위험</p>
+                <p>도로 비유:</p>
+                <p>• 차(전자)가 달리면서 공기(원자)와 마찰<br>
+                • 마찰열 발생!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 완벽한 도체는 없어?</div>
+            <div class="a">
+                <p>일반 온도에서는 <span class="warning">없어</span>!</p>
+                <p>모든 도체는 약간의 저항이 있어:</p>
+                <p>• 구리도 저항 있음 (아주 작지만)<br>
+                • 전류 흐르면 약간의 열 발생<br>
+                • 길이가 길수록 저항 증가</p>
+                <p>하지만!</p>
+                <p><span class="highlight">초전도체</span>라는 게 있어:</p>
+                <p>• 아주 낮은 온도 (-270°C 근처)<br>
+                • <span class="key-point">저항이 0</span>이 됨!<br>
+                • 전류가 영원히 흐름<br>
+                • 자기부상열차, MRI에 사용</p>
+                <p>하지만 일상에서는 못 써. 너무 차갑게 유지하기 힘들어!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">전류와 발열
+
+[전류 작음]
+e⁻→ e⁻→ e⁻→    충돌 적음
+⊕   ⊕   ⊕       발열 적음
+
+[전류 큼]
+e⁻→→e⁻→→e⁻→→  충돌 많음
+⊕ 💥⊕ 💥⊕ 💥    발열 많음! 🔥
+
+전류가 많을수록 발열 증가!</div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 금속과 전기 전도</h3>
+            <ul>
+                <li>금속은 <strong>자유전자</strong>가 많아서 전기가 잘 통함</li>
+                <li>비금속은 전자가 원자에 묶여있어 전기가 안 통함</li>
+                <li>전기 전도성 순서: 은 > 구리 > 금 > 알루미늄</li>
+                <li>구리가 전선으로 가장 많이 쓰임 (성능 vs 가격)</li>
+                <li>전선 굵기 = 전류 용량 (굵을수록 많은 전류 가능)</li>
+                <li>전류가 흐르면 <strong>원자와 충돌</strong> → 발열</li>
+                <li>초전도체: 극저온에서 저항 0 (일상에서는 사용 불가)</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../08-current-direction/">← 이전: 전류는 +에서 -로? -에서 +로?</a>
+            <a href="../10-conductor-insulator/">다음: 도체, 절연체, 반도체의 차이 →</a>
+        </div>
+    </div>
+</body>
+</html>

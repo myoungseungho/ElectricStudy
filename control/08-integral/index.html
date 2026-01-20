@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>적분(I) 제어는 왜 필요해? - 제어공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #333; line-height: 1.8; }
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        .back-link { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; }
+        .back-link:hover { color: #111; }
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+        .chat { margin: 32px 0; }
+        .q { background: #E3F2FD; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; color: #37474F; }
+        .a { background: white; border-left: 4px solid #607D8B; padding: 20px 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+        .highlight { background: #FFF9C4; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #F57F17; }
+        .key-point { background: #C8E6C9; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #2E7D32; }
+        .warning { background: #FFCDD2; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #C62828; }
+        .analogy-box { background: linear-gradient(135deg, #607D8B 0%, #455A64 100%); color: white; padding: 24px; border-radius: 12px; margin: 24px 0; }
+        .analogy-box strong { font-size: 1.1rem; display: block; margin-bottom: 12px; }
+        .summary-box { background: #F1F8E9; border: 2px solid #607D8B; border-radius: 12px; padding: 24px; margin: 32px 0; }
+        .summary-box h3 { color: #37474F; margin-bottom: 16px; font-size: 1.3rem; }
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+        .diagram { background: #1e1e1e; border-radius: 8px; padding: 20px; margin: 20px 0; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.85rem; line-height: 1.6; color: #d4d4d4; overflow-x: auto; white-space: pre; }
+        .nav-links { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid #e0e0e0; }
+        .nav-links a { color: #607D8B; text-decoration: none; font-weight: 500; }
+        .nav-links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 제어공학 목록</a>
+        <header class="header">
+            <h1>적분(I) 제어는 왜 필요해?</h1>
+            <p>목표에 딱 도달 못 하고 어정쩡하면?</p>
+        </header>
+        <div class="chat">
+            <div class="q">Q. P 제어의 정상상태 오차를 어떻게 없애?</div>
+            <div class="a">
+                <p><span class="highlight">적분(I) 항을 추가해서 오차를 누적</span>시켜!</p>
+                <p>I항 = Ki × ∫오차(t)dt = Ki × (오차들의 누적 합)</p>
+                <p>• 오차가 작아도 <strong>계속 부족하면</strong> 누적값이 커짐<br>
+                • 누적값이 커지면 → I항 출력 증가<br>
+                • 정상상태 오차를 완전히 <strong>제거</strong><br>
+                • 목표에 도달하면 오차 0 → 더 이상 누적 안 됨</p>
+            </div>
+        </div>
+        <div class="diagram">적분 제어 예시 (목표 25도, Ki = 0.1)
+
+시간  온도   오차  누적  I출력
+0초   20도   5도   5     0.5
+1초   23도   2도   7     0.7
+2초   24도   1도   8     0.8
+3초   24.5도 0.5도 8.5   0.85
+4초   24.8도 0.2도 8.7   0.87
+5초   25.0도 0도   8.7   0.87 ← 도달!</div>
+        <div class="chat">
+            <div class="q">Q. 적분은 수학적으로 뭐야?</div>
+            <div class="a">
+                <p>그냥 <span class="key-point">"지금까지의 합"</span>이라고 생각하면 돼!</p>
+                <p>적분(Integral) = 누적 합계</p>
+                <p>예: 은행 계좌 잔액<br>
+                • 매일 용돈 = 오차<br>
+                • 잔액 = 지금까지 받은 용돈의 합 = 적분</p>
+                <p><strong>코드:</strong><br>
+                오차누적 = 오차누적 + 오차 × 시간간격</p>
+            </div>
+        </div>
+        <div class="analogy-box">
+            <strong>비유: 주차 시 마지막 10cm</strong><br><br>
+            P만: 목표까지 거리에 비례 → 10cm 앞에서 멈춤<br>
+            P + I: "아직 10cm 부족해"를 계속 기억<br>
+            → 조금씩 더 전진해서 딱 붙음!
+        </div>
+        <div class="chat">
+            <div class="q">Q. I 제어의 단점은?</div>
+            <div class="a">
+                <p><span class="warning">오버슈트와 적분 와인드업 문제</span>가 있어.</p>
+                <p><strong>오버슈트:</strong> 누적값이 너무 쌓여서 목표를 넘어섬<br>
+                <strong>적분 와인드업:</strong> 출력이 포화될 때 누적값이 계속 쌓임</p>
+                <p><strong>해결책:</strong><br>
+                • 누적값에 제한 설정<br>
+                • 출력 포화 시 역계산<br>
+                • Ki 값을 작게 설정 (보통 Kp의 1/10 ~ 1/100)</p>
+            </div>
+        </div>
+        <div class="summary-box">
+            <h3>핵심 정리: 적분(I) 제어</h3>
+            <ul>
+                <li>I 제어는 <strong>오차의 누적</strong>에 비례해서 출력</li>
+                <li><strong>정상상태 오차를 완전히 제거</strong></li>
+                <li>오버슈트 주의, <strong>Ki는 작게</strong> 설정</li>
+                <li>적분 와인드업 방지 필요</li>
+                <li>PI 제어가 산업에서 <strong>가장 많이 사용</strong></li>
+            </ul>
+        </div>
+        <div class="nav-links">
+            <a href="../07-proportional/">← 이전: 비례(P) 제어</a>
+            <a href="../09-derivative/">다음: 미분(D) 제어 →</a>
+        </div>
+    </div>
+</body>
+</html>

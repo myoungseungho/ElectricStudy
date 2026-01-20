@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCD 디스플레이 - 반도체</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #7C3AED;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #7C3AED;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #7C3AED;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 반도체 목록</a>
+
+        <header class="header">
+            <h1>LCD: 액정은 어떻게 화면을 만들까?</h1>
+            <p>액정 분자를 제어해서 빛을 조절하는 원리</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. LCD가 뭐야? LED랑 다른 건가?</div>
+            <div class="a">
+                <p><span class="highlight">LCD = Liquid Crystal Display (액정 디스플레이)</span></p>
+                <p>액정(Liquid Crystal)이라는 <span class="key-point">특수한 물질의 분자 배열을 전기로 제어</span>해서 빛을 통과시키거나 차단해.</p>
+                <p>LED는 백라이트 종류일 뿐이야! 요즘 LCD는 대부분 LED 백라이트를 사용해서 "LED TV"라고 부르지만, 실제론 <span class="warning">LCD + LED 백라이트</span>야.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 1 -->
+        <div class="diagram">LCD 패널 전체 구조 (단면도)
+
+┌────────────────────────────────────────────────┐
+│                                                │
+│  눈으로 보는 면 (화면)                          │
+│                                                │
+└────────────────────────────────────────────────┘
+        ↑ 빛이 나오는 방향
+┌────────────────────────────────────────────────┐
+│ ⑦ 편광 필터 2 (수평 방향)  ▬▬▬▬▬▬▬▬         │
+├────────────────────────────────────────────────┤
+│ ⑥ 컬러 필터 (RGB)                             │
+│    ┌───┬───┬───┬───┐                        │
+│    │ R │ G │ B │ R │ ...                     │
+│    │🔴 │🟢 │🔵 │🔴 │                        │
+│    └───┴───┴───┴───┘                        │
+├────────────────────────────────────────────────┤
+│ ⑤ 투명 전극 (ITO - Common Electrode)          │
+│    ══════════════════════════                 │
+├────────────────────────────────────────────────┤
+│ ④ 액정층 (Liquid Crystal Layer)               │
+│    🎯🎯🎯🎯🎯🎯🎯  ← 액정 분자들             │
+│    전압에 따라 회전함!                         │
+├────────────────────────────────────────────────┤
+│ ③ TFT 기판 + 픽셀 전극                        │
+│    ┌──┐ ┌──┐ ┌──┐                           │
+│    │TFT│ │TFT│ │TFT│ ...                     │
+│    └──┘ └──┘ └──┘                           │
+│    각 픽셀마다 트랜지스터로 제어               │
+├────────────────────────────────────────────────┤
+│ ② 편광 필터 1 (수직 방향)  ││││││││││        │
+├────────────────────────────────────────────────┤
+│ ① 백라이트 (LED Array)                        │
+│    💡💡💡💡💡💡💡💡💡                    │
+│    (하얀 빛 발생)                              │
+└────────────────────────────────────────────────┘
+
+빛의 여정 (백라이트 → 눈):
+① 백라이트에서 하얀 빛 발생 (모든 방향 진동)
+② 편광 필터 1 통과 → 수직 편광만 선택
+③ 액정층 통과 → 분자 배열에 따라 편광 방향 회전 (0~90°)
+④ 편광 필터 2 통과 → 회전된 빛만 통과 (밝기 조절!)
+⑤ 컬러 필터 통과 → R, G, B 색상 선택
+⑥ 눈으로 색상 인식!
+
+전압 OFF: 액정 90° 회전 → 빛 통과 → 밝음 (White)
+전압 ON:  액정 정렬됨   → 빛 차단 → 어두움 (Black)
+중간 전압: 부분 회전    → 일부 통과 → 회색 (Gray)</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 액정(Liquid Crystal)이 뭔데? 액체도 고체도 아니라고?</div>
+            <div class="a">
+                <p>맞아! <span class="highlight">액정은 액체와 고체의 중간 상태</span>야.</p>
+                <p>• <span class="key-point">액체처럼 흐르지만</span>, 분자 배열이 규칙적 (결정 구조)<br>
+                • 전기장을 걸면 <span class="key-point">분자 방향이 정렬</span>됨!<br>
+                • 온도나 전압에 따라 상태가 변함</p>
+                <p>LCD에서는 주로 <span class="highlight">네마틱(Nematic) 액정</span>을 사용해. 막대 모양 분자들이 특정 방향으로 정렬되는 성질이 있어.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">액정 분자의 동작 원리 (TN 모드 - Twisted Nematic)
+
+전압 OFF 상태 (초기 배열):
+
+편광 필터 1 (수직)
+     ║
+     ↓
+  🎯 ← 액정 분자 (90° 나선형 배열)
+   ⤴
+    🎯
+     ⤵
+      🎯
+       ↘
+        🎯
+         ↓
+편광 필터 2 (수평)
+     ▬
+
+분자가 90도 나선형으로 비틀어짐
+→ 수직 편광이 90도 회전
+→ 수평 편광 필터 통과!
+→ 밝게 보임 (White/투명)
+
+
+전압 ON 상태 (전기장 인가):
+
+편광 필터 1 (수직)
+     ║
+     ↓
+     ║ ← 전압으로 분자가 수직 정렬
+     ║    (전기장 방향)
+     ║
+     ║
+     ║
+     ↓
+편광 필터 2 (수평)
+     ▬
+
+분자가 전기장 방향으로 정렬
+→ 편광 방향 회전 안 됨
+→ 수직 편광이 수평 필터 통과 못함
+→ 어둡게 보임 (Black)
+
+
+중간 전압 (부분 정렬):
+
+  🎯
+   ↘   ← 부분적으로 기울어짐 (45°)
+    🎯
+     ↘
+      🎯
+
+→ 일부 빛만 통과
+→ 회색 계조 표현 (256단계 가능!)
+
+
+편광 필터 원리:
+
+일반 빛 (모든 방향 진동):
+  ↑ ↗ → ↘ ↓ ↙ ← ↖
+
+편광 필터 (수직) 통과:
+  ↑     ↑     ↑     ↑
+  (수직 성분만 통과)
+
+편광 필터 (수평) 통과:
+  →     →     →     →
+  (수평 성분만 통과)
+
+수직 + 수평 필터 겹침:
+  (X) 빛 차단!
+
+수직 → 90° 회전 → 수평:
+  (O) 빛 통과!</div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 블라인드와 편광 필터</strong><br><br>
+            수직 블라인드와 수평 블라인드를 겹쳐놓으면?<br>
+            → 빛이 전혀 통과 못 함 (교차해서 막힘)<br><br>
+            수직 블라인드 2개를 같은 방향으로 겹치면?<br>
+            → 빛이 통과함 (같은 방향)<br><br>
+            액정은 블라인드 사이에서 빛의 방향을 회전시키는 역할!<br>
+            전압으로 회전 각도 조절 → 밝기 조절<br><br>
+            컬러 필터는 통과한 빛에 색을 입히는 셀로판지 같은 거야.
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. TFT는 뭐야? LCD랑 다른 건가?</div>
+            <div class="a">
+                <p><span class="highlight">TFT = Thin Film Transistor (박막 트랜지스터)</span></p>
+                <p>LCD 픽셀을 제어하는 <span class="key-point">스위칭 소자</span>야!</p>
+                <p>Full HD (1920×1080) 화면에는 <span class="warning">622만 개의 서브픽셀</span>이 있어. 각 픽셀마다 정확한 전압을 걸어줘야 해.</p>
+                <p>TFT가 하는 일:<br>
+                • 각 픽셀에 독립적으로 전압 공급<br>
+                • 전압 유지 (커패시터에 전하 저장)<br>
+                • 빠른 스위칭 (60Hz = 1/60초마다 갱신)</p>
+                <p><span class="key-point">TFT-LCD = TFT로 제어되는 LCD</span> (거의 모든 LCD가 TFT 방식)</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 3 -->
+        <div class="diagram">TFT 픽셀 회로 및 스캔 방식
+
+한 개 픽셀 (서브픽셀 3개 = R, G, B):
+
+        Gate Line (행 선택)
+             │
+             ↓
+        ┌────┴────┐
+        │   TFT   │ ← 스위치 역할 (ON/OFF)
+        │ (트랜지스터)
+        └────┬────┘
+             │
+    Data Line (열 - 데이터)
+             │
+        ┌────┴────┐
+        │ Storage │ ← 전압 유지 (커패시터)
+        │   Cap   │   다음 프레임까지 유지!
+        └────┬────┘
+             │
+        ┌────┴────┐
+        │  Pixel  │ ← 액정층에 전압 인가
+        │Electrode│
+        └─────────┘
+             │
+         Common Electrode (공통 전극)
+
+
+전체 패널 스캔 방식 (Active Matrix):
+
+     Data Line (열) →
+     D0  D1  D2  D3  D4  D5 ...
+     ↓   ↓   ↓   ↓   ↓   ↓
+G0 → [R] [G] [B] [R] [G] [B] ... ← Row 1 (1/60초의 1단계)
+     │   │   │   │   │   │
+G1 → [R] [G] [B] [R] [G] [B] ... ← Row 2 (1/60초의 2단계)
+     │   │   │   │   │   │
+G2 → [R] [G] [B] [R] [G] [B] ... ← Row 3 (1/60초의 3단계)
+     │   │   │   │   │   │
+     ...
+G1079→[R] [G] [B] [R] [G] [B] ... ← Row 1080
+
+순차 스캔 과정:
+1. G0 (Gate 0) 활성화 → Row 1의 모든 TFT ON
+2. D0~D5759 (Data Line)에 각 픽셀 데이터 전송
+3. G0 비활성화 → TFT OFF, 커패시터에 전압 유지
+4. G1 활성화 → Row 2 데이터 전송
+5. ...반복...
+6. 1/60초 안에 1080줄 모두 스캔 완료! (60Hz)
+
+
+TFT 제조 과정 (유리 기판 위):
+
+    유리 기판 (Glass)
+         ↓
+    게이트 금속 증착 (Mo/Al)
+         ↓
+    절연막 (SiNx, SiO2)
+         ↓
+    반도체층 (a-Si 또는 IGZO)
+         ↓
+    소스/드레인 금속 (Al/Cu)
+         ↓
+    보호막 (Passivation)
+         ↓
+    투명 전극 (ITO - 산화인듐주석)
+
+→ 각 픽셀마다 미세 회로 제작!</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 컬러 필터는 어떻게 색을 만들어?</div>
+            <div class="a">
+                <p>백라이트는 <span class="warning">하얀 빛</span>만 내. 색은 <span class="highlight">컬러 필터</span>가 만들어!</p>
+                <p>각 픽셀은 3개의 서브픽셀로 구성:<br>
+                • 🔴 Red 필터 (빨간 파장만 통과)<br>
+                • 🟢 Green 필터 (녹색 파장만 통과)<br>
+                • 🔵 Blue 필터 (파란 파장만 통과)</p>
+                <p>각 서브픽셀의 밝기를 독립적으로 제어해서 모든 색 표현!</p>
+                <p>예:<br>
+                • R=255, G=255, B=255 → 하얀색<br>
+                • R=255, G=0, B=0 → 빨간색<br>
+                • R=255, G=255, B=0 → 노란색<br>
+                • R=0, G=255, B=255 → 시안<br>
+                • R=128, G=0, B=128 → 보라색</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 4 -->
+        <div class="diagram">컬러 필터와 픽셀 구조
+
+한 개 픽셀 (확대도):
+
+┌──────┬──────┬──────┐
+│  🔴  │  🟢  │  🔵  │
+│ Red  │Green │ Blue │
+│      │      │      │
+│ R    │ G    │ B    │
+│ 255  │ 255  │ 0    │ ← 예: 노란색
+│      │      │      │
+│ TFT  │ TFT  │ TFT  │
+└──────┴──────┴──────┘
+   ↑       ↑      ↑
+ 서브픽셀 (Sub-pixel)
+
+Full HD 해상도:
+• 픽셀: 1920 × 1080 = 2,073,600개
+• 서브픽셀: 2,073,600 × 3 = 6,220,800개!
+• 각 서브픽셀: 256단계 밝기 조절
+• 총 색상: 256³ = 16,777,216 가지!
+
+
+컬러 필터 재질:
+
+┌─────────────────────────┐
+│  Red Filter (적색 안료)  │
+│  - 600~700nm 통과        │
+│  - 나머지 파장 흡수      │
+├─────────────────────────┤
+│ Green Filter (녹색 안료) │
+│  - 500~600nm 통과        │
+│  - 나머지 파장 흡수      │
+├─────────────────────────┤
+│ Blue Filter (청색 안료)  │
+│  - 400~500nm 통과        │
+│  - 나머지 파장 흡수      │
+└─────────────────────────┘
+
+
+RGB 가산 혼합 (Additive Color Mixing):
+
+     R    G    B   → 결과 색상
+    ───  ───  ───
+    100%  0%   0%  → 🔴 Red
+     0%  100%  0%  → 🟢 Green
+     0%   0%  100% → 🔵 Blue
+    100% 100%  0%  → 🟡 Yellow
+    100%  0%  100% → 🟣 Magenta
+     0%  100% 100% → 🔵 Cyan
+    100% 100% 100% → ⚪ White
+     0%   0%   0%  → ⚫ Black
+
+서브픽셀 배치 (Stripe vs PenTile):
+
+Stripe RGB (일반 LCD):
+[R][G][B] [R][G][B] [R][G][B] ...
+ 픽셀 1    픽셀 2    픽셀 3
+
+PenTile (일부 OLED):
+[R] [G]    [B] [G]    [R] [G] ...
+    [B]        [R]        [B]
+(다이아몬드 배열, 서브픽셀 공유)</div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. LCD 종류에 TN, IPS, VA가 있던데 뭐가 달라?</div>
+            <div class="a">
+                <p>액정 분자 배열 방식의 차이야!</p>
+                <p><span class="highlight">TN (Twisted Nematic)</span>:<br>
+                • 분자가 90도 비틀어짐 (나선형)<br>
+                • 장점: 빠른 응답속도 (1ms), 저렴<br>
+                • 단점: 시야각 좁음, 색 재현율 낮음<br>
+                • 용도: 게이밍 모니터</p>
+                <p><span class="highlight">IPS (In-Plane Switching)</span>:<br>
+                • 분자가 수평 평면에서 회전<br>
+                • 장점: 시야각 넓음 (178°), 색 정확함<br>
+                • 단점: 응답속도 느림 (4~5ms), 비쌈<br>
+                • 용도: 전문가용 모니터, 스마트폰</p>
+                <p><span class="highlight">VA (Vertical Alignment)</span>:<br>
+                • 분자가 수직으로 정렬<br>
+                • 장점: 명암비 높음 (진한 검은색)<br>
+                • 단점: 시야각 중간, 잔상<br>
+                • 용도: TV, 일반 모니터</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 5 -->
+        <div class="diagram">LCD 패널 종류 비교 (TN, IPS, VA)
+
+TN (Twisted Nematic):
+
+  전압 OFF          전압 ON
+
+  편광 ║            편광 ║
+    ↓                ↓
+   🎯 ← 90도        ║ ← 수직 정렬
+    ⤴  나선 배열    ║
+     🎯             ║
+      ↘             ║
+       🎯            ║
+    ↓                ↓
+  편광 ▬            편광 ▬
+
+  White            Black
+
+• 빠름 (1~3ms)
+• 시야각 좁음 (옆에서 보면 색 왜곡)
+• 저렴
+
+
+IPS (In-Plane Switching):
+
+  전압 OFF          전압 ON
+
+  편광 ║            편광 ║
+    ↓                ↓
+   🎯🎯 ← 수평     ↕️↕️ ← 90° 회전
+   배열             (평면 내)
+    ↓                ↓
+  편광 ▬            편광 ▬
+
+  Black            White
+
+• 시야각 넓음 (178°, 어디서 봐도 같음)
+• 색재현 우수 (전문가용)
+• 느림 (4~8ms)
+• 비쌈
+
+
+VA (Vertical Alignment):
+
+  전압 OFF          전압 ON
+
+  편광 ║            편광 ║
+    ↓                ↓
+    ║ ← 수직        ↘ ← 기울어짐
+    ║               ↘
+    ║                ↘
+    ↓                ↓
+  편광 ▬            편광 ▬
+
+  Black            White
+
+• 명암비 높음 (3000:1~5000:1)
+• 깊은 검은색
+• 시야각 중간
+• TV용으로 많이 사용
+
+
+비교표:
+              응답속도  시야각  명암비  색재현  용도
+TN (게임용)      ⭐⭐⭐    ⭐     ⭐⭐   ⭐⭐   게임
+IPS (전문가)     ⭐⭐    ⭐⭐⭐   ⭐⭐   ⭐⭐⭐  디자인
+VA (TV)          ⭐⭐    ⭐⭐    ⭐⭐⭐  ⭐⭐   영화</div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 백라이트는 왜 필요하고 어떻게 작동해?</div>
+            <div class="a">
+                <p>LCD 자체는 <span class="warning">빛을 내지 못해</span>. 단지 빛을 통과시키거나 차단할 뿐이야.</p>
+                <p>그래서 <span class="highlight">백라이트(Backlight)</span>가 필요해!</p>
+                <p><span class="key-point">과거 (CCFL)</span>:<br>
+                • Cold Cathode Fluorescent Lamp (형광등)<br>
+                • 두껍고 전력 소모 큼, 수은 사용</p>
+                <p><span class="key-point">현재 (LED)</span>:<br>
+                • White LED 또는 Blue LED + 형광체<br>
+                • 얇고 효율적, 수명 길고 친환경<br>
+                • Local Dimming 가능 (구역별 제어)</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: LCD 디스플레이</h3>
+            <ul>
+                <li><strong>LCD</strong>는 액정 분자의 배열을 전기로 제어해 빛을 조절</li>
+                <li><strong>액정</strong>: 액체와 고체의 중간 상태, 전기장에 반응하는 분자</li>
+                <li><strong>구조</strong>: 백라이트 → 편광 필터 → 액정층 → 편광 필터 → 컬러 필터</li>
+                <li><strong>TFT</strong>: 각 픽셀을 독립적으로 제어하는 박막 트랜지스터 (Active Matrix)</li>
+                <li><strong>컬러</strong>: RGB 서브픽셀의 밝기 조합으로 1677만 색상 표현</li>
+                <li><strong>종류</strong>: TN (빠름, 게임), IPS (시야각, 색재현), VA (명암비, TV)</li>
+                <li><strong>백라이트</strong>: LED로 빛 공급, LCD는 빛을 조절만 함 (수동)</li>
+                <li><strong>한계</strong>: 완벽한 검은색 불가, 백라이트 항상 켜짐, 응답속도 제한</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../11-ssd-vs-hdd/">← 이전: SSD vs HDD</a>
+            <a href="../13-oled/">다음: OLED 디스플레이 →</a>
+        </div>
+    </div>
+</body>
+</html>

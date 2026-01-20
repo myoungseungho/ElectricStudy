@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>같은 전하끼리는 왜 밀어내? - 전자기학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2196F3;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            border-bottom: 4px solid #2196F3;
+            padding-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .qa-section {
+            background: #f8f9fa;
+            border-left: 5px solid #2196F3;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+
+        .question {
+            font-size: 1.4em;
+            color: #2196F3;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .answer {
+            font-size: 1.1em;
+            color: #444;
+            line-height: 1.9;
+        }
+
+        .key-concept {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .key-concept h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .analogy {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+
+        .analogy-title {
+            color: #f57c00;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .diagram {
+            background: white;
+            border: 3px solid #2196F3;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .diagram-title {
+            color: #2196F3;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+
+        .visual-box {
+            background: #e3f2fd;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        .summary-box {
+            background: #e8f5e9;
+            border: 3px solid #4caf50;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .summary-box h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .summary-box ul {
+            list-style-position: inside;
+            color: #1b5e20;
+        }
+
+        .summary-box li {
+            margin: 10px 0;
+            font-size: 1.05em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .nav-button {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .prev-button {
+            background: #6c757d;
+            color: white;
+        }
+
+        .next-button {
+            background: #2196F3;
+            color: white;
+        }
+
+        .home-button {
+            background: #4caf50;
+            color: white;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>같은 전하끼리는 왜 밀어내?</h1>
+        <p class="subtitle">+랑 +를 가까이 하면 어떻게 돼?</p>
+
+        <div class="qa-section">
+            <div class="question">Q. 같은 전하끼리는 정말 밀어내?</div>
+            <div class="answer">
+                그럼! 이건 전기의 가장 기본 법칙 중 하나야.
+                <br><br>
+                <strong>전하의 상호작용 규칙:</strong>
+                <br>• 같은 전하끼리 → 밀어냄 (반발력)
+                <br>• 다른 전하끼리 → 끌어당김 (인력)
+                <br><br>
+                예를 들어:
+                <br>• (+) 와 (+) → 서로 밀어냄
+                <br>• (-) 와 (-) → 서로 밀어냄
+                <br>• (+) 와 (-) → 서로 끌어당김
+                <br><br>
+                이 규칙은 예외가 없어. 항상 성립하지!
+            </div>
+        </div>
+
+        <div class="analogy">
+            <div class="analogy-title">🎭 비유: 자석의 극</div>
+            자석을 생각해봐. N극끼리 가까이 하면 밀어내고, N극과 S극은 끌어당기지?
+            <br><br>
+            전하도 똑같아! 같은 전하(++, --)는 서로 싫어하고, 다른 전하(+-)는 서로 좋아해.
+            마치 같은 성격의 사람끼리는 부딪히고, 다른 성격끼리는 잘 맞는 것처럼!
+        </div>
+
+        <div class="diagram">
+            <div class="diagram-title">📊 전하의 상호작용</div>
+            <div class="visual-box">
+                같은 전하 (반발)<br>
+                (+) ←→ (+)  밀어냄!<br>
+                (-) ←→ (-)  밀어냄!<br><br>
+
+                다른 전하 (인력)<br>
+                (+) → ← (-)  끌어당김!<br>
+                (-) → ← (+)  끌어당김!
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 왜 같은 전하끼리는 밀어내는 거야?</div>
+            <div class="answer">
+                이건 자연의 근본 법칙이야. "왜?"라고 물으면 결국 "그렇게 관찰되니까"라는 답밖에 없어.
+                <br><br>
+                하지만 <strong>전기장</strong>으로 설명할 수 있어:
+                <br><br>
+                1. 양전하는 바깥으로 향하는 전기장을 만듦
+                <br>2. 다른 양전하를 그 전기장 안에 놓으면
+                <br>3. 전기장 방향으로 힘을 받음
+                <br>4. 결과적으로 밀려남!
+                <br><br>
+                음전하는 반대로, 안쪽으로 향하는 전기장을 만들어. 다른 음전하는 그 전기장에 의해 밀려나.
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 실험으로 확인할 수 있어?</div>
+            <div class="answer">
+                간단하게 확인할 수 있어!
+                <br><br>
+                <strong>실험 1: 풍선 두 개</strong>
+                <br>1. 풍선 두 개를 머리에 비벼서 대전시킴
+                <br>2. 둘 다 음전하(-)를 띠게 됨
+                <br>3. 가까이 가져가면 서로 밀어냄!
+                <br><br>
+                <strong>실험 2: 테이프 두 개</strong>
+                <br>1. 투명 테이프 두 개를 책상에 붙였다 뗌
+                <br>2. 둘 다 같은 전하를 띠게 됨
+                <br>3. 가까이 하면 서로 피함!
+                <br><br>
+                직접 해보면 신기할 거야. 손으로 잡지도 않았는데 물체가 멀어지니까!
+            </div>
+        </div>
+
+        <div class="visual-box">
+            <strong>전기장과 힘의 방향</strong><br><br>
+            양전하(+) → 전기장 → → → 밖으로<br>
+            다른 양전하(+) → 전기장 따라 밀려남<br><br>
+            음전하(-) ← ← ← 전기장 ← 안으로<br>
+            다른 음전하(-) → 안쪽에서 밀려남
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 전하가 많을수록 더 강하게 밀어내?</div>
+            <div class="answer">
+                맞아! 전하의 양에 비례해서 힘이 강해져.
+                <br><br>
+                예를 들어:
+                <br>• 전하가 2배 → 힘도 2배
+                <br>• 전하가 10배 → 힘도 10배
+                <br><br>
+                두 전하가 모두 크다면:
+                <br>• A의 전하 2배, B의 전하 3배 → 힘은 2×3 = 6배
+                <br><br>
+                이게 바로 다음 시간에 배울 <strong>쿨롱의 법칙</strong>이야.
+                전하량이 클수록, 거리가 가까울수록 힘이 강해지는 법칙이지!
+            </div>
+        </div>
+
+        <div class="diagram">
+            <div class="diagram-title">📊 전하량에 따른 힘의 변화</div>
+            <div class="visual-box">
+                전하 1개 vs 전하 1개<br>
+                (+) ← 약한 힘 → (+)<br><br>
+
+                전하 3개 vs 전하 3개<br>
+                (+ + +) ←← 강한 힘 →→ (+ + +)<br><br>
+
+                전하 많을수록 → 반발력 강해짐!
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 그럼 원자 안에서는 어떻게 돼?</div>
+            <div class="answer">
+                원자는 정말 신기해!
+                <br><br>
+                원자핵 안에는 양성자(+)들이 빽빽이 모여 있어. 같은 전하니까 서로 밀어내야 하는데,
+                어떻게 원자핵이 유지될까?
+                <br><br>
+                답은 <strong>강한 핵력</strong>이야!
+                <br>• 전기적 반발력보다 훨씬 강한 힘
+                <br>• 아주 짧은 거리에서만 작용
+                <br>• 양성자와 중성자를 붙들어 둠
+                <br><br>
+                하지만 원자핵이 너무 크면 (우라늄 같은 경우) 전기적 반발력이 이겨서 핵이 쪼개져.
+                이게 바로 <strong>핵분열</strong>이야!
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <h3>💡 핵심 개념</h3>
+            <p><strong>같은 전하끼리는 반발</strong>하고, <strong>다른 전하끼리는 인력</strong>이 작용합니다.</p>
+            <p style="margin-top: 15px;">전하량이 클수록, 거리가 가까울수록 전기력은 강해집니다.</p>
+            <p style="margin-top: 15px;">원자핵에서는 전기적 반발력보다 강한 핵력이 양성자들을 묶어둡니다.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>📌 핵심 요약</h3>
+            <ul>
+                <li>같은 전하끼리(++, --)는 서로 밀어내고, 다른 전하끼리(+-)는 끌어당긴다</li>
+                <li>이는 자연의 근본 법칙으로 예외 없이 항상 성립한다</li>
+                <li>전기장을 통해 힘이 전달되며, 전하량에 비례하여 힘이 강해진다</li>
+                <li>풍선이나 테이프를 이용한 간단한 실험으로 확인할 수 있다</li>
+                <li>원자핵에서는 강한 핵력이 전기적 반발력을 이겨 안정성을 유지한다</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../03-balloon-hair/balloon-hair.html" class="nav-button prev-button">← 이전 주제</a>
+            <a href="../index.html" class="nav-button home-button">🏠 목록으로</a>
+            <a href="../05-coulomb-law/coulomb-law.html" class="nav-button next-button">다음 주제 →</a>
+        </div>
+    </div>
+</body>
+</html>

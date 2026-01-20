@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도체, 절연체, 반도체의 차이 - 전기 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전기 기초 목록</a>
+
+        <header class="header">
+            <h1>도체, 절연체, 반도체의 차이</h1>
+            <p>물질의 전기적 성질 3분류</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 고무장갑 끼면 왜 안전해?</div>
+            <div class="a">
+                <p>감전 위험한 작업할 때 고무장갑 끼지?</p>
+                <p>이유는:</p>
+                <p>• 고무는 <span class="highlight">절연체</span><br>
+                • 전기가 <span class="warning">안 통함</span><br>
+                • 전류가 몸으로 흐르는 걸 막아줌</p>
+                <p>반대로 금속 젓가락으로 콘센트 건드리면?</p>
+                <p>• 금속은 <span class="highlight">도체</span><br>
+                • 전기가 <span class="key-point">잘 통함</span><br>
+                • 위험!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 도체가 정확히 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">도체 = 전기를 잘 통하게 하는 물질</span></p>
+                <p><strong>특징:</strong></p>
+                <p>• <span class="key-point">자유전자</span>가 매우 많음<br>
+                • 전압을 걸면 즉시 전류 흐름<br>
+                • 저항이 매우 낮음</p>
+                <p><strong>대표 예시:</strong></p>
+                <p>• 금속: 구리, 알루미늄, 금, 은, 철<br>
+                • 흑연 (연필심)<br>
+                • 인체 (약 70%가 물)<br>
+                • 소금물, 산성/염기성 용액</p>
+                <p><strong>용도:</strong></p>
+                <p>• 전선<br>
+                • 회로 기판<br>
+                • 전기 부품</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">물질의 전기 전도성 비교
+
+[도체 - 구리]
+자유전자: ⚫⚫⚫⚫⚫⚫⚫⚫ (많음!)
+전압 걸면: →→→→→→→→ (잘 흐름)
+저항: 낮음 ✓
+
+[절연체 - 플라스틱]
+자유전자: (거의 없음)
+전압 걸면: ✗✗✗✗✗✗✗✗ (안 흐름)
+저항: 매우 높음 ✓
+
+[반도체 - 실리콘]
+자유전자: ⚫⚫⚫ (중간)
+전압 걸면: →→→ (조건부 흐름)
+저항: 중간, 조절 가능 ✓</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 절연체는?</div>
+            <div class="a">
+                <p><span class="highlight">절연체 (부도체) = 전기를 거의 안 통하는 물질</span></p>
+                <p><strong>특징:</strong></p>
+                <p>• 자유전자가 <span class="warning">거의 없음</span><br>
+                • 전자가 원자에 <span class="key-point">꽉 붙잡혀</span> 있음<br>
+                • 저항이 매우 높음</p>
+                <p><strong>대표 예시:</strong></p>
+                <p>• 고무<br>
+                • 플라스틱<br>
+                • 유리<br>
+                • 도자기<br>
+                • 나무 (건조한 상태)<br>
+                • 공기 (건조한 상태)</p>
+                <p><strong>용도:</strong></p>
+                <p>• 전선 피복 (구리선 감싸기)<br>
+                • 고무장갑<br>
+                • 플러그 외부<br>
+                • 전봇대 애자 (도자기)</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>출입문 비유</strong><br><br>
+            <strong>도체 (금속):</strong><br>
+            문 활짝 열림 🚪<br>
+            → 사람(전자)들이 자유롭게 통과<br><br>
+            <strong>절연체 (고무):</strong><br>
+            벽 막힘 🧱<br>
+            → 사람(전자)들이 통과 불가<br><br>
+            <strong>반도체 (실리콘):</strong><br>
+            자동문 🚪<br>
+            → 조건 맞으면 열림, 아니면 닫힘<br>
+            → 스위치 역할!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 반도체는 뭐가 특별해?</div>
+            <div class="a">
+                <p><span class="highlight">반도체 = 중간 성질, 조절 가능!</span></p>
+                <p><strong>특징:</strong></p>
+                <p>• 자유전자가 <span class="key-point">적당히</span> 있음<br>
+                • 조건에 따라 도체/절연체처럼 행동<br>
+                • <span class="highlight">전기 전도성을 조절</span>할 수 있음!</p>
+                <p><strong>조절 방법:</strong></p>
+                <p>• 온도 변화<br>
+                • 빛 조사<br>
+                • 전압 인가<br>
+                • 불순물 첨가 (도핑)</p>
+                <p><strong>대표 물질:</strong></p>
+                <p>• 실리콘 (Si) - 가장 많이 사용<br>
+                • 게르마늄 (Ge)<br>
+                • 갈륨비소 (GaAs)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 반도체가 왜 중요해?</div>
+            <div class="a">
+                <p><span class="key-point">현대 전자기기의 핵심!</span></p>
+                <p><strong>반도체로 만드는 것들:</strong></p>
+                <p>• <span class="highlight">트랜지스터</span> → 스위치, 증폭기<br>
+                • <span class="highlight">다이오드</span> → 한쪽 방향만 전류 통과<br>
+                • <span class="highlight">LED</span> → 빛 발생<br>
+                • <span class="highlight">집적회로 (IC, 칩)</span> → CPU, 메모리</p>
+                <p>왜 대단해?</p>
+                <p>• 도체: 항상 전류 흐름 (ON만 가능)<br>
+                • 절연체: 항상 전류 차단 (OFF만 가능)<br>
+                • <span class="highlight">반도체: ON/OFF 조절 가능!</span></p>
+                <p>→ 이게 <span class="key-point">디지털 컴퓨터</span>의 기반!<br>
+                (0과 1을 표현)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 실생활에서 어떻게 구분해?</div>
+            <div class="a">
+                <p>간단한 구분법:</p>
+                <p><strong>도체:</strong><br>
+                ✓ 금속이면 거의 도체<br>
+                ✓ 반짝거림<br>
+                ✓ 만지면 차가움 (열 전도 좋음)<br>
+                예: 동전, 포크, 전선</p>
+                <p><strong>절연체:</strong><br>
+                ✓ 금속 아님<br>
+                ✓ 무광 또는 투명<br>
+                ✓ 만져도 덜 차가움<br>
+                예: 플라스틱 물병, 고무공, 나무젓가락</p>
+                <p><strong>반도체:</strong><br>
+                ✓ 특별히 제작된 전자부품<br>
+                ✓ 검은색 칩 형태<br>
+                예: USB 메모리 안 칩, CPU, 스마트폰 부품</p>
+                <p><span class="warning">주의:</span> 물에 젖으면 절연체도 약간 도체처럼 작동!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">전선의 구조
+
+[전선 단면도]
+    ┌──────────────┐
+    │ 절연체 (고무) │ ← 전기 안 통함
+    │ ┌──────────┐ │    (안전을 위해)
+    │ │도체(구리)│ │ ← 전기 통함
+    │ └──────────┘ │    (전류 전달)
+    └──────────────┘
+
+도체로 전기 전달,
+절연체로 감전 방지!
+
+반도체는 스위치나 칩으로 사용</div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 도체, 절연체, 반도체</h3>
+            <ul>
+                <li><strong>도체:</strong> 자유전자 많음 → 전기 잘 통함 (금속, 흑연, 소금물)</li>
+                <li><strong>절연체:</strong> 자유전자 거의 없음 → 전기 안 통함 (고무, 플라스틱, 유리)</li>
+                <li><strong>반도체:</strong> 중간 성질, 조건에 따라 전도성 조절 가능 (실리콘)</li>
+                <li>전선 = 도체(구리) + 절연체(고무 피복)</li>
+                <li>반도체는 현대 전자기기의 핵심 (CPU, 메모리, LED 등)</li>
+                <li>고무장갑 = 절연체 → 감전 방지</li>
+                <li>물에 젖으면 절연체도 약한 도체가 될 수 있음 (위험!)</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../09-why-metal-conducts/">← 이전: 왜 금속은 전기가 통할까?</a>
+            <a href="../11-ohms-law/">다음: 옴의 법칙이 왜 중요해? →</a>
+        </div>
+    </div>
+</body>
+</html>

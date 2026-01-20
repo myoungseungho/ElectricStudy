@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>플래시 메모리는 어떻게 저장해? - 반도체</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #7C3AED;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #7C3AED;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #7C3AED;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #7C3AED;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 반도체 목록</a>
+
+        <header class="header">
+            <h1>플래시 메모리는 어떻게 저장해?</h1>
+            <p>USB는 전기 없이도 왜 기억해?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 플래시 메모리가 뭐야? USB, SSD에 들어있다는데?</div>
+            <div class="a">
+                <p><span class="highlight">전원 없이도 데이터를 유지하는 비휘발성 메모리</span>야!</p>
+                <p>RAM과 HDD의 장점을 결합한 메모리지:</p>
+                <p>• 비휘발성: 전원 꺼도 데이터 유지 (10년 이상)<br>
+                • 반도체 기반: HDD처럼 기계부품 없음<br>
+                • 속도: HDD보다 100배 빠름 (RAM보다는 느림)<br>
+                • 내구성: 충격에 강함, 소음 없음<br>
+                • 용도: USB, SSD, 스마트폰, SD카드</p>
+                <p><strong>메모리 비교:</strong><br>
+                • RAM: 빠름 / 휘발성 / 비쌈<br>
+                • Flash: 중간 속도 / <span class="key-point">비휘발성</span> / 중간 가격<br>
+                • HDD: 느림 / 비휘발성 / 저렴</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 어떻게 전원 없이도 데이터를 저장해?</div>
+            <div class="a">
+                <p><span class="highlight">플로팅 게이트에 전자를 가두는</span> 방식이야!</p>
+                <p><strong>플래시 메모리 셀 구조:</strong><br>
+                • 컨트롤 게이트: 위쪽 게이트 (제어용)<br>
+                • <span class="key-point">플로팅 게이트:</span> 중간에 떠있는 게이트 (저장용)<br>
+                • 절연층: 산화막으로 플로팅 게이트를 완전히 감쌈<br>
+                • 채널: 아래쪽 실리콘 기판</p>
+                <p><strong>핵심 원리:</strong><br>
+                플로팅 게이트는 절연체로 완전히 감싸여 있어서,<br>
+                한번 들어간 전자는 <span class="key-point">몇 년 동안 못 빠져나와</span>!<br>
+                이게 전원 없이도 데이터를 유지하는 비결!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">플래시 메모리 셀 구조
+
+                  ┌──────────────────┐
+                  │  컨트롤 게이트    │  ← 제어 전압 인가
+                  └──────────────────┘
+                          │
+        ═════════════════════════════════  ← 절연층 (산화막)
+
+              ┌───────────────┐
+              │ 플로팅 게이트  │  ← 전자 저장소!
+              │ [e⁻][e⁻][e⁻] │     (절연체로 감싸져
+              └───────────────┘      전자가 못 빠져나감)
+
+        ═════════════════════════════════  ← 절연층 (터널 산화막)
+
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ← 채널 (실리콘)
+
+         Source          Drain
+           │              │
+           └──────┬───────┘
+
+쓰기 (1 → 0):
+  높은 전압 (15~20V) → 전자가 터널링으로 플로팅 게이트에 들어감
+
+지우기 (0 → 1):
+  역방향 전압 → 전자가 터널링으로 플로팅 게이트에서 나옴
+
+읽기:
+  중간 전압 (5V)
+  • 전자 있으면 (0): 문턱 전압 높음 → 전류 안 흐름
+  • 전자 없으면 (1): 문턱 전압 낮음 → 전류 흐름</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. NAND랑 NOR 플래시가 뭐야?</div>
+            <div class="a">
+                <p>셀을 연결하는 방식이 달라!</p>
+                <p><strong>NOR 플래시:</strong><br>
+                • 구조: 셀들이 병렬 연결 (NOR 게이트처럼)<br>
+                • 읽기: 매우 빠름, 랜덤 액세스 가능<br>
+                • 쓰기: 느림<br>
+                • 용도: 펌웨어, BIOS, 임베디드 시스템</p>
+                <p><strong>NAND 플래시:</strong><br>
+                • 구조: 셀들이 직렬 연결 (NAND 게이트처럼)<br>
+                • 읽기: 보통 속도, 블록 단위 읽기<br>
+                • 쓰기: NOR보다 빠름<br>
+                • <span class="highlight">밀도: 훨씬 높음</span> (같은 면적에 더 많이)<br>
+                • 용도: <span class="key-point">USB, SSD, SD카드, 스마트폰</span></p>
+                <p><strong>왜 NAND가 주류?</strong><br>
+                밀도가 2배 이상 높고, GB당 가격이 훨씬 저렴해서<br>
+                대용량 저장장치는 거의 다 NAND 플래시!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">NAND vs NOR 플래시 구조
+
+NOR 플래시 (병렬 연결):
+        Bit Line 0   Bit Line 1   Bit Line 2
+            │            │            │
+        ┌───┴───┐    ┌───┴───┐    ┌───┴───┐
+        │ 셀 0  │    │ 셀 1  │    │ 셀 2  │
+        └───┬───┘    └───┬───┘    └───┬───┘
+            └────────┴────────┴──────  GND
+
+장점: 빠른 랜덤 읽기
+단점: 밀도 낮음, 비쌈
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NAND 플래시 (직렬 연결):
+        Bit Line
+            │
+        ┌───┴───┐
+        │ 셀 0  │
+        ├───────┤
+        │ 셀 1  │  ← 직렬로 연결!
+        ├───────┤     (더 조밀하게)
+        │ 셀 2  │
+        ├───────┤
+        │ 셀 3  │
+        └───┬───┘
+           GND
+
+장점: 밀도 높음, 저렴
+단점: 블록 단위 읽기
+
+→ USB, SSD는 모두 NAND! 📱💾</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. SLC, MLC, TLC가 뭐야?</div>
+            <div class="a">
+                <p>한 셀에 몇 비트를 저장하는지의 차이야!</p>
+                <p><strong>SLC (Single-Level Cell):</strong><br>
+                • 1셀에 1비트 (2가지 상태)<br>
+                • 속도: 가장 빠름 / 내구성: 10만 회 이상<br>
+                • 용도: 산업용, 서버 고급 SSD</p>
+                <p><strong>MLC (Multi-Level Cell):</strong><br>
+                • 1셀에 2비트 (4가지 상태)<br>
+                • 속도: 중간 / 내구성: 1~3만 회<br>
+                • 용도: 프리미엄 소비자용 SSD</p>
+                <p><strong>TLC (Triple-Level Cell):</strong><br>
+                • 1셀에 3비트 (8가지 상태)<br>
+                • 속도: 느림 / 내구성: 1,000~3,000회<br>
+                • 용도: <span class="highlight">일반 소비자용 SSD, USB</span></p>
+                <p><strong>QLC (Quad-Level Cell):</strong><br>
+                • 1셀에 4비트 (16가지 상태)<br>
+                • 속도: 매우 느림 / 내구성: 500~1,000회<br>
+                • 용도: 대용량 저가형 SSD</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>🎯 비유: 주차장</strong><br><br>
+            SLC = 주차 공간 1개에 차 1대<br>
+            빠르고 쉽지만, 공간 많이 필요해.<br><br>
+            MLC = 주차 공간 1개에 차 2대<br>
+            조금 복잡하지만, 공간 절약.<br><br>
+            TLC = 주차 공간 1개에 차 3대<br>
+            복잡하고 느리지만, 공간 효율적!<br><br>
+            QLC = 주차 공간 1개에 차 4대<br>
+            매우 복잡! 하지만 가장 많이 저장!
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">SLC vs MLC vs TLC vs QLC
+
+전압 레벨로 데이터 구분:
+
+SLC (1 bit = 2 states):
+  전압
+   ↑
+   │  ┌───┐
+   │  │ 1 │
+   │  └───┘
+   │  ┌───┐
+   │  │ 0 │
+   │  └───┘
+   └────────→
+
+MLC (2 bits = 4 states):
+   ↑
+   │  ┌─┐  11
+   │  ├─┤  10
+   │  ├─┤  01
+   │  └─┘  00
+   └────────→
+
+TLC (3 bits = 8 states):
+   ↑
+   │  ┌┐ 111
+   │  ├┤ 110
+   │  ├┤ 101
+   │  ├┤ 100  ← 8가지!
+   │  ├┤ 011
+   │  ├┤ 010
+   │  ├┤ 001
+   │  └┘ 000
+   └────────→
+
+QLC (4 bits = 16 states):
+   ↑
+   │  ┌┐ 1111
+   │  ├┤ 1110
+   │  ├┤ ...
+   │  │  (16가지!)
+   │  ├┤ ...
+   │  └┘ 0000
+   └────────→
+
+레벨 많을수록:
+  용량 ↑  가격 ↓
+  속도 ↓  내구성 ↓</div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 플래시 메모리는 왜 수명이 있어?</div>
+            <div class="a">
+                <p>쓰기/지우기 할 때마다 <span class="warning">절연층이 손상</span>되기 때문이야!</p>
+                <p><strong>손상 메커니즘:</strong><br>
+                • 터널링: 전자가 절연층 통과할 때 물리적 손상<br>
+                • 트랩 전하: 일부 전자가 절연층에 갇힘<br>
+                • 누적 손상: 반복하면 절연층 품질 저하<br>
+                • 결과: 전하 유지력 감소, 오류 증가</p>
+                <p><strong>수명 연장 기술:</strong><br>
+                • <span class="highlight">웨어 레벨링:</span> 쓰기를 골고루 분산<br>
+                • 오버 프로비저닝: 여유 용량 확보 (10~20%)<br>
+                • ECC (오류 정정): 비트 오류 자동 수정<br>
+                • TRIM: 불필요한 쓰기 방지</p>
+                <p><strong>실제 수명:</strong><br>
+                일반 사용자는 TLC SSD를 5~10년 사용해도 문제없어.<br>
+                하루 10~20GB 쓰기 기준으로 설계되니까!<br>
+                <span class="key-point">수명 다하기 전에 컴퓨터 바꿀 가능성이 훨씬 높아!</span></p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 플래시 메모리</h3>
+            <ul>
+                <li>플로팅 게이트에 <span class="highlight">전자를 가둬서</span> 전원 없이도 데이터 유지</li>
+                <li><strong>NAND 플래시:</strong> 직렬 연결, 고밀도, USB/SSD/스마트폰용</li>
+                <li><strong>NOR 플래시:</strong> 병렬 연결, 빠른 읽기, 펌웨어용</li>
+                <li>SLC (빠름, 비쌈) → MLC → TLC (느림, 저렴) → QLC</li>
+                <li>쓰기 수명 있지만 <span class="key-point">웨어 레벨링</span> 등으로 5~10년 문제없음</li>
+                <li>RAM(빠르지만 휘발성)과 HDD(느리지만 비휘발성)의 <strong>중간 해법!</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../09-dram-sram/">← 이전: DRAM vs SRAM 뭐가 달라?</a>
+            <a href="../11-ssd-vs-hdd/">다음: SSD는 왜 HDD보다 빠를까? →</a>
+        </div>
+    </div>
+</body>
+</html>

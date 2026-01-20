@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>화력, 수력, 원자력 뭐가 달라? - 전력공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #00BCD4;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #B2EBF2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #00838F;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #E0F7FA;
+            border: 2px solid #00BCD4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #00838F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전력공학 목록</a>
+
+        <header class="header">
+            <h1>화력, 수력, 원자력 뭐가 달라?</h1>
+            <p>같은 전기지만 만드는 방법은 완전히 다르다</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 결국 다 같은 전기 아니야?</div>
+            <div class="a">
+                <p><span class="key-point">맞아!</span> 최종 결과물(전기)은 똑같아.</p>
+                <p>220V 60Hz 교류 전기는 화력이든 원자력이든 수력이든 <span class="highlight">구분 불가능</span>해.</p>
+                <p>하지만 <span class="warning">만드는 방법, 비용, 환경영향</span>이 완전히 달라.</p>
+                <p>비유하자면: 서울→부산 가는 건 같은데, 버스/KTX/비행기 중 뭘 타는지 차이!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 뭐가 제일 많이 쓰여?</div>
+            <div class="a">
+                <p>한국 기준 (2024년 대략):</p>
+                <p>1. <span class="highlight">화력발전 (LNG+석탄): ~40%</span><br>
+                2. <span class="highlight">원자력발전: ~30%</span><br>
+                3. <span class="key-point">신재생(태양광/풍력): ~10%</span><br>
+                4. <span class="key-point">수력 등 기타: ~5%</span></p>
+                <p>세계적으로는 <span class="warning">화력이 압도적 1위</span> (60% 이상)야.<br>
+                저렴하고 짓기 쉬워서.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">⚡ 3대 발전 방식 상세 비교
+
+╔═══════════════════════════════════════════════════════════════════╗
+║  🔥 화력발전 (Thermal Power)                                      ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+   [에너지원] 석탄, LNG(천연가스), 석유
+
+   석탄/가스 🔥 → 보일러 💨 → 증기 터빈 🌀 → 발전기 ⚡
+      연소         물 가열      회전 3600RPM   22kV 출력
+
+   ✅ 장점:
+      • 발전량 조절 쉬움 (수요 대응 Good)
+      • 건설비 저렴
+      • 기술 성숙, 안정적 운영
+      • 연료 수급 용이
+
+   ❌ 단점:
+      • CO₂ 대량 배출 (기후변화 주범!)
+      • 미세먼지, 대기오염
+      • 연료비 지속 발생
+      • 연료 가격 변동 위험
+
+   📊 효율: 40~50%
+   🌍 한국 비중: ~40%
+
+╔═══════════════════════════════════════════════════════════════════╗
+║  ☢️ 원자력발전 (Nuclear Power)                                    ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+   [에너지원] 우라늄 핵분열
+
+   우라늄 ☢️ → 핵분열 열 💥 → 보일러 💨 → 증기 터빈 🌀 → 발전기 ⚡
+    연료봉      제어봉 조절     물 가열      회전         22kV 출력
+
+   ✅ 장점:
+      • 우라늄 1g = 석탄 3톤! (초고효율)
+      • 연료비 매우 저렴
+      • CO₂ 배출 거의 없음
+      • 대용량 생산 (1기 = 1000MW)
+      • 24시간 안정 가동
+
+   ❌ 단점:
+      • 방사능 누출 위험 (체르노빌, 후쿠시마)
+      • 건설비 매우 높음 (수조 원)
+      • 방사성 폐기물 처리 문제
+      • 건설 기간 10년 이상
+      • 출력 조절 어려움
+
+   📊 효율: 33~35%
+   🌍 한국 비중: ~30%
+
+╔═══════════════════════════════════════════════════════════════════╗
+║  💧 수력발전 (Hydro Power)                                        ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+   [에너지원] 물의 위치에너지
+
+   댐 물 💧 → 수로 ↓ → 낙차 (높이차) → 수차 터빈 🌀 → 발전기 ⚡
+    저수지     파이프    위치→운동 에너지    직접 회전    22kV 출력
+
+   ⚠️ 증기 사용 안 함! 물이 터빈 직접 회전!
+
+   ✅ 장점:
+      • 100% 청정 에너지 (배출 0)
+      • 연료비 0원 (물은 공짜!)
+      • 출력 조절 즉각 가능 (수문 개폐)
+      • 수명 50~100년 (반영구적)
+      • 홍수 조절, 물 공급 겸용
+
+   ❌ 단점:
+      • 입지 제한 (큰 강, 높은 낙차 필요)
+      • 건설비 매우 높음
+      • 댐 건설 시 환경 파괴
+      • 생태계 영향
+      • 갈수기 발전량 감소
+
+   📊 효율: 80~90% (최고!)
+   🌍 한국 비중: ~1% (입지 부족)
+
+═══════════════════════════════════════════════════════════════════
+
+📌 한국 전력 믹스 (2024):
+   화력 40% + 원자력 30% + 신재생 10% + 기타 20%
+
+💡 각 방식을 조합해야 안정적!
+   • 원자력/화력: 기저부하 (24시간 안정 공급)
+   • 수력: 첨두부하 (피크 타임 대응)
+   • 신재생: 보조 (점차 확대 중)</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 원자력이 위험하다는데 왜 써?</div>
+            <div class="a">
+                <p><span class="highlight">압도적인 효율</span> 때문이야.</p>
+                <p>우라늄 1g = 석탄 3톤의 에너지!<br>
+                연료봉 하나로 수년간 발전 가능.</p>
+                <p>게다가 <span class="key-point">CO₂ 배출이 거의 없어</span>.</p>
+                <p>물론 <span class="warning">사고 위험, 방사성 폐기물</span> 문제는 있어.<br>
+                후쿠시마, 체르노빌 같은 대형 사고도 있었고.</p>
+                <p>그래서 세계적으로 <span class="warning">원자력 찬반</span>이 첨예하게 대립 중이야.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>🏭 비유: 난방 방법의 차이</strong><br><br>
+            화력 = 연탄 때우기 (계속 연료 넣어야 함)<br>
+            원자력 = 원자로 난방 (한 번 넣으면 오래감, 관리 중요)<br>
+            수력 = 지열 난방 (자연 에너지 활용)<br>
+            태양광 = 햇빛 받아 난방 (날씨에 좌우)<br><br>
+            결국 방 따뜻해지는 건 똑같지만,<br>
+            방법과 특성은 완전히 다르지?
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 수력은 왜 많이 안 써?</div>
+            <div class="a">
+                <p><span class="warning">댐 지을 곳이 없어!</span></p>
+                <p>수력발전은:</p>
+                <p>• 큰 강 + 높은 낙차 필요<br>
+                • 한국은 국토가 좁고 평지가 많아 입지 제한<br>
+                • 대형 댐 건설 = 환경 파괴 논란</p>
+                <p>하지만 장점도 많아:</p>
+                <p>• <span class="key-point">출력 조절이 몇 분 만에 가능</span><br>
+                • 연료비 0원 (물은 공짜)<br>
+                • 청정 에너지</p>
+                <p>그래서 <span class="highlight">첨두 부하용</span>으로 많이 써. (전기 수요 급증할 때 빠르게 대응)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 왜 한 가지만 안 쓰고 섞어 써?</div>
+            <div class="a">
+                <p><span class="highlight">각자 장단점이 있기 때문!</span></p>
+                <p><span class="key-point">원자력+화력(LNG)</span>: 24시간 기본 부하 담당 (베이스 로드)<br>
+                → 출력 일정하게 계속 생산</p>
+                <p><span class="key-point">수력</span>: 첨두 부하 대응 (피크 로드)<br>
+                → 전기 많이 쓸 때 빠르게 증산</p>
+                <p><span class="key-point">신재생</span>: 보조 역할 (점점 비중 증가 중)<br>
+                → 날씨에 좌우되어 불안정</p>
+                <p>이렇게 <span class="warning">조합해서 써야 안정적</span>이야!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 발전 방식 비교</h3>
+            <ul>
+                <li>최종 전기는 <strong>모두 동일</strong> (220V 60Hz AC)</li>
+                <li><strong>화력</strong>: 가장 많이 사용, 저렴, CO₂ 배출</li>
+                <li><strong>원자력</strong>: 고효율, 무탄소, 안전성 논란</li>
+                <li><strong>수력</strong>: 청정, 출력 조절 빠름, 입지 제한</li>
+                <li>한국: <strong>화력 40% + 원자력 30% + 신재생 10%</strong></li>
+                <li>각 방식을 <strong>조합</strong>해야 안정적 전력 공급 가능</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../02-power-plant/">← 이전: 발전소는 전기를 어떻게 만들까?</a>
+            <a href="../04-high-voltage-transmission/">다음: 왜 초고압으로 송전할까? →</a>
+        </div>
+    </div>
+</body>
+</html>

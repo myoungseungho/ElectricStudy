@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전기차 충전은 어떻게 돼? - 전력공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #00BCD4;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #B2EBF2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #00838F;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #E0F7FA;
+            border: 2px solid #00BCD4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #00838F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전력공학 목록</a>
+
+        <header class="header">
+            <h1>전기차 충전은 어떻게 돼?</h1>
+            <p>집에서 충전해도 괜찮을까?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 집에서 충전하면 전기요금 폭탄?</div>
+            <div class="a">
+                <p><span class="key-point">생각보다 괜찮아!</span></p>
+                <p>계산해보자:</p>
+                <p>전기차 배터리: 약 <span class="highlight">60kWh</span> (중형차 기준)<br>
+                0% → 100% 충전 필요량: 60kWh</p>
+                <p>전기요금 (심야 요금 기준):<br>
+                60kWh × 약 100원/kWh = <span class="highlight">약 6,000원</span></p>
+                <p>주행거리: 약 400km</p>
+                <p>비교:<br>
+                • 휘발유차 (연비 12km/L): 리터당 1,600원<br>
+                → 400km = 약 33L = <span class="warning">약 53,000원!</span></p>
+                <p>전기차가 <span class="highlight">1/9 수준!</span></p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 충전 방식이 여러 개라던데?</div>
+            <div class="a">
+                <p>크게 3가지야:</p>
+                <p>1. <span class="highlight">완속 충전 (Level 2)</span><br>
+                → 집이나 공용 주차장<br>
+                → 220V, 3~7kW<br>
+                → 60kWh 배터리 기준: <span class="key-point">8~20시간</span><br>
+                → 밤새 충전하면 OK</p>
+                <p>2. <span class="highlight">급속 충전 (DC Fast)</span><br>
+                → 고속도로 휴게소, 충전소<br>
+                → 50~100kW<br>
+                → 60kWh 배터리 기준: <span class="key-point">30~60분</span> (80%까지)<br>
+                → 직류(DC)로 직접 충전</p>
+                <p>3. <span class="highlight">초급속 충전 (Ultra Fast)</span><br>
+                → 최신 충전소<br>
+                → 350kW<br>
+                → 60kWh 배터리 기준: <span class="key-point">10~20분</span> (80%까지)<br>
+                → 테슬라 슈퍼차저 등</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 1: EV 충전 레벨 상세 -->
+        <div class="diagram">전기차 충전 레벨 (EV Charging Levels)
+
+[Level 1 충전 - 가정용 일반 콘센트]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      일반 콘센트 (110V or 220V)
+            │
+            ↓
+     ┌──────────────┐
+     │  충전 케이블  │  ← 차량 기본 제공
+     │  (Level 1)   │
+     └──────────────┘
+            │ AC 220V, 16A
+            ↓
+     ┌──────────────┐
+     │  차량 내부    │
+     │  온보드       │  ← AC를 DC로 변환
+     │  충전기 (OBC) │
+     └──────────────┘
+            │ DC
+            ↓
+       [🔋 배터리]
+
+전압: 220V AC
+전류: 16A
+출력: 3.5kW
+시간: 15~20시간 (60kWh 배터리)
+용도: 비상용, 플러그인 하이브리드
+장점: 별도 설치 불필요
+단점: 너무 느림
+
+[Level 2 충전 - 가정/공공 충전소]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      전용 충전기 (220V or 380V)
+            │
+            ↓
+     ┌──────────────┐
+     │  벽걸이형     │  ← 전용 설치
+     │  충전기       │
+     │  (Level 2)   │
+     └──────────────┘
+            │ AC 220V, 32A
+            ↓
+     ┌──────────────┐
+     │  차량 내부    │
+     │  온보드       │  ← AC를 DC로 변환
+     │  충전기 (OBC) │     (3.3kW or 7kW)
+     └──────────────┘
+            │ DC
+            ↓
+       [🔋 배터리]
+
+전압: 220V AC (단상) or 380V (3상)
+전류: 32A
+출력: 3~7kW (가정), 11~22kW (공공)
+시간: 8~10시간 (60kWh 배터리, 7kW 기준)
+용도: 집, 아파트, 쇼핑몰 주차장
+장점: 밤새 충전 가능, 배터리 부담 적음
+단점: 설치 필요
+
+[Level 3 충전 (DC 급속) - 충전소]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         고압 전력망
+         380V or 22.9kV
+            │
+            ↓
+     ┌──────────────┐
+     │  DC 급속      │  ← 대형 충전기
+     │  충전기       │     (냉각 시스템)
+     │  (Level 3)   │
+     └──────────────┘
+         │ ↓ │
+     AC를 DC로 변환
+     (충전기에서 변환!)
+         │ ↓ │
+         DC 400~800V
+            │
+            ↓
+       [🔋 배터리]  ← 직접 DC 공급
+
+전압: 200~1000V DC
+전류: 최대 500A
+출력: 50~350kW
+시간: 20~60분 (80%까지, 60kWh 배터리)
+용도: 고속도로, 주요 간선도로
+장점: 매우 빠름
+단점: 배터리 발열, 수명 영향
+
+[충전 방식 핵심 차이]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Level 1/2 (AC 충전)
+└→ AC 공급 → 차량 내부 OBC에서 DC 변환
+   장점: 차량 제어, 배터리 보호 ✓
+   단점: OBC 용량 제한 (보통 7~11kW)
+
+Level 3 (DC 충전)
+└→ 충전기에서 DC 변환 → 배터리 직접 공급
+   장점: OBC 우회, 고출력 가능
+   단점: 발열 관리 필요</div>
+
+        <!-- 다이어그램 2: 배터리 충전 곡선 -->
+        <div class="diagram">EV 배터리 충전 곡선 (Charging Curve)
+
+[DC 급속 충전 시 충전 속도 변화]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+충전 속도 (kW)
+  ↑
+350│           ┌─────┐       ← 초급속 (350kW)
+  │          ╱       ╲
+  │         ╱         ╲
+  │        │           ╲
+100│        │            ╲____  ← 급속 (50~100kW)
+  │   ┌────┘                 ╲___
+  │  ╱                            ╲___
+50│ ╱                                 ╲___
+  │╱                                      ╲____
+  └───┬─────┬─────┬─────┬─────┬─────→ 배터리 %
+      0    20    40    60    80   100
+
+충전 단계:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+0~20%:   예열 + 느린 충전 (배터리 보호)
+20~60%:  최대 속도 충전 (350kW 가능)
+60~80%:  속도 서서히 감소 (전압 상승)
+80~100%: 매우 느린 충전 (배터리 수명 보호)
+
+※ 80% 이후 급격히 느려지는 이유:
+  - 배터리 전압이 높아져 전류 제한
+  - 과충전 방지
+  - 발열 관리
+
+[실제 충전 시간 (60kWh 배터리, 100kW 충전기)]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+0% → 20%:  10분 (평균 60kW)
+20% → 80%: 30분 (평균 100kW) ← 가장 빠름!
+80% → 100%: 40분 (평균 30kW) ← 느림!
+
+총 시간:
+0% → 80%:  40분  ✓ 효율적
+0% → 100%: 80분  ✗ 비효율적
+
+※ 장거리 여행 시 80%까지만 충전하고 출발하는 게 유리!</div>
+
+        <!-- 다이어그램 3: 충전 방식 비교 -->
+        <div class="diagram">전기차 충전 방식 비교 (60kWh 배터리 기준)
+
+┌──────────────────────────────────────────────────────┐
+│ [Level 1 - 일반 콘센트]                              │
+│ 220V AC, 3.5kW                                       │
+│ ████████████████████████████████ 18시간              │
+│ 비용: 6,000원 (심야 요금)                            │
+│ 편의: ★★ (비상용)                                  │
+│ 설치: 불필요 ✓                                       │
+└──────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────┐
+│ [Level 2 - 완속 충전기 (집/아파트)]                 │
+│ 220V AC, 7kW                                         │
+│ ████████████████ 9시간                               │
+│ 비용: 6,000원 (심야 요금)                            │
+│ 편의: ★★★★★ (밤새 충전)                            │
+│ 설치: 100~150만원 (보조금 포함)                      │
+└──────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────┐
+│ [Level 3 - 급속 충전 (고속도로 휴게소)]             │
+│ DC 50~100kW                                          │
+│ ████ 40분 (80%까지)                                 │
+│ 비용: 약 20,000원 (환경부 충전소)                    │
+│ 편의: ★★★ (화장실 다녀오면 충전)                   │
+│ 설치: 3,000~5,000만원                                │
+└──────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────┐
+│ [Level 3 - 초급속 충전 (테슬라 슈퍼차저)]           │
+│ DC 250~350kW                                         │
+│ ██ 15분 (80%까지)                                   │
+│ 비용: 약 25,000원                                    │
+│ 편의: ★★★★ (커피 한 잔)                            │
+│ 설치: 1억 원 이상                                    │
+└──────────────────────────────────────────────────────┘
+
+[충전 커넥터 규격]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+한국 표준 (국내 차량):
+├─ AC: AC 3상 (Type 1 or Type 2)
+└─ DC: DC Combo (CCS) or CHAdeMO
+
+테슬라:
+├─ AC: Tesla 전용 (어댑터로 호환 가능)
+└─ DC: Tesla Supercharger (전용)
+
+※ 국내는 CCS 표준화 추세</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 집 전기선으로 감당이 돼?</div>
+            <div class="a">
+                <p><span class="key-point">대부분 OK, 일부는 업그레이드 필요!</span></p>
+                <p>완속 충전기 (7kW):</p>
+                <p>• 220V 단상<br>
+                • 필요 전류: 약 32A<br>
+                • 집 전체 용량: 보통 50~60A</p>
+                <p>문제가 될 수 있는 경우:</p>
+                <p>• <span class="warning">구형 아파트</span> (30~40A 계약)<br>
+                • 충전 중 에어컨+전기레인지 동시 사용<br>
+                → 차단기 떨어질 수 있음</p>
+                <p>해결책:</p>
+                <p>1. <span class="highlight">심야 충전</span><br>
+                → 다른 전기 안 쓸 때 충전</p>
+                <p>2. <span class="key-point">저전력 모드</span> (3kW)<br>
+                → 충전 느려지지만 안전</p>
+                <p>3. <span class="highlight">계약 용량 증설</span><br>
+                → 한전에 신청 (공사비 발생)</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>🔋 비유: 스마트폰 충전</strong><br><br>
+            완속 충전 = 5W 일반 충전기<br>
+            → 밤새 충전 (느리지만 안전)<br><br>
+            급속 충전 = 25W 고속 충전<br>
+            → 1시간 충전 (빠르지만 배터리 부담)<br><br>
+            초급속 충전 = 100W 초고속 충전<br>
+            → 20분 충전 (매우 빠르지만 발열)<br><br>
+            전기차도 똑같아!<br>
+            평소엔 완속, 급할 땐 급속!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 아파트에서 충전기 설치 어려워?</div>
+            <div class="a">
+                <p><span class="highlight">법이 바뀌어서 쉬워졌어!</span></p>
+                <p>2020년부터:</p>
+                <p>• 공동주택 충전기 설치 <span class="key-point">의무화</span><br>
+                • 입주자 요청 시 관리소 거부 불가<br>
+                • 정부 보조금 지원</p>
+                <p>설치 방법:</p>
+                <p>1. <span class="highlight">개인 충전기</span><br>
+                → 자기 주차 공간에 설치<br>
+                → 개인 전기계량기 연결<br>
+                → 비용: 약 100~150만원 (보조금 50~80만원)</p>
+                <p>2. <span class="key-point">공용 충전기</span><br>
+                → 아파트 공용 주차장<br>
+                → 관리비 또는 사용량 정산</p>
+                <p>단지별로 다르니 관리소에 문의!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 전기차 많아지면 전력망 괜찮아?</div>
+            <div class="a">
+                <p><span class="warning">도전 과제!</span></p>
+                <p>예상 문제:</p>
+                <p>• 전기차 1000만대 시대 (2030년 목표)<br>
+                • 동시 충전 시 <span class="highlight">수 GW 추가 수요</span><br>
+                • 특히 <span class="warning">저녁 퇴근 후 동시 충전</span></p>
+                <p>해결 방안:</p>
+                <p>1. <span class="key-point">스마트 충전</span><br>
+                → 심야 시간대 자동 충전<br>
+                → 전기 요금 저렴 + 전력망 부담 분산</p>
+                <p>2. <span class="highlight">V2G (Vehicle to Grid)</span><br>
+                → 차량 배터리를 전력 저장소로 활용<br>
+                → 전력 부족 시 차량에서 역공급</p>
+                <p>3. <span class="key-point">발전소 증설</span><br>
+                → 신재생 에너지 확대<br>
+                → ESS 구축</p>
+                <p>미리 준비하면 문제없어!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 전기차 충전</h3>
+            <ul>
+                <li>완속 충전 (집): <strong>7kW, 10시간, 6천원</strong></li>
+                <li>급속 충전: <strong>50~100kW, 30~60분, 2만원</strong></li>
+                <li>초급속 충전: <strong>350kW, 10~20분, 2.5만원</strong></li>
+                <li>휘발유 대비 <strong>연료비 1/9 수준</strong></li>
+                <li>아파트 충전기 설치 <strong>법적 보장</strong> (2020년~)</li>
+                <li>미래 과제: <strong>스마트 충전, V2G</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../13-blackout/">← 이전: 블랙아웃은 왜 일어날까?</a>
+            <a href="../15-smart-grid/">다음: 스마트그리드가 뭐야? →</a>
+        </div>
+    </div>
+</body>
+</html>

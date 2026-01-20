@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU는 트랜지스터 몇 개야? - 반도체</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #7C3AED;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #7C3AED;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #7C3AED;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 반도체 목록</a>
+
+        <header class="header">
+            <h1>CPU는 트랜지스터 몇 개야?</h1>
+            <p>손톱만한 칩에 어떻게 수십억 개가 들어가?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. CPU에 트랜지스터가 몇 개나 들어있어?</div>
+            <div class="a">
+                <p>요즘 CPU는... 상상할 수 없을 정도로 많아.</p>
+                <p><span class="key-point">최신 CPU에는 수백억 개</span>가 들어있어.</p>
+                <p>• Intel Core i9 (2023): 약 <span class="highlight">100억 개</span><br>
+                • AMD Ryzen 9 (2023): 약 <span class="highlight">130억 개</span><br>
+                • Apple M2 Ultra: 약 <span class="highlight">1340억 개</span><br>
+                • NVIDIA RTX 4090 GPU: 약 <span class="highlight">760억 개</span></p>
+                <p>50년 만에 약 <span class="warning">1000만 배 이상 증가</span>했어!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 손톱만한 크기에 어떻게 그렇게 많이 들어가?</div>
+            <div class="a">
+                <p>트랜지스터가 <span class="highlight">나노미터(nm) 단위</span>로 작아졌기 때문이야.</p>
+                <p>• 1970년대: <span class="warning">10마이크로미터</span> (10,000nm)<br>
+                • 2000년대: 130nm<br>
+                • 2010년대: 14nm<br>
+                • 현재: <span class="key-point">3~5nm</span> (원자 수십 개 크기!)</p>
+                <p>사람 머리카락 두께가 100,000nm인데, 최신 트랜지스터는 그것의 <span class="highlight">2만분의 1</span>이야.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">CPU 칩 단면도 (Cross-Section)
+
+┌──────────────────────────────────────────────────────┐
+│                  패키지 (Package)                      │
+│  ┌────────────────────────────────────────────────┐  │
+│  │          히트 스프레더 (Heat Spreader)         │  │
+│  └────────────────────────────────────────────────┘  │
+│                        ▼                              │
+│  ┌────────────────────────────────────────────────┐  │
+│  │              실리콘 다이 (Die)                 │  │
+│  │  ┌──────────────────────────────────────────┐  │  │
+│  │  │ M10: 최상위 금속층 (전원/그라운드)       │  │  │
+│  │  ├──────────────────────────────────────────┤  │  │
+│  │  │ M9-M1: 중간 금속 배선층 (신호 라우팅)    │  │  │
+│  │  ├──────────────────────────────────────────┤  │  │
+│  │  │ 트랜지스터층: 수백억 개 트랜지스터       │  │  │
+│  │  │ [TR][TR][TR][TR][TR]...(계속)            │  │  │
+│  │  │  3nm   3nm   3nm   3nm   3nm             │  │  │
+│  │  ├──────────────────────────────────────────┤  │  │
+│  │  │        실리콘 기판 (Si Substrate)        │  │  │
+│  │  └──────────────────────────────────────────┘  │  │
+│  └────────────────────────────────────────────────┘  │
+│                        ▲                              │
+│          수백억 개 트랜지스터가 여기에!               │
+└──────────────────────────────────────────────────────┘
+
+면적: 약 300mm² (손톱만큼)
+층수: 10~15층의 금속 배선
+두께: 약 0.7mm</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 트랜지스터가 많으면 뭐가 좋은데?</div>
+            <div class="a">
+                <p><span class="key-point">더 많은 코어, 더 큰 캐시, 더 복잡한 연산</span>이 가능해져.</p>
+                <p>트랜지스터가 많을수록:</p>
+                <p>• <strong>더 많은 코어:</strong> 8코어, 16코어로 멀티태스킹 향상<br>
+                • <strong>더 큰 캐시:</strong> 데이터를 더 빨리 가져옴<br>
+                • <strong>더 복잡한 연산:</strong> AI, 그래픽, 암호화 전용 회로 추가<br>
+                • <strong>더 많은 기능:</strong> 메모리 컨트롤러, GPU 통합 등</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 도시와 트랜지스터</strong><br><br>
+            CPU를 도시라고 생각해봐.<br>
+            트랜지스터 = 건물 한 채<br><br>
+            1971년 Intel 4004: 작은 마을 (건물 2,300채)<br>
+            2023년 Apple M2 Ultra: 메가시티 (건물 1340억 채!)<br><br>
+            같은 면적에 건물이 1000만 배 늘어난 거야.
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 어떻게 그렇게 작은 트랜지스터를 만들어?</div>
+            <div class="a">
+                <p><span class="highlight">빛을 이용한 포토리소그래피</span> 기술로 만들어.</p>
+                <p>1. <strong>웨이퍼 준비:</strong> 순수한 실리콘 판<br>
+                2. <strong>코팅:</strong> 빛에 반응하는 감광액<br>
+                3. <strong>노광:</strong> 극자외선(EUV) 빛으로 회로 패턴 새김 (13.5nm 파장!)<br>
+                4. <strong>에칭:</strong> 화학 처리로 불필요한 부분 제거<br>
+                5. <strong>반복:</strong> 이 과정을 50~100번 반복</p>
+                <p>EUV 장비 한 대 가격이 <span class="warning">2000억 원</span>이 넘어!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 더 작게 만들면 문제는 없어?</div>
+            <div class="a">
+                <p><span class="warning">물리적 한계</span>에 부딪히고 있어.</p>
+                <p>문제들:</p>
+                <p>• <strong>전자 터널링:</strong> 전자가 벽을 뚫고 지나가버림 (양자 효과)<br>
+                • <strong>열 문제:</strong> 밀도가 높아져서 열 관리 어려움<br>
+                • <strong>제조 어려움:</strong> 원자 수십 개 수준이라 정밀도 한계<br>
+                • <strong>전력 누설:</strong> 전류가 새어나가서 전력 소비 증가</p>
+                <p>해결책: <span class="key-point">3D 적층, 새로운 소재, 구조 변경</span></p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: CPU 트랜지스터</h3>
+            <ul>
+                <li>최신 CPU에는 <span class="highlight">수백억 개</span>의 트랜지스터가 들어있다</li>
+                <li>50년간 <strong>1000만 배 이상</strong> 증가했다</li>
+                <li>최신 트랜지스터는 <strong>3~5nm</strong> 크기 (원자 수십 개 수준)</li>
+                <li>EUV 포토리소그래피로 극도로 정밀하게 제작한다</li>
+                <li>트랜지스터가 많을수록 <strong>더 빠르고 똑똑한 CPU</strong>가 된다</li>
+                <li>물리적 한계에 다가가면서 <strong>3D 적층, 새 소재</strong>로 진화 중</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../">← 반도체 목록</a>
+            <a href="../02-pn-junction/">다음: PN 접합은 어떻게 만들어? →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전기장은 눈에 안 보이는데 어떻게 알아? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat { margin: 32px 0; }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #2196F3;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #1565C0;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전자기학 목록</a>
+
+        <header class="header">
+            <h1>전기장은 눈에 안 보이는데 어떻게 알아?</h1>
+            <p>전기장이 있다는 걸 어떻게 증명해?</p>
+        </header>
+
+        <div class="chat">
+            <div class="q">Q. 전기장이 정말 존재한다는 걸 어떻게 알 수 있어?</div>
+            <div class="a">
+                <p>간단한 실험으로 증명할 수 있어! 작은 종이 조각들을 테이블에 뿌려놓고, 그 위에 플라스틱 빗으로 머리를 빗은 다음 가까이 가져가봐.</p>
+                <p>종이 조각들이 빗에 달라붙잖아? 이건 빗과 종이가 직접 닿지 않았는데도 힘이 작용한다는 뜻이야. 그 공간에 <span class="highlight">전기장</span>이 형성되어 있기 때문이지!</p>
+                <p>전기장은 눈에 보이지 않지만, 그 안에 놓인 물체가 받는 힘으로 존재를 증명할 수 있어.</p>
+            </div>
+        </div>
+
+        <div class="analogy-box">
+            <strong>비유: 수영장의 물</strong><br><br>
+            수영장에 들어가면 물의 저항을 느끼지? 물은 보이지만, 물이 너를 밀어내는 "압력"은 안 보여. 하지만 몸으로 느껴지잖아?<br><br>
+            전기장도 마찬가지야. 전기장 자체는 안 보이지만, 그 안에 전하를 놓으면 힘을 받는 걸 관찰할 수 있어. 이게 바로 전기장이 실재한다는 증거야!
+        </div>
+
+        <div class="diagram">전기장선 (Electric Field Lines)
+
+양전하 주변:               음전하 주변:
+     ↗  ↑  ↖                 ↖  ↑  ↗
+   →  (+)  ←               →  (-)  ←
+     ↘  ↓  ↙                 ↙  ↓  ↘
+
+ 양전하에서 나감          음전하로 들어감
+
+
+양전하와 음전하 사이:
+
+    (+) ─────→─────→─────→───── (-)
+    (+) ─────→─────→─────→───── (-)
+    (+) ─────→─────→─────→───── (-)
+
+    전기장선은 (+)에서 나와 (-)로 들어간다!
+
+
+풀씨 실험 (전기장 시각화):
+
+┌───────────────────────────────────┐
+│  (+)  · · · · · · · ·  (-)       │
+│       · · · · · · · ·            │
+│  (+)  · · · · · · · ·  (-)       │
+└───────────────────────────────────┘
+
+기름에 띄운 풀씨들이 전기장 방향으로 정렬!</div>
+
+        <div class="chat">
+            <div class="q">Q. 전기장선은 뭐야?</div>
+            <div class="a">
+                <p><span class="key-point">전기장선(Electric Field Lines)</span>은 전기장의 방향과 세기를 나타내는 가상의 선이야.</p>
+                <p><strong>전기장선의 규칙:</strong><br>
+                • 양전하에서 나와서 음전하로 들어간다<br>
+                • 선이 빽빽할수록 전기장이 강하다<br>
+                • 선의 접선 방향이 전기장의 방향이다<br>
+                • 전기장선끼리는 절대 교차하지 않는다</p>
+                <p>이 선들은 실제로 존재하는 게 아니라, 전기장을 이해하기 쉽게 그린 거야. 마치 지도에 등고선을 그리는 것과 비슷해!</p>
+            </div>
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 전기장의 세기는 어떻게 측정해?</div>
+            <div class="a">
+                <p>전기장의 세기는 <span class="highlight">"단위 전하가 받는 힘"</span>으로 정의돼.</p>
+                <p><strong>공식: E = F/q</strong><br>
+                • E: 전기장의 세기 (단위: N/C 또는 V/m)<br>
+                • F: 전하가 받는 힘 (뉴턴)<br>
+                • q: 전하의 양 (쿨롱)</p>
+                <p>예를 들어, +1C(쿨롱)의 전하가 10N의 힘을 받으면, 그 위치의 전기장 세기는 10N/C야.</p>
+                <p>실제로는 매우 작은 시험 전하를 놓고 받는 힘을 측정해서 전기장을 알아내.</p>
+            </div>
+        </div>
+
+        <div class="diagram">평행판 축전기의 균일한 전기장
+
+   + + + + + + + + + + (양극판)
+   ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓
+   ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓  균일한
+   ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓  전기장
+   ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓
+   - - - - - - - - - - (음극판)
+
+판 사이에는 일정한 세기의 전기장!
+
+
+전기장의 세기 비교:
+
+빽빽함 (강함):        드문드문 (약함):
+  ↓↓↓↓↓↓↓               ↓  ↓  ↓
+  ↓↓↓↓↓↓↓               ↓  ↓  ↓
+  (+) (-)               (+)    (-)
+  ↓↓↓↓↓↓↓               ↓  ↓  ↓
+  ↓↓↓↓↓↓↓               ↓  ↓  ↓
+
+전기장선 밀도 = 전기장 세기</div>
+
+        <div class="chat">
+            <div class="q">Q. 균일한 전기장은 어떻게 만들어?</div>
+            <div class="a">
+                <p><span class="key-point">평행판 축전기</span>를 사용하면 균일한 전기장을 만들 수 있어!</p>
+                <p>두 개의 평평한 금속판을 평행하게 놓고, 하나는 양전하(+), 하나는 음전하(-)로 대전시켜. 그러면 두 판 사이에 일정한 세기와 방향을 가진 전기장이 형성돼.</p>
+                <p>이런 균일한 전기장 안에서는 전하가 일정한 힘을 받아서, 마치 중력처럼 등가속도 운동을 해.</p>
+                <p>축전기(콘덴서)는 바로 이 원리를 이용해서 전하를 저장하는 부품이야!</p>
+            </div>
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 전기장이 강한 곳과 약한 곳을 어떻게 구별해?</div>
+            <div class="a">
+                <p>전기장선의 밀도로 알 수 있어!</p>
+                <p>전기장선이 빽빽하게 모여 있는 곳 → 전기장이 강함<br>
+                전기장선이 드문드문 있는 곳 → 전기장이 약함</p>
+                <p>예를 들어, 뾰족한 바늘 끝 부분은 전기장선이 집중되어 있어서 전기장이 매우 강해. 반대로 넓은 평면에서는 전기장선이 퍼져 있어서 상대적으로 약하지.</p>
+                <p>이게 바로 <span class="warning">피뢰침</span>이 뾰족한 이유야! 뾰족한 끝에서 전기장이 강해서 번개를 끌어당기거든.</p>
+            </div>
+        </div>
+
+        <div class="diagram">뾰족한 곳의 전기장 집중
+
+평면 도체:                뾰족한 도체:
+  ↑  ↑  ↑  ↑                 ↑↑↑
+  ↑  ↑  ↑  ↑                 ↑↑↑
+ ────────────              ───∧───
+                          뾰족한 곳에
+약한 전기장               전기장 집중!
+
+
+피뢰침의 원리:
+
+     ⚡ 번개
+      ↓
+      ↓↓↓  ← 강한 전기장
+    ──┃──  (뾰족한 끝)
+      ┃
+      ┃
+    ┌─┴─┐
+    │건물│
+    └───┘
+
+뾰족한 끝에서 전기장이 강해
+번개를 끌어당겨 건물을 보호!</div>
+
+        <div class="summary-box">
+            <h3>핵심 정리</h3>
+            <ul>
+                <li>전기장은 눈에 안 보이지만 시험 전하가 받는 힘으로 존재를 증명할 수 있다</li>
+                <li><strong>전기장선</strong>은 전기장을 시각화한 것으로, 양전하에서 나와 음전하로 들어간다</li>
+                <li>전기장의 세기는 E = F/q로 계산하며, 단위는 N/C 또는 V/m이다</li>
+                <li>전기장선이 빽빽한 곳일수록 전기장이 강하다</li>
+                <li>평행판 축전기는 균일한 전기장을 만들 수 있다</li>
+                <li>뾰족한 곳일수록 전기장선이 집중되어 전기장이 강하다 (피뢰침 원리)</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../01-invisible-force/">← 이전: 힘은 눈에 안 보이는데 어떻게 있어?</a>
+            <a href="../03-balloon-hair/">다음: 왜 풍선은 머리카락을 끌어당길까? →</a>
+        </div>
+    </div>
+</body>
+</html>

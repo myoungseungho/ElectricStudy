@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>변압기는 어떻게 전압을 바꿀까? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전자기학 목록</a>
+
+        <header class="header">
+            <h1>변압기는 어떻게 전압을 바꿀까?</h1>
+            <p>220V를 5V로 어떻게 바꿔?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 변압기(Transformer)는 뭐야?</div>
+            <div class="a">
+                <p>변압기는 <span class="highlight">전압을 높이거나 낮추는 장치</span>야!</p>
+                <p>예를 들어:</p>
+                <p>• 스마트폰 충전기: 220V → 5V (감압)<br>
+                • 송전탑: 22,000V → 765,000V (승압)<br>
+                • 노트북 어댑터: 220V → 19V (감압)</p>
+                <p>신기한 점: <span class="key-point">직접 연결 없이</span> 전압을 바꿔!<br>
+                1차 코일과 2차 코일이 전선으로 연결되지 않았는데도 전기가 전달돼.</p>
+                <p>비밀은? <span class="highlight">전자기 유도!</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 1: 변압기 구조 -->
+        <div class="diagram">변압기의 구조와 원리
+
+기본 구조:
+
+   1차 코일          철심          2차 코일
+   (Primary)                      (Secondary)
+
+      ⟲⟲           ╔═══╗           ⟲⟲⟲⟲
+     ⟲⟲⟲          ║   ║          ⟲⟲⟲⟲⟲
+    ⟲⟲⟲⟲         ║ 철 ║         ⟲⟲⟲⟲⟲⟲
+    ⟲⟲⟲⟲         ║ 심 ║         ⟲⟲⟲⟲⟲⟲
+    ⟲⟲⟲⟲         ║   ║         ⟲⟲⟲⟲⟲⟲
+     ⟲⟲⟲          ║   ║          ⟲⟲⟲⟲⟲
+      ⟲⟲           ╚═══╝           ⟲⟲⟲⟲
+
+    220V AC                         ??? V
+    100회 감김                      N회 감김
+
+    전기적으로 절연됨! (직접 연결 X)
+
+
+작동 과정:
+
+1. 1차 코일 → AC 전류 흐름
+
+   ∿∿∿ AC
+    ↓
+   ⟲⟲⟲ 1차 코일
+    ↓
+  변화하는 자기장 발생!
+
+
+2. 철심 → 자기장 전달
+
+   ⟲⟲⟲ → ║철심║ → ∿∿∿ 자기장
+   1차     전달     2차로
+
+
+3. 2차 코일 → 전압 유도
+
+   ∿∿∿ 자기장 변화
+    ↓
+   ⟲⟲⟲⟲⟲ 2차 코일
+    ↓
+   유도 전압 발생!
+
+
+핵심: 직접 연결 없이 자기장으로 전달!</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 어떻게 전압을 바꾸는 거야?</div>
+            <div class="a">
+                <p><span class="highlight">권선비(turns ratio)</span>로 결정돼!</p>
+                <p><span class="key-point">변압기 공식:</span><br>
+                V₂ / V₁ = N₂ / N₁</p>
+                <p>• V₁: 1차 전압 (입력)<br>
+                • V₂: 2차 전압 (출력)<br>
+                • N₁: 1차 코일 감은 횟수<br>
+                • N₂: 2차 코일 감은 횟수</p>
+                <p><span class="highlight">예시:</span><br>
+                220V를 5V로 바꾸려면?</p>
+                <p>5/220 = N₂/N₁ = 1/44<br>
+                → 1차 코일 440회, 2차 코일 10회!</p>
+                <p>코일 감은 횟수 비율로 전압이 바뀌어!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2: 권선비와 전압 변환 -->
+        <div class="diagram">권선비(Turns Ratio)와 전압 변환
+
+1. 승압 변압기 (Step-Up)
+
+   1차 코일: ⟲⟲     (100회)
+            ║철║
+   2차 코일: ⟲⟲⟲⟲⟲  (500회)
+
+   입력: 100V  →  출력: 500V
+
+   V₂/V₁ = N₂/N₁ = 500/100 = 5
+   전압 5배 증가!
+
+
+2. 감압 변압기 (Step-Down)
+
+   1차 코일: ⟲⟲⟲⟲⟲  (500회)
+            ║철║
+   2차 코일: ⟲⟲     (100회)
+
+   입력: 500V  →  출력: 100V
+
+   V₂/V₁ = N₂/N₁ = 100/500 = 1/5
+   전압 1/5로 감소!
+
+
+3. 실제 예: 스마트폰 충전기
+
+   1차: ⟲⟲⟲⟲⟲⟲⟲⟲  (880회)
+       ║ 철 ║
+   2차: ⟲⟲            (20회)
+
+   220V → 5V
+
+   5/220 = 20/880 = 1/44
+
+
+4. 송전용 변압기 (대형 승압)
+
+   발전소: ⟲⟲  (100회) → 22,000V
+          ║철║
+   송전탑: ⟲⟲⟲⟲⟲⟲⟲⟲ (3,477회) → 765,000V
+
+   765,000/22,000 = 3,477/100 ≈ 35배 승압!
+
+
+결론: 코일 많이 감기 = 전압 높아짐
+      코일 적게 감기 = 전압 낮아짐</div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 기어비</strong><br><br>
+            자전거 기어를 생각해봐. 앞 기어가 크고 뒤 기어가 작으면 속도는 빨라지지만 힘은 약해져.<br><br>
+            변압기도 똑같아! 코일이 많으면 전압은 높아지지만 전류는 약해져.<br>
+            에너지 보존 법칙 때문이야: V×I = 일정 (전력 보존)
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 왜 철심이 필요해?</div>
+            <div class="a">
+                <p>철심은 <span class="highlight">자기장을 효율적으로 전달</span>하기 위해 필요해!</p>
+                <p>과정:</p>
+                <p>1. 1차 코일에 AC 전류 흐름<br>
+                2. 변화하는 자기장 발생<br>
+                3. 철심이 자기장을 모아서 전달<br>
+                4. 2차 코일이 자기장 변화 감지<br>
+                5. 2차 코일에 유도 전류 발생!</p>
+                <p>철심 없으면? 자기장이 공기로 흩어져서 효율이 나빠.</p>
+                <p>철심이 있으면 자기장이 집중돼서 <span class="key-point">효율 90% 이상!</span></p>
+                <p>철심은 보통 <span class="highlight">규소강판</span>을 얇게 겹쳐 만들어 (와전류 손실 방지)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. AC만 되고 DC는 안 돼?</div>
+            <div class="a">
+                <p>맞아! 변압기는 <span class="warning">AC에서만</span> 작동해!</p>
+                <p><span class="highlight">왜 AC만 될까?</span></p>
+                <p>전자기 유도는 <span class="key-point">자기장이 변할 때</span>만 일어나:</p>
+                <p>• AC: 전류가 계속 변함 → 자기장 계속 변함 → 유도 OK!<br>
+                • DC: 전류가 일정함 → 자기장 일정함 → 유도 안 됨</p>
+                <p>DC를 처음 켤 때 잠깐 자기장이 변하니까 그때만 순간적으로 전압이 유도돼.<br>
+                하지만 일정하게 흐르면 유도가 멈춰.</p>
+                <p>그래서 송전은 AC를 쓰는 거야! 변압기로 전압 조절이 쉬우니까.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 3: AC vs DC -->
+        <div class="diagram">AC vs DC에서 변압기 작동
+
+AC 입력:
+
+   시간 →
+   전류: ∿∿∿∿∿ (계속 변화)
+          ↓
+   1차 코일: ⟲⟲⟲
+          ↓
+   자기장: ∿∿∿∿∿ (계속 변화!)
+          ↓
+   철심 전달
+          ↓
+   2차 코일: 유도 전압 ∿∿∿∿∿ ✓
+
+   작동 성공!
+
+
+DC 입력:
+
+   시간 →
+   전류: ────── (일정)
+          ↓
+   1차 코일: ⟲⟲⟲
+          ↓
+   자기장: ────── (일정, 변화 없음)
+          ↓
+   철심 전달
+          ↓
+   2차 코일: 유도 전압 0 ✗
+
+   작동 실패!
+
+
+DC를 ON할 때만:
+
+   전류: ___┌───── (켜는 순간)
+          ↓
+   자기장: ___↗───  (증가하는 순간)
+          ↓
+   2차 코일: ___⤴___  (잠깐 전압 발생)
+
+   이후 일정하면 유도 멈춤!
+
+
+결론: 변압기는 AC 전용 장치!</div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 전력은 보존돼?</div>
+            <div class="a">
+                <p>그럼! 에너지 보존 법칙은 변압기에도 적용돼:</p>
+                <p><span class="highlight">전력 보존:</span> P₁ = P₂<br>
+                V₁ × I₁ = V₂ × I₂</p>
+                <p>전압을 2배 올리면? 전류는 1/2배로 줄어!<br>
+                전압을 1/10배 낮추면? 전류는 10배로 늘어!</p>
+                <p><span class="highlight">예시:</span><br>
+                입력: 220V × 1A = 220W<br>
+                출력: 5V × ?A = 220W<br>
+                → ? = 220W ÷ 5V = 44A</p>
+                <p>전압 낮추면 전류 증가!<br>
+                (실제로는 손실 5~10% 있어서 조금 덜 나와)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 왜 송전은 고압으로 해?</div>
+            <div class="a">
+                <p><span class="highlight">전력 손실을 줄이기</span> 위해서야!</p>
+                <p>전선의 발열 손실: <span class="key-point">P = I²R</span></p>
+                <p>• 전류(I)의 제곱에 비례<br>
+                • 전류가 2배면 손실은 4배!</p>
+                <p>같은 전력 전송:</p>
+                <p>• 저압 고전류: 220V × 100A = 22kW (손실 큼)<br>
+                • 고압 저전류: 22,000V × 1A = 22kW (손실 작음)</p>
+                <p>전압을 100배 높이면 → 전류는 1/100 → 손실은 1/10,000!</p>
+                <p>그래서 발전소→송전탑: 765,000V로 송전<br>
+                변전소에서 변압기로 점점 낮춰서 가정: 220V</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 4: 송전 시스템 -->
+        <div class="diagram">고압 송전 시스템 (변압기의 역할)
+
+발전소 → 송전탑 → 변전소 → 가정
+
+1. 발전소 (22kV)
+   ⚡ 발전기
+      │ 22,000V
+      ↓
+   [승압 변압기]
+    ⟲⟲  → ⟲⟲⟲⟲⟲⟲⟲
+   1:35 비율
+      ↓
+   765,000V (초고압!)
+
+
+2. 송전 선로
+   ━━━━━━━━━━━━━━  765kV, 1A
+   ~~~~~~~~~~~~~
+   ~~~~~~~~~~~~~
+   수백 km
+
+   손실: I²R = 1² × R (매우 작음!)
+
+
+3. 1차 변전소
+   [감압 변압기]
+    ⟲⟲⟲⟲⟲⟲⟲ → ⟲⟲⟲
+   765kV → 154kV
+
+
+4. 2차 변전소
+   [감압 변압기]
+    ⟲⟲⟲ → ⟲⟲
+   154kV → 22kV
+
+
+5. 주상 변압기 (전봇대)
+   [감압 변압기]
+    ⟲⟲ → ⟲
+   22kV → 220V
+
+
+6. 가정
+   🏠 220V 사용
+
+
+만약 저압 송전한다면?
+
+   220V, 3,477A로 송전
+   ━━━━━━━━━━━━━━
+   손실: I²R = 3477² × R
+        = 12,089,529 × R
+
+   고압 대비 1200만 배 손실!
+   전기 다 사라짐!
+
+
+결론: 고압 송전 필수!
+     변압기 없으면 송전 불가능!</div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 변압기</h3>
+            <ul>
+                <li>변압기는 <strong>코일 감은 횟수 비율</strong>로 전압을 변환한다</li>
+                <li>전압비 = 권선비 공식: <strong>V₂/V₁ = N₂/N₁</strong></li>
+                <li>철심이 자기장을 효율적으로 전달해 <strong>90% 이상 효율</strong></li>
+                <li><strong>AC에서만</strong> 작동하며 DC는 자기장 변화가 없어 안 된다</li>
+                <li>전력은 보존되므로 전압 높이면 <strong>전류는 낮아진다</strong></li>
+                <li>송전은 고압으로 하여 전력 손실(I²R)을 최소화한다</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../10-generator/">← 이전: 발전기</a>
+            <a href="../12-electromagnetic-induction/">다음: 전자기 유도 →</a>
+        </div>
+    </div>
+</body>
+</html>

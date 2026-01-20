@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개루프 vs 폐루프, 뭐가 달라? - 제어공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat { margin: 32px 0; }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #607D8B;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #37474F;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #607D8B;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #607D8B;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #37474F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #607D8B;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 제어공학 목록</a>
+
+        <header class="header">
+            <h1>개루프 vs 폐루프, 뭐가 달라?</h1>
+            <p>선풍기랑 에어컨 제어 방식이 달라?</p>
+        </header>
+
+        <div class="chat">
+            <div class="q">Q. 선풍기랑 에어컨 제어 방식이 달라?</div>
+            <div class="a">
+                <p>둘 다 버튼 누르면 작동하는데 뭐가 다른 거예요?</p>
+                <p><span class="key-point">선풍기는 개루프, 에어컨은 폐루프</span> 제어야!</p>
+                <p>겉보기엔 비슷해 보이지만, 작동 방식이 완전히 달라:</p>
+                <p><strong>선풍기 (개루프 제어):</strong></p>
+                <p>• 사용자가 "강풍" 누르면 → 모터가 고정 속도로 회전</p>
+                <p>• 방이 더워지든 시원해지든 → 바람 세기는 그대로</p>
+                <p>• <span class="warning">결과를 확인하지 않음</span> (센서가 없음)</p>
+                <p><strong>에어컨 (폐루프 제어):</strong></p>
+                <p>• 사용자가 "26도" 설정 → 온도 센서로 현재 온도 측정</p>
+                <p>• 28도면 → 냉방 강하게, 25도면 → 냉방 약하게</p>
+                <p>• <span class="key-point">결과를 계속 확인하고 조정</span> (피드백)</p>
+            </div>
+        </div>
+
+        <div class="diagram">선풍기 vs 에어컨 비교
+
+┌─────────────────────────────────────┐
+│  선풍기 (개루프)                     │
+├─────────────────────────────────────┤
+│                                     │
+│  사용자 → [약/중/강] → 모터 → 바람   │
+│                              ↓      │
+│                           (끝!)     │
+│                                     │
+│  특징:                              │
+│  - 센서 없음                        │
+│  - 결과 확인 안 함                  │
+│  - 간단, 저렴                       │
+│  - 환경 변화 대응 불가              │
+└─────────────────────────────────────┘
+
+┌─────────────────────────────────────┐
+│  에어컨 (폐루프)                     │
+├─────────────────────────────────────┤
+│          ┌──────────────┐           │
+│          ↓              │           │
+│  목표 → 비교 → 제어 → 냉방 → 온도   │
+│   26도   ↑              │           │
+│          └──── 센서 ─────┘           │
+│                                     │
+│  특징:                              │
+│  - 온도 센서 있음                   │
+│  - 실시간 피드백                    │
+│  - 정확한 온도 유지                 │
+│  - 복잡, 비쌈                       │
+└─────────────────────────────────────┘</div>
+
+        <div class="chat">
+            <div class="q">Q. 개루프(Open-loop)는 뭐예요?</div>
+            <div class="a">
+                <p>왜 "열린 루프"라고 부르나요?</p>
+                <p>출력이 입력으로 <span class="highlight">되돌아오지 않아서</span> "열림"이야!</p>
+                <p>개루프는 피드백이 없는 단방향 제어예요:</p>
+                <p><strong>개루프 제어 구조:</strong></p>
+                <p>입력 → 제어기 → 시스템 → 출력 (끝)</p>
+                <p><strong>예시: 전자레인지</strong></p>
+                <p>• 사용자: "3분 돌려" 입력</p>
+                <p>• 제어기: 3분 타이머 시작</p>
+                <p>• 시스템: 마그네트론 작동</p>
+                <p>• 출력: 음식 가열됨</p>
+                <p>• <span class="warning">음식이 다 익었는지 확인 안 함!</span></p>
+            </div>
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 폐루프(Closed-loop)는 뭐가 다른데요?</div>
+            <div class="a">
+                <p>"닫힌 루프"는 뭘 의미하나요?</p>
+                <p><span class="key-point">출력을 측정해서 다시 입력으로 보내</span> (피드백)!</p>
+                <p>폐루프는 결과를 확인하고 다시 조정하는 순환 구조예요:</p>
+                <p><strong>예시: 자동차 크루즈 컨트롤</strong></p>
+                <p>• 목표: 100km/h 유지</p>
+                <p>• 센서: 현재 95km/h 측정</p>
+                <p>• 비교: 100 - 95 = 5km/h 부족</p>
+                <p>• 제어기: 액셀 더 밟음</p>
+                <p>• 다시 측정: 98km/h</p>
+                <p>• 반복...</p>
+                <p>출력이 센서를 통해 다시 입력으로 돌아와서 <span class="highlight">루프가 닫혔다</span>고 표현해요!</p>
+            </div>
+        </div>
+
+        <div class="analogy-box">
+            <strong>비유: 다트 던지기</strong><br><br>
+            <strong>개루프:</strong><br>
+            눈 감고 다트 던지기<br>
+            → 어디에 맞았는지 확인 안 함<br>
+            → 다음에도 같은 방향으로 던짐<br>
+            → 과녁 못 맞춤<br><br>
+            <strong>폐루프:</strong><br>
+            다트 던지고 어디 맞았는지 확인<br>
+            → 왼쪽에 맞았네? 다음엔 오른쪽으로<br>
+            → 다시 확인하고 조정<br>
+            → 점점 과녁 중심에 가까워짐!
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 일상에서 개루프와 폐루프 예시는?</div>
+            <div class="a">
+                <p>다른 가전제품들도 분류할 수 있나요?</p>
+                <p><span class="key-point">센서 유무</span>를 보면 알 수 있어!</p>
+                <p><strong>개루프 제어 예시:</strong></p>
+                <p>• 선풍기: 약/중/강 고정 속도</p>
+                <p>• 전자레인지: 설정 시간만큼만 작동</p>
+                <p>• 일반 토스터: 타이머 끝나면 정지 (탔는지 확인 안 함)</p>
+                <p>• 세탁기 (구형): 정해진 프로그램대로만 동작</p>
+                <p>• 신호등: 정해진 시간마다 변경 (차량 수 상관없음)</p>
+                <p><strong>폐루프 제어 예시:</strong></p>
+                <p>• 에어컨: 온도 센서로 실내 온도 측정 후 조절</p>
+                <p>• 냉장고: 내부 온도 유지 (문 열어도 자동 조절)</p>
+                <p>• 드럼세탁기 (최신): 무게 센서로 물/세제 양 조절</p>
+                <p>• 전기밥솥: 온도 센서로 불 조절 (눌러붙지 않게)</p>
+                <p>• 자동차 ABS: 바퀴 속도 센서로 잠김 방지</p>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>핵심 정리: 개루프 vs 폐루프</h3>
+            <ul>
+                <li><strong>개루프:</strong> 센서 없음, 단방향, 간단/저렴, 부정확</li>
+                <li><strong>폐루프:</strong> 센서 있음, 순환, 복잡/비쌈, 정확</li>
+                <li><strong>선택 기준:</strong> 정확도가 중요하면 폐루프, 간단하면 개루프</li>
+                <li><strong>핵심 차이:</strong> 피드백(결과 확인) 유무</li>
+                <li><strong>트렌드:</strong> 점점 더 많은 제품이 폐루프 채택 (센서 가격 하락)</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../01-why-control/">← 이전: 제어가 필요한 이유</a>
+            <a href="../03-ac-temperature/">다음: 에어컨 온도 제어 →</a>
+        </div>
+    </div>
+</body>
+</html>

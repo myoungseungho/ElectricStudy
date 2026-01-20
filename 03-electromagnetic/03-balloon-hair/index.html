@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>왜 풍선은 머리카락을 끌어당길까? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat { margin: 32px 0; }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #2196F3;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #1565C0;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전자기학 목록</a>
+
+        <header class="header">
+            <h1>왜 풍선은 머리카락을 끌어당길까?</h1>
+            <p>옷 벗을 때 왜 찌릿찌릿해?</p>
+        </header>
+
+        <div class="chat">
+            <div class="q">Q. 풍선을 머리에 비비면 왜 머리카락이 달라붙어?</div>
+            <div class="a">
+                <p>이건 <span class="highlight">정전기(static electricity)</span> 때문이야!</p>
+                <p>풍선을 머리카락에 문지르면, 머리카락의 전자가 풍선으로 옮겨가. 그러면:<br>
+                • 풍선: 전자를 얻어서 <strong>음(-)전하</strong>를 띠게 돼<br>
+                • 머리카락: 전자를 잃어서 <strong>양(+)전하</strong>를 띠게 돼</p>
+                <p>양전하와 음전하는 서로 끌어당기니까, 머리카락이 풍선에 달라붙는 거야!</p>
+            </div>
+        </div>
+
+        <div class="diagram">풍선과 머리카락의 전하 이동
+
+마찰 전 (중성 상태):
+┌──────────┐        ┌──────────┐
+│  풍선    │        │ 머리카락 │
+│  [중성]  │        │  [중성]  │
+└──────────┘        └──────────┘
+
+
+문지르기 (마찰):
+     전자 이동
+   e⁻ e⁻ e⁻ →
+┌──────────┐        ┌──────────┐
+│  풍선    │  ←───  │ 머리카락 │
+└──────────┘        └──────────┘
+
+
+마찰 후 (대전 상태):
+┌──────────┐        ┌──────────┐
+│  풍선    │  ←───→ │ 머리카락 │
+│ [- - - -]│ 끌어당김│ [+ + + +]│
+└──────────┘        └──────────┘
+
+반대 전하끼리 끌어당긴다!</div>
+
+        <div class="analogy-box">
+            <strong>비유: 자석의 N극과 S극</strong><br><br>
+            자석의 N극과 S극이 서로 끌어당기는 것처럼, 양전하(+)와 음전하(-)도 서로 끌어당겨.<br><br>
+            풍선(-)과 머리카락(+)은 서로 다른 전하를 띠기 때문에 강하게 끌어당기는 거야.
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 왜 전자가 옮겨가는 거야?</div>
+            <div class="a">
+                <p>물체마다 전자를 붙잡는 힘이 달라!</p>
+                <p>이걸 <span class="key-point">대전 서열(triboelectric series)</span>이라고 해. 풍선(고무)은 전자를 잘 끌어당기고, 머리카락은 전자를 쉽게 내줘.</p>
+                <p>그래서 둘을 문지르면:<br>
+                • 풍선이 머리카락의 전자를 빼앗아감<br>
+                • 풍선은 음전하, 머리카락은 양전하<br>
+                • 결과적으로 정전기 발생!</p>
+                <p>겨울에 스웨터를 벗을 때 '딱딱' 소리가 나는 것도 같은 원리야.</p>
+            </div>
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 왜 겨울에 정전기가 더 심해?</div>
+            <div class="a">
+                <p>습도 때문이야!</p>
+                <p>공기 중에 수분(물)이 있으면, 전하가 물을 통해 천천히 흘러가서 자연스럽게 중성으로 돌아가.</p>
+                <p>하지만 겨울에는:<br>
+                • 공기가 건조함 (습도 낮음)<br>
+                • 전하가 흘러갈 곳이 없음<br>
+                • 전하가 물체에 계속 쌓임<br>
+                • 정전기가 강해짐!</p>
+                <p>그래서 겨울에 문손잡이 잡을 때 '찌릿' 하는 거야. 여름엔 땀과 습기 때문에 정전기가 덜해.</p>
+            </div>
+        </div>
+
+        <div class="diagram">정전기 발생 조건
+
+환경별 정전기 세기:
+
+겨울 (건조):               여름 (습함):
+┌──────────┐              ┌──────────┐
+│ 습도 20% │              │ 습도 80% │
+│          │              │          │
+│ 강한     │              │ 약한     │
+│ 정전기!  │              │ 정전기   │
+└──────────┘              └──────────┘
+  찌릿! ⚡                    괜찮음 ✓
+
+
+정전기 방전 과정:
+1. 전하 축적: 물체에 - - - - - 또는 + + + + +
+2. 전압 상승: 수천~수만 볼트!
+3. 공기 절연 파괴: 찌릿! 스파크 발생 ⚡
+4. 중성 복귀: 전하 균형 회복
+
+습도 ↓ = 정전기 ↑</diagram>
+
+        <div class="chat">
+            <div class="q">Q. 옷 벗을 때 왜 '딱딱' 소리가 나?</div>
+            <div class="a">
+                <p>그건 <span class="warning">스파크(불꽃 방전)</span>야!</p>
+                <p>옷을 벗으면서 마찰이 일어나면 정전기가 쌓여. 전하가 너무 많이 쌓이면:<br>
+                1. 주변 공기를 뚫고 전하가 이동하려 함<br>
+                2. 공기 분자가 전리되면서 빛과 소리 발생<br>
+                3. '딱딱' 소리와 함께 작은 불꽃이 보임</p>
+                <p>어두운 곳에서 옷 벗어보면 작은 불꽃이 보일 거야! 이건 번개가 치는 원리와 똑같아. 스케일만 작을 뿐이지.</p>
+            </div>
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 정전기는 위험해?</div>
+            <div class="a">
+                <p>대부분은 안전하지만, 가끔 위험할 수 있어!</p>
+                <p><strong>일상 정전기 (안전)</strong><br>
+                • 전압은 높지만 (수천~수만 볼트)<br>
+                • 전류가 매우 작음 (마이크로암페어)<br>
+                • 순간적이라 위험하지 않음</p>
+                <p><strong>위험한 경우</strong><br>
+                • <span class="warning">주유소에서 정전기</span> → 화재 위험!<br>
+                • 반도체 공장에서 정전기 → 칩 파손<br>
+                • 화약 공장에서 정전기 → 폭발 위험</p>
+                <p>그래서 주유할 때는 반드시 정전기 방지 패드를 만지고, 반도체 공장에서는 정전기 방지 옷을 입어야 해!</p>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>핵심 정리</h3>
+            <ul>
+                <li>풍선을 머리에 비비면 전자가 이동하여 풍선은 음전하, 머리카락은 양전하를 띤다</li>
+                <li>양전하와 음전하는 서로 끌어당기므로 머리카락이 풍선에 달라붙는다</li>
+                <li>물체마다 전자를 붙잡는 힘이 달라서 <strong>마찰 시 전자가 이동</strong>한다</li>
+                <li>겨울에 정전기가 심한 이유는 건조해서 전하가 흘러가지 못하기 때문이다</li>
+                <li>정전기 방전 시 스파크가 발생하며 '딱딱' 소리와 불꽃이 생긴다</li>
+                <li>정전기는 대부분 안전하지만 주유소, 반도체 공장 등에서는 위험할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../02-electric-field/">← 이전: 전기장은 눈에 안 보이는데 어떻게 알아?</a>
+            <a href="../04-like-charges-repel/">다음: 같은 전하끼리는 왜 밀쳐? →</a>
+        </div>
+    </div>
+</body>
+</html>

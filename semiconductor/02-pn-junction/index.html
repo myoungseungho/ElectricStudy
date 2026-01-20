@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PN 접합은 어떻게 만들어? - 반도체</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #7C3AED;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #7C3AED;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #7C3AED;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 반도체 목록</a>
+
+        <header class="header">
+            <h1>PN 접합은 어떻게 만들어?</h1>
+            <p>P형이랑 N형을 붙이면 뭐가 생겨?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. P형 반도체와 N형 반도체가 뭐예요?</div>
+            <div class="a">
+                <p>순수한 실리콘에 <span class="highlight">불순물을 첨가</span>해서 만들어.</p>
+                <p><strong>N형 (Negative):</strong> 전자가 많아<br>
+                • 인(P), 비소(As) 같은 5족 원소 첨가<br>
+                • 전자가 넘쳐나는 상태</p>
+                <p><strong>P형 (Positive):</strong> 정공(hole)이 많아<br>
+                • 붕소(B), 갈륨(Ga) 같은 3족 원소 첨가<br>
+                • 전자가 부족한 "빈자리"가 많은 상태</p>
+                <p>순수 실리콘은 전기가 잘 안 통하지만, 불순물을 100만 개 중 1개만 넣어도 전기 전도성이 <span class="key-point">크게 증가</span>해!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">PN 접합 & 공핍 영역 (Depletion Region)
+
+초기 상태 (P형과 N형 접촉 전)
+┌─────────────────┐   ┌─────────────────┐
+│   P형 반도체     │   │   N형 반도체     │
+│                 │   │                 │
+│  ⊕  ⊕  ⊕  ⊕   │   │  ⊖  ⊖  ⊖  ⊖  │
+│  ⊕  ⊕  ⊕  ⊕   │   │  ⊖  ⊖  ⊖  ⊖  │
+│  ⊕  ⊕  ⊕  ⊕   │   │  ⊖  ⊖  ⊖  ⊖  │
+│ (정공 많음)     │   │ (전자 많음)     │
+└─────────────────┘   └─────────────────┘
+
+PN 접합 형성 후
+┌─────────────────┬───────┬─────────────────┐
+│   P형           │공핍영역│       N형       │
+│                 │       │                 │
+│  ⊕  ⊕  ⊕      │░░░░░░░│      ⊖  ⊖  ⊖  │
+│  ⊕  ⊕  ⊕      │░░░░░░░│      ⊖  ⊖  ⊖  │
+│  ⊕  ⊕  ⊕      │░░░░░░░│      ⊖  ⊖  ⊖  │
+│                 │       │                 │
+│     전자→      │ ← →  │     ←정공       │
+│     확산        │ 전기장 │      확산       │
+└─────────────────┴───────┴─────────────────┘
+                    ▲
+            캐리어가 없는 영역
+            (두께: 0.1~1 μm)
+            (전압 장벽: 0.6~0.7V)
+
+공핍 영역의 역할:
+- 전자와 정공이 재결합해서 사라진 영역
+- 내부 전기장이 추가 확산을 막음
+- 다이오드의 정류 작용을 만듦</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. P형과 N형을 붙이면 뭐가 생겨요?</div>
+            <div class="a">
+                <p>경계면에 <span class="highlight">공핍 영역</span>(Depletion Region)이 생겨.</p>
+                <p>1. N형의 전자가 P형의 정공 쪽으로 <strong>확산</strong><br>
+                2. 전자와 정공이 만나서 <strong>재결합</strong> (둘 다 사라짐)<br>
+                3. 경계면에 캐리어가 없는 <strong>공핍층 형성</strong><br>
+                4. 전기장이 발생해서 더 이상의 이동을 <strong>차단</strong></p>
+                <p>이 공핍 영역 덕분에 PN 접합은 <span class="key-point">한쪽 방향으로만 전류가 흐르는 다이오드</span>가 돼!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 순방향과 역방향 바이어스가 뭐예요?</div>
+            <div class="a">
+                <p>전압을 거는 방향에 따라 <span class="highlight">전류가 흐르거나 막혀</span>.</p>
+                <p><strong>순방향 바이어스:</strong> P형에 (+), N형에 (-)<br>
+                • 공핍층이 얇아짐<br>
+                • 0.7V 이상에서 전류가 쭉 흐름<br>
+                • 다이오드 ON 상태</p>
+                <p><strong>역방향 바이어스:</strong> P형에 (-), N형에 (+)<br>
+                • 공핍층이 두꺼워짐<br>
+                • 전류가 거의 안 흐름<br>
+                • 다이오드 OFF 상태</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: PN 접합은 수문</strong><br><br>
+            PN 접합 = 강의 수문<br><br>
+            순방향 바이어스 = 수문을 열기 (물이 쭉 흐름)<br>
+            역방향 바이어스 = 수문을 닫기 (물이 막힘)<br><br>
+            공핍 영역 = 수문 자체<br>
+            이 수문이 AC를 DC로 바꾸는 정류기가 돼!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. PN 접합은 어디에 사용돼요?</div>
+            <div class="a">
+                <p><span class="key-point">거의 모든 반도체 소자의 기본</span>이야!</p>
+                <p>• <strong>다이오드:</strong> 정류기, 전압 조정기 (PN 1개)<br>
+                • <strong>LED:</strong> 빛을 내는 다이오드<br>
+                • <strong>태양전지:</strong> 빛을 전기로 변환<br>
+                • <strong>트랜지스터:</strong> 증폭, 스위칭 (PNP 또는 NPN)<br>
+                • <strong>MOSFET:</strong> CPU의 핵심 소자<br>
+                • <strong>CMOS 센서:</strong> 카메라 이미지 센서</p>
+                <p>스마트폰 하나에만 <span class="highlight">수백만 개의 PN 접합</span>이 들어있어!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. PN 접합은 어떻게 만들어요?</div>
+            <div class="a">
+                <p>주로 <span class="highlight">이온주입</span>(Ion Implantation)으로 만들어.</p>
+                <p>1. <strong>준비:</strong> N형 실리콘 웨이퍼<br>
+                2. <strong>마스킹:</strong> P형을 만들 영역만 노출<br>
+                3. <strong>이온화:</strong> 붕소를 이온 상태로 만듦<br>
+                4. <strong>가속:</strong> 수만 볼트로 가속<br>
+                5. <strong>주입:</strong> 고속 이온을 웨이퍼에 쏘아 넣음<br>
+                6. <strong>어닐링:</strong> 열처리로 활성화</p>
+                <p>나노미터 단위의 <span class="key-point">극도로 정밀한 제어</span>가 가능해!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: PN 접합</h3>
+            <ul>
+                <li>P형과 N형을 붙이면 경계면에 <strong>공핍 영역</strong>이 생긴다</li>
+                <li>공핍 영역은 전자도 정공도 없는 <strong>중성 영역</strong></li>
+                <li>순방향 바이어스: 전류 흐름 / 역방향 바이어스: 전류 차단</li>
+                <li>PN 접합은 <strong>다이오드의 기본 원리</strong></li>
+                <li>LED, 태양전지, 트랜지스터 등 <strong>모든 반도체 소자의 기초</strong></li>
+                <li>이온주입으로 나노미터 단위 정밀 제작 가능</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../01-cpu-transistors/">← 이전: CPU 트랜지스터</a>
+            <a href="../03-ic-manufacturing/">다음: IC 제조 공정 →</a>
+        </div>
+    </div>
+</body>
+</html>

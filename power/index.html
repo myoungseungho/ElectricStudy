@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전력공학 - Electric Study</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .back-link:hover {
+            color: #111;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #00BCD4;
+        }
+
+        .header .icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        .topic-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border-left: 4px solid #00BCD4;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: all 0.2s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .topic-number {
+            display: inline-block;
+            background: #00BCD4;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .topic-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 8px;
+        }
+
+        .topic-question {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+            color: #999;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 메인으로 돌아가기</a>
+
+        <header class="header">
+            <div class="icon">⚡</div>
+            <h1>전력공학</h1>
+            <p>콘센트 뒤 숨겨진 거대한 시스템의 작동 원리</p>
+        </header>
+
+        <div class="topic-list">
+            <a href="./01-where-from/" class="topic-card">
+                <span class="topic-number">01</span>
+                <h3 class="topic-title">전기는 어디서 만들어져?</h3>
+                <p class="topic-question">Q. 콘센트 뒤에는 뭐가 있어?</p>
+            </a>
+
+            <a href="./02-power-plant/" class="topic-card">
+                <span class="topic-number">02</span>
+                <h3 class="topic-title">발전소는 전기를 어떻게 만들까?</h3>
+                <p class="topic-question">Q. 석탄 태우면 어떻게 전기가 나와?</p>
+            </a>
+
+            <a href="./03-thermal-hydro-nuclear/" class="topic-card">
+                <span class="topic-number">03</span>
+                <h3 class="topic-title">화력, 수력, 원자력 뭐가 달라?</h3>
+                <p class="topic-question">Q. 결국 다 같은 전기 아니야?</p>
+            </a>
+
+            <a href="./04-high-voltage-transmission/" class="topic-card">
+                <span class="topic-number">04</span>
+                <h3 class="topic-title">왜 초고압으로 송전할까?</h3>
+                <p class="topic-question">Q. 집은 220V인데 송전탑은 왜 수십만 볼트야?</p>
+            </a>
+
+            <a href="./05-transmission-loss/" class="topic-card">
+                <span class="topic-number">05</span>
+                <h3 class="topic-title">송전 중에 전기가 손실돼?</h3>
+                <p class="topic-question">Q. 전선이 뜨거워지는 이유는?</p>
+            </a>
+
+            <a href="./06-three-phase/" class="topic-card">
+                <span class="topic-number">06</span>
+                <h3 class="topic-title">3상 교류가 뭐야?</h3>
+                <p class="topic-question">Q. 왜 전봇대 전선이 3개야?</p>
+            </a>
+
+            <a href="./07-frequency-60hz/" class="topic-card">
+                <span class="topic-number">07</span>
+                <h3 class="topic-title">주파수 60Hz는 무슨 의미야?</h3>
+                <p class="topic-question">Q. 전기에도 주파수가 있어?</p>
+            </a>
+
+            <a href="./08-substation/" class="topic-card">
+                <span class="topic-number">08</span>
+                <h3 class="topic-title">변전소는 왜 필요해?</h3>
+                <p class="topic-question">Q. 집 근처에 큰 전기 시설 본 적 있어?</p>
+            </a>
+
+            <a href="./09-circuit-breaker/" class="topic-card">
+                <span class="topic-number">09</span>
+                <h3 class="topic-title">집 전기 차단기는 어떻게 작동해?</h3>
+                <p class="topic-question">Q. 두꺼비집이 왜 떨어져?</p>
+            </a>
+
+            <a href="./10-gfci/" class="topic-card">
+                <span class="topic-number">10</span>
+                <h3 class="topic-title">누전차단기는 어떻게 목숨을 구해?</h3>
+                <p class="topic-question">Q. 감전사고는 어떻게 막아?</p>
+            </a>
+
+            <a href="./11-electric-bill/" class="topic-card">
+                <span class="topic-number">11</span>
+                <h3 class="topic-title">전력 요금은 어떻게 계산돼?</h3>
+                <p class="topic-question">Q. kW랑 kWh는 뭐가 달라?</p>
+            </a>
+
+            <a href="./12-renewable-energy/" class="topic-card">
+                <span class="topic-number">12</span>
+                <h3 class="topic-title">신재생 에너지는 뭐가 다를까?</h3>
+                <p class="topic-question">Q. 태양광은 밤에 어떻게 해?</p>
+            </a>
+
+            <a href="./13-blackout/" class="topic-card">
+                <span class="topic-number">13</span>
+                <h3 class="topic-title">블랙아웃은 왜 일어날까?</h3>
+                <p class="topic-question">Q. 2011년 9월 15일 정전, 왜 일어났어?</p>
+            </a>
+
+            <a href="./14-ev-charging/" class="topic-card">
+                <span class="topic-number">14</span>
+                <h3 class="topic-title">전기차 충전은 어떻게 돼?</h3>
+                <p class="topic-question">Q. 집에서 충전하면 전기요금 폭탄?</p>
+            </a>
+
+            <a href="./15-smart-grid/" class="topic-card">
+                <span class="topic-number">15</span>
+                <h3 class="topic-title">스마트그리드가 뭐야?</h3>
+                <p class="topic-question">Q. 전기도 인터넷처럼 관리할 수 있어?</p>
+            </a>
+        </div>
+
+        <footer class="footer">
+            <p>전력공학 · 총 15개 주제</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLED는 LCD랑 뭐가 달라? - 반도체/집적회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #7C3AED;
+        }
+
+        h1 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .nav-links {
+            margin-bottom: 30px;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .qa-container {
+            margin: 30px 0;
+        }
+
+        .question {
+            background-color: #f8f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #7C3AED;
+        }
+
+        .question h3 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .question p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .answer {
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #999;
+        }
+
+        .answer h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .answer p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background-color: #e0f2fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #0284c7;
+        }
+
+        .example-box {
+            background-color: #f0fdf4;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #16a34a;
+        }
+
+        .key-point {
+            background-color: #fef3c7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .next-topic {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8f5ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .next-topic a {
+            color: #7C3AED;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .next-topic a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-links">
+            <a href="../index.html">← 목차로</a>
+            <a href="../../index.html">← 홈으로</a>
+        </div>
+
+        <h1>OLED는 LCD랑 뭐가 달라?</h1>
+        <p class="subtitle">스마트폰 화면은 왜 점점 얇아져?</p>
+
+        <div class="qa-container">
+            <div class="question">
+                <h3>Q1. OLED가 뭐예요?</h3>
+                <p>Organic LED라던데 유기물로 만든다고요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A1. 전기를 받으면 스스로 빛을 내는 유기 물질이에요</h3>
+                <p>OLED(Organic Light-Emitting Diode)는 LCD와 완전히 다른 방식이에요:</p>
+
+                <div class="example-box">
+                    <strong>OLED의 특징:</strong>
+                    <ul>
+                        <li><strong>자체 발광:</strong> 각 픽셀이 스스로 빛을 냄</li>
+                        <li><strong>백라이트 불필요:</strong> LCD처럼 별도 광원 필요 없음</li>
+                        <li><strong>유기물:</strong> 탄소 기반 화합물</li>
+                        <li><strong>전기발광:</strong> 전류가 흐르면 빛 방출</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>LCD vs OLED 기본 차이:</strong>
+                    <ul>
+                        <li><strong>LCD:</strong> 백라이트 → 액정(셔터) → 빛 조절</li>
+                        <li><strong>OLED:</strong> 픽셀 자체가 빛 발생</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>비유:</strong> LCD는 손전등에 블라인드를 씌운 것, OLED는 수백만 개의 작은 전구예요!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q2. OLED는 어떻게 빛을 내요?</h3>
+                <p>유기물이 어떻게 빛을 내나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A2. 전자와 정공이 만나면서 에너지를 빛으로 방출해요</h3>
+                <p>OLED의 발광 원리는 LED와 비슷해요:</p>
+
+                <div class="example-box">
+                    <strong>OLED 구조 (아래에서 위로):</strong>
+                    <ol>
+                        <li><strong>기판:</strong> 유리 또는 플라스틱</li>
+                        <li><strong>애노드 (양극):</strong> 투명 전극 (ITO)</li>
+                        <li><strong>정공 주입층 (HIL):</strong> 정공을 유기층에 주입</li>
+                        <li><strong>정공 수송층 (HTL):</strong> 정공을 발광층으로 이동</li>
+                        <li><strong>발광층 (EML):</strong> 빛이 나는 유기 분자층</li>
+                        <li><strong>전자 수송층 (ETL):</strong> 전자를 발광층으로 이동</li>
+                        <li><strong>전자 주입층 (EIL):</strong> 전자를 유기층에 주입</li>
+                        <li><strong>캐소드 (음극):</strong> 금속 전극</li>
+                    </ol>
+                </div>
+
+                <div class="example-box">
+                    <strong>발광 과정:</strong>
+                    <ol>
+                        <li>전압을 가하면 애노드에서 정공 주입</li>
+                        <li>캐소드에서 전자 주입</li>
+                        <li>정공과 전자가 발광층으로 이동</li>
+                        <li>발광층에서 정공과 전자가 재결합</li>
+                        <li>재결합 에너지가 빛으로 방출</li>
+                        <li>빛이 투명 전극을 통해 나옴</li>
+                    </ol>
+                </div>
+
+                <div class="info-box">
+                    <strong>RGB 서브픽셀:</strong>
+                    <ul>
+                        <li><strong>빨강 OLED:</strong> 빨간색 형광 물질</li>
+                        <li><strong>초록 OLED:</strong> 초록색 형광 물질</li>
+                        <li><strong>파랑 OLED:</strong> 파란색 형광 물질</li>
+                        <li>세 개를 조합해서 모든 색상 표현</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>핵심:</strong> 전압의 세기로 밝기 조절, 전압이 0이면 완전히 꺼져서 진짜 검은색이 가능해요!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q3. OLED가 LCD보다 뭐가 좋아요?</h3>
+                <p>왜 스마트폰은 다 OLED로 바뀌나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A3. 완벽한 검은색, 빠른 응답, 얇고 유연해요</h3>
+                <p>OLED는 여러 면에서 LCD를 압도해요:</p>
+
+                <div class="example-box">
+                    <strong>화질 관련 장점:</strong>
+                    <ul>
+                        <li><strong>완벽한 검은색:</strong> 픽셀을 끄면 진짜 검은색 (0nits)</li>
+                        <li><strong>무한대 명암비:</strong> 완전한 어둠과 밝음 가능</li>
+                        <li><strong>생생한 색상:</strong> 더 넓은 색 재현 범위</li>
+                        <li><strong>시야각:</strong> 178° 어디서 봐도 동일</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>성능 관련 장점:</strong>
+                    <ul>
+                        <li><strong>응답속도:</strong> 0.001ms (LCD의 1000배 빠름)</li>
+                        <li><strong>잔상 없음:</strong> 빠른 동영상에도 선명</li>
+                        <li><strong>낮은 전력:</strong> 검은 화면에서 전력 0</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>물리적 장점:</strong>
+                    <ul>
+                        <li><strong>얇음:</strong> 백라이트층 불필요 (1mm 이하 가능)</li>
+                        <li><strong>가벼움:</strong> 층이 적어서 가벼움</li>
+                        <li><strong>유연함:</strong> 플라스틱 기판으로 휘거나 접을 수 있음</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>실제 체감:</strong>
+                    <ul>
+                        <li><strong>영화:</strong> 어두운 장면에서 압도적인 몰입감</li>
+                        <li><strong>게임:</strong> 잔상 없는 부드러운 화면</li>
+                        <li><strong>배터리:</strong> 다크모드 사용 시 30~40% 절약</li>
+                        <li><strong>디자인:</strong> 노치, 펀치홀, 폴더블 가능</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>압도적 차이:</strong> OLED를 한번 써보면 LCD로 돌아가기 어려워요. 특히 어두운 환경에서 영화를 보거나 게임할 때 차이가 크죠!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q4. OLED의 단점은 뭐예요?</h3>
+                <p>왜 모니터는 아직도 LCD가 많아요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A4. 번인 현상과 가격, 밝기가 약점이에요</h3>
+                <p>OLED도 해결해야 할 문제가 있어요:</p>
+
+                <div class="example-box">
+                    <strong>번인 (Burn-in) 현상:</strong>
+                    <ul>
+                        <li><strong>원인:</strong> 같은 이미지를 오래 표시하면 유기물 열화</li>
+                        <li><strong>증상:</strong> 이미지가 화면에 영구적으로 남음</li>
+                        <li><strong>예시:</strong> 시계, 로고, 상태바 자국</li>
+                        <li><strong>대책:</strong> 픽셀 시프트, 화면 보호기, 자동 밝기 조절</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>기타 단점:</strong>
+                    <ul>
+                        <li><strong>가격:</strong> LCD의 2~3배 비쌈</li>
+                        <li><strong>수명:</strong> 파란색 소자가 빨리 열화 (5만 시간 vs LCD 10만 시간)</li>
+                        <li><strong>최대 밝기:</strong> 600~800nits (LCD는 1000nits 이상 가능)</li>
+                        <li><strong>PWM 플리커:</strong> 밝기 조절 시 깜빡임 (일부 사람 눈 피로)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>왜 모니터는 LCD가 많나요?</strong>
+                    <ul>
+                        <li><strong>장시간 사용:</strong> 같은 UI(작업표시줄, 아이콘) 표시 → 번인 위험</li>
+                        <li><strong>밝기:</strong> 사무실은 밝아서 높은 밝기 필요</li>
+                        <li><strong>가격:</strong> 32인치 OLED는 너무 비쌈</li>
+                        <li><strong>수명:</strong> 10년 이상 사용하는 모니터엔 부담</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>용도별 선택:</strong> 스마트폰, TV처럼 화면이 계속 바뀌고 어두운 환경에서 쓰면 OLED가 좋고, 사무용 모니터는 LCD가 실용적이에요.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q5. AMOLED, QD-OLED는 뭐예요?</h3>
+                <p>OLED 종류가 여러 개인가요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A5. 구동 방식과 색 재현 방식이 다른 변형이에요</h3>
+                <p>OLED 기술도 계속 발전하고 있어요:</p>
+
+                <div class="example-box">
+                    <strong>PMOLED vs AMOLED:</strong>
+                    <ul>
+                        <li><strong>PMOLED (Passive Matrix):</strong> 간단한 구조, 저가, 소형 기기용</li>
+                        <li><strong>AMOLED (Active Matrix):</strong> TFT로 개별 제어, 고해상도, 스마트폰용</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>QD-OLED (Quantum Dot OLED):</strong>
+                    <ul>
+                        <li><strong>원리:</strong> 파란색 OLED + 퀀텀닷 컬러 필터</li>
+                        <li><strong>장점:</strong> 더 넓은 색 재현, 더 밝음, 수명 증가</li>
+                        <li><strong>제조사:</strong> 삼성 디스플레이</li>
+                        <li><strong>용도:</strong> 프리미엄 TV, 고급 모니터</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>WRGB OLED:</strong>
+                    <ul>
+                        <li><strong>원리:</strong> RGB에 흰색(W) 서브픽셀 추가</li>
+                        <li><strong>장점:</strong> 더 밝고 균일한 밝기</li>
+                        <li><strong>제조사:</strong> LG 디스플레이</li>
+                        <li><strong>용도:</strong> OLED TV</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>미래 기술:</strong>
+                    <ul>
+                        <li><strong>Micro OLED:</strong> 극소형 고밀도, VR/AR용</li>
+                        <li><strong>Foldable OLED:</strong> 접히는 디스플레이</li>
+                        <li><strong>Rollable OLED:</strong> 말리는 디스플레이</li>
+                        <li><strong>Transparent OLED:</strong> 투명 디스플레이</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>혁신:</strong> OLED는 단순한 평면 화면을 넘어서 접고, 말고, 투명하게 만들 수 있어요. 미래 디스플레이의 핵심 기술이죠!
+                </div>
+            </div>
+        </div>
+
+        <div class="next-topic">
+            <p>다음 주제: <a href="../14-touchscreen/index.html">터치스크린은 어떻게 터치를 알아? →</a></p>
+        </div>
+    </div>
+</body>
+</html>

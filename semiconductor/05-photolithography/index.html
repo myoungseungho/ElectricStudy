@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포토리소그래피가 뭐야? - 반도체</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 반도체 목록</a>
+
+        <header class="header">
+            <h1>포토리소그래피가 뭐야?</h1>
+            <p>어떻게 나노 단위 회로를 그려?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 포토리소그래피가 뭐야?</div>
+            <div class="a">
+                <p>이름이 어려운데 무슨 뜻이야?</p>
+                <p><span class="key-point">Photo (빛)</span> + <span class="key-point">Litho (돌)</span> + <span class="key-point">Graphy (그리기)</span></p>
+                <p><span class="highlight">빛으로 회로 패턴을 그리는 기술</span>이야!</p>
+                <p>사진 인화와 비슷한데, 1000만 배 더 정밀해.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 어떻게 나노 단위로 그려?</div>
+            <div class="a">
+                <p>사람 눈으로도 안 보이는데?</p>
+                <p><span class="highlight">파장이 짧은 빛</span>을 사용해!</p>
+                <p>• 가시광선: 400~700nm → 너무 커서 사용 불가<br>
+                • Deep UV: 193nm → 28nm 공정<br>
+                • <span class="key-point">EUV (극자외선): 13.5nm</span> → 3nm 공정</p>
+                <p>빛의 파장이 짧을수록 더 작은 패턴을 그릴 수 있어!</p>
+            </div>
+        </div>
+
+        <!-- EUV 리소그래피 다이어그램 -->
+        <div class="diagram">EUV 포토리소그래피 시스템
+
+┌─────────────────────────────────────────┐
+│        EUV 광원 (13.5nm)                │
+│                                         │
+│  주석 액적 + 레이저 → 플라즈마 발생    │
+└─────────────────┬───────────────────────┘
+                  │ EUV 빛
+                  ↓
+         ┌────────────────┐
+         │   반사 거울계   │  ← 렌즈 대신 거울 사용
+         │   (다층 코팅)   │     (EUV는 유리 통과 안 됨)
+         └────────┬───────┘
+                  │
+                  ↓
+         ┌────────────────┐
+         │     마스크      │  회로 패턴
+         │  (반사형)       │
+         └────────┬───────┘
+                  │ 반사된 EUV
+                  ↓
+         ┌────────────────┐
+         │  투영 광학계    │  4:1 축소
+         │  (반사 거울)    │
+         └────────┬───────┘
+                  │
+                  ↓
+         ╔════════════════╗
+         ║  포토레지스트  ║  ← 감광액
+         ╠════════════════╣
+         ║  실리콘 웨이퍼  ║
+         ╚════════════════╝
+
+전체 시스템:
+• 진공 챔버 안에서 작동 (공기가 EUV 흡수)
+• 장비 크기: 승용차 크기
+• 무게: 약 180톤
+• 가격: 2000억 원 이상
+• 제조사: ASML (네덜란드) 독점</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 포토리소그래피 과정은?</div>
+            <div class="a">
+                <p>실제로는 어떤 순서로 진행돼?</p>
+                <p>한 번의 리소그래피 사이클:</p>
+                <p>1. <span class="key-point">감광액 코팅</span>: 웨이퍼에 포토레지스트 도포<br>
+                2. <span class="key-point">노광</span>: 마스크를 통해 EUV 조사<br>
+                3. <span class="key-point">현상</span>: 화학 처리로 패턴 드러남<br>
+                4. <span class="key-point">에칭</span>: 노출된 부분 제거<br>
+                5. <span class="key-point">레지스트 제거</span>: 남은 감광액 제거</p>
+                <p>이 과정을 <span class="warning">50~100번 반복</span>해서 여러 층 형성!</p>
+            </div>
+        </div>
+
+        <!-- 다층 구조 다이어그램 -->
+        <div class="diagram">다층 리소그래피 결과
+
+단면도 (50~100층 쌓인 모습):
+
+층 100  ═══╪═══╪═══╪═══  ← 최상층 배선
+          ┆   ┆   ┆
+층 80   ═══╪═══╪═══╪═══  ← 중간층 배선
+          ┆   ┆   ┆
+층 60   ══╪══╪══╪══╪══  ← 비아 (층간 연결)
+          │  │  │  │
+층 40   ██████████████  ← 금속층
+          │  │  │  │
+층 20   ▓▓▓▓▓▓▓▓▓▓▓▓▓  ← 게이트층
+          │  │  │  │
+층 1    ████████████████  ← 트랜지스터층
+        ────────────────
+         실리콘 웨이퍼
+
+각 층마다:
+• 증착 (Deposition): 새 재료 추가
+• 리소그래피: 패턴 형성
+• 에칭 (Etching): 불필요 부분 제거
+• CMP: 표면 평탄화
+
+→ 총 300~400 공정 단계
+→ 2~3개월 소요</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 마스크가 뭐야?</div>
+            <div class="a">
+                <p>회로 패턴은 어떻게 만들어?</p>
+                <p><span class="highlight">마스크</span>는 회로 패턴이 그려진 "도장"이야!</p>
+                <p>• 재료: 석영 유리<br>
+                • 패턴: 크롬으로 그림<br>
+                • 크기: 6인치 정사각형<br>
+                • 정밀도: 나노미터 수준<br>
+                • <span class="warning">가격: 한 장에 수천만~수억 원</span></p>
+                <p>최신 칩 하나 만드는 데 필요한 마스크 세트: 50~100장<br>
+                → 전체 비용 <span class="warning">100억 원 이상!</span></p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>비유: 사진 인화와 포토리소그래피</strong><br><br>
+            사진 인화:<br>
+            • 필름 (네거티브) → 인화지에 빛<br>
+            • 현상액 처리 → 사진 완성<br>
+            • 해상도: 수십 마이크로미터<br><br>
+            포토리소그래피:<br>
+            • 마스크 (패턴) → 웨이퍼에 EUV<br>
+            • 현상액 처리 → 회로 패턴 완성<br>
+            • 해상도: 나노미터 (1000만 배 더 정밀!)
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. EUV가 왜 중요해?</div>
+            <div class="a">
+                <p>기존 방식으로는 안 돼?</p>
+                <p><span class="key-point">7nm 이하 공정은 EUV 필수!</span></p>
+                <p>기존 방식 (193nm DUV):<br>
+                • 10nm 이하는 어려움<br>
+                • 다중 패터닝 (2~4번 노광) → 비용 증가<br>
+                • 공정 복잡도 증가</p>
+                <p>EUV (13.5nm):<br>
+                • <span class="highlight">한 번 노광</span>으로 미세 패턴<br>
+                • 공정 단순화<br>
+                • 3nm, 2nm 공정 가능</p>
+                <p><span class="warning">ASML만 제조 가능</span> → 미국이 중국 수출 금지!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 포토리소그래피</h3>
+            <ul>
+                <li><strong>포토리소그래피</strong>는 빛으로 회로 패턴을 그리는 기술</li>
+                <li>파장이 짧을수록 더 작은 패턴 형성 가능</li>
+                <li><strong>EUV (13.5nm)</strong>로 3nm 공정 가능</li>
+                <li>감광액 코팅 → 노광 → 현상 → 에칭 과정 반복</li>
+                <li>50~100번 반복해서 <strong>다층 구조</strong> 형성</li>
+                <li><strong>마스크</strong>는 회로 패턴이 그려진 도장 (세트당 100억 원)</li>
+                <li>EUV 장비 한 대 <strong>2000억 원</strong> (ASML 독점)</li>
+                <li>진공 챔버, 반사 광학계 사용</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../04-wafer/">← 이전: 웨이퍼</a>
+            <a href="../06-moores-law/">다음: 무어의 법칙 →</a>
+        </div>
+    </div>
+</body>
+</html>

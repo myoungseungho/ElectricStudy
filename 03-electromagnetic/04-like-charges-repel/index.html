@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>같은 전하끼리는 왜 밀어내? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #333; line-height: 1.8; }
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        .back-link { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; }
+        .back-link:hover { color: #111; }
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+        .chat { margin: 32px 0; }
+        .q { background: #E3F2FD; border-left: 4px solid #2196F3; padding: 20px 24px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; color: #1565C0; }
+        .a { background: white; border-left: 4px solid #2196F3; padding: 20px 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+        .highlight { background: #FFF9C4; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #F57F17; }
+        .key-point { background: #C8E6C9; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #2E7D32; }
+        .warning { background: #FFCDD2; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #C62828; }
+        .analogy-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 24px; border-radius: 12px; margin: 24px 0; }
+        .analogy-box strong { font-size: 1.1rem; display: block; margin-bottom: 12px; }
+        .summary-box { background: #F1F8E9; border: 2px solid #2196F3; border-radius: 12px; padding: 24px; margin: 32px 0; }
+        .summary-box h3 { color: #1565C0; margin-bottom: 16px; font-size: 1.3rem; }
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+        .diagram { background: #1e1e1e; border-radius: 8px; padding: 20px; margin: 20px 0; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.85rem; line-height: 1.6; color: #d4d4d4; overflow-x: auto; white-space: pre; }
+        .nav-links { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid #e0e0e0; }
+        .nav-links a { color: #2196F3; text-decoration: none; }
+        .nav-links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전자기학 목록</a>
+        <header class="header">
+            <h1>같은 전하끼리는 왜 밀어내?</h1>
+            <p>+랑 +를 가까이 하면 어떻게 돼?</p>
+        </header>
+
+        <div class="chat">
+            <div class="q">Q. 같은 전하끼리는 정말 밀어내?</div>
+            <div class="a">
+                <p>그럼! 이건 전기의 가장 기본 법칙 중 하나야.</p>
+                <p><span class="key-point">전하의 상호작용 규칙:</span><br>
+                • 같은 전하끼리 → 밀어냄 (반발력)<br>
+                • 다른 전하끼리 → 끌어당김 (인력)</p>
+                <p>예를 들어:<br>
+                • (+) 와 (+) → 서로 밀어냄<br>
+                • (-) 와 (-) → 서로 밀어냄<br>
+                • (+) 와 (-) → 서로 끌어당김</p>
+                <p>이 규칙은 예외가 없어. 항상 성립하지!</p>
+            </div>
+        </div>
+
+        <div class="diagram">전하의 상호작용
+
+같은 전하 (반발):
+    (+)  ←──────→  (+)    밀어냄!
+    (-)  ←──────→  (-)    밀어냄!
+
+다른 전하 (인력):
+    (+)  ──────→←──────  (-)    끌어당김!
+
+시각화:
+┌─────────┐              ┌─────────┐
+│   (+)   │  ← 반발 →   │   (+)   │
+└─────────┘              └─────────┘
+    멀어짐                  멀어짐
+
+┌─────────┐              ┌─────────┐
+│   (+)   │  ─→ 인력 ←─  │   (-)   │
+└─────────┘              └─────────┘
+    가까워짐                가까워짐</div>
+
+        <div class="analogy-box">
+            <strong>비유: 자석의 극</strong><br><br>
+            자석을 생각해봐. N극끼리 가까이 하면 밀어내고, N극과 S극은 끌어당기지?<br><br>
+            전하도 똑같아! 같은 전하(++, --)는 서로 싫어하고, 다른 전하(+-)는 서로 좋아해.
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 왜 같은 전하끼리는 밀어내는 거야?</div>
+            <div class="a">
+                <p>이건 자연의 근본 법칙이야. "왜?"라고 물으면 결국 "그렇게 관찰되니까"라는 답밖에 없어.</p>
+                <p>하지만 <span class="highlight">전기장</span>으로 설명할 수 있어:</p>
+                <p>1. 양전하는 바깥으로 향하는 전기장을 만듦<br>
+                2. 다른 양전하를 그 전기장 안에 놓으면<br>
+                3. 전기장 방향으로 힘을 받음<br>
+                4. 결과적으로 밀려남!</p>
+                <p>음전하는 반대로, 안쪽으로 향하는 전기장을 만들어. 다른 음전하는 그 전기장에 의해 밀려나.</p>
+            </div>
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 실험으로 확인할 수 있어?</div>
+            <div class="a">
+                <p>간단하게 확인할 수 있어!</p>
+                <p><strong>실험 1: 풍선 두 개</strong><br>
+                1. 풍선 두 개를 머리에 비벼서 대전시킴<br>
+                2. 둘 다 음전하(-)를 띠게 됨<br>
+                3. 가까이 가져가면 서로 밀어냄!</p>
+                <p><strong>실험 2: 테이프 두 개</strong><br>
+                1. 투명 테이프 두 개를 책상에 붙였다 뗌<br>
+                2. 둘 다 같은 전하를 띠게 됨<br>
+                3. 가까이 하면 서로 피함!</p>
+                <p>직접 해보면 신기할 거야. 손으로 잡지도 않았는데 물체가 멀어지니까!</p>
+            </div>
+        </div>
+
+        <div class="diagram">전하량에 따른 힘의 변화
+
+전하 1개 vs 전하 1개:
+    (+)  ←─ 약한 힘 ─→  (+)
+
+전하 3개 vs 전하 3개:
+  (+ + +)  ←←─ 강한 힘 ─→→  (+ + +)
+
+전하 많을수록 → 반발력 강해짐!
+
+
+원자핵의 특수한 경우:
+
+  ┌──────────────┐
+  │  원자핵      │
+  │  [p⁺][p⁺]   │  ← 양성자끼리 반발하는데
+  │  [p⁺][n⁰]   │     왜 안 흩어질까?
+  └──────────────┘
+        ↓
+    강한 핵력!
+  (전기력보다 강함)</div>
+
+        <div class="chat">
+            <div class="q">Q. 그럼 원자 안에서는 어떻게 돼?</div>
+            <div class="a">
+                <p>원자는 정말 신기해!</p>
+                <p>원자핵 안에는 양성자(+)들이 빽빽이 모여 있어. 같은 전하니까 서로 밀어내야 하는데, 어떻게 원자핵이 유지될까?</p>
+                <p>답은 <span class="key-point">강한 핵력</span>이야!<br>
+                • 전기적 반발력보다 훨씬 강한 힘<br>
+                • 아주 짧은 거리에서만 작용<br>
+                • 양성자와 중성자를 붙들어 둠</p>
+                <p>하지만 원자핵이 너무 크면 (우라늄 같은 경우) 전기적 반발력이 이겨서 핵이 쪼개져. 이게 바로 <span class="warning">핵분열</span>이야!</p>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>핵심 정리</h3>
+            <ul>
+                <li>같은 전하끼리(++, --)는 서로 밀어내고, 다른 전하끼리(+-)는 끌어당긴다</li>
+                <li>이는 자연의 근본 법칙으로 예외 없이 항상 성립한다</li>
+                <li>전기장을 통해 힘이 전달되며, 전하량에 비례하여 힘이 강해진다</li>
+                <li>풍선이나 테이프를 이용한 간단한 실험으로 확인할 수 있다</li>
+                <li>원자핵에서는 강한 핵력이 전기적 반발력을 이겨 안정성을 유지한다</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../03-balloon-hair/">← 이전: 왜 풍선은 머리카락을 끌어당길까?</a>
+            <a href="../05-coulomb-law/">다음: 쿨롱의 법칙이 뭐야? →</a>
+        </div>
+    </div>
+</body>
+</html>

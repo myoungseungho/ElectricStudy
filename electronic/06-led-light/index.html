@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LED는 왜 빛을 낼까? - 전자회로</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #9C27B0;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #9C27B0;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전자회로 목록</a>
+
+        <header class="header">
+            <h1>LED는 왜 빛을 낼까?</h1>
+            <p>전기를 먹고 빛을 토해내는 마법의 원리</p>
+        </header>
+
+        <div class="chat">
+            <div class="q">Q. 전기 먹고 빛을 토해내는 원리는?</div>
+            <div class="a">
+                <p>LED(Light Emitting Diode)는 다이오드인데 빛을 낸다고 하던데, 일반 다이오드와 뭐가 다른가요?</p>
+                <p><span class="key-point">핵심:</span> LED도 P-N 접합 다이오드야. 하지만 <span class="highlight">특수한 반도체 재료</span>를 써서 전자가 정공과 결합할 때 <span class="highlight">에너지를 빛으로 방출</span>해!</p>
+                <p><strong>왜 빛이 나올까?</strong></p>
+                <p>• <span class="highlight">밴드갭 에너지:</span> 전자가 높은 에너지에서 낮은 에너지로 떨어질 때 차이만큼 광자 방출<br>
+                • <span class="highlight">직접 천이:</span> LED 재료는 에너지가 직접 빛으로 변환 (실리콘은 열로 변환)<br>
+                • <span class="highlight">특정 파장:</span> 밴드갭 크기에 따라 색깔 결정</p>
+                <p>실리콘 다이오드는 밴드갭이 1.1eV로 적외선(안 보임)이 나오지만, LED는 갈륨비소(GaAs) 같은 재료로 가시광선을 만들어!</p>
+            </div>
+        </div>
+
+        <div class="diagram">LED 발광 원리
+
+            P형 영역              N형 영역
+             정공(+)    접합부    전자(-)
+              ○ ○ ○    │    ● ● ●
+              ○ ○ ○    │    ● ● ●
+              ○ ○ ○    │    ● ● ●
+                  ↓     ↓     ↑
+                  재결합 → 광자(빛) 방출!
+                         ✨ hν
+
+            에너지 = E = hν = 밴드갭
+
+            일반 다이오드: 에너지 → 열 (적외선)
+            LED: 에너지 → 빛 (가시광선) + 약간의 열</div>
+
+        <div class="chat">
+            <div class="q">Q. LED 색깔은 어떻게 결정되나요?</div>
+            <div class="a">
+                <p>빨간색, 초록색, 파란색 LED가 있는데, 색깔은 어떻게 정하나요? 필터를 씌우는 건가요?</p>
+                <p><span class="key-point">아니야!</span> LED의 색깔은 <span class="highlight">반도체 재료 자체</span>에서 나와. 필터 없이도 특정 색깔 빛을 내!</p>
+                <p><strong>에너지와 색깔의 관계:</strong></p>
+                <p>• <span class="warning">낮은 에너지:</span> 빨강 (파장 길음, 620~750nm)<br>
+                • <span class="highlight">중간 에너지:</span> 초록 (파장 중간, 495~570nm)<br>
+                • <span class="key-point">높은 에너지:</span> 파랑 (파장 짧음, 450~495nm)</p>
+                <p>파란 LED가 가장 늦게 개발된 이유가 바로 높은 밴드갭 에너지를 가진 재료를 찾기 어려웠기 때문이야. 2014년 노벨상을 받았어!</p>
+            </div>
+        </div>
+
+        <div class="diagram">LED 색깔별 재료와 밴드갭
+
+빨강(Red):    AlGaAs, GaAsP
+              E = 1.8~2.0 eV
+              λ = 620~750 nm  ━━━━━━━ (낮은 에너지)
+
+주황(Orange): GaAsP
+              E = 2.0~2.1 eV
+              λ = 590~620 nm  ━━━━━━━━
+
+노랑(Yellow): GaAsP, GaP
+              E = 2.1~2.2 eV
+              λ = 570~590 nm  ━━━━━━━━━
+
+초록(Green):  GaP, InGaN
+              E = 2.2~3.5 eV
+              λ = 495~570 nm  ━━━━━━━━━━
+
+파랑(Blue):   InGaN, SiC
+              E = 2.5~3.7 eV
+              λ = 450~495 nm  ━━━━━━━━━━━ (높은 에너지)
+
+백색(White):  파란 LED + 노란 형광체 (YAG:Ce)</div>
+
+        <div class="chat">
+            <div class="q">Q. 백색 LED는 어떻게 만드나요?</div>
+            <div class="a">
+                <p>스마트폰 화면이나 LED 전구는 흰색 빛을 내는데, 흰색 반도체 재료가 따로 있나요?</p>
+                <p>백색 LED는 두 가지 방법으로 만들어:</p>
+                <p><strong>방법 1: 청색 LED + 황색 형광체 (가장 흔함)</strong></p>
+                <p>• 파란 LED에 노란색 형광 물질(YAG:Ce) 코팅<br>
+                • 파란빛 일부 + 형광체에서 나온 노란빛 = 백색<br>
+                • 저렴하고 효율적 - 대부분의 LED 전구가 이 방식</p>
+                <p><strong>방법 2: RGB LED 조합</strong></p>
+                <p>• 빨강(R) + 초록(G) + 파랑(B) LED를 동시에 켬<br>
+                • 세 색이 섞여서 백색으로 보임<br>
+                • 비율 조절로 색온도 변경 가능 - 스마트 전구</p>
+                <p>스마트폰 화면은 <span class="highlight">RGB 픽셀</span>을 수백만 개 배치해서 어떤 색이든 만들 수 있어!</p>
+            </div>
+        </div>
+
+        <div class="diagram">백색 LED 원리
+
+방법 1: 청색 + 형광체
+    ┌─────────────────┐
+    │  파란 LED 칩    │ → 청색광 (450nm)
+    └────────┬────────┘
+             ↓
+    ┌────────────────────┐
+    │  YAG:Ce 형광체     │ → 황색광 (550~650nm)
+    └────────┬───────────┘
+             ↓
+        청색 + 황색 = 백색 (우리 눈에)
+
+방법 2: RGB 조합
+    [R-LED] → 빨강 ━━━━━┐
+    [G-LED] → 초록 ━━━━━┼━━→ 백색
+    [B-LED] → 파랑 ━━━━━┘
+
+    비율 조절 → 다양한 색온도 (따뜻한~차가운)</div>
+
+        <div class="chat">
+            <div class="q">Q. LED가 백열전구보다 왜 좋나요?</div>
+            <div class="a">
+                <p>요즘 모든 조명을 LED로 바꾸라고 하는데, 백열전구랑 비교해서 뭐가 좋은 건가요?</p>
+                <p>LED는 백열전구를 압도적으로 능가해:</p>
+                <p><strong>LED의 장점:</strong></p>
+                <p>• <span class="key-point">에너지 효율:</span> 전기의 40~50%를 빛으로 변환 (백열전구는 5%)<br>
+                • <span class="key-point">수명:</span> 2.5~5만 시간 (백열전구 1000시간의 25~50배!)<br>
+                • <span class="highlight">발열 적음:</span> 만져도 안 뜨거움, 화재 위험 감소<br>
+                • <span class="highlight">즉시 점등:</span> 켜자마자 100% 밝기 (형광등은 예열 필요)<br>
+                • <span class="highlight">내구성:</span> 충격에 강함, 필라멘트 끊어질 걱정 없음<br>
+                • <span class="key-point">환경:</span> 수은 없음 (형광등은 수은 포함)</p>
+                <p>처음엔 LED가 비싸지만, <span class="highlight">장기적으로는 훨씬 경제적</span>이야!</p>
+            </div>
+        </div>
+
+        <div class="diagram">효율 비교 (같은 밝기 기준)
+
+백열전구 60W:  ████████████ 에너지 소모
+                ▓ 빛 (5%)
+                ███████████ 열 (95%) 손실!
+
+형광등 15W:    ███ 에너지 소모
+                ▓▓ 빛 (20%)
+                █ 열 (80%) 손실
+
+LED 8W:        █▓ 에너지 소모
+                ▓▓▓▓ 빛 (40~50%)
+                █ 열 (50~60%)
+
+→ LED는 백열전구보다 약 8배 절전!
+
+10년간 하루 5시간 사용 기준:
+백열전구 60W: 약 110kWh × 150원 = 16,500원
+LED 8W:       약 15kWh × 150원 = 2,250원
+절감액: 14,250원 (전구 1개당!)</div>
+
+        <div class="chat">
+            <div class="q">Q. LED를 회로에 연결할 때 주의사항은?</div>
+            <div class="a">
+                <p>LED를 직접 배터리에 연결하면 안 된다는데, 왜 그런가요? 어떻게 연결해야 하나요?</p>
+                <p>LED는 다이오드라서 <span class="warning">전류가 무제한 흐르면 타버려!</span> 반드시 <span class="highlight">저항</span>을 직렬로 연결해야 해:</p>
+                <p><strong>저항 값 계산:</strong></p>
+                <p>R = (V전원 - V_LED) / I_LED</p>
+                <p>예시: 5V 전원, 빨강 LED(2V, 20mA) 사용시<br>
+                R = (5V - 2V) / 0.02A = 150Ω<br>
+                → 150Ω 또는 220Ω 저항 사용</p>
+                <p><strong>LED별 전압 강하:</strong></p>
+                <p>• 빨강: 1.8~2.2V<br>
+                • 노랑/초록: 2.0~2.4V<br>
+                • 파랑/백색: 3.0~3.6V<br>
+                • 적외선: 1.2~1.6V</p>
+                <p><strong>극성 주의!</strong></p>
+                <p>• 긴 다리(+) = 애노드, 짧은 다리(-) = 캐소드<br>
+                • 반대로 연결하면 불 안 켜짐 (역방향 차단)<br>
+                • 너무 높은 역전압 걸면 LED 파손 가능</p>
+                <p>아두이노나 라즈베리파이에서 LED 켤 때도 <span class="warning">반드시 220Ω~1kΩ 저항을 같이 연결</span>해야 해!</p>
+            </div>
+        </div>
+
+        <div class="diagram">LED 회로 연결
+
+올바른 연결:
+    (+) 배터리 ─[저항 R]─[LED >|─ (-) 배터리
+                  ↑        ↑
+                 전류제한   긴다리(+)
+
+    R = (V전원 - V_LED) / I_LED
+    예: (5V - 2V) / 20mA = 150Ω
+
+잘못된 연결:
+    (+) 배터리 ─[LED >|─ (-) 배터리
+                     ↑
+                과전류로 LED 소손! 💥
+
+극성 확인:
+         애노드(+)
+            ↓
+        긴 다리  짧은 다리
+            │      │
+        ┌───┴──┐   │
+        │  ▲   │ ←── 플랫 면
+        └──────┘   │
+                   ↓
+               캐소드(-)
+
+병렬 연결 (각각 저항 필요):
+    (+)─[R1]─[LED1]─┐
+    (+)─[R2]─[LED2]─┼─(-)
+    (+)─[R3]─[LED3]─┘</div>
+
+        <div class="summary-box">
+            <h3>핵심 정리: LED의 모든 것</h3>
+            <ul>
+                <li><strong>발광 원리:</strong> P-N 접합에서 전자-정공 재결합 시 에너지를 빛으로 방출</li>
+                <li><strong>색깔 결정:</strong> 반도체 재료의 밴드갭 크기 (빨강 1.8eV ~ 파랑 3.7eV)</li>
+                <li><strong>백색 LED:</strong> 청색 LED + 황색 형광체 또는 RGB 조합</li>
+                <li><strong>효율:</strong> 백열전구 대비 8배 절전, 수명 25~50배</li>
+                <li><strong>저항 필수:</strong> R = (V전원 - V_LED) / I_LED로 계산</li>
+                <li><strong>극성:</strong> 긴 다리(+), 짧은 다리(-) 반드시 확인</li>
+                <li><strong>응용:</strong> 조명, 디스플레이, 신호등, 통신(적외선 LED)</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../05-rectifier/">← 이전: 정류 회로</a>
+            <a href="../07-zener-diode/">다음: 제너 다이오드 →</a>
+        </div>
+    </div>
+</body>
+</html>

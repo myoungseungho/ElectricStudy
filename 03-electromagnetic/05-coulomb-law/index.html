@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>쿨롱의 법칙이 뭐야? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #333; line-height: 1.8; }
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        .back-link { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; }
+        .back-link:hover { color: #111; }
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+        .chat { margin: 32px 0; }
+        .q { background: #E3F2FD; border-left: 4px solid #2196F3; padding: 20px 24px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; color: #1565C0; }
+        .a { background: white; border-left: 4px solid #2196F3; padding: 20px 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .a p { margin-bottom: 16px; color: #444; }
+        .a p:last-child { margin-bottom: 0; }
+        .highlight { background: #FFF9C4; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #F57F17; }
+        .key-point { background: #C8E6C9; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #2E7D32; }
+        .analogy-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 24px; border-radius: 12px; margin: 24px 0; }
+        .analogy-box strong { font-size: 1.1rem; display: block; margin-bottom: 12px; }
+        .summary-box { background: #F1F8E9; border: 2px solid #2196F3; border-radius: 12px; padding: 24px; margin: 32px 0; }
+        .summary-box h3 { color: #1565C0; margin-bottom: 16px; font-size: 1.3rem; }
+        .summary-box ul { margin-left: 20px; }
+        .summary-box li { margin: 8px 0; color: #444; }
+        .diagram { background: #1e1e1e; border-radius: 8px; padding: 20px; margin: 20px 0; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.85rem; line-height: 1.6; color: #d4d4d4; overflow-x: auto; white-space: pre; }
+        .nav-links { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid #e0e0e0; }
+        .nav-links a { color: #2196F3; text-decoration: none; }
+        .nav-links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전자기학 목록</a>
+        <header class="header">
+            <h1>쿨롱의 법칙이 뭐야?</h1>
+            <p>거리가 2배 멀어지면 힘은 얼마나 약해져?</p>
+        </header>
+
+        <div class="chat">
+            <div class="q">Q. 쿨롱의 법칙이 정확히 뭐야?</div>
+            <div class="a">
+                <p>쿨롱의 법칙은 <span class="highlight">두 전하 사이에 작용하는 힘의 크기</span>를 계산하는 공식이야!</p>
+                <p><strong>F = k × (q₁ × q₂) / r²</strong></p>
+                <p>여기서:<br>
+                • F: 전기력 (뉴턴, N)<br>
+                • k: 쿨롱 상수 (9 × 10⁹ N·m²/C²)<br>
+                • q₁, q₂: 두 전하의 양 (쿨롱, C)<br>
+                • r: 두 전하 사이의 거리 (미터, m)</p>
+                <p>이 공식은 중력 법칙 F = G×(m₁×m₂)/r² 와 똑같은 형태야!</p>
+            </div>
+        </div>
+
+        <div class="diagram">쿨롱의 법칙
+
+공식:  F = k × (q₁ × q₂) / r²
+
+시각화:
+    q₁               q₂
+    (+)  ←─── r ───→ (+)
+         ← F     F →
+         반발력!
+
+
+거리와 힘의 관계 (제곱 반비례):
+
+거리 r   →  힘 F     (기준)
+거리 2r  →  힘 F/4   (1/4배)
+거리 3r  →  힘 F/9   (1/9배)
+거리 4r  →  힘 F/16  (1/16배)
+
+    거리 ↑ ↑  →  힘 ↓ ↓ ↓ ↓
+
+
+전하량과 힘의 관계 (비례):
+
+q₁ = 1, q₂ = 1  →  F = k/r²
+q₁ = 2, q₂ = 1  →  F = 2k/r²   (2배)
+q₁ = 2, q₂ = 2  →  F = 4k/r²   (4배)
+
+    전하량 ↑ ↑  →  힘 ↑ ↑</diagram>
+
+        <div class="analogy-box">
+            <strong>비유: 손전등 빛</strong><br><br>
+            손전등에서 멀어질수록 빛이 어두워지지? 거리가 2배 멀어지면 밝기는 1/4이 돼.<br><br>
+            전기력도 똑같아! 거리가 2배 멀어지면 힘은 1/4로 약해져. 3배 멀어지면? 1/9로 약해져!<br>
+            이게 바로 "거리의 제곱에 반비례"한다는 뜻이야.
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 거리가 2배 멀어지면 힘은 얼마나 약해져?</div>
+            <div class="a">
+                <p><span class="key-point">1/4배</span>로 약해져!</p>
+                <p>예를 들어 계산해보자:</p>
+                <p>처음 거리 r에서 힘이 F라면,<br>
+                거리 2r에서 힘은: F ÷ (2²) = F ÷ 4 = F/4</p>
+                <p>거리별 힘의 변화:<br>
+                • 거리 1배 → 힘 1배 (기준)<br>
+                • 거리 2배 → 힘 1/4배<br>
+                • 거리 3배 → 힘 1/9배<br>
+                • 거리 10배 → 힘 1/100배</p>
+                <p>거리가 멀어지면 힘이 급격히 약해지는 거지!</p>
+            </div>
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 전하가 2배 커지면 힘은 얼마나 강해져?</div>
+            <div class="a">
+                <p>한쪽 전하만 2배 커지면 힘도 <strong>2배</strong>가 돼.<br>
+                양쪽 전하가 모두 2배 커지면? 힘은 <strong>4배</strong>가 돼!</p>
+                <p>이유는 간단해. 공식을 보면:<br>
+                F = k × (q₁ × q₂) / r²</p>
+                <p>q₁을 2배로 → F는 2배<br>
+                q₂를 2배로 → F는 2배<br>
+                둘 다 2배로 → F는 2×2 = 4배</p>
+                <p>전하량에 비례하니까 전하가 클수록 힘이 강해지는 거야!</p>
+            </div>
+        </div>
+
+        <div class="chat">
+            <div class="q">Q. 쿨롱은 어떻게 이 법칙을 발견했어?</div>
+            <div class="a">
+                <p>1785년, 샤를 쿨롱은 <span class="highlight">비틀림 저울</span>이라는 정밀한 실험 장치를 만들었어.</p>
+                <p>실험 방법:<br>
+                1. 가는 실에 막대를 매달음<br>
+                2. 막대 양 끝에 대전된 구슬 부착<br>
+                3. 다른 대전 구슬을 가까이 함<br>
+                4. 전기력으로 실이 비틀림<br>
+                5. 비틀림 각도로 힘을 측정</p>
+                <p>여러 거리와 전하량을 바꿔가며 실험한 결과, 힘이 거리의 제곱에 반비례하고 전하량에 비례한다는 걸 발견했어!</p>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>핵심 정리</h3>
+            <ul>
+                <li>쿨롱의 법칙: F = k(q₁q₂)/r² 로 두 전하 사이의 힘을 계산한다</li>
+                <li>거리가 2배 멀어지면 힘은 1/4배로 약해진다 (거리² 반비례)</li>
+                <li>전하량이 2배 커지면 힘도 2배 강해진다 (전하량 비례)</li>
+                <li>쿨롱 상수 k = 9×10⁹ N·m²/C² 는 매우 큰 값이다</li>
+                <li>1785년 샤를 쿨롱이 비틀림 저울 실험으로 발견했다</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../04-like-charges-repel/">← 이전: 같은 전하끼리는 왜 밀어내?</a>
+            <a href="../06-magnet-electricity/">다음: 자석은 전기와 무슨 관계야? →</a>
+        </div>
+    </div>
+</body>
+</html>

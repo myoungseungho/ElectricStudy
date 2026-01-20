@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>센서는 어떻게 정보를 읽어? - 제어공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #607D8B;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #37474F;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #607D8B;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #607D8B;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #37474F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #607D8B;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 제어공학 목록</a>
+
+        <header class="header">
+            <h1>센서는 어떻게 정보를 읽어?</h1>
+            <p>온도, 속도는 전기 신호로 어떻게 변환돼?</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 센서가 온도나 속도를 어떻게 읽어?</div>
+            <div class="a">
+                <p><span class="highlight">물리량을 전압이나 전류로 변환</span>해!</p>
+                <p>센서는 우리가 직접 측정하기 어려운 것들을 <strong>전기 신호</strong>로 바꿔서 컴퓨터가 이해할 수 있게 만들어.</p>
+                <p>• 온도 → 전압 (서미스터)<br>
+                • 빛 → 전류 (포토다이오드)<br>
+                • 압력 → 전압 (압전 센서)<br>
+                • 거리 → 시간 (초음파)<br>
+                • 가속도 → 전압 (가속도계)</p>
+            </div>
+        </div>
+
+        <!-- Diagram -->
+        <div class="diagram">센서의 기본 원리
+
+물리량 → 센서 → 전기 신호 → ADC → 디지털 값
+(온도)  (서미스터) (전압)    (변환)  (제어기)
+
+예시: 온도 센서 (서미스터)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+25도 → 저항 10kΩ → 전압 2.5V → ADC → 512
+30도 → 저항 8kΩ → 전압 2.1V → ADC → 430
+35도 → 저항 6kΩ → 전압 1.8V → ADC → 370
+
+제어기: "전압 보니까 지금 30도구나!"</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 온도 센서는 어떻게 작동해?</div>
+            <div class="a">
+                <p><strong>서미스터(Thermistor)</strong>는 <span class="highlight">온도에 따라 저항이 변하는</span> 반도체야.</p>
+                <p><strong>NTC (Negative Temperature Coefficient):</strong><br>
+                • 온도 ↑ → 저항 ↓<br>
+                • 에어컨, 냉장고에 사용<br>
+                • 예: 25도 10kΩ → 50도 3kΩ</p>
+                <p><strong>전압으로 변환:</strong><br>
+                +5V → 고정저항 10kΩ → 출력전압 → 서미스터 → GND</p>
+                <p>온도가 높아지면 서미스터 저항이 낮아져서 출력 전압이 높아져. 이 전압을 ADC로 읽어서 온도를 계산해!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 속도는 어떻게 측정해?</div>
+            <div class="a">
+                <p><span class="highlight">회전하는 바퀴에서 펄스를 세어</span>!</p>
+                <p><strong>엔코더 (Encoder):</strong><br>
+                • 회전축에 슬릿(구멍) 뚫린 원판 부착<br>
+                • LED와 포토센서로 구멍 감지<br>
+                • 구멍 지나갈 때마다 펄스 발생<br>
+                • 예: 1바퀴에 100개 구멍 → 1초에 500펄스 → 5회전/초</p>
+                <p><strong>홀센서 (Hall Sensor):</strong><br>
+                • 자기장을 전압으로 변환<br>
+                • 회전축에 자석 부착<br>
+                • 자석 지나갈 때마다 신호<br>
+                • 자동차 ABS, 전동킥보드에 사용</p>
+                <p><strong>자동차 속도계:</strong><br>
+                바퀴 1회전 = 약 2m 이동 (타이어 둘레)<br>
+                1초에 10회전 → 20m/s → 72km/h</p>
+            </div>
+        </div>
+
+        <!-- Analogy Box -->
+        <div class="analogy-box">
+            <strong>비유: 센서는 통역사</strong><br><br>
+            센서는 자연 현상과 컴퓨터 사이의 "통역사"야:<br><br>
+            자연: "지금 온도가 30도야"<br>
+            센서: "2.1V로 번역할게"<br>
+            컴퓨터: "ADC 값 430이네, 30도구나!"<br><br>
+            센서 없으면 컴퓨터는 바깥 세상을 전혀 모르는 장님이 돼.
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 거리 센서는 어떻게 작동해?</div>
+            <div class="a">
+                <p><strong>초음파 센서:</strong><br>
+                • 초음파 발사 → 반사파 돌아오는 시간 측정<br>
+                • 거리 = (음속 340m/s × 시간) / 2<br>
+                • 예: 0.01초 걸림 → 340 × 0.01 / 2 = 1.7m<br>
+                • 범위: 2cm ~ 4m, 아두이노용</p>
+                <p><strong>적외선 센서:</strong><br>
+                • 적외선 LED 발사 → 반사각 측정<br>
+                • 거리에 따라 출력 전압 변화<br>
+                • 범위: 10cm ~ 80cm, 빠름</p>
+                <p><strong>라이다 (LiDAR):</strong><br>
+                • 레이저 빛의 반사 시간 측정<br>
+                • 360도 회전하며 3D 스캔<br>
+                • 자율주행차, 로봇청소기</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 드론은 자세를 어떻게 감지해?</div>
+            <div class="a">
+                <p><span class="key-point">IMU 센서</span>로 가속도와 각속도를 측정해!</p>
+                <p><strong>IMU (Inertial Measurement Unit):</strong></p>
+                <p>• <strong>가속도계:</strong> X, Y, Z 축 가속도 측정<br>
+                &nbsp;&nbsp;→ 중력 방향으로 1G 감지 → 기울기 계산 가능</p>
+                <p>• <strong>자이로스코프:</strong> X, Y, Z 축 회전 각속도 측정<br>
+                &nbsp;&nbsp;→ 빠른 회전 감지</p>
+                <p>• <strong>지자기센서:</strong> 나침반 기능<br>
+                &nbsp;&nbsp;→ 절대 방향 측정</p>
+                <p><strong>드론 자세 제어:</strong><br>
+                1. IMU가 0.01초마다 데이터 읽기<br>
+                2. 현재 기울기 계산<br>
+                3. 목표 자세와 비교<br>
+                4. 오차만큼 모터 조정<br>
+                5. 반복...</p>
+            </div>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="summary-box">
+            <h3>핵심 정리: 센서의 원리</h3>
+            <ul>
+                <li>센서는 <strong>물리량을 전기 신호로 변환</strong>하는 장치</li>
+                <li>온도 센서(서미스터)는 <strong>저항 변화</strong>를 이용</li>
+                <li>속도 센서는 <strong>펄스를 세어서</strong> 회전수 측정</li>
+                <li>거리 센서는 <strong>빛/음파의 반사 시간</strong>을 측정</li>
+                <li>IMU는 <strong>가속도와 각속도</strong>로 자세를 계산</li>
+                <li>센서 없이는 <strong>피드백 제어가 불가능</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../04-feedback/">← 이전: 피드백 제어</a>
+            <a href="../06-pid-control/">다음: PID 제어 →</a>
+        </div>
+    </div>
+</body>
+</html>

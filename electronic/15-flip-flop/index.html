@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>플립플롭은 어떻게 기억해? - 전자회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #9C27B0;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-left: 5px solid #9C27B0;
+            padding-left: 15px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .message {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #9C27B0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+        }
+
+        .message.question {
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+            border-left-color: #9C27B0;
+        }
+
+        .message.answer {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
+            border-left-color: #4CAF50;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: #9C27B0;
+        }
+
+        .answer .label {
+            color: #4CAF50;
+        }
+
+        .text {
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #7B1FA2;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #9C27B0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #9C27B0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>플립플롭은 어떻게 기억해?</h1>
+
+        <div class="conversation">
+            <div class="message question">
+                <span class="label">Q. 전기 회로로 어떻게 메모리를 만들어?</span>
+                <p class="text">
+                    논리 게이트는 계산을 하는데, 데이터를 저장하려면 어떻게 해야 하나요? 플립플롭(Flip-Flop)이 뭔가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    플립플롭은 <strong>1비트를 기억할 수 있는 회로</strong>야! 논리 게이트를 특별한 방식으로 연결하면 돼:
+                </p>
+                <div class="formula">
+                    조합 논리 vs 순차 논리:<br><br>
+                    조합 논리 (Combinational Logic):<br>
+                    - 입력 → [게이트] → 출력<br>
+                    - 과거 상태 기억 안 함<br>
+                    - 예: 가산기, 멀티플렉서<br><br>
+                    순차 논리 (Sequential Logic):<br>
+                    - 입력 + 현재 상태 → [게이트 + 피드백] → 출력 + 다음 상태<br>
+                    - 과거 상태 기억함!<br>
+                    - 예: 플립플롭, 카운터, 메모리
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    플립플롭의 핵심은 <strong>피드백(Feedback)</strong>이야. 출력을 다시 입력으로 돌려서 상태를 유지해!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. SR 래치가 뭔가요?</span>
+                <p class="text">
+                    가장 간단한 메모리 회로는 어떻게 생겼나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    <strong>SR 래치(Set-Reset Latch)</strong>가 가장 기본이야. NOR 게이트 2개면 만들 수 있어:
+                </p>
+                <div class="formula">
+                    SR 래치 (NOR 게이트 2개):<br>
+                         ┌────┐<br>
+                    S ───┤NOR1├───┬─── Q (출력)<br>
+                     ┌───┤    │   │<br>
+                     │   └────┘   │<br>
+                     │            │<br>
+                     │   ┌────┐   │<br>
+                     └───┤NOR2├───┴─── Q' (반전 출력)<br>
+                    R ───┤    │<br>
+                         └────┘
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>동작:</strong>
+                </p>
+                <div class="formula">
+                    진리표:<br>
+                    S | R | Q | Q' | 설명<br>
+                    0 | 0 | Q | Q' | 유지 (이전 상태 기억!)<br>
+                    1 | 0 | 1 | 0  | Set (Q를 1로)<br>
+                    0 | 1 | 0 | 1  | Reset (Q를 0으로)<br>
+                    1 | 1 | ? | ?  | 금지 (불안정)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>핵심 원리:</strong>
+                </p>
+                <ul>
+                    <li><strong>S=1, R=0:</strong> Q가 1로 설정되고 계속 유지</li>
+                    <li><strong>S=0, R=1:</strong> Q가 0으로 리셋되고 계속 유지</li>
+                    <li><strong>S=0, R=0:</strong> 이전 상태 그대로 유지 (메모리!)</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    피드백 루프 덕분에 <strong>전원만 공급되면 영원히 기억</strong>해. 이게 바로 메모리의 시작이야!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. D 플립플롭은 뭐가 다른가요?</span>
+                <p class="text">
+                    실제 메모리에서는 D 플립플롭을 쓴다는데, SR 래치랑 뭐가 다른가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    <strong>D 플립플롭(Data/Delay Flip-Flop)</strong>은 SR 래치를 개량한 거야. <strong>클럭 신호</strong>로 제어돼:
+                </p>
+                <div class="formula">
+                    D 플립플롭:<br>
+                    입력: D (Data), CLK (Clock)<br>
+                    출력: Q, Q'<br><br>
+                    동작:<br>
+                    CLK 상승 엣지(↑)에서만 동작<br>
+                    → Q = D (D 값을 Q에 복사)<br>
+                    → 그 외 시간엔 Q 유지
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>D 플립플롭의 장점:</strong>
+                </p>
+                <ul>
+                    <li><strong>금지 상태 없음:</strong> D 하나만 입력 (SR의 문제 해결)</li>
+                    <li><strong>클럭 동기화:</strong> 정확한 타이밍 제어</li>
+                    <li><strong>간단:</strong> D=0이면 Reset, D=1이면 Set</li>
+                </ul>
+                <div class="formula">
+                    타이밍 다이어그램:<br>
+                    CLK: _|‾|_|‾|_|‾|_ (클럭 신호)<br>
+                         ↑  ↑  ↑<br>
+                    D:   0  1  1  0  (입력 데이터)<br>
+                    Q:   0  0  1  1  0 (↑에서만 변화)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    CPU 레지스터, RAM, SSD 모두 <strong>D 플립플롭의 발전형</strong>이야!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 레지스터는 어떻게 만드나요?</span>
+                <p class="text">
+                    CPU에서 말하는 '레지스터'도 플립플롭으로 만드나요? 32비트 레지스터는 어떻게 만들어지나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    맞아! <strong>D 플립플롭 여러 개를 병렬 연결</strong>하면 레지스터가 돼:
+                </p>
+                <div class="formula">
+                    8비트 레지스터:<br>
+                    D0 ─[D FF]─ Q0 ──┐<br>
+                    D1 ─[D FF]─ Q1 ──┤<br>
+                    D2 ─[D FF]─ Q2 ──┤<br>
+                    D3 ─[D FF]─ Q3 ──┼── 8비트 출력<br>
+                    D4 ─[D FF]─ Q4 ──┤<br>
+                    D5 ─[D FF]─ Q5 ──┤<br>
+                    D6 ─[D FF]─ Q6 ──┤<br>
+                    D7 ─[D FF]─ Q7 ──┘<br>
+                         │<br>
+                        CLK (공통 클럭)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>레지스터 종류:</strong>
+                </p>
+                <ul>
+                    <li><strong>데이터 레지스터:</strong> 일반 데이터 저장 (8, 16, 32, 64비트)</li>
+                    <li><strong>시프트 레지스터:</strong> 비트를 왼쪽/오른쪽으로 이동</li>
+                    <li><strong>카운터:</strong> 클럭마다 1씩 증가 (0, 1, 2, 3...)</li>
+                </ul>
+                <div class="formula">
+                    CPU 레지스터 예시 (x86):<br>
+                    EAX: 32비트 범용 레지스터 (누산기)<br>
+                    EBX: 32비트 범용 레지스터 (베이스)<br>
+                    ECX: 32비트 범용 레지스터 (카운터)<br>
+                    EDX: 32비트 범용 레지스터 (데이터)<br>
+                    ...<br>
+                    각각 32개 D 플립플롭으로 구성!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    최신 64비트 CPU는 <strong>수백 개의 64비트 레지스터</strong>를 가지고 있어. 각 레지스터마다 64개 플립플롭!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. RAM은 플립플롭으로 만드나요?</span>
+                <p class="text">
+                    RAM(Random Access Memory)도 플립플롭의 일종인가요? 몇 기가바이트나 되는데...
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    RAM은 두 가지 종류가 있어:
+                </p>
+                <div class="formula">
+                    SRAM (Static RAM):<br>
+                    - 구조: 6개 트랜지스터로 1비트 (플립플롭 변형)<br>
+                    - 속도: 매우 빠름<br>
+                    - 전력: 중간 (전원 있으면 유지)<br>
+                    - 크기: 큼 (집적도 낮음)<br>
+                    - 용도: CPU 캐시 (L1, L2, L3)<br><br>
+                    DRAM (Dynamic RAM):<br>
+                    - 구조: 1개 트랜지스터 + 1개 커패시터<br>
+                    - 속도: 느림 (SRAM 대비)<br>
+                    - 전력: 낮음<br>
+                    - 크기: 작음 (집적도 높음)<br>
+                    - 주의: 커패시터 방전 → 주기적 리프레시 필요<br>
+                    - 용도: 메인 메모리 (GB 단위)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>메모리 계층:</strong>
+                </p>
+                <div class="formula">
+                    레지스터 (플립플롭): 수백 바이트, 0.3ns<br>
+                    ↓<br>
+                    L1 캐시 (SRAM): 수십 KB, 1ns<br>
+                    ↓<br>
+                    L2 캐시 (SRAM): 수백 KB, 3ns<br>
+                    ↓<br>
+                    L3 캐시 (SRAM): 수 MB, 10ns<br>
+                    ↓<br>
+                    RAM (DRAM): 수 GB, 50~100ns<br>
+                    ↓<br>
+                    SSD (NAND Flash): 수백 GB~TB, 0.1ms<br>
+                    ↓<br>
+                    HDD (자기): 수 TB, 10ms
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>왜 DRAM을 쓰나:</strong>
+                </p>
+                <ul>
+                    <li>SRAM 1비트 = 6 트랜지스터</li>
+                    <li>DRAM 1비트 = 1 트랜지스터 + 1 커패시터</li>
+                    <li>16GB RAM을 SRAM으로 만들면 엄청나게 비싸고 공간 많이 차지</li>
+                    <li>DRAM은 리프레시 필요하지만 용량 대비 저렴</li>
+                </ul>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 카운터는 어떻게 만드나요?</span>
+                <p class="text">
+                    플립플롭으로 숫자를 세는 회로도 만들 수 있나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    <strong>T 플립플롭(Toggle Flip-Flop)</strong>이나 <strong>JK 플립플롭</strong>을 연결하면 카운터가 돼:
+                </p>
+                <div class="formula">
+                    T 플립플롭:<br>
+                    T=1일 때, 클럭마다 Q가 0↔1 반전 (토글)<br><br>
+                    2비트 리플 카운터:<br>
+                    CLK ─[T FF0]─ Q0 ─[T FF1]─ Q1<br>
+                         (LSB)         (MSB)<br><br>
+                    CLK: _|‾|_|‾|_|‾|_|‾|_<br>
+                    Q0:  0 1 0 1 0 1 0 1 (매 클럭마다 반전)<br>
+                    Q1:  0 0 1 1 0 0 1 1 (Q0 엣지마다 반전)<br>
+                    값:  0 1 2 3 0 1 2 3 (2진수로 카운트!)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>카운터 종류:</strong>
+                </p>
+                <ul>
+                    <li><strong>리플 카운터:</strong> 순차적으로 전파 (느림)</li>
+                    <li><strong>동기식 카운터:</strong> 모든 FF가 동시에 클럭 (빠름)</li>
+                    <li><strong>업/다운 카운터:</strong> 증가/감소 선택 가능</li>
+                    <li><strong>링 카운터:</strong> 1비트만 1로 순환</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>응용 예:</strong>
+                </p>
+                <ul>
+                    <li><strong>디지털 시계:</strong> 초/분/시 카운터</li>
+                    <li><strong>주파수 분주:</strong> 1MHz → 1kHz (1000 카운트)</li>
+                    <li><strong>타이머:</strong> 일정 시간 후 신호 발생</li>
+                    <li><strong>시퀀서:</strong> 순차적으로 장치 제어</li>
+                </ul>
+                <div class="formula">
+                    디지털 시계 예시:<br>
+                    32.768kHz 수정 → 15비트 카운터 → 1Hz<br>
+                    → 초 카운터 (0~59)<br>
+                    → 분 카운터 (0~59)<br>
+                    → 시 카운터 (0~23)<br>
+                    모두 플립플롭으로 구성!
+                </div>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 플립플롭에서 CPU까지 어떻게 진화하나요?</span>
+                <p class="text">
+                    플립플롭 1비트에서 시작해서 어떻게 완전한 CPU가 되나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    단계별로 쌓아 올라가:
+                </p>
+                <div class="formula">
+                    컴퓨터 구조 계층:<br><br>
+                    1. 트랜지스터 (수백억 개)<br>
+                    ↓<br>
+                    2. 논리 게이트 (AND, OR, NOT 등)<br>
+                    ↓<br>
+                    3. 플립플롭 (1비트 메모리)<br>
+                    ↓<br>
+                    4. 레지스터 (8/16/32/64비트 저장)<br>
+                    ↓<br>
+                    5. ALU (산술논리연산장치)<br>
+                       - 가산기, 시프터, 비교기<br>
+                    ↓<br>
+                    6. 제어 장치 (Control Unit)<br>
+                       - 명령어 디코더<br>
+                       - 시퀀서<br>
+                    ↓<br>
+                    7. CPU (프로세서)<br>
+                       - 레지스터 파일<br>
+                       - ALU<br>
+                       - 제어 장치<br>
+                       - 캐시<br>
+                    ↓<br>
+                    8. 컴퓨터 시스템<br>
+                       - CPU + RAM + 주변 장치
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>간단한 CPU의 구성 요소:</strong>
+                </p>
+                <ul>
+                    <li><strong>프로그램 카운터(PC):</strong> 다음 명령어 주소 (레지스터)</li>
+                    <li><strong>명령어 레지스터(IR):</strong> 현재 명령어 저장</li>
+                    <li><strong>범용 레지스터:</strong> 데이터 임시 저장 (A, B, C...)</li>
+                    <li><strong>ALU:</strong> 덧셈, 뺄셈, AND, OR 등</li>
+                    <li><strong>제어 장치:</strong> 명령어 해석 & 실행</li>
+                </ul>
+                <div class="formula">
+                    명령어 실행 사이클 (Fetch-Decode-Execute):<br><br>
+                    1. Fetch: 메모리에서 명령어 읽기<br>
+                       PC → 주소 → RAM → IR<br>
+                    2. Decode: 명령어 해석<br>
+                       IR → 제어 장치 → 신호 생성<br>
+                    3. Execute: 명령어 실행<br>
+                       레지스터 → ALU → 결과 저장<br>
+                    4. PC 증가 (다음 명령어로)<br><br>
+                    → 반복!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    놀랍게도, <strong>플립플롭 수천 개만 있으면 간단한 CPU를 만들 수 있어</strong>! Ben Eater의 8비트 CPU 프로젝트는 7400 시리즈 IC로 실제 작동하는 컴퓨터를 만들었어.
+                </p>
+                <p class="text" style="margin-top: 15px;">
+                    현대 CPU는 이 원리를 <strong>나노 스케일로 수십억 번 반복</strong>한 거야. 기본 원리는 똑같아!
+                </p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>

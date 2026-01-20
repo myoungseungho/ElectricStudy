@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>변전소는 왜 필요해? - 전력공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #00BCD4;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #B2EBF2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #00838F;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #E0F7FA;
+            border: 2px solid #00BCD4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #00838F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전력공학 목록</a>
+
+        <header class="header">
+            <h1>변전소는 왜 필요해?</h1>
+            <p>전기의 중간 정류장</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 집 근처에 큰 전기 시설 본 적 있어?</div>
+            <div class="a">
+                <p>높은 담장에 <span class="highlight">위험 표시</span> 붙어있고,<br>
+                안에 큰 철탑과 이상한 기기들 있는 곳?</p>
+                <p>그게 바로 <span class="key-point">변전소</span>야!</p>
+                <p>변전소 = <span class="highlight">Substation</span><br>
+                = 전압을 바꿔주는(變電) 곳</p>
+                <p>발전소에서 나온 <span class="warning">초고압 전기</span>를<br>
+                우리가 쓸 수 있는 <span class="key-point">낮은 전압</span>으로 변환해줘.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 한 번에 220V로 못 바꿔? 왜 여러 번?</div>
+            <div class="a">
+                <p><span class="warning">너무 큰 차이</span>니까!</p>
+                <p>발전소 → 우리 집 전압 변화:</p>
+                <p>22,000V (발전소)<br>
+                → 345,000V (승압 변전소, 송전용)<br>
+                → 154,000V (1차 변전소)<br>
+                → 22,900V (2차 변전소, 배전용)<br>
+                → 220V (주상변압기, 우리 집)</p>
+                <p>한 번에 345kV → 220V 바꾸면:</p>
+                <p>• 변압기가 엄청 커짐<br>
+                • 효율 떨어짐<br>
+                • 안전 문제</p>
+                <p>그래서 <span class="highlight">단계적으로 낮춰</span>!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">🏢 변전소 시스템 - 전압 변환의 모든 단계
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[발전소] ⚡ 전기 생산!
+┌─────────────────────────────────────────┐
+│  터빈 → 발전기 → 22,000V (22kV) 생산    │
+└─────────────────────────────────────────┘
+          ↓
+    ┌──────────┐
+    │ 변압기 ⬆️  │ 승압 변전소
+    │ 22kV →   │
+    │ 345kV    │
+    └──────────┘
+          ↓
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  초고압 송전선 (345kV ~ 765kV)
+  🗼 송전탑 높이: 60m+
+  거리: 100~300km
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          ↓
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ [1차 변전소] 🏭 대형 변전소          ┃
+┃ ┌────────────────────────────────┐ ┃
+┃ │  345kV 입력                    │ ┃
+┃ │        ↓                       │ ┃
+┃ │  ┌──────────┐                  │ ┃
+┃ │  │ 변압기 ⬇️  │ 수십 톤!        │ ┃
+┃ │  │ 345kV →  │                  │ ┃
+┃ │  │ 154kV    │                  │ ┃
+┃ │  └──────────┘                  │ ┃
+┃ │        ↓                       │ ┃
+┃ │  주요 장비:                    │ ┃
+┃ │  • 변압기 (초대형)             │ ┃
+┃ │  • 차단기 (사고 시 자동 차단)  │ ┃
+┃ │  • 피뢰기 (낙뢰 보호)          │ ┃
+┃ │  • 개폐기 (수동 조작)          │ ┃
+┃ │  154kV 출력                    │ ┃
+┃ └────────────────────────────────┘ ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+          ↓
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+  송전선 (154kV)
+  거리: 20~50km
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+          ↓
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ [2차 변전소] 🏢 도시 내부 변전소    ┃
+┃ ┌────────────────────────────────┐ ┃
+┃ │  154kV 입력                    │ ┃
+┃ │        ↓                       │ ┃
+┃ │  ┌──────────┐                  │ ┃
+┃ │  │ 변압기 ⬇️  │                  │ ┃
+┃ │  │ 154kV →  │                  │ ┃
+┃ │  │ 22.9kV   │                  │ ┃
+┃ │  └──────────┘                  │ ┃
+┃ │        ↓                       │ ┃
+┃ │  배전 전압으로 변환            │ ┃
+┃ │  22.9kV 출력                   │ ┃
+┃ └────────────────────────────────┘ ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+          ↓
+━━━━━━━━━━━━━━━━━
+  배전선 (22.9kV)
+  🌲 전봇대
+  거리: 1~10km
+━━━━━━━━━━━━━━━━━
+          ↓
+┌─────────────────────────────────────────┐
+│ [주상변압기] 전봇대 위 원통형 🌲        │
+│ ┌────────────┐                          │
+│ │ 변압기 ⬇️    │ 마지막 변환!            │
+│ │ 22.9kV →   │                          │
+│ │ 220V       │                          │
+│ └────────────┘                          │
+│ 크기: 원통 (지름 30cm, 높이 80cm)      │
+│ 무게: 약 200kg                          │
+└─────────────────────────────────────────┘
+          ↓
+━━━━━━
+  인입선 (220V)
+  거리: 수십 m
+━━━━━━
+          ↓
+┌─────────────────────────────────────────┐
+│ [우리 집] 🏠                             │
+│ 전기 계량기 → 차단기 → 콘센트 💡        │
+│ 220V 60Hz 사용!                         │
+└─────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 전압 변환 흐름도:
+
+발전소    승압    1차 변전소   2차 변전소   주상변압기   가정
+22kV  →  345kV  →  154kV   →   22.9kV  →   220V   → 🏠
+
+⬆️ 승압     ⬇️ 강압     ⬇️ 강압      ⬇️ 강압
+
+💡 왜 단계적으로?
+   • 한 번에 큰 전압 변환 = 비효율적
+   • 단계적 변환 = 효율↑, 안전↑
+   • 각 구간에 맞는 최적 전압 사용
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 변전소 주요 설비:
+
+┌────────────────────────────────────────┐
+│ 1. 변압기 (Transformer)                │
+│    전압 변환 (코일 비율로)             │
+│    크기: 수 톤 ~ 수십 톤               │
+│                                        │
+│ 2. 차단기 (Circuit Breaker)            │
+│    사고 시 0.05초 이내 자동 차단       │
+│    SF6 가스 절연                       │
+│                                        │
+│ 3. 피뢰기 (Lightning Arrester)         │
+│    낙뢰를 땅으로 방전                  │
+│    설비 보호                           │
+│                                        │
+│ 4. 개폐기 (Disconnector)               │
+│    수동으로 회로 개폐                  │
+│    유지보수 시 사용                    │
+│                                        │
+│ 5. 계측 장비                           │
+│    전압, 전류, 주파수 실시간 감시      │
+│    원격 제어실과 연결                  │
+└────────────────────────────────────────┘</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 변전소 안에는 뭐가 있어?</div>
+            <div class="a">
+                <p>핵심 장비들:</p>
+                <p>1. <span class="highlight">변압기(Transformer)</span><br>
+                → 전압 올리거나 내림<br>
+                → 엄청 큼 (수 톤~수십 톤)</p>
+                <p>2. <span class="key-point">차단기(Circuit Breaker)</span><br>
+                → 사고 시 자동 차단<br>
+                → 순간적으로 회로 끊음</p>
+                <p>3. <span class="key-point">개폐기(Switch)</span><br>
+                → 수동으로 선로 연결/차단</p>
+                <p>4. <span class="highlight">피뢰기(Lightning Arrester)</span><br>
+                → 낙뢰 방전, 설비 보호</p>
+                <p>5. <span class="key-point">계측/제어 설비</span><br>
+                → 전압, 전류, 주파수 감시</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>🚉 비유: 기차역 환승 시스템</strong><br><br>
+            고속철(KTX) = 초고압 송전선<br>
+            → 빠르지만 역이 적음<br><br>
+            일반열차 = 중간 전압 송전<br>
+            → 중간 도시 정차<br><br>
+            지하철 = 배전선<br>
+            → 동네마다 정차<br><br>
+            변전소 = 환승역!<br>
+            고속→일반→지하철로 갈아타는 곳<br>
+            전기도 전압을 "환승"하며 이동!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 변전소가 고장나면?</div>
+            <div class="a">
+                <p><span class="warning">해당 지역 정전!</span></p>
+                <p>하지만 현대 전력망은 <span class="highlight">다중화</span>되어 있어:</p>
+                <p>• 주 선로 + 예비 선로<br>
+                • 변전소 A 고장 → 변전소 B가 부담<br>
+                • 자동 전환 시스템</p>
+                <p>그래서 변전소 고장으로 인한 정전은 드물어.</p>
+                <p>2011년 9.15 대정전도 사실 <span class="warning">발전량 부족</span>이 원인이었지,<br>
+                변전소 고장은 아니었어.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 변전소는 왜 위험해 보여?</div>
+            <div class="a">
+                <p>실제로 <span class="warning">매우 위험</span>해!</p>
+                <p>변전소 내부:</p>
+                <p>• 수만~수십만 볼트 전압<br>
+                • 접근만 해도 <span class="warning">아크 방전</span> 가능<br>
+                • 큰 전류 → 화재 위험</p>
+                <p>그래서:</p>
+                <p>• 높은 담장 설치<br>
+                • 출입 통제 철저<br>
+                • 전문 기술자만 출입<br>
+                • 안전거리 유지 필수</p>
+                <p><span class="key-point">절대 담 넘어 들어가지 마!</span><br>
+                무인 시설이라도 CCTV 감시 중이고,<br>
+                생명 위험 + 법적 처벌 대상이야.</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 변전소의 역할</h3>
+            <ul>
+                <li>변전소 = <strong>전압을 변환</strong>하는 시설</li>
+                <li>단계적 변환: <strong>345kV → 154kV → 22.9kV → 220V</strong></li>
+                <li>주요 설비: <strong>변압기, 차단기, 개폐기, 피뢰기</strong></li>
+                <li>전기의 <strong>"환승역"</strong> 역할</li>
+                <li>고장 시 정전 가능, 하지만 <strong>다중화</strong>로 보완</li>
+                <li><strong>매우 위험!</strong> 절대 무단 출입 금지</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../07-frequency-60hz/">← 이전: 주파수 60Hz는 무슨 의미야?</a>
+            <a href="../09-circuit-breaker/">다음: 집 전기 차단기는 어떻게 작동해? →</a>
+        </div>
+    </div>
+</body>
+</html>
