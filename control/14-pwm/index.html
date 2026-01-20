@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWM으로 모터 속도를 조절한다? - 제어공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .qa-container {
+            margin: 2rem 0;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 4px solid #607D8B;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .question h3 {
+            color: #607D8B;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer {
+            padding: 1.5rem;
+            background: #fff;
+            border-left: 4px solid #90A4AE;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .answer h3 {
+            color: #455A64;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background-color: #E3F2FD;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #455A64;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PWM으로 모터 속도를 조절한다?</h1>
+            <p>ON/OFF만 있는데 어떻게 중간 속도가 나와?</p>
+        </header>
+
+        <div class="content">
+            <div class="qa-container">
+                <div class="question">
+                    <h3>Q1. ON/OFF만 있는데 어떻게 중간 속도가 나와?</h3>
+                    <p>디지털은 0 아니면 1인데 중간값이 가능한가요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A1. 빠르게 켰다 끄기를 반복해서 평균 전력을 조절해</h3>
+                    <p><strong>PWM (Pulse Width Modulation)</strong>은 디지털로 아날로그를 흉내내는 기술이에요:</p>
+
+                    <div class="highlight">
+                        <strong>PWM의 원리:</strong>
+                        <pre>
+ON/OFF를 빠르게 반복 (예: 1000Hz = 1ms 주기)
+
+듀티 사이클 50% (0.5ms ON, 0.5ms OFF):
+━━━━━━    ━━━━━━    ━━━━━━
+      ━━━━      ━━━━      ━━━━
+
+→ 평균 전압: 5V × 50% = 2.5V
+→ 모터는 반속도로 회전
+
+듀티 사이클 75% (0.75ms ON, 0.25ms OFF):
+━━━━━━━━  ━━━━━━━━  ━━━━━━━━
+        ━━        ━━        ━━
+
+→ 평균 전압: 5V × 75% = 3.75V
+→ 모터는 75% 속도
+                        </pre>
+
+                        <strong>듀티 사이클(Duty Cycle):</strong>
+                        <ul>
+                            <li><strong>0%:</strong> 항상 OFF → 0V → 정지</li>
+                            <li><strong>25%:</strong> 1/4 시간만 ON → 1.25V → 느림</li>
+                            <li><strong>50%:</strong> 절반 ON → 2.5V → 중간</li>
+                            <li><strong>75%:</strong> 3/4 시간 ON → 3.75V → 빠름</li>
+                            <li><strong>100%:</strong> 항상 ON → 5V → 최고속</li>
+                        </ul>
+
+                        <strong>왜 모터가 속는가?</strong>
+                        <ul>
+                            <li>모터에는 <strong>관성</strong>이 있음</li>
+                            <li>1ms 단위로 껐다켜져도 못 느낌</li>
+                            <li>평균 전압만 느껴서 그 속도로 회전</li>
+                        </ul>
+                    </div>
+
+                    <p>마치 형광등이 60Hz로 깜빡이는데 눈이 못 느끼는 것처럼, 모터도 고속 PWM은 연속 전압처럼 느껴요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q2. 아두이노에서 PWM은 어떻게 쓰나요?</h3>
+                    <p>코드로는 어떻게 구현하나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A2. analogWrite() 함수로 간단히 사용해</h3>
+                    <p>아두이노는 <strong>하드웨어 PWM</strong>을 내장하고 있어요:</p>
+
+                    <div class="highlight">
+                        <strong>기본 사용법:</strong>
+                        <pre>
+// PWM 핀: 3, 5, 6, 9, 10, 11 (~ 표시 핀)
+
+void setup() {
+  pinMode(9, OUTPUT);
+}
+
+void loop() {
+  // 0 ~ 255 값 (0% ~ 100%)
+  analogWrite(9, 0);    // 0% → 정지
+  delay(1000);
+  analogWrite(9, 64);   // 25% → 느림
+  delay(1000);
+  analogWrite(9, 128);  // 50% → 중간
+  delay(1000);
+  analogWrite(9, 192);  // 75% → 빠름
+  delay(1000);
+  analogWrite(9, 255);  // 100% → 최고속
+  delay(1000);
+}
+                        </pre>
+
+                        <strong>모터 제어 예제:</strong>
+                        <pre>
+// DC 모터 속도 제어 (L298N 드라이버)
+int ENA = 9;  // PWM 핀
+int IN1 = 7;
+int IN2 = 8;
+
+void 전진(int 속도) {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  analogWrite(ENA, 속도);  // 0~255
+}
+
+void loop() {
+  전진(100);   // 천천히
+  delay(2000);
+  전진(200);   // 빠르게
+  delay(2000);
+}
+                        </pre>
+
+                        <strong>PID와 결합:</strong>
+                        <pre>
+float PID출력 = Kp*오차 + Ki*누적 + Kd*변화;
+PID출력 = constrain(PID출력, 0, 255);
+analogWrite(모터핀, PID출력);  // PID 출력을 PWM으로
+                        </pre>
+
+                        <strong>PWM 주파수:</strong>
+                        <ul>
+                            <li>아두이노 기본: 490Hz (핀 5,6은 980Hz)</li>
+                            <li>모터: 490Hz면 충분 (귀 안 들림)</li>
+                            <li>LED: 200Hz 이상 (깜빡임 안 보임)</li>
+                            <li>고급: 타이머 레지스터로 주파수 변경 가능</li>
+                        </ul>
+                    </div>
+
+                    <p>analogWrite()는 내부에서 자동으로 PWM을 만들어줘서 매우 간편해요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q3. LED 밝기도 PWM으로 조절하나요?</h3>
+                    <p>LED도 중간 밝기가 가능한가요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A3. PWM으로 평균 전류를 조절해서 밝기 조절해</h3>
+                    <p>LED는 PWM의 완벽한 응용 사례예요:</p>
+
+                    <div class="highlight">
+                        <strong>LED PWM 제어:</strong>
+                        <pre>
+// LED 밝기 서서히 증가 (페이드 인)
+int LED핀 = 9;
+
+void loop() {
+  for (int 밝기 = 0; 밝기 <= 255; 밝기++) {
+    analogWrite(LED핀, 밝기);
+    delay(10);
+  }
+  // 서서히 감소 (페이드 아웃)
+  for (int 밝기 = 255; 밝기 >= 0; 밝기--) {
+    analogWrite(LED핀, 밝기);
+    delay(10);
+  }
+}
+                        </pre>
+
+                        <strong>RGB LED 색상 제어:</strong>
+                        <pre>
+int RED = 9, GREEN = 10, BLUE = 11;
+
+void 색상(int r, int g, int b) {
+  analogWrite(RED, r);
+  analogWrite(GREEN, g);
+  analogWrite(BLUE, b);
+}
+
+void loop() {
+  색상(255, 0, 0);     // 빨강
+  delay(1000);
+  색상(0, 255, 0);     // 초록
+  delay(1000);
+  색상(0, 0, 255);     // 파랑
+  delay(1000);
+  색상(255, 255, 0);   // 노랑
+  delay(1000);
+  색상(128, 0, 128);   // 보라 (중간 밝기)
+}
+                        </pre>
+
+                        <strong>PWM vs 전류 제한:</strong>
+                        <ul>
+                            <li><strong>전류 제한 (저항):</strong>
+                                <ul>
+                                    <li>저항으로 밝기 조절</li>
+                                    <li>단점: 에너지 낭비 (저항에서 열로)</li>
+                                    <li>고정값, 조절 불가</li>
+                                </ul>
+                            </li>
+                            <li><strong>PWM:</strong>
+                                <ul>
+                                    <li>ON일 때만 전류 흐름</li>
+                                    <li>장점: 에너지 효율 높음 (90% 이상)</li>
+                                    <li>프로그램으로 자유롭게 조절</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <p>스마트폰 화면 밝기, TV 백라이트도 모두 PWM으로 제어해요. 전력 절약에 탁월하죠!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q4. PWM 주파수가 중요한가요?</h3>
+                    <p>빠르게만 하면 되는 거 아닌가요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A4. 용도에 따라 적절한 주파수가 있어</h3>
+                    <p>PWM 주파수 선택은 <strong>응답성과 노이즈</strong>의 균형이에요:</p>
+
+                    <div class="highlight">
+                        <strong>주파수별 특성:</strong>
+                        <ul>
+                            <li><strong>낮은 주파수 (< 100Hz):</strong>
+                                <ul>
+                                    <li>귀에 들림 (삐 소리)</li>
+                                    <li>LED 깜빡임 보임</li>
+                                    <li>모터 토크 리플 심함</li>
+                                    <li>장점: 구현 쉬움</li>
+                                </ul>
+                            </li>
+                            <li><strong>중간 주파수 (100Hz ~ 20kHz):</strong>
+                                <ul>
+                                    <li>가청 주파수 범위</li>
+                                    <li>모터: 소음 발생 가능</li>
+                                    <li>LED: 200Hz 이상이면 깜빡임 안 보임</li>
+                                    <li>일반적으로 사용 (아두이노 기본 490Hz)</li>
+                                </ul>
+                            </li>
+                            <li><strong>높은 주파수 (> 20kHz):</strong>
+                                <ul>
+                                    <li>초음파 영역 (사람 못 들음)</li>
+                                    <li>고급 모터 드라이버 (20~100kHz)</li>
+                                    <li>단점: 스위칭 손실 증가 (발열)</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>용도별 권장 주파수:</strong>
+                        <pre>
+LED 밝기: 200Hz ~ 1kHz (깜빡임 방지)
+DC 모터: 1kHz ~ 20kHz (소음 최소화)
+서보모터: 50Hz 고정 (표준)
+전원 공급: 50kHz ~ 1MHz (효율)
+오디오 PWM: 40kHz 이상 (가청 범위 벗어남)
+                        </pre>
+
+                        <strong>아두이노 주파수 변경:</strong>
+                        <pre>
+// 핀 9, 10을 31kHz로 (기본 490Hz)
+// Timer1 레지스터 조작
+TCCR1B = (TCCR1B & 0xF8) | 0x01;
+
+// 주의: 복잡하고 다른 기능 영향 줄 수 있음
+                        </pre>
+                    </div>
+
+                    <p>대부분은 기본 주파수로 충분해요. 소음이나 깜빡임이 문제면 주파수를 올리면 돼요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q5. PWM으로 히터나 쿨러도 제어하나요?</h3>
+                    <p>온도 제어에도 쓰이나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A5. 큰 전력 장치는 릴레이나 SSR로 PWM해</h3>
+                    <p>고전력 장치는 <strong>스위칭 소자</strong>가 필요해요:</p>
+
+                    <div class="highlight">
+                        <strong>PWM 히터 제어:</strong>
+                        <pre>
+문제:
+- 히터는 수백 와트 ~ 수 킬로와트
+- 아두이노 핀은 최대 40mA
+- 직접 연결 불가!
+
+해결책:
+1. 릴레이 (Relay)
+   - 아두이노 → 릴레이 → 히터
+   - 기계식 스위치 (딸깍 소리)
+   - 수명: 10만회 정도
+   - 느린 PWM (0.1Hz ~ 1Hz)
+
+2. SSR (Solid State Relay)
+   - 반도체 스위치 (무음)
+   - 수명: 거의 무한
+   - 빠른 PWM 가능 (수백 Hz)
+   - 비쌈
+
+3. MOSFET / IGBT
+   - 매우 빠른 스위칭 (kHz)
+   - 직접 회로 설계 필요
+   - 전력 전자 지식 필요
+                        </pre>
+
+                        <strong>히터 제어 예제:</strong>
+                        <pre>
+// SSR로 히터 제어 (느린 PWM)
+int 히터핀 = 8;
+int 주기 = 10;  // 10초
+
+void loop() {
+  float 온도 = 센서.읽기();
+  float 오차 = 목표온도 - 온도;
+
+  float PID출력 = PID계산(오차);  // 0.0 ~ 1.0
+  int ON시간 = PID출력 * 주기 * 1000;  // ms
+
+  digitalWrite(히터핀, HIGH);
+  delay(ON시간);
+  digitalWrite(히터핀, LOW);
+  delay(주기*1000 - ON시간);
+}
+                        </pre>
+
+                        <strong>주의사항:</strong>
+                        <ul>
+                            <li>히터는 느린 시스템 → 느린 PWM (10초 주기) 충분</li>
+                            <li>릴레이는 너무 자주 껐다켜지면 수명 단축</li>
+                            <li>전기 안전 (감전 주의, 차단기 설치)</li>
+                            <li>과열 방지 (온도 상한 설정)</li>
+                        </ul>
+                    </div>
+
+                    <p>3D 프린터 노즐, 온풍기, 전기장판 등이 모두 이 방식으로 제어돼요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q6. PWM의 한계는 뭐예요?</h3>
+                    <p>단점도 있나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A6. 노이즈, 고조파, EMI 문제가 있어</h3>
+                    <p>PWM도 만능은 아니에요:</p>
+
+                    <div class="highlight">
+                        <strong>PWM의 단점:</strong>
+                        <ul>
+                            <li><strong>전자기 노이즈 (EMI):</strong>
+                                <ul>
+                                    <li>빠른 스위칭 → 전파 방출</li>
+                                    <li>다른 전자기기 간섭</li>
+                                    <li>대책: 필터, 차폐</li>
+                                </ul>
+                            </li>
+                            <li><strong>고조파 (Harmonics):</strong>
+                                <ul>
+                                    <li>기본 주파수의 배수 주파수 발생</li>
+                                    <li>모터 발열, 효율 감소</li>
+                                    <li>대책: LC 필터</li>
+                                </ul>
+                            </li>
+                            <li><strong>스위칭 손실:</strong>
+                                <ul>
+                                    <li>ON/OFF 전환 순간 손실</li>
+                                    <li>주파수 높을수록 손실 증가</li>
+                                    <li>MOSFET/IGBT 발열</li>
+                                </ul>
+                            </li>
+                            <li><strong>토크 리플:</strong>
+                                <ul>
+                                    <li>모터가 미세하게 떨림</li>
+                                    <li>정밀 제어에 문제</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>대안:</strong>
+                        <ul>
+                            <li><strong>DAC (Digital to Analog Converter):</strong>
+                                <ul>
+                                    <li>진짜 아날로그 전압 출력</li>
+                                    <li>노이즈 없음</li>
+                                    <li>단점: 비쌈, 큰 전력 불가</li>
+                                </ul>
+                            </li>
+                            <li><strong>선형 전원:</strong>
+                                <ul>
+                                    <li>전압 조정기 (LM317 등)</li>
+                                    <li>깨끗한 출력</li>
+                                    <li>단점: 효율 낮음 (50~70%)</li>
+                                </ul>
+                            </li>
+                            <li><strong>브러시리스 모터 + ESC:</strong>
+                                <ul>
+                                    <li>정현파 구동 (BLDC)</li>
+                                    <li>부드럽고 효율적</li>
+                                    <li>드론, 전동 공구에 사용</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>PWM 개선 기법:</strong>
+                        <pre>
+// 저역 통과 필터 추가
+PWM → RC 필터 (저항 + 커패시터) → 부드러운 전압
+
+// 고주파 PWM + 작은 필터
+주파수 높이면 필터 간단해짐
+                        </pre>
+                    </div>
+
+                    <p>대부분의 응용에서는 PWM의 장점이 단점을 압도해요. 간단하고 효율적이거든요!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../13-oscillation/index.html" class="btn">이전: 발진 현상</a>
+            <a href="../15-servo-motor/index.html" class="btn">다음: 서보모터 제어</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메모리는 어떻게 0과 1을 저장해? - 반도체/집적회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #7C3AED;
+        }
+
+        h1 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .nav-links {
+            margin-bottom: 30px;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .qa-container {
+            margin: 30px 0;
+        }
+
+        .question {
+            background-color: #f8f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #7C3AED;
+        }
+
+        .question h3 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .question p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .answer {
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #999;
+        }
+
+        .answer h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .answer p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background-color: #e0f2fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #0284c7;
+        }
+
+        .example-box {
+            background-color: #f0fdf4;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #16a34a;
+        }
+
+        .key-point {
+            background-color: #fef3c7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .next-topic {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8f5ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .next-topic a {
+            color: #7C3AED;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .next-topic a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-links">
+            <a href="../index.html">← 목차로</a>
+            <a href="../../index.html">← 홈으로</a>
+        </div>
+
+        <h1>메모리는 어떻게 0과 1을 저장해?</h1>
+        <p class="subtitle">전기 끄면 왜 RAM은 날아가?</p>
+
+        <div class="qa-container">
+            <div class="question">
+                <h3>Q1. 컴퓨터는 0과 1만 사용한다는데 어떻게 저장해요?</h3>
+                <p>메모리는 어떻게 정보를 기억하나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A1. 전기적 상태로 0과 1을 표현해요</h3>
+                <p>메모리는 전기 신호를 이용해 2진수를 저장해요:</p>
+
+                <div class="example-box">
+                    <strong>기본 원리:</strong>
+                    <ul>
+                        <li><strong>1비트:</strong> 0 또는 1, 하나의 정보 단위</li>
+                        <li><strong>0:</strong> 낮은 전압 (0~0.5V) 또는 전하 없음</li>
+                        <li><strong>1:</strong> 높은 전압 (2~3V) 또는 전하 있음</li>
+                        <li><strong>1바이트:</strong> 8비트 = 256가지 값 (0~255)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>저장 방법의 종류:</strong>
+                    <ul>
+                        <li><strong>전기적 저장:</strong> 트랜지스터의 ON/OFF 상태 (SRAM)</li>
+                        <li><strong>전하 저장:</strong> 커패시터에 전하 축적 여부 (DRAM)</li>
+                        <li><strong>자기적 저장:</strong> 자기장 방향 (HDD)</li>
+                        <li><strong>물리적 저장:</strong> 전자 트랩 (플래시 메모리)</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>핵심:</strong> 0과 1은 추상적 개념이지만, 실제로는 전압, 전하, 자기장 같은 물리적 상태로 표현돼요.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q2. RAM과 ROM은 뭐가 달라요?</h3>
+                <p>왜 이름이 다르고 용도가 다른가요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A2. RAM은 읽고 쓰기 가능하지만 휘발성, ROM은 읽기만 가능해요</h3>
+                <p>두 메모리는 특성이 완전히 달라요:</p>
+
+                <div class="example-box">
+                    <strong>RAM (Random Access Memory):</strong>
+                    <ul>
+                        <li><strong>특징:</strong> 읽기/쓰기 자유롭게 가능</li>
+                        <li><strong>속도:</strong> 매우 빠름 (나노초 단위)</li>
+                        <li><strong>휘발성:</strong> 전원 끄면 데이터 사라짐</li>
+                        <li><strong>용도:</strong> 작업 중인 데이터, 프로그램 실행</li>
+                        <li><strong>종류:</strong> DRAM, SRAM</li>
+                        <li><strong>예시:</strong> 컴퓨터 메인 메모리 (8GB, 16GB 등)</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>ROM (Read-Only Memory):</strong>
+                    <ul>
+                        <li><strong>특징:</strong> 읽기만 가능 (쓰기 불가 또는 어려움)</li>
+                        <li><strong>속도:</strong> RAM보다 느림</li>
+                        <li><strong>비휘발성:</strong> 전원 꺼도 데이터 유지</li>
+                        <li><strong>용도:</strong> 펌웨어, BIOS</li>
+                        <li><strong>종류:</strong> PROM, EPROM, EEPROM, Flash</li>
+                        <li><strong>예시:</strong> 마더보드 BIOS 칩</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>현대의 변화:</strong>
+                    <ul>
+                        <li>ROM도 쓰기 가능한 Flash ROM이 주류</li>
+                        <li>EEPROM, Flash는 천천히 쓰기 가능</li>
+                        <li>순수 ROM(쓰기 불가)은 거의 사용 안 함</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>비유:</strong> RAM은 책상 (작업 공간, 치우면 사라짐), ROM은 책장 (영구 보관)이에요.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q3. 왜 전기를 끄면 RAM은 날아가나요?</h3>
+                <p>휘발성이라는 게 정확히 뭔가요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A3. 전원이 필요한 방식으로 데이터를 저장하기 때문이에요</h3>
+                <p>RAM의 저장 방식이 전원 의존적이에요:</p>
+
+                <div class="example-box">
+                    <strong>DRAM의 저장 방식:</strong>
+                    <ul>
+                        <li><strong>구조:</strong> 트랜지스터 1개 + 커패시터 1개</li>
+                        <li><strong>0/1 구분:</strong> 커패시터에 전하 있음/없음</li>
+                        <li><strong>문제:</strong> 전하가 자연스럽게 새어나감</li>
+                        <li><strong>해결:</strong> 수 밀리초마다 리프레시 (재충전)</li>
+                        <li><strong>전원 OFF:</strong> 리프레시 중단 → 수 초 내 모든 데이터 소실</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>SRAM의 저장 방식:</strong>
+                    <ul>
+                        <li><strong>구조:</strong> 트랜지스터 6개로 플립플롭 구성</li>
+                        <li><strong>0/1 구분:</strong> 트랜지스터 회로의 안정 상태</li>
+                        <li><strong>장점:</strong> 리프레시 불필요, 빠름</li>
+                        <li><strong>문제:</strong> 전원이 계속 공급돼야 상태 유지</li>
+                        <li><strong>전원 OFF:</strong> 즉시 모든 데이터 소실</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>왜 휘발성으로 만들까요?</strong>
+                    <ul>
+                        <li><strong>속도:</strong> 비휘발성 메모리는 느림 (Flash는 RAM보다 100배 느림)</li>
+                        <li><strong>내구성:</strong> Flash는 쓰기 횟수 제한 (10만~100만 회)</li>
+                        <li><strong>비용:</strong> DRAM이 Flash보다 빠르고 저렴</li>
+                        <li><strong>용도:</strong> 작업용 메모리는 속도가 최우선</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>비유:</strong> DRAM은 물이 새는 양동이예요. 계속 물을 부어야(리프레시) 유지되고, 물 공급이 끊기면(전원 OFF) 다 빠져나가죠.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q4. 그럼 저장장치(SSD, HDD)는 왜 안 날아가요?</h3>
+                <p>비휘발성 메모리는 어떻게 데이터를 유지하나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A4. 물리적 또는 전기적 상태로 영구 저장해요</h3>
+                <p>비휘발성 메모리는 전원 없이도 정보를 유지해요:</p>
+
+                <div class="example-box">
+                    <strong>HDD (자기 저장):</strong>
+                    <ul>
+                        <li><strong>원리:</strong> 자기 물질에 자기장 방향 기록</li>
+                        <li><strong>0/1:</strong> N극/S극 방향</li>
+                        <li><strong>유지:</strong> 자석처럼 영구적 (수십 년)</li>
+                        <li><strong>읽기:</strong> 자기 헤드로 자기장 감지</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>Flash 메모리 (SSD, USB):</strong>
+                    <ul>
+                        <li><strong>원리:</strong> 플로팅 게이트에 전자 트랩</li>
+                        <li><strong>0/1:</strong> 전자 있음/없음</li>
+                        <li><strong>쓰기:</strong> 높은 전압으로 전자 주입</li>
+                        <li><strong>유지:</strong> 절연체로 감싸서 전자 탈출 방지 (10년 이상)</li>
+                        <li><strong>읽기:</strong> 전자 유무로 전류 변화 감지</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>플래시 메모리의 원리:</strong>
+                    <ul>
+                        <li><strong>플로팅 게이트:</strong> 절연체로 둘러싸인 작은 섬</li>
+                        <li><strong>쓰기:</strong> 터널링 효과로 전자 주입 (10~20V)</li>
+                        <li><strong>저장:</strong> 전자가 갇혀서 못 나감</li>
+                        <li><strong>지우기:</strong> 역전압으로 전자 방출</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>비유:</strong> Flash는 전자를 섬에 가둬놓은 것과 같아요. 전원이 없어도 전자는 갇혀 있어서 정보가 유지되죠.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q5. 메모리 계층 구조가 뭐예요?</h3>
+                <p>캐시, RAM, SSD... 왜 여러 종류가 있나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A5. 속도와 용량, 비용의 균형을 위해서예요</h3>
+                <p>컴퓨터는 여러 층의 메모리를 사용해요:</p>
+
+                <div class="example-box">
+                    <strong>메모리 계층 (위에서 아래로):</strong>
+                    <ol>
+                        <li><strong>CPU 레지스터:</strong> 가장 빠름 (0.25ns), 매우 적음 (KB)</li>
+                        <li><strong>L1 캐시:</strong> 초고속 (1ns), 적음 (32~64KB)</li>
+                        <li><strong>L2 캐시:</strong> 고속 (3~5ns), 보통 (256KB~1MB)</li>
+                        <li><strong>L3 캐시:</strong> 빠름 (10~20ns), 큼 (8~32MB)</li>
+                        <li><strong>RAM:</strong> 중간 속도 (50~100ns), 대용량 (8~64GB)</li>
+                        <li><strong>SSD:</strong> 느림 (100μs), 초대용량 (256GB~4TB)</li>
+                        <li><strong>HDD:</strong> 매우 느림 (5~10ms), 극대용량 (1~20TB)</li>
+                    </ol>
+                </div>
+
+                <div class="info-box">
+                    <strong>속도와 비용:</strong>
+                    <ul>
+                        <li><strong>L1 캐시:</strong> GB당 수백만 원 (매우 비쌈)</li>
+                        <li><strong>RAM:</strong> GB당 5천~1만 원</li>
+                        <li><strong>SSD:</strong> GB당 100~200원</li>
+                        <li><strong>HDD:</strong> GB당 20~50원 (가장 저렴)</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>원리:</strong> 자주 쓰는 데이터는 빠른 메모리에, 가끔 쓰는 데이터는 느리지만 큰 메모리에 저장해요. 이렇게 하면 속도와 용량을 동시에 잡을 수 있죠!
+                </div>
+
+                <p>프로그램이 실행되면 CPU는 먼저 캐시를 확인하고, 없으면 RAM, 없으면 SSD 순으로 찾아요. 90% 이상 캐시에서 찾으면 전체가 빨라 보이죠.</p>
+            </div>
+        </div>
+
+        <div class="next-topic">
+            <p>다음 주제: <a href="../09-dram-sram/index.html">DRAM vs SRAM 뭐가 달라? →</a></p>
+        </div>
+    </div>
+</body>
+</html>

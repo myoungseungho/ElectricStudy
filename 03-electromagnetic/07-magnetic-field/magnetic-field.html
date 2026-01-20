@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전선 주변에 왜 자기장이 생겨? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        h1 { color: #2196F3; margin-bottom: 10px; font-size: 2.5em; border-bottom: 4px solid #2196F3; padding-bottom: 15px; }
+        .subtitle { color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .qa-section { background: #f8f9fa; border-left: 5px solid #2196F3; padding: 25px; margin: 30px 0; border-radius: 10px; }
+        .question { font-size: 1.4em; color: #2196F3; font-weight: bold; margin-bottom: 15px; }
+        .answer { font-size: 1.1em; color: #444; line-height: 1.9; }
+        .key-concept { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 15px; margin: 30px 0; box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3); }
+        .key-concept h3 { margin-bottom: 15px; font-size: 1.5em; }
+        .analogy { background: #fff3cd; border-left: 5px solid #ffc107; padding: 20px; margin: 25px 0; border-radius: 10px; }
+        .analogy-title { color: #f57c00; font-weight: bold; font-size: 1.2em; margin-bottom: 10px; }
+        .visual-box { background: #e3f2fd; padding: 30px; border-radius: 10px; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 1.1em; text-align: center; }
+        .summary-box { background: #e8f5e9; border: 3px solid #4caf50; border-radius: 15px; padding: 25px; margin: 30px 0; }
+        .summary-box h3 { color: #2e7d32; margin-bottom: 15px; }
+        .summary-box ul { list-style-position: inside; color: #1b5e20; }
+        .summary-box li { margin: 10px 0; font-size: 1.05em; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 40px; gap: 20px; }
+        .nav-button { flex: 1; padding: 15px 30px; border: none; border-radius: 25px; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: all 0.3s ease; text-align: center; text-decoration: none; display: inline-block; }
+        .prev-button { background: #6c757d; color: white; }
+        .next-button { background: #2196F3; color: white; }
+        .home-button { background: #4caf50; color: white; }
+        .nav-button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>전선 주변에 왜 자기장이 생겨?</h1>
+        <p class="subtitle">전류가 흐르는 전선 근처에 나침반 놓으면?</p>
+
+        <div class="qa-section">
+            <div class="question">Q. 전류가 흐르면 정말 자기장이 생겨?</div>
+            <div class="answer">
+                그럼! 이건 <strong>외르스테드의 발견</strong>으로 증명됐어.
+                <br><br>
+                실험: 전류가 흐르는 전선 옆에 나침반을 놓으면?
+                <br>→ 나침반 바늘이 전선을 향해 돌아가!
+                <br><br>
+                이건 전선 주변에 자기장이 생겼다는 증거야.
+                <strong>움직이는 전하(전류)는 자기장을 만들어.</strong>
+                <br><br>
+                자기장의 방향은 <strong>오른손 법칙</strong>으로 알 수 있어!
+            </div>
+        </div>
+
+        <div class="visual-box">
+            <strong>오른손 법칙</strong><br><br>
+            엄지: 전류 방향 (↑)<br>
+            네 손가락: 자기장 방향 (⟳ 감는 방향)<br><br>
+            전류 → 오른손 엄지<br>
+            자기장 → 손가락 감기는 방향
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 전류가 세면 자기장도 강해져?</div>
+            <div class="answer">
+                정확해! 전류가 클수록 자기장도 강해져.
+                <br><br>
+                자기장의 세기는:
+                <br>• 전류(I)에 비례
+                <br>• 거리(r)에 반비례
+                <br><br>
+                공식: B = (μ₀I)/(2πr)
+                <br>• B: 자기장 세기 (테슬라, T)
+                <br>• μ₀: 진공 투자율 (4π × 10⁻⁷)
+                <br>• I: 전류 (암페어, A)
+                <br>• r: 전선으로부터 거리 (m)
+                <br><br>
+                전류 2배 → 자기장 2배
+                거리 2배 → 자기장 1/2배
+            </div>
+        </div>
+
+        <div class="analogy">
+            <div class="analogy-title">🎭 비유: 물 흐르는 파이프</div>
+            물이 빠르게 흐르는 파이프 주변은 소용돌이가 강하게 생기고,
+            천천히 흐르면 소용돌이도 약하지?
+            <br><br>
+            전류도 똑같아! 전류가 세게 흐르면 주변 자기장도 강해지고,
+            약하게 흐르면 자기장도 약해져.
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 전선을 코일로 감으면 어떻게 돼?</div>
+            <div class="answer">
+                자기장이 훨씬 강해져!
+                <br><br>
+                전선을 여러 번 감으면:
+                <br>1. 각 감긴 부분이 자기장을 만들어
+                <br>2. 모든 자기장이 같은 방향으로 합쳐져
+                <br>3. 코일 내부에 강한 자기장 형성!
+                <br><br>
+                <strong>솔레노이드(solenoid)</strong>: 코일 모양 전선
+                <br>• 내부에 균일한 자기장
+                <br>• N극과 S극 생성
+                <br>• 막대 자석처럼 작동!
+                <br><br>
+                감은 횟수(N)가 많을수록 자기장이 강해져.
+            </div>
+        </div>
+
+        <div class="visual-box">
+            <strong>솔레노이드 자기장</strong><br><br>
+            전류 →→→→→<br>
+            ╔═══╗<br>
+            ║ N ║ S ║ (코일 내부 자기장)<br>
+            ╚═══╝<br>
+            ←←←←← 전류<br><br>
+            코일이 자석처럼 작동!
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 자기장의 세기는 어떻게 측정해?</div>
+            <div class="answer">
+                자기장의 세기는 <strong>테슬라(T)</strong> 단위로 측정해.
+                <br><br>
+                비교:
+                <br>• 지구 자기장: 약 50 μT (마이크로테슬라)
+                <br>• 냉장고 자석: 약 5 mT (밀리테슬라)
+                <br>• MRI 기계: 1.5~3 T (매우 강함!)
+                <br>• 초전도 자석: 10 T 이상
+                <br><br>
+                측정 도구:
+                <br>• 나침반: 방향만 알 수 있음
+                <br>• 홀 센서: 정확한 세기 측정
+                <br>• 가우스미터: 자기장 세기 측정기
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 두 전선에 전류가 흐르면 어떻게 돼?</div>
+            <div class="answer">
+                전선끼리 힘을 주고받아!
+                <br><br>
+                <strong>같은 방향 전류:</strong>
+                <br>• 서로 끌어당김
+                <br>• 자기장이 같은 방향으로 회전
+                <br>• 전선 사이 자기장 약해짐
+                <br><br>
+                <strong>반대 방향 전류:</strong>
+                <br>• 서로 밀어냄
+                <br>• 자기장이 반대 방향으로 회전
+                <br>• 전선 사이 자기장 강해짐
+                <br><br>
+                이 힘으로 <strong>암페어(A)</strong> 단위를 정의해!
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <h3>💡 핵심 개념</h3>
+            <p><strong>전류가 흐르면 주변에 자기장</strong>이 생성됩니다 (외르스테드 법칙).</p>
+            <p style="margin-top: 15px;"><strong>오른손 법칙</strong>: 엄지는 전류, 네 손가락은 자기장 방향입니다.</p>
+            <p style="margin-top: 15px;">코일로 감으면 자기장이 강해지며 <strong>솔레노이드</strong>가 됩니다.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>📌 핵심 요약</h3>
+            <ul>
+                <li>전류가 흐르는 전선 주변에는 원형 자기장이 생성된다</li>
+                <li>오른손 법칙으로 자기장 방향을 알 수 있다 (엄지=전류, 네손가락=자기장)</li>
+                <li>전류가 클수록, 거리가 가까울수록 자기장이 강하다</li>
+                <li>전선을 코일로 감으면 자기장이 합쳐져 솔레노이드가 된다</li>
+                <li>같은 방향 전류는 서로 끌어당기고, 반대 방향은 밀어낸다</li>
+                <li>자기장 단위는 테슬라(T)이며 홀 센서로 측정한다</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../06-magnet-electricity/magnet-electricity.html" class="nav-button prev-button">← 이전 주제</a>
+            <a href="../index.html" class="nav-button home-button">🏠 목록으로</a>
+            <a href="../08-electromagnet/electromagnet.html" class="nav-button next-button">다음 주제 →</a>
+        </div>
+    </div>
+</body>
+</html>

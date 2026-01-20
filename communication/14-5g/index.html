@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5G는 4G보다 뭐가 좋아? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>5G는 4G보다 뭐가 좋아?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 주파수가 높으면 뭐가 좋은데?</div>
+                <div class="answer">
+                    주파수가 높으면 대역폭을 넓게 쓸 수 있어. 4G는 주로 2GHz 근처를 쓰고, 5G는 28GHz, 39GHz 같은 밀리미터파(mmWave)까지 써. 넓은 대역폭 = 한 번에 많은 데이터 전송 = 빠른 속도. 5G는 이론상 20Gbps까지 가능해.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 그럼 왜 진작에 높은 주파수를 안 썼어?</div>
+                <div class="answer">
+                    높은 주파수는 멀리 못 가고 장애물에 잘 막혀. 밀리미터파는 비에도 흡수되고 벽도 못 뚫어. 그래서 예전에는 넓은 지역을 커버하기 어려웠어. 5G는 기지국을 촘촘히 설치하고 빔포밍 같은 기술로 이 문제를 해결했어.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 빔포밍이 뭐야?</div>
+                <div class="answer">
+                    안테나 배열로 전파를 특정 방향으로 집중시키는 기술이야. 마치 손전등처럼 에너지를 필요한 곳에만 쏴서 효율을 높이는 거지. 사용자가 움직이면 빔도 따라가. 5G 기지국은 수십~수백 개의 안테나(massive MIMO)로 여러 사용자에게 동시에 빔을 쏠 수 있어.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 지연시간이 줄어든다는데 왜 중요해?</div>
+                <div class="answer">
+                    5G는 지연시간(latency)이 1ms 이하야. 4G는 30~50ms였어. 이게 중요한 이유는 실시간 애플리케이션 때문이야. 자율주행차는 즉각 반응해야 하고, 원격 수술이나 VR 게임도 지연되면 안 되거든. 1ms면 거의 느낄 수 없는 수준이야.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 5G가 배터리를 많이 쓴다던데?</div>
+                <div class="answer">
+                    초기 5G는 배터리 소모가 컸어. 높은 주파수로 신호를 보내고, 4G/5G를 동시에 켜놓으니까. 하지만 최신 칩셋과 독립형 5G(SA)는 훨씬 효율적이야. 또 필요할 때만 5G를 쓰고 평소엔 4G로 전환하는 식으로 개선됐어.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 6G는 또 뭐가 달라질까?</div>
+                <div class="answer">
+                    6G는 아직 연구 단계지만, 테라헤르츠(THz) 주파수를 쓸 거야. 속도는 100Gbps 이상, 지연은 0.1ms 이하를 목표로 해. AI 통합, 홀로그램 통신, 완전한 자율주행 지원이 가능해질 거래. 2030년쯤 상용화 예상이야.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                5G = 높은 주파수(넓은 대역폭) + 빔포밍 + Massive MIMO<br>
+                장점: 빠른 속도(20Gbps), 낮은 지연(1ms) / 단점: 짧은 도달거리
+            </div>
+        </div>
+    </div>
+</body>
+</html>

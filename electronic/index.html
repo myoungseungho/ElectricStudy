@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전자회로 - 전기공부</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #9C27B0;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .topic-card {
+            border: 3px solid #9C27B0;
+            border-radius: 15px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(156, 39, 176, 0.3);
+            background: linear-gradient(135deg, #f3e5f5 0%, #fff 100%);
+        }
+
+        .topic-number {
+            color: #9C27B0;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .topic-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .topic-question {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #7B1FA2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>전자회로</h1>
+        <p class="subtitle">반도체부터 디지털 회로까지, 현대 전자공학의 핵심을 배워보세요</p>
+
+        <div class="topic-grid">
+            <a href="01-semiconductor/index.html" class="topic-card">
+                <div class="topic-number">Topic 01</div>
+                <div class="topic-title">반도체는 도체도 부도체도 아니야?</div>
+                <div class="topic-question">Q. 반만 전기가 통한다는 뜻이야?</div>
+            </a>
+
+            <a href="02-silicon/index.html" class="topic-card">
+                <div class="topic-number">Topic 02</div>
+                <div class="topic-title">실리콘은 왜 반도체의 왕일까?</div>
+                <div class="topic-question">Q. 모래로 CPU를 만든다고?</div>
+            </a>
+
+            <a href="03-p-n-type/index.html" class="topic-card">
+                <div class="topic-number">Topic 03</div>
+                <div class="topic-title">P형, N형 반도체는 뭐야?</div>
+                <div class="topic-question">Q. 순수한 실리콘에 뭘 섞은 거야?</div>
+            </a>
+
+            <a href="04-diode/index.html" class="topic-card">
+                <div class="topic-number">Topic 04</div>
+                <div class="topic-title">다이오드는 한쪽으로만 전류가 흘러</div>
+                <div class="topic-question">Q. 전기 역류 방지는 어떻게 해?</div>
+            </a>
+
+            <a href="05-rectifier/index.html" class="topic-card">
+                <div class="topic-number">Topic 05</div>
+                <div class="topic-title">정류 회로가 뭐야?</div>
+                <div class="topic-question">Q. AC를 DC로 어떻게 바꿔?</div>
+            </a>
+
+            <a href="06-led-light/index.html" class="topic-card">
+                <div class="topic-number">Topic 06</div>
+                <div class="topic-title">LED는 왜 빛을 낼까?</div>
+                <div class="topic-question">Q. 전기 먹고 빛을 토해내는 원리는?</div>
+            </a>
+
+            <a href="07-zener-diode/index.html" class="topic-card">
+                <div class="topic-number">Topic 07</div>
+                <div class="topic-title">제너 다이오드는 뭐가 특별해?</div>
+                <div class="topic-question">Q. 전압을 일정하게 유지하려면?</div>
+            </a>
+
+            <a href="08-transistor/index.html" class="topic-card">
+                <div class="topic-number">Topic 08</div>
+                <div class="topic-title">트랜지스터는 스위치야? 증폭기야?</div>
+                <div class="topic-question">Q. 약한 신호를 강하게 만들 수 있어?</div>
+            </a>
+
+            <a href="09-transistor-switch/index.html" class="topic-card">
+                <div class="topic-number">Topic 09</div>
+                <div class="topic-title">트랜지스터는 어떻게 ON/OFF 돼?</div>
+                <div class="topic-question">Q. 베이스 전류가 뭐야?</div>
+            </a>
+
+            <a href="10-mosfet/index.html" class="topic-card">
+                <div class="topic-number">Topic 10</div>
+                <div class="topic-title">MOSFET은 왜 CPU에 쓰일까?</div>
+                <div class="topic-question">Q. BJT랑 MOSFET 뭐가 달라?</div>
+            </a>
+
+            <a href="11-amplifier/index.html" class="topic-card">
+                <div class="topic-number">Topic 11</div>
+                <div class="topic-title">증폭기는 어떻게 신호를 키울까?</div>
+                <div class="topic-question">Q. 마이크 소리를 스피커로 크게 만드는 법은?</div>
+            </a>
+
+            <a href="12-opamp/index.html" class="topic-card">
+                <div class="topic-number">Topic 12</div>
+                <div class="topic-title">연산 증폭기(Op-Amp)는 만능 부품?</div>
+                <div class="topic-question">Q. 이 칩 하나로 뭘 할 수 있어?</div>
+            </a>
+
+            <a href="13-digital-circuit/index.html" class="topic-card">
+                <div class="topic-number">Topic 13</div>
+                <div class="topic-title">디지털 회로는 0과 1만 쓴다?</div>
+                <div class="topic-question">Q. 컴퓨터는 왜 아날로그 안 써?</div>
+            </a>
+
+            <a href="14-logic-gate/index.html" class="topic-card">
+                <div class="topic-number">Topic 14</div>
+                <div class="topic-title">논리 게이트가 뭐야?</div>
+                <div class="topic-question">Q. AND, OR, NOT은 전기로 어떻게 만들어?</div>
+            </a>
+
+            <a href="15-flip-flop/index.html" class="topic-card">
+                <div class="topic-number">Topic 15</div>
+                <div class="topic-title">플립플롭은 어떻게 기억해?</div>
+                <div class="topic-question">Q. 전기 회로로 어떻게 메모리를 만들어?</div>
+            </a>
+        </div>
+
+        <a href="../index.html" class="back-link">← 메인으로 돌아가기</a>
+    </div>
+</body>
+</html>

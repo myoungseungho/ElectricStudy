@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회로도는 왜 저렇게 생겼어? - 회로 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #FFE0B2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #E65100;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 회로 기초 목록</a>
+
+        <header class="header">
+            <h1>회로도는 왜 저렇게 생겼어?</h1>
+            <p>전기 기호의 비밀을 밝혀보자</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 전기 기호 본 적 있어? 왜 실제 모양이 아니야?</div>
+            <div class="a">
+                <p>회로도에서 저항, 전구, 배터리가 실제 모양과 달라서 헷갈리지?</p>
+                <p><span class="key-point">간단히 그리기 위해서야!</span></p>
+                <p>실제 부품은 복잡하고 크기도 제각각이지만, <span class="highlight">회로도는 전기적 연결을 보여주는 게 목적</span>이야.</p>
+                <p>마치 지하철 노선도가 실제 거리와 다르게 그려지지만, 연결 관계를 알기 쉬운 것과 같아.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 기호마다 의미가 있어?</div>
+            <div class="a">
+                <p><span class="key-point">당연하지!</span> 각 기호는 부품의 특성을 표현해.</p>
+                <p>예를 들어:<br>
+                • <span class="highlight">배터리</span>: 긴 선(+), 짧은 선(-) - 전압 차이를 표현<br>
+                • <span class="highlight">저항</span>: 지그재그 선 - 전류를 방해하는 느낌<br>
+                • <span class="highlight">스위치</span>: 열린 선 - 전기 경로를 끊거나 연결</p>
+                <p>기호를 보면 부품의 역할이 직관적으로 느껴지도록 설계됐어.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">주요 회로 기호들
+
+배터리 (Battery):
+    ─┬─    긴 선이 +극
+     │
+    ─┴─    짧은 선이 -극
+
+저항 (Resistor):
+    ─╱\/\/\─   (지그재그)
+
+LED:
+    ─▷│─    화살표(빛 방출) + 다이오드
+
+스위치 (Switch):
+    ─/  ─    (열림)
+    ─── ─    (닫힘)
+
+접지 (Ground):
+    ─┬─
+     ⊥
+
+전선 연결:
+    ─┼─    (교차하며 연결)
+    ─┐
+     └─    (교차하지만 연결 안 됨)</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 회로도를 어떻게 읽어?</div>
+            <div class="a">
+                <p><span class="highlight">전류의 흐름을 따라가면 돼!</span></p>
+                <p>1. <span class="key-point">배터리의 +극에서 시작</span><br>
+                2. 선을 따라 부품들을 거쳐감<br>
+                3. 다시 배터리의 -극으로 돌아옴</p>
+                <p>회로도는 <span class="highlight">전기가 어떻게 흐르는지</span>를 보여주는 지도야.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>지하철 노선도 vs 회로도</strong><br><br>
+            지하철 노선도:<br>
+            실제 거리나 위치는 무시하고, 역 간의 연결만 표시<br><br>
+            회로도:<br>
+            부품의 실제 크기나 배치는 무시하고, 전기적 연결만 표시<br><br>
+            둘 다 "관계"를 보여주는 게 목적!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 왜 전 세계가 같은 기호를 쓰는 거야?</div>
+            <div class="a">
+                <p><span class="key-point">표준화</span> 덕분이야!</p>
+                <p>IEC(국제전기기술위원회)와 IEEE(전기전자공학회) 같은 기관이 <span class="highlight">전 세계가 이해할 수 있는 공통 언어</span>를 만들었어.</p>
+                <p>덕분에 한국 엔지니어가 미국에서 만든 회로도를 바로 이해할 수 있지.</p>
+                <p>(물론 미세한 차이는 있지만, 대부분 비슷해!)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 기호를 외워야 해?</div>
+            <div class="a">
+                <p><span class="highlight">자주 쓰다 보면 자연스럽게 외워져</span>!</p>
+                <p>처음엔 배터리, 저항, LED, 스위치 같은 기본 기호만 알아도 충분해.</p>
+                <p>나중에 트랜지스터, IC 같은 복잡한 부품을 다룰 때 추가로 배우면 돼.</p>
+                <p><span class="key-point">처음부터 다 외우려 하지 마!</span> 필요할 때 찾아보면서 익히는 게 효율적이야.</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 회로 기호</h3>
+            <ul>
+                <li><strong>회로도</strong>는 전기적 연결을 보여주는 <span class="highlight">간단한 지도</span></li>
+                <li>기호는 부품의 <strong>실제 모양이 아닌</strong> 전기적 특성을 표현</li>
+                <li>전류의 흐름을 따라가면 회로도를 <strong>쉽게 이해</strong>할 수 있음</li>
+                <li>배터리, 저항, LED, 스위치 등 <strong>기본 기호</strong>부터 익히자</li>
+                <li>전 세계가 같은 기호를 사용해 <strong>누구나 이해 가능</strong></li>
+                <li>회로도는 <strong>지하철 노선도</strong>처럼 연결 관계만 표시</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../">← 회로 기초 목록</a>
+            <a href="../02-current-flow/">다음: 회로에서 전류는 어디로 가? →</a>
+        </div>
+    </div>
+</body>
+</html>

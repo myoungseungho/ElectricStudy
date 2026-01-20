@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>저항은 전기를 어떻게 막을까? - 회로 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #FFE0B2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #E65100;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 회로 기초 목록</a>
+
+        <header class="header">
+            <h1>저항은 전기를 어떻게 막을까?</h1>
+            <p>저항의 원리와 역할을 알아보자</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 전선이 가늘면 왜 뜨거워져?</div>
+            <div class="a">
+                <p><span class="key-point">저항이 커져서!</span></p>
+                <p>가는 전선은 <span class="highlight">전자가 지나가기 힘들어</span>.</p>
+                <p>마치 넓은 도로보다 좁은 골목길이 막히기 쉬운 것처럼!</p>
+                <p>전자들이 부딪히면서 <span class="warning">마찰열</span>이 발생해서 뜨거워지는 거야.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 저항이 정확히 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">전류의 흐름을 방해하는 정도!</span></p>
+                <p>저항이 크면: 전류가 적게 흐름<br>
+                저항이 작으면: 전류가 많이 흐름</p>
+                <p>단위는 <span class="key-point">옴(Ω)</span>을 써.</p>
+                <p>모든 물질은 저항을 가지고 있어:<br>
+                • 구리(도체): 저항 아주 작음<br>
+                • 고무(절연체): 저항 엄청 큼<br>
+                • 저항기(부품): 정해진 값의 저항</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">저항의 작동 원리
+
+전선 안에서 전자의 이동:
+
+넓은 전선 (저항 작음):
+[전자] → → → →  빠르게 이동
+        ↓
+      전류 많음
+
+가느 전선 (저항 큼):
+[전자] ⤏ ⤏ ⤏  느리게, 부딪히며 이동
+        ↓          ↓
+      전류 적음   열 발생!
+
+옴의 법칙:
+I = V / R
+전류 = 전압 / 저항</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 저항기는 왜 필요해?</div>
+            <div class="a">
+                <p><span class="key-point">전류를 조절하려고!</span></p>
+                <p>LED를 배터리에 직접 연결하면? <span class="warning">과전류로 타버려</span>.</p>
+                <p>저항을 넣으면:<br>
+                • <span class="highlight">전류를 적절히 제한</span><br>
+                • 부품을 보호<br>
+                • 정확한 동작 보장</p>
+                <p>마치 수도꼭지로 물의 양을 조절하는 것과 같아!</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>물 파이프와 저항</strong><br><br>
+            넓은 파이프: 물이 많이 흐름 (저항 작음)<br>
+            좁은 파이프: 물이 적게 흐름 (저항 큼)<br><br>
+            파이프 중간에 스펀지를 넣으면?<br>
+            → 물의 흐름이 줄어듦 (저항기 역할!)<br><br>
+            저항 = 전류의 흐름을 방해하는 스펀지
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 저항값은 어떻게 정해져?</div>
+            <div class="a">
+                <p>저항값은 <span class="highlight">3가지 요소</span>로 결정돼:</p>
+                <p>1. <span class="key-point">재질</span>: 탄소, 금속 등<br>
+                2. <span class="key-point">길이</span>: 길수록 저항 증가<br>
+                3. <span class="key-point">굵기</span>: 얇을수록 저항 증가</p>
+                <p>저항기는 이 요소들을 조절해서 정확한 값을 만들어.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 저항이 열을 내는 건 나쁜 거야?</div>
+            <div class="a">
+                <p><span class="highlight">때에 따라 달라!</span></p>
+                <p>나쁜 경우:<br>
+                • 전력 낭비 (에너지가 열로 소모)<br>
+                • 부품 손상 위험</p>
+                <p>좋은 경우 (일부러 사용):<br>
+                • <span class="key-point">전기 히터</span>: 열을 내는 게 목적<br>
+                • <span class="key-point">전구 필라멘트</span>: 뜨거워져서 빛남<br>
+                • <span class="key-point">토스터</span>: 저항열로 빵을 굽기</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">LED와 저항의 관계
+
+저항 없이:
+[3V 배터리] → [LED]
+                 ↓
+              과전류! 💥 타버림
+
+저항 있음:
+[3V 배터리] → [220Ω 저항] → [LED 💡]
+                    ↓              ↓
+                전류 제한      안전하게 작동
+
+계산 예시:
+LED 필요 전류: 10mA
+배터리 전압: 3V
+LED 전압 강하: 2V
+
+필요한 저항:
+R = (3V - 2V) / 0.01A = 100Ω</div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 저항값이 클수록 좋은 거야?</div>
+            <div class="a">
+                <p><span class="highlight">상황에 따라 달라!</span></p>
+                <p>저항 크면:<br>
+                • 전류가 적게 흘러<br>
+                • 전력 소모 적음<br>
+                • 하지만 부품이 제대로 작동 안 할 수도</p>
+                <p>저항 작으면:<br>
+                • 전류가 많이 흘러<br>
+                • 부품이 잘 작동<br>
+                • 하지만 <span class="warning">과전류 위험</span></p>
+                <p><span class="key-point">적절한 값을 계산해서 써야 해!</span></p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 저항</h3>
+            <ul>
+                <li><strong>저항</strong>은 전류의 흐름을 <span class="highlight">방해하는 정도</span></li>
+                <li>단위는 <strong>옴(Ω)</strong></li>
+                <li>저항이 크면 전류 감소, 작으면 전류 증가</li>
+                <li>전류를 <strong>제한하고 조절</strong>하기 위해 사용</li>
+                <li>저항은 전기 에너지를 <strong>열로 변환</strong></li>
+                <li>옴의 법칙: <span class="key-point">I = V / R</span></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../04-parallel-connection/">← 이전: 병렬 연결하면 뭐가 달라져?</a>
+            <a href="../06-resistor-color/">다음: 저항 색깔 띠는 무슨 의미야? →</a>
+        </div>
+    </div>
+</body>
+</html>

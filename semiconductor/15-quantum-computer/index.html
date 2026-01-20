@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>양자컴퓨터는 뭐가 다를까? - 반도체/집적회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #7C3AED;
+        }
+
+        h1 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .nav-links {
+            margin-bottom: 30px;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .qa-container {
+            margin: 30px 0;
+        }
+
+        .question {
+            background-color: #f8f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #7C3AED;
+        }
+
+        .question h3 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .question p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .answer {
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #999;
+        }
+
+        .answer h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .answer p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background-color: #e0f2fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #0284c7;
+        }
+
+        .example-box {
+            background-color: #f0fdf4;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #16a34a;
+        }
+
+        .key-point {
+            background-color: #fef3c7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .next-topic {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8f5ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .next-topic a {
+            color: #7C3AED;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .next-topic a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-links">
+            <a href="../index.html">← 목차로</a>
+            <a href="../../index.html">← 홈으로</a>
+        </div>
+
+        <h1>양자컴퓨터는 뭐가 다를까?</h1>
+        <p class="subtitle">0과 1을 동시에 갖는다는 게 가능해?</p>
+
+        <div class="qa-container">
+            <div class="question">
+                <h3>Q1. 양자컴퓨터가 뭐예요?</h3>
+                <p>일반 컴퓨터랑 뭐가 다른가요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A1. 양자역학 원리로 작동하는 완전히 새로운 컴퓨터예요</h3>
+                <p>양자컴퓨터는 전통적 컴퓨터와 근본부터 달라요:</p>
+
+                <div class="example-box">
+                    <strong>전통적 컴퓨터:</strong>
+                    <ul>
+                        <li><strong>비트 (Bit):</strong> 0 또는 1, 둘 중 하나만</li>
+                        <li><strong>처리:</strong> 순차적 또는 병렬 처리</li>
+                        <li><strong>트랜지스터:</strong> ON/OFF 스위치</li>
+                        <li><strong>확정적:</strong> 같은 입력 → 같은 출력</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>양자컴퓨터:</strong>
+                    <ul>
+                        <li><strong>큐비트 (Qubit):</strong> 0과 1을 동시에 (중첩 상태)</li>
+                        <li><strong>처리:</strong> 모든 가능성을 동시에 계산</li>
+                        <li><strong>양자 상태:</strong> 원자, 전자, 광자 등 사용</li>
+                        <li><strong>확률적:</strong> 측정하기 전까지 여러 상태 동시 존재</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>핵심 차이:</strong> 일반 컴퓨터가 미로를 하나씩 탐색한다면, 양자컴퓨터는 모든 길을 동시에 탐색해요!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q2. 0과 1을 동시에 갖는 게 어떻게 가능해요?</h3>
+                <p>양자 중첩이 정확히 뭔가요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A2. 양자역학의 중첩(Superposition) 원리예요</h3>
+                <p>양자 세계에서는 관찰하기 전까지 여러 상태가 동시에 존재해요:</p>
+
+                <div class="example-box">
+                    <strong>양자 중첩 (Superposition):</strong>
+                    <ul>
+                        <li><strong>큐비트 상태:</strong> |0⟩과 |1⟩의 선형 결합</li>
+                        <li><strong>예시:</strong> 50% 확률로 0, 50% 확률로 1</li>
+                        <li><strong>동시 존재:</strong> 측정 전까지 둘 다 "존재"</li>
+                        <li><strong>측정 순간:</strong> 하나의 값으로 "붕괴"</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>슈뢰딩거의 고양이 비유:</strong>
+                    <ul>
+                        <li>상자 속 고양이가 "살아있으면서 동시에 죽어있음"</li>
+                        <li>상자를 열어보기 전까지는 두 상태 모두</li>
+                        <li>상자를 열면 (측정하면) 하나로 결정</li>
+                        <li>큐비트도 마찬가지로 작동</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>지수적 증가:</strong>
+                    <ul>
+                        <li><strong>1 큐비트:</strong> 2개 상태 (0, 1)</li>
+                        <li><strong>2 큐비트:</strong> 4개 상태 (00, 01, 10, 11)</li>
+                        <li><strong>3 큐비트:</strong> 8개 상태</li>
+                        <li><strong>50 큐비트:</strong> 1,000조 개 상태 동시 표현!</li>
+                        <li><strong>300 큐비트:</strong> 우주의 원자 개수보다 많은 상태</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>엄청난 잠재력:</strong> 100 큐비트만 있어도 2^100 = 1,267,650,600,228,229,401,496,703,205,376 가지 상태를 동시에 처리할 수 있어요!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q3. 양자 얽힘이 뭐예요?</h3>
+                <p>큐비트끼리 연결된다는 게 무슨 뜻이에요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A3. 두 큐비트가 신비롭게 연결되어 하나를 측정하면 다른 것도 즉시 결정돼요</h3>
+                <p>양자 얽힘(Entanglement)은 양자역학의 가장 신비한 현상이에요:</p>
+
+                <div class="example-box">
+                    <strong>양자 얽힘의 특징:</strong>
+                    <ul>
+                        <li><strong>즉각적 연결:</strong> 거리에 상관없이 즉시 영향</li>
+                        <li><strong>상관관계:</strong> 하나를 측정하면 다른 것도 결정</li>
+                        <li><strong>아인슈타인의 비판:</strong> "유령 같은 원격작용"</li>
+                        <li><strong>실험 증명:</strong> 실제로 존재하는 현상</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>예시:</strong>
+                    <ul>
+                        <li>두 큐비트 A, B를 얽힘 상태로 만듦</li>
+                        <li>A를 측정해서 0이 나오면 → B도 자동으로 0</li>
+                        <li>A를 측정해서 1이 나오면 → B도 자동으로 1</li>
+                        <li>둘이 수천 km 떨어져 있어도 즉시 연결</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>양자컴퓨터에서의 활용:</strong>
+                    <ul>
+                        <li><strong>복잡한 계산:</strong> 여러 큐비트의 협력</li>
+                        <li><strong>양자 알고리즘:</strong> 얽힘을 이용한 병렬 처리</li>
+                        <li><strong>양자 통신:</strong> 해킹 불가능한 암호</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>마법 같은 현상:</strong> 아직도 과학자들이 완전히 이해하지 못한 신비로운 현상이에요. 하지만 실제로 작동하고, 양자컴퓨터의 핵심이죠!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q4. 양자컴퓨터는 어떻게 만들어요?</h3>
+                <p>큐비트는 실제로 뭘로 만드나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A4. 극저온에서 작동하는 초전도 회로나 이온 트랩을 사용해요</h3>
+                <p>큐비트를 만드는 방법은 여러 가지예요:</p>
+
+                <div class="example-box">
+                    <strong>초전도 큐비트 (IBM, Google):</strong>
+                    <ul>
+                        <li><strong>재료:</strong> 초전도 금속 회로</li>
+                        <li><strong>온도:</strong> 절대영도 근처 (0.015K = -273.135°C)</li>
+                        <li><strong>장점:</strong> 반도체 공정 응용 가능, 확장성</li>
+                        <li><strong>단점:</strong> 극저온 냉각 필요, 결맞음 시간 짧음</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>이온 트랩 (IonQ, Honeywell):</strong>
+                    <ul>
+                        <li><strong>재료:</strong> 개별 원자 이온 (이테르븀, 칼슘 등)</li>
+                        <li><strong>방법:</strong> 레이저와 전자기장으로 이온 가둠</li>
+                        <li><strong>장점:</strong> 높은 정밀도, 긴 결맞음 시간</li>
+                        <li><strong>단점:</strong> 확장이 어려움, 느림</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>기타 방식:</strong>
+                    <ul>
+                        <li><strong>광자 큐비트:</strong> 빛의 편광 상태 이용</li>
+                        <li><strong>중성 원자:</strong> 레이저로 원자 배열</li>
+                        <li><strong>토폴로지컬:</strong> 마이크로소프트 연구 중 (아직 미완성)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>Google의 Sycamore 칩 (2019):</strong>
+                    <ul>
+                        <li><strong>큐비트 수:</strong> 53개</li>
+                        <li><strong>크기:</strong> 약 1cm²</li>
+                        <li><strong>온도:</strong> 0.015K (우주보다 10만 배 차가움)</li>
+                        <li><strong>성과:</strong> 양자 우월성 달성 주장</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>어려움:</strong> 큐비트는 매우 불안정해요. 주변 환경의 미세한 진동, 전자기파, 온도 변화에도 양자 상태가 깨져요 (디코히어런스). 그래서 극저온과 철저한 차폐가 필요하죠!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q5. 양자컴퓨터는 뭐가 빠른가요?</h3>
+                <p>모든 계산이 빨라지나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A5. 특정 문제에서만 압도적으로 빨라요</h3>
+                <p>양자컴퓨터는 만능이 아니에요:</p>
+
+                <div class="example-box">
+                    <strong>양자컴퓨터가 빠른 분야:</strong>
+                    <ul>
+                        <li><strong>암호 해독:</strong> 소인수분해 (Shor 알고리즘)</li>
+                        <li><strong>데이터베이스 검색:</strong> N개 중 찾기 (Grover 알고리즘)</li>
+                        <li><strong>화학 시뮬레이션:</strong> 분자 구조 계산</li>
+                        <li><strong>최적화 문제:</strong> 물류, 금융, AI 학습</li>
+                        <li><strong>양자 시스템 시뮬레이션:</strong> 신물질 설계</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>속도 비교 (예시):</strong>
+                    <ul>
+                        <li><strong>소인수분해 (2048비트):</strong></li>
+                        <li>슈퍼컴퓨터: 수십억 년</li>
+                        <li>양자컴퓨터: 수 시간</li>
+                        <li><strong>데이터베이스 검색 (100만 개):</strong></li>
+                        <li>일반 컴퓨터: 평균 50만 번 시도</li>
+                        <li>양자컴퓨터: 평균 1,000번 시도</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>양자컴퓨터가 느리거나 소용없는 분야:</strong>
+                    <ul>
+                        <li><strong>워드 프로세싱, 웹 브라우징:</strong> 의미 없음</li>
+                        <li><strong>동영상 재생:</strong> 오히려 느림</li>
+                        <li><strong>순차적 계산:</strong> 일반 CPU가 빠름</li>
+                        <li><strong>단순 연산:</strong> 양자 효과 필요 없음</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>양자 우월성:</strong> 2019년 Google이 Sycamore로 슈퍼컴퓨터가 1만 년 걸릴 계산을 200초에 해냈다고 주장했어요. 하지만 실용적 문제는 아직 풀지 못했죠.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q6. 양자컴퓨터는 언제 쓸 수 있나요?</h3>
+                <p>집에서도 쓸 수 있게 되나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A6. 아직 초기 단계이고, 개인용은 당분간 불가능해요</h3>
+                <p>양자컴퓨터는 아직 갈 길이 멀어요:</p>
+
+                <div class="example-box">
+                    <strong>현재 상황 (2024):</strong>
+                    <ul>
+                        <li><strong>큐비트 수:</strong> 최대 수백~수천 개 (실용적으론 수십 개)</li>
+                        <li><strong>오류율:</strong> 매우 높음 (1~0.1%)</li>
+                        <li><strong>결맞음 시간:</strong> 마이크로초~밀리초 (너무 짧음)</li>
+                        <li><strong>단계:</strong> NISQ (Noisy Intermediate-Scale Quantum) 시대</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>필요한 발전:</strong>
+                    <ul>
+                        <li><strong>오류 정정:</strong> 수만~수백만 물리적 큐비트로 1개 논리적 큐비트</li>
+                        <li><strong>안정성:</strong> 더 긴 결맞음 시간</li>
+                        <li><strong>확장성:</strong> 수백만 큐비트 필요</li>
+                        <li><strong>온도:</strong> 현재는 극저온 필수</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>미래 전망:</strong>
+                    <ul>
+                        <li><strong>5~10년:</strong> 특정 분야에서 실용적 활용 시작</li>
+                        <li><strong>10~20년:</strong> 약학, 화학, AI에서 본격 활용</li>
+                        <li><strong>20~30년:</strong> 현재 암호 시스템 위협</li>
+                        <li><strong>개인용:</strong> 평생 불가능할 수도 (극저온 냉각 필요)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>접근 방법:</strong>
+                    <ul>
+                        <li><strong>클라우드:</strong> IBM Quantum, Amazon Braket에서 원격 사용</li>
+                        <li><strong>시뮬레이터:</strong> Qiskit, Cirq로 양자 프로그래밍 연습</li>
+                        <li><strong>하이브리드:</strong> 일부만 양자컴퓨터, 나머지는 일반 컴퓨터</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>현실:</strong> 양자컴퓨터는 일반 컴퓨터를 대체하는 게 아니라, 특수한 문제를 푸는 "가속기" 역할을 할 거예요. 마치 GPU가 그래픽 전용인 것처럼요!
+                </div>
+
+                <p>지금은 연구 단계지만, 머지않은 미래에 신약 개발, 기후 예측, AI 혁신 등에서 양자컴퓨터가 중요한 역할을 할 거예요. 흥미진진한 분야죠!</p>
+            </div>
+        </div>
+
+        <div class="next-topic">
+            <p><a href="../index.html">← 반도체/집적회로 목차로 돌아가기</a></p>
+        </div>
+    </div>
+</body>
+</html>

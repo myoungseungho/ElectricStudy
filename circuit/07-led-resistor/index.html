@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LED는 왜 저항 없이 못 쓸까? - 회로 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #FFE0B2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #E65100;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 회로 기초 목록</a>
+
+        <header class="header">
+            <h1>LED는 왜 저항 없이 못 쓸까?</h1>
+            <p>LED와 저항의 관계</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. LED 건전지에 직접 연결하면 어떻게 돼?</div>
+            <div class="a">
+                <p><span class="warning">순식간에 타버려!</span></p>
+                <p>LED는 <span class="highlight">저항이 거의 없어</span>.</p>
+                <p>저항 없이 배터리에 직접 연결하면:<br>
+                → <span class="warning">과전류</span>가 흐름<br>
+                → LED가 견디지 못하고 타버림 (몇 초 안에!)</p>
+                <p>마치 얇은 빨대로 물을 세게 빨아들이면 터지는 것과 같아.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. LED는 왜 저항이 없어?</div>
+            <div class="a">
+                <p><span class="highlight">LED는 다이오드야!</span></p>
+                <p>다이오드는 <span class="key-point">일정 전압 이상에서 급격히 전류가 흐름</span>.</p>
+                <p>LED의 특성:<br>
+                • 약 2V(빨강) ~ 3.5V(파랑) 이상에서 켜짐<br>
+                • 그 이상 전압에서는 <span class="warning">전류가 무한정 증가</span><br>
+                • 자체적으로 전류를 제한 못함</p>
+                <p>그래서 <span class="highlight">외부에서 저항으로 제한</span>해야 해!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">LED 없이 vs 저항 있음
+
+❌ 저항 없이 (위험!):
+[3V 배터리] ──→ [LED]
+                   ↓
+            과전류! (수백 mA)
+                   ↓
+              LED 타버림 💥
+
+✓ 저항 있음 (안전):
+[3V 배터리] ──→ [220Ω] ──→ [LED 💡]
+                   ↓           ↓
+               전류 제한    약 10mA
+                            (적정 전류!)</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 저항값은 어떻게 계산해?</div>
+            <div class="a">
+                <p><span class="key-point">간단한 공식으로 계산!</span></p>
+                <p>R = (V_배터리 - V_LED) / I_LED</p>
+                <p>예시:<br>
+                • 배터리: 5V<br>
+                • LED 전압 강하: 2V<br>
+                • LED 필요 전류: 20mA (0.02A)</p>
+                <p>R = (5V - 2V) / 0.02A = 150Ω</p>
+                <p><span class="highlight">가장 가까운 표준값: 220Ω 사용</span></p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>수도 호스와 밸브</strong><br><br>
+            LED = 구멍 뚫린 호스 (저항 없음)<br>
+            배터리 = 고압 수도<br><br>
+            직접 연결하면?<br>
+            → 물이 세게 나와서 호스 터짐!<br><br>
+            밸브(저항) 추가하면?<br>
+            → 물의 양을 조절해서 안전하게 사용
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. LED마다 다른 저항이 필요해?</div>
+            <div class="a">
+                <p><span class="highlight">맞아! LED 색깔마다 전압이 달라</span></p>
+                <p>LED 전압 강하 (Vf):<br>
+                • 빨강: 약 1.8~2.2V<br>
+                • 노랑/초록: 약 2.0~2.4V<br>
+                • 파랑/흰색: 약 3.0~3.6V</p>
+                <p>그리고 <span class="key-point">원하는 밝기</span>에 따라서도:<br>
+                • 어둡게: 5~10mA<br>
+                • 보통: 20mA<br>
+                • 밝게: 30mA (최대치 확인 필요!)</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">LED 저항 계산 예시들
+
+예시 1: 5V 아두이노 + 빨강 LED
+배터리: 5V
+LED Vf: 2V
+전류: 20mA
+→ R = (5-2)/0.02 = 150Ω → 220Ω 사용
+
+예시 2: 3V 건전지 + 파랑 LED
+배터리: 3V
+LED Vf: 3.2V
+→ 전압 부족! 파랑 LED 안 켜짐
+→ 4.5V 이상 필요
+
+예시 3: 9V 배터리 + 빨강 LED
+배터리: 9V
+LED Vf: 2V
+전류: 20mA
+→ R = (9-2)/0.02 = 350Ω → 330Ω 사용</diagram>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 저항값이 좀 틀려도 돼?</div>
+            <div class="a">
+                <p><span class="key-point">약간은 괜찮아!</span></p>
+                <p>계산값보다:<br>
+                • <span class="highlight">큰 저항</span>: LED가 어두워짐 (안전)<br>
+                • <span class="warning">작은 저항</span>: LED가 밝아지지만 위험할 수 있음</p>
+                <p>팁:<br>
+                계산값이 애매하면 <span class="highlight">더 큰 표준값</span>을 선택!<br>
+                예: 150Ω 필요 → 220Ω 사용 (안전 여유)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. USB(5V)에 LED 연결할 때는?</div>
+            <div class="a">
+                <p><span class="highlight">무조건 저항 필요!</span></p>
+                <p>USB 5V + 빨강 LED 예시:<br>
+                • LED Vf: 2V<br>
+                • 전류: 20mA<br>
+                → <span class="key-point">220Ω 저항</span> 사용</p>
+                <p>저항이 없으면?<br>
+                <span class="warning">USB 포트가 과전류를 감지해 차단</span>하거나,<br>
+                LED가 타버릴 수 있어!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: LED와 저항</h3>
+            <ul>
+                <li>LED는 <span class="warning">저항 없이 사용하면 타버림</span></li>
+                <li>LED는 자체적으로 전류를 제한할 수 없음</li>
+                <li>저항 계산: <span class="key-point">R = (V배터리 - VLED) / ILED</span></li>
+                <li>LED 색깔마다 <strong>전압 강하가 다름</strong> (빨강 2V, 파랑 3.2V)</li>
+                <li>저항값은 <strong>계산값보다 크게</strong> 선택하는 게 안전</li>
+                <li>일반적으로 <strong>220Ω 저항</strong>이 많이 쓰임 (5V 기준)</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../06-resistor-color/">← 이전: 저항 색깔 띠는 무슨 의미야?</a>
+            <a href="../08-ground/">다음: 왜 회로에 접지(GND)가 필요해? →</a>
+        </div>
+    </div>
+</body>
+</html>

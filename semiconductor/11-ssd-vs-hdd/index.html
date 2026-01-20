@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSD는 왜 HDD보다 빠를까? - 반도체/집적회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #7C3AED;
+        }
+
+        h1 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .nav-links {
+            margin-bottom: 30px;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .qa-container {
+            margin: 30px 0;
+        }
+
+        .question {
+            background-color: #f8f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #7C3AED;
+        }
+
+        .question h3 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .question p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .answer {
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #999;
+        }
+
+        .answer h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .answer p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background-color: #e0f2fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #0284c7;
+        }
+
+        .example-box {
+            background-color: #f0fdf4;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #16a34a;
+        }
+
+        .key-point {
+            background-color: #fef3c7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .next-topic {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8f5ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .next-topic a {
+            color: #7C3AED;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .next-topic a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-links">
+            <a href="../index.html">← 목차로</a>
+            <a href="../../index.html">← 홈으로</a>
+        </div>
+
+        <h1>SSD는 왜 HDD보다 빠를까?</h1>
+        <p class="subtitle">기계 부품 없으면 뭐가 좋은데?</p>
+
+        <div class="qa-container">
+            <div class="question">
+                <h3>Q1. HDD는 어떻게 작동하나요?</h3>
+                <p>왜 기계 부품이 들어있어요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A1. 회전하는 디스크에 자기적으로 데이터를 기록해요</h3>
+                <p>HDD는 LP판이나 CD처럼 물리적으로 작동해요:</p>
+
+                <div class="example-box">
+                    <strong>HDD 구조:</strong>
+                    <ul>
+                        <li><strong>플래터:</strong> 자성 물질로 코팅된 금속 원판 (1~5장)</li>
+                        <li><strong>스핀들 모터:</strong> 플래터를 5400~7200 RPM으로 회전</li>
+                        <li><strong>헤드:</strong> 플래터 표면에서 0.01mm 떠서 이동</li>
+                        <li><strong>액추에이터 암:</strong> 헤드를 원하는 위치로 이동</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>읽기/쓰기 과정:</strong>
+                    <ol>
+                        <li>플래터가 초당 100회 이상 회전</li>
+                        <li>액추에이터가 헤드를 목표 트랙으로 이동 (Seek)</li>
+                        <li>올바른 섹터가 헤드 밑으로 올 때까지 대기 (Rotational Latency)</li>
+                        <li>헤드가 자기장을 읽거나 기록</li>
+                    </ol>
+                </div>
+
+                <div class="info-box">
+                    <strong>HDD의 지연 시간:</strong>
+                    <ul>
+                        <li><strong>탐색 시간 (Seek):</strong> 3~10ms</li>
+                        <li><strong>회전 지연:</strong> 2~4ms (7200 RPM 기준)</li>
+                        <li><strong>전송 시간:</strong> 0.1ms</li>
+                        <li><strong>총 평균:</strong> 5~15ms</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>문제:</strong> 기계적 움직임 때문에 밀리초(ms) 단위로 느려요. 컴퓨터 세계에서 1ms는 엄청나게 긴 시간이죠!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q2. SSD는 어떻게 작동하나요?</h3>
+                <p>기계 부품이 없다면 어떻게 데이터를 저장해요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A2. 플래시 메모리 칩에 전기적으로 저장해요</h3>
+                <p>SSD는 완전한 반도체 장치예요:</p>
+
+                <div class="example-box">
+                    <strong>SSD 구조:</strong>
+                    <ul>
+                        <li><strong>NAND 플래시 칩:</strong> 여러 개의 메모리 칩 (8~16개)</li>
+                        <li><strong>SSD 컨트롤러:</strong> 작은 프로세서 (데이터 관리)</li>
+                        <li><strong>DRAM 캐시:</strong> 빠른 임시 버퍼 (512MB~2GB)</li>
+                        <li><strong>펌웨어:</strong> SSD를 제어하는 소프트웨어</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>읽기/쓰기 과정:</strong>
+                    <ol>
+                        <li>컨트롤러가 요청 받음</li>
+                        <li>주소를 플래시 칩과 페이지로 변환</li>
+                        <li>해당 칩에 전기 신호 전송 (0.1ms 이하)</li>
+                        <li>즉시 데이터 읽거나 쓰기</li>
+                    </ol>
+                </div>
+
+                <div class="info-box">
+                    <strong>SSD의 접근 시간:</strong>
+                    <ul>
+                        <li><strong>탐색 시간:</strong> 0 (기계적 움직임 없음)</li>
+                        <li><strong>회전 대기:</strong> 0 (회전 부품 없음)</li>
+                        <li><strong>읽기 지연:</strong> 0.01~0.1ms</li>
+                        <li><strong>총 평균:</strong> 0.01~0.1ms (HDD의 50~500배 빠름)</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>핵심:</strong> 기계적 움직임이 전혀 없어서 즉시 접근 가능해요. 마이크로초(μs) 단위로 작동하죠!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q3. SSD가 HDD보다 얼마나 빠른가요?</h3>
+                <p>실제 체감 속도는 어느 정도 차이 나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A3. 읽기/쓰기 속도는 5~100배, 랜덤 접근은 500배 이상 빨라요</h3>
+                <p>실제 벤치마크 결과를 보면 차이가 엄청나요:</p>
+
+                <div class="example-box">
+                    <strong>순차 읽기/쓰기 (큰 파일):</strong>
+                    <ul>
+                        <li><strong>HDD 7200RPM:</strong> 읽기 150MB/s, 쓰기 150MB/s</li>
+                        <li><strong>SATA SSD:</strong> 읽기 550MB/s, 쓰기 520MB/s (3~4배)</li>
+                        <li><strong>NVMe SSD (Gen3):</strong> 읽기 3,500MB/s, 쓰기 3,000MB/s (20배)</li>
+                        <li><strong>NVMe SSD (Gen4):</strong> 읽기 7,000MB/s, 쓰기 5,000MB/s (40배)</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>랜덤 읽기/쓰기 (작은 파일, 체감 속도):</strong>
+                    <ul>
+                        <li><strong>HDD:</strong> 100~200 IOPS</li>
+                        <li><strong>SATA SSD:</strong> 90,000 IOPS (450배!)</li>
+                        <li><strong>NVMe SSD:</strong> 500,000+ IOPS (2,500배!!)</li>
+                    </ul>
+                    <p>(IOPS = 초당 입출력 작업 횟수)</p>
+                </div>
+
+                <div class="info-box">
+                    <strong>실생활 체감:</strong>
+                    <ul>
+                        <li><strong>부팅 시간:</strong> HDD 60초 → SSD 10초</li>
+                        <li><strong>프로그램 실행:</strong> HDD 5~10초 → SSD 1~2초</li>
+                        <li><strong>게임 로딩:</strong> HDD 60초 → SSD 5~10초</li>
+                        <li><strong>파일 검색:</strong> HDD 수 초 → SSD 즉시</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>가장 큰 차이:</strong> 수천 개의 작은 파일을 읽을 때예요. HDD는 헤드가 계속 움직여야 하지만, SSD는 즉시 접근하니까 체감이 완전히 달라요!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q4. SSD의 단점은 없나요?</h3>
+                <p>왜 모두 SSD로 바꾸지 않아요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A4. 가격과 수명, 용량 면에서 아직 HDD가 유리해요</h3>
+                <p>SSD도 장단점이 있어요:</p>
+
+                <div class="example-box">
+                    <strong>SSD의 단점:</strong>
+                    <ul>
+                        <li><strong>가격:</strong> GB당 100~200원 (HDD는 20~50원)</li>
+                        <li><strong>쓰기 수명:</strong> TLC 기준 1,000~3,000회</li>
+                        <li><strong>용량 한계:</strong> 소비자용 최대 8TB (HDD는 20TB+)</li>
+                        <li><strong>데이터 복구:</strong> 손상 시 복구가 어려움</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>HDD의 장점:</strong>
+                    <ul>
+                        <li><strong>가격:</strong> 대용량에서 훨씬 저렴</li>
+                        <li><strong>수명:</strong> 쓰기 횟수 제한 없음</li>
+                        <li><strong>용량:</strong> 20TB까지 가능</li>
+                        <li><strong>데이터 보존:</strong> 장기 보관에 유리 (10년 이상)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>현실적 선택:</strong>
+                    <ul>
+                        <li><strong>OS + 프로그램:</strong> SSD (250GB~1TB) - 속도 중요</li>
+                        <li><strong>대용량 저장:</strong> HDD (2~8TB) - 비디오, 백업</li>
+                        <li><strong>하이브리드 구성:</strong> SSD + HDD 병행 사용</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>트렌드:</strong> SSD 가격이 계속 내려가서 1TB SSD가 10만 원대로 떨어졌어요. 점점 SSD로 전환되는 추세지만, 대용량 백업용은 여전히 HDD가 경쟁력 있어요.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q5. NVMe SSD가 SATA SSD보다 빠른 이유는?</h3>
+                <p>똑같이 플래시 메모리인데 왜 차이가 나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A5. 인터페이스와 연결 방식이 달라요</h3>
+                <p>같은 SSD라도 연결 방법에 따라 속도가 크게 달라져요:</p>
+
+                <div class="example-box">
+                    <strong>SATA SSD:</strong>
+                    <ul>
+                        <li><strong>인터페이스:</strong> SATA 3.0 (HDD용으로 설계됨)</li>
+                        <li><strong>대역폭:</strong> 최대 6Gbps (약 550MB/s)</li>
+                        <li><strong>프로토콜:</strong> AHCI (HDD 시대의 구식 프로토콜)</li>
+                        <li><strong>형태:</strong> 2.5인치 드라이브</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>NVMe SSD (M.2):</strong>
+                    <ul>
+                        <li><strong>인터페이스:</strong> PCIe (CPU와 직접 연결)</li>
+                        <li><strong>대역폭:</strong> PCIe 3.0 x4 = 32Gbps (약 4,000MB/s)</li>
+                        <li><strong>프로토콜:</strong> NVMe (SSD 최적화 프로토콜)</li>
+                        <li><strong>형태:</strong> M.2 스틱 (작고 컴팩트)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>PCIe 세대별 속도:</strong>
+                    <ul>
+                        <li><strong>PCIe 3.0 x4:</strong> ~4GB/s (현재 주류)</li>
+                        <li><strong>PCIe 4.0 x4:</strong> ~7GB/s (최신 PC)</li>
+                        <li><strong>PCIe 5.0 x4:</strong> ~14GB/s (차세대)</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>비유:</strong> SATA는 좁은 골목길, NVMe는 고속도로예요. 같은 자동차(플래시 메모리)라도 고속도로를 달리면 훨씬 빠르죠!
+                </div>
+
+                <p>게임, 영상 편집 같은 고성능 작업에는 NVMe가 필수예요. 하지만 일반 사무용이라면 SATA SSD도 충분해요!</p>
+            </div>
+        </div>
+
+        <div class="next-topic">
+            <p>다음 주제: <a href="../12-lcd/index.html">LCD는 어떻게 작동할까? →</a></p>
+        </div>
+    </div>
+</body>
+</html>

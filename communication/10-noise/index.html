@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>노이즈는 왜 생겨? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>노이즈는 왜 생겨?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 잡음은 어디서 오는 거야?</div>
+                <div class="answer">
+                    잡음의 원인은 정말 다양해. 열잡음(전자의 랜덤한 움직임), 외부 전자기파 간섭(전동기, 형광등), 우주에서 오는 전파, 다른 통신 신호의 혼선 등등. 완전히 없앨 수는 없고 최소화만 가능해.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 열잡음은 뭐야?</div>
+                <div class="answer">
+                    모든 물질의 원자들은 온도가 0K보다 높으면 항상 움직여. 도체 안의 전자들도 마찬가지로 랜덤하게 움직이면서 미세한 전류를 만들어. 이게 열잡음이고, 절대로 없앨 수 없는 근본적인 잡음이야. 온도가 높을수록 심해져.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. SNR이 뭐야?</div>
+                <div class="answer">
+                    Signal-to-Noise Ratio, 신호 대 잡음비야. 원하는 신호가 잡음보다 얼마나 큰지를 나타내. SNR이 높을수록 신호가 깨끗해. 보통 데시벨(dB)로 표현하는데, 20dB면 신호가 잡음보다 10배 큰 거야.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 잡음을 줄이는 방법은?</div>
+                <div class="answer">
+                    여러 가지가 있어. 1) 신호 전력을 높이기 2) 차폐(shielding)로 외부 간섭 막기 3) 대역폭 좁히기(필요한 주파수만 받기) 4) 증폭기 개선 5) 디지털 신호 처리 6) 오류 정정 코드 사용. 하지만 열잡음은 피할 수 없어.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 멀리 갈수록 왜 신호가 약해져?</div>
+                <div class="answer">
+                    전파는 퍼져나가면서 에너지가 분산돼. 거리가 2배가 되면 면적은 4배가 되니까 세기는 1/4로 줄어들어(거리의 제곱에 반비례). 게다가 공기, 비, 장애물에 흡수되거나 반사되면서 더 약해지지. 신호는 약해지는데 잡음은 그대로니까 SNR이 나빠져.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                잡음 원인: 열잡음(필수불가결), 외부 간섭, 거리에 따른 감쇠<br>
+                SNR = 신호 크기 / 잡음 크기, 높을수록 좋음
+            </div>
+        </div>
+    </div>
+</body>
+</html>

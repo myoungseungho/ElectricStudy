@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>광통신은 왜 빠를까? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>광통신은 왜 빠를까?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 전기 신호 대신 빛을 쓴다고?</div>
+                <div class="answer">
+                    맞아. 광섬유(optical fiber)로 빛을 보내서 데이터를 전송해. 전기 신호를 레이저나 LED로 빛으로 바꾸고, 수신측에서 다시 전기 신호로 변환하는 거야. 빛은 전자기파의 일종이지만 주파수가 엄청 높아(수백 THz).
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 광섬유는 어떻게 빛을 전달해?</div>
+                <div class="answer">
+                    유리나 플라스틱으로 만든 아주 가느다란 섬유야(머리카락 굵기). 빛이 섬유 안에서 전반사를 반복하며 나아가. 코어(중심부)의 굴절률이 클래딩(외피)보다 높아서 빛이 밖으로 빠져나가지 못하고 계속 튕겨 다니는 거지.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 왜 구리선보다 빠를까?</div>
+                <div class="answer">
+                    첫째, 빛의 주파수가 전기 신호보다 훨씬 높아서 대역폭이 엄청나. 한 가닥 광섬유로 테라비트(Tbps) 급 전송이 가능해. 둘째, 감쇠가 적어서 멀리 보낼 수 있어. 구리선은 저항 때문에 열로 에너지를 잃지만 광섬유는 거의 손실이 없거든.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 전기 간섭이 없다는 게 무슨 말이야?</div>
+                <div class="answer">
+                    구리선은 주변의 전자기파에 영향을 받아. 전동기, 송전선, 다른 케이블에서 나오는 전기장이 신호를 왜곡시켜. 하지만 빛은 전기적으로 중성이라 외부 전자기파에 전혀 영향을 안 받아. 병원이나 공장처럼 전자기 간섭이 심한 곳에 완벽해.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 왜 모든 통신을 광통신으로 안 바꿔?</div>
+                <div class="answer">
+                    비용 때문이야. 광섬유는 구리선보다 비싸고, 설치와 접속이 어려워. 또 굽히면 빛이 새나가서 조심스럽게 다뤄야 해. 그래서 백본(간선망)이나 해저 케이블처럼 장거리 고속 통신에는 광섬유를 쓰고, 집 안에서는 구리선이나 무선을 써.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. FTTH가 뭐야?</div>
+                <div class="answer">
+                    Fiber To The Home의 약자로, 집까지 광섬유를 끌어오는 거야. 기가비트 인터넷이 바로 이거야. 전신주까지만 광섬유를 쓰고 집에는 구리선을 쓰는 FTTC보다 훨씬 빨라. 요즘 신축 아파트는 대부분 FTTH로 짓지.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                광통신 = 빛으로 데이터 전송 (광섬유 내 전반사 이용)<br>
+                장점: 초고속, 장거리, 전자기 간섭 없음 / 단점: 비용, 설치 난이도
+            </div>
+        </div>
+    </div>
+</body>
+</html>

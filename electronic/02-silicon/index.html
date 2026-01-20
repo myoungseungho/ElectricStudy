@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실리콘은 왜 반도체의 왕일까? - 전자회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #9C27B0;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-left: 5px solid #9C27B0;
+            padding-left: 15px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .message {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #9C27B0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+        }
+
+        .message.question {
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+            border-left-color: #9C27B0;
+        }
+
+        .message.answer {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
+            border-left-color: #4CAF50;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: #9C27B0;
+        }
+
+        .answer .label {
+            color: #4CAF50;
+        }
+
+        .text {
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #7B1FA2;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #9C27B0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #9C27B0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>실리콘은 왜 반도체의 왕일까?</h1>
+
+        <div class="conversation">
+            <div class="message question">
+                <span class="label">Q. 모래로 CPU를 만든다고?</span>
+                <p class="text">
+                    실리콘(Silicon)이 해변의 모래라는 게 사실인가요? 그럼 모래만 있으면 컴퓨터 칩을 만들 수 있는 건가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    맞아, 실리콘은 <strong>모래의 주성분인 이산화규소(SiO₂)</strong>에서 추출해! 하지만 해변 모래를 주워와서 CPU를 만드는 건 아니야.
+                </p>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>실리콘 정제 과정:</strong>
+                </p>
+                <ul>
+                    <li><strong>1단계:</strong> 모래(SiO₂)를 고온에서 녹여서 조잡한 실리콘 추출 (순도 98%)</li>
+                    <li><strong>2단계:</strong> 화학 처리로 순도를 99.9999999%까지 올림 (9개의 9!)</li>
+                    <li><strong>3단계:</strong> 단결정 실리콘 잉곳(기둥) 제조 - 300mm 원기둥 형태</li>
+                    <li><strong>4단계:</strong> 잉곳을 얇게 잘라서 웨이퍼(실리콘 원판) 제작</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    불순물이 10억분의 1만 있어도 반도체가 제대로 안 작동해. 그래서 '모래'는 맞지만 <strong>지구상에서 가장 순수한 물질</strong>로 만들어야 해!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 왜 하필 실리콘인가요? 다른 반도체는 없나요?</span>
+                <p class="text">
+                    게르마늄(Ge)도 반도체라고 들었는데, 왜 대부분의 칩은 실리콘으로 만들까요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    실리콘이 반도체 재료로 압도적 1위인 이유가 있어:
+                </p>
+                <ul>
+                    <li><strong>지각 풍부함:</strong> 실리콘은 지구 지각에서 산소 다음으로 많은 원소 (27.7%)</li>
+                    <li><strong>가격:</strong> 게르마늄보다 100배 저렴, 희소 금속 대비 1000배 저렴</li>
+                    <li><strong>내열성:</strong> 동작 온도 150℃까지 안정 (게르마늄은 70℃에서 성능 저하)</li>
+                    <li><strong>산화막 형성:</strong> 자연적으로 SiO₂ 절연막이 생김 (이게 엄청 중요!)</li>
+                    <li><strong>밴드갭:</strong> 1.1eV로 적절 - 상온에서 안정적 동작</li>
+                </ul>
+                <div class="formula">
+                    실리콘 vs 게르마늄 비교:<br>
+                    Si: 저렴, 풍부, 안정적, 고온 OK, 산화막 형성 → 대량생산 최적<br>
+                    Ge: 비쌈, 희소, 불안정, 저온 필요 → 특수 용도만 사용
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    최근엔 <strong>갈륨비소(GaAs), 실리콘카바이드(SiC), 질화갈륨(GaN)</strong> 같은 '화합물 반도체'도 쓰이지만, 여전히 CPU/메모리는 실리콘이 압도적이야.
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 실리콘의 전자 구조가 특별한가요?</span>
+                <p class="text">
+                    화학적으로 실리콘이 반도체 특성을 갖는 이유가 뭔가요? 원자 구조에 비밀이 있나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    완전히 맞았어! 실리콘의 원자 구조가 반도체의 핵심이야:
+                </p>
+                <div class="formula">
+                    실리콘 원자 구조 (Si, 원자번호 14):<br>
+                    - 최외각 전자: 4개 (가전자)<br>
+                    - 전자 배치: 2, 8, 4<br>
+                    - 공유결합: 주변 4개 Si 원자와 공유결합
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>왜 4개의 가전자가 중요한가:</strong>
+                </p>
+                <ul>
+                    <li><strong>적당한 결합:</strong> 너무 단단하지도(부도체), 너무 약하지도 않음(도체)</li>
+                    <li><strong>불순물 첨가 용이:</strong> 3가 원소(B) 또는 5가 원소(P)를 넣어 조절 가능</li>
+                    <li><strong>에너지 밴드갭:</strong> 1.1eV - 상온에서 일부 전자가 튀어나갈 수 있음</li>
+                    <li><strong>결정 구조:</strong> 다이아몬드 결정 구조로 안정적</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    순수한 실리콘은 0K(-273℃)에선 완전 부도체지만, 상온에선 약간의 전자가 자유롭게 움직여. 이게 <strong>'진성 반도체'</strong>야.
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. '실리콘밸리'가 실리콘 때문에 붙은 이름인가요?</span>
+                <p class="text">
+                    미국 샌프란시스코 근처의 실리콘밸리(Silicon Valley)도 반도체와 관련이 있나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    정확해! 실리콘밸리는 1971년에 <strong>반도체 칩 제조 회사들이 몰려있다</strong>는 뜻으로 붙은 이름이야.
+                </p>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>실리콘밸리의 역사:</strong>
+                </p>
+                <ul>
+                    <li><strong>1956년:</strong> 트랜지스터 발명자 윌리엄 쇼클리가 쇼클리 반도체 설립</li>
+                    <li><strong>1957년:</strong> 쇼클리 팀에서 독립한 '배신자 8인'이 페어차일드 반도체 설립</li>
+                    <li><strong>1968년:</strong> 페어차일드에서 나온 로버트 노이스와 고든 무어가 인텔 설립</li>
+                    <li><strong>1971년:</strong> 인텔이 세계 최초 마이크로프로세서 4004 개발</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    원래는 '산타클라라 밸리'였는데, 반도체 산업이 폭발적으로 성장하면서 <strong>'실리콘밸리'</strong>로 불리게 됐어.
+                </p>
+                <div class="formula">
+                    실리콘밸리 = 실리콘(반도체) + 밸리(계곡, 지역) = 반도체 기업 집적지
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    지금은 애플, 구글, 메타 같은 IT 기업들도 있지만, <strong>처음 시작은 실리콘 반도체 칩 때문</strong>이었어!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 미래에도 실리콘을 계속 쓸까요?</span>
+                <p class="text">
+                    나노 공정이 한계에 다다르고 있다는 얘기를 들었는데, 실리콘을 대체할 차세대 반도체 재료는 없나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    실리콘 공정은 물리적 한계에 접근하고 있어(현재 3nm). 차세대 반도체 재료들이 연구되고 있어:
+                </p>
+                <ul>
+                    <li><strong>실리콘 카바이드(SiC):</strong> 전기차, 고전압 전력 반도체에 이미 사용 중</li>
+                    <li><strong>질화갈륨(GaN):</strong> 고속 충전기, 5G 통신 장비에 사용</li>
+                    <li><strong>그래핀:</strong> 이론적으론 최강이지만 대량생산 기술 부족</li>
+                    <li><strong>탄소나노튜브:</strong> IBM이 연구 중, 실리콘보다 10배 빠름 가능</li>
+                    <li><strong>양자 컴퓨팅:</strong> 아예 다른 방식 - 초전도체나 이온 트랩 사용</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    하지만 <strong>당분간은 실리콘이 여전히 왕</strong>이야:
+                </p>
+                <ul>
+                    <li>70년간 쌓인 제조 기술과 노하우</li>
+                    <li>수십조 원 투자된 생산 설비</li>
+                    <li>검증된 안정성과 신뢰성</li>
+                    <li>압도적인 가격 경쟁력</li>
+                </ul>
+                <div class="formula">
+                    예상 타임라인:<br>
+                    2020-2030: 실리콘 주력 (3nm → 1nm 도전)<br>
+                    2030-2040: 실리콘 + 화합물 반도체 혼합<br>
+                    2040-2050: 새로운 재료 본격 등장?
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    완전히 대체되긴 어렵고, <strong>용도에 따라 다양한 반도체 재료를 병행 사용</strong>하는 시대가 올 거야!
+                </p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>

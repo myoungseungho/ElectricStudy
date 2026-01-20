@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반도체/집적회로 - 전기공부</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #7C3AED;
+        }
+
+        h1 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .nav-links {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .topic-card {
+            border: 2px solid #7C3AED;
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #fafafa;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+        }
+
+        .topic-number {
+            color: #7C3AED;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .topic-card h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .topic-card p {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .topic-card a {
+            display: inline-block;
+            color: #7C3AED;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border: 1px solid #7C3AED;
+            border-radius: 5px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .topic-card a:hover {
+            background-color: #7C3AED;
+            color: white;
+        }
+
+        .intro-section {
+            background-color: #f8f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #7C3AED;
+        }
+
+        .intro-section p {
+            color: #555;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>반도체/집적회로</h1>
+        <p class="subtitle">현대 전자기기의 핵심, 반도체 기술의 모든 것</p>
+
+        <div class="nav-links">
+            <a href="../index.html">← 홈으로</a>
+        </div>
+
+        <div class="intro-section">
+            <p>
+                스마트폰, 컴퓨터, TV, 자동차... 우리가 사용하는 거의 모든 전자기기에는 반도체가 들어있습니다.
+                손톱만한 칩 안에 수십억 개의 트랜지스터가 들어가고, 나노미터 단위로 회로를 새기는
+                놀라운 기술의 세계를 탐험해보세요.
+            </p>
+        </div>
+
+        <div class="topic-grid">
+            <div class="topic-card">
+                <div class="topic-number">Topic 01</div>
+                <h2>CPU는 트랜지스터 몇 개야?</h2>
+                <p>손톱만한 칩에 어떻게 수십억 개가 들어가?</p>
+                <a href="01-cpu-transistors/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 02</div>
+                <h2>PN 접합은 어떻게 만들어?</h2>
+                <p>P형이랑 N형을 붙이면 뭐가 생겨?</p>
+                <a href="02-pn-junction/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 03</div>
+                <h2>집적회로(IC)는 어떻게 만들어?</h2>
+                <p>반도체 공장에서는 뭘 해?</p>
+                <a href="03-ic-manufacturing/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 04</div>
+                <h2>웨이퍼가 뭐야?</h2>
+                <p>동그란 실리콘 판은 왜 만들어?</p>
+                <a href="04-wafer/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 05</div>
+                <h2>포토리소그래피가 뭐야?</h2>
+                <p>어떻게 나노 단위 회로를 그려?</p>
+                <a href="05-photolithography/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 06</div>
+                <h2>무어의 법칙은 끝났어?</h2>
+                <p>트랜지스터를 더 작게 못 만들어?</p>
+                <a href="06-moores-law/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 07</div>
+                <h2>7nm, 5nm 공정이 뭐야?</h2>
+                <p>nm는 얼마나 작은 거야?</p>
+                <a href="07-7nm-process/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 08</div>
+                <h2>메모리는 어떻게 0과 1을 저장해?</h2>
+                <p>전기 끄면 왜 RAM은 날아가?</p>
+                <a href="08-memory-storage/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 09</div>
+                <h2>DRAM vs SRAM 뭐가 달라?</h2>
+                <p>왜 캐시는 비싸고 적어?</p>
+                <a href="09-dram-sram/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 10</div>
+                <h2>플래시 메모리는 어떻게 저장해?</h2>
+                <p>USB는 전기 없이도 왜 기억해?</p>
+                <a href="10-flash-memory/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 11</div>
+                <h2>SSD는 왜 HDD보다 빠를까?</h2>
+                <p>기계 부품 없으면 뭐가 좋은데?</p>
+                <a href="11-ssd-vs-hdd/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 12</div>
+                <h2>LCD는 어떻게 작동할까?</h2>
+                <p>액정이 뭐야?</p>
+                <a href="12-lcd/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 13</div>
+                <h2>OLED는 LCD랑 뭐가 달라?</h2>
+                <p>스마트폰 화면은 왜 점점 얇아져?</p>
+                <a href="13-oled/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 14</div>
+                <h2>터치스크린은 어떻게 터치를 알아?</h2>
+                <p>손가락 대면 어떻게 반응해?</p>
+                <a href="14-touchscreen/index.html">학습하기 →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">Topic 15</div>
+                <h2>양자컴퓨터는 뭐가 다를까?</h2>
+                <p>0과 1을 동시에 갖는다는 게 가능해?</p>
+                <a href="15-quantum-computer/index.html">학습하기 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

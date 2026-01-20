@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>병렬 연결하면 뭐가 달라져? - 회로 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #FFE0B2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #E65100;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 회로 기초 목록</a>
+
+        <header class="header">
+            <h1>병렬 연결하면 뭐가 달라져?</h1>
+            <p>병렬 회로의 특성을 알아보자</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 전구 2개 나란히 연결하면 밝기는?</div>
+            <div class="a">
+                <p><span class="key-point">똑같이 밝아!</span></p>
+                <p>직렬과 다르게, 병렬 연결은 각 전구가 <span class="highlight">독립적으로 작동</span>해.</p>
+                <p>왜냐하면 <span class="highlight">각 전구가 배터리에 직접 연결</span>되어 있어서, 전압을 똑같이 받거든.</p>
+                <p>단, 배터리가 공급하는 <span class="warning">총 전류는 2배</span>가 돼!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 병렬 연결이 정확히 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">부품들을 나란히 연결하는 거야!</span></p>
+                <p>마치 고속도로의 여러 차선처럼, 전류가 여러 경로로 나뉘어 흘러.</p>
+                <p>특징은:<br>
+                • <span class="key-point">모든 부품에 같은 전압</span><br>
+                • 전류는 각 경로로 <span class="highlight">나뉘어 흐름</span><br>
+                • 한 부품이 고장나도 <span class="key-point">나머지는 계속 작동</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">병렬 연결 (Parallel Connection)
+
+            ┌─── [LED 1] ───┐
+            │      3V       │
+[배터리 3V] ┤               ├ [배터리 0V]
+            │      3V       │
+            └─── [LED 2] ───┘
+
+전압: 모든 부품에 동일 (3V)
+전류: 각 경로로 나뉨 (20mA + 20mA = 40mA)
+
+특징:
+✓ 전압은 모든 부품에 동일
+✓ 전류는 경로별로 나뉨
+✓ 하나가 고장나도 다른 건 작동</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 병렬 연결에서 전류는 어떻게 돼?</div>
+            <div class="a">
+                <p><span class="highlight">전류는 각 경로로 나뉘어!</span></p>
+                <p>총 전류 = 각 경로 전류의 합</p>
+                <p>예를 들어:<br>
+                • LED 1번: 20mA<br>
+                • LED 2번: 20mA<br>
+                → 배터리가 공급하는 총 전류: 40mA</p>
+                <p>병렬로 부품을 추가할수록 <span class="warning">배터리 소모가 빨라져</span>!</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>고속도로 톨게이트</strong><br><br>
+            1차선 톨게이트: 차가 줄 서서 느리게 통과 (직렬)<br>
+            3차선 톨게이트: 차가 나뉘어 빠르게 통과 (병렬)<br><br>
+            병렬 회로도 똑같아:<br>
+            경로가 여러 개라 전류가 나뉘어 흐름<br>
+            각 경로는 독립적으로 작동!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 저항을 병렬로 연결하면?</div>
+            <div class="a">
+                <p><span class="highlight">총 저항이 줄어들어!</span></p>
+                <p>공식: 1/R_총 = 1/R1 + 1/R2 + 1/R3 + ...</p>
+                <p>예시:<br>
+                • 100Ω 저항 2개 병렬<br>
+                → 1/R_총 = 1/100 + 1/100 = 2/100<br>
+                → R_총 = 50Ω</p>
+                <p><span class="key-point">저항이 줄어들면 전류가 늘어나!</span></p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 병렬 연결의 장점은?</div>
+            <div class="a">
+                <p><span class="key-point">안정성!</span></p>
+                <p>집 전등을 생각해봐:<br>
+                거실 전등을 꺼도 방 전등은 켜져 있지?</p>
+                <p>이게 <span class="highlight">병렬 연결 덕분</span>이야!</p>
+                <p>또 다른 장점:<br>
+                • 모든 부품이 <span class="highlight">같은 전압</span>을 받음<br>
+                • 부품 추가/제거가 <span class="key-point">다른 부품에 영향 없음</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">병렬 회로 계산 예시
+
+배터리: 9V
+저항1: 180Ω
+저항2: 180Ω (병렬)
+
+총 저항:
+1/R_총 = 1/180 + 1/180 = 2/180
+R_총 = 90Ω
+
+총 전류:
+I_총 = V / R_총 = 9V / 90Ω = 0.1A = 100mA
+
+각 저항의 전류:
+I1 = 9V / 180Ω = 50mA
+I2 = 9V / 180Ω = 50mA
+
+확인: 50mA + 50mA = 100mA ✓</div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 병렬 연결은 언제 쓰는 게 좋아?</div>
+            <div class="a">
+                <p><span class="key-point">독립적인 작동이 필요할 때!</span></p>
+                <p>예시:<br>
+                • <span class="highlight">가정용 전기</span>: 각 콘센트가 독립적<br>
+                • <span class="highlight">자동차 전조등</span>: 한쪽 나가도 다른 쪽 작동<br>
+                • <span class="highlight">배터리 병렬</span>: 용량(mAh) 늘리기</p>
+                <p>병렬은 <span class="highlight">안정성과 독립성</span>이 중요할 때 써!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 병렬 연결</h3>
+            <ul>
+                <li><strong>병렬 연결</strong>은 부품을 <span class="highlight">나란히 연결</span></li>
+                <li>전압은 <strong>모든 부품에 동일</strong></li>
+                <li>전류는 각 경로로 <strong>나뉘어 흐름</strong></li>
+                <li>저항은 <strong>줄어듦</strong>: 1/R_총 = 1/R1 + 1/R2 + ...</li>
+                <li><span class="key-point">하나가 고장나도 나머지는 작동</span></li>
+                <li>가정용 전기, 안정성이 중요한 곳에 사용</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../03-series-connection/">← 이전: 직렬 연결하면 뭐가 달라져?</a>
+            <a href="../05-resistor/">다음: 저항은 전기를 어떻게 막을까? →</a>
+        </div>
+    </div>
+</body>
+</html>

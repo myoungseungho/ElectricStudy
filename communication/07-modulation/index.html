@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>변조가 뭐야? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>변조가 뭐야?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 왜 신호를 고주파에 실어 보내?</div>
+                <div class="answer">
+                    음성 신호는 20Hz~20kHz로 주파수가 너무 낮아서 그대로는 안테나로 잘 안 날아가. 고주파 전파(반송파)에 정보를 실으면 효율적으로 전송할 수 있어. 또 여러 방송국이 서로 다른 주파수를 쓰면 섞이지 않고 동시에 보낼 수 있지.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 변조는 정확히 뭐 하는 거야?</div>
+                <div class="answer">
+                    저주파 신호(음성)를 고주파 신호(반송파)에 합치는 과정이야. 반송파의 특성(진폭, 주파수, 위상)을 원래 신호에 따라 변화시키는 거지. 이렇게 하면 작은 안테나로도 멀리 보낼 수 있어.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 변조 방식은 어떤 게 있어?</div>
+                <div class="answer">
+                    진폭 변조(AM), 주파수 변조(FM), 위상 변조(PM)가 기본이야. 디지털 통신에서는 ASK, FSK, PSK, QAM 같은 방식을 써. 각각 신호의 어떤 특성을 바꾸는지에 따라 이름이 달라.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 수신측에서는 어떻게 원래 신호를 꺼내?</div>
+                <div class="answer">
+                    복조(demodulation)라는 과정을 거쳐. 받은 고주파 신호에서 변조된 부분만 추출해서 원래 저주파 신호를 복원하는 거야. 라디오나 TV 수신기 안에 복조 회로가 들어있어.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 왜 각 방송국마다 다른 주파수를 쓰는 거야?</div>
+                <div class="answer">
+                    주파수 분할 다중화(FDM) 때문이야. 각 방송국이 서로 다른 반송파 주파수를 쓰면, 모든 신호가 동시에 공중을 날아다녀도 수신기가 원하는 주파수만 골라 들을 수 있어. 마치 여러 사람이 다른 음높이로 동시에 말해도 구별할 수 있는 것처럼.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                변조 = 저주파 신호를 고주파 반송파에 실어 전송<br>
+                이유: 전송 효율 증가, 여러 채널 동시 사용 가능
+            </div>
+        </div>
+    </div>
+</body>
+</html>

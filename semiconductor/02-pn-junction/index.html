@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PN 접합은 어떻게 만들어? - 반도체/집적회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #7C3AED;
+        }
+
+        h1 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .nav-links {
+            margin-bottom: 30px;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .qa-container {
+            margin: 30px 0;
+        }
+
+        .question {
+            background-color: #f8f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #7C3AED;
+        }
+
+        .question h3 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .question p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .answer {
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #999;
+        }
+
+        .answer h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .answer p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background-color: #e0f2fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #0284c7;
+        }
+
+        .example-box {
+            background-color: #f0fdf4;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #16a34a;
+        }
+
+        .key-point {
+            background-color: #fef3c7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .next-topic {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8f5ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .next-topic a {
+            color: #7C3AED;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .next-topic a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-links">
+            <a href="../index.html">← 목차로</a>
+            <a href="../../index.html">← 홈으로</a>
+        </div>
+
+        <h1>PN 접합은 어떻게 만들어?</h1>
+        <p class="subtitle">P형이랑 N형을 붙이면 뭐가 생겨?</p>
+
+        <div class="qa-container">
+            <div class="question">
+                <h3>Q1. P형 반도체와 N형 반도체가 뭐예요?</h3>
+                <p>반도체에 P형, N형이 있다는데 무슨 차이인가요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A1. 전자가 많은지, 정공이 많은지의 차이예요</h3>
+                <p>순수한 실리콘에 불순물을 첨가해서 만들어요:</p>
+
+                <div class="example-box">
+                    <strong>N형 반도체 (Negative):</strong>
+                    <ul>
+                        <li><strong>만드는 방법:</strong> 실리콘에 인(P), 비소(As) 같은 5족 원소 첨가</li>
+                        <li><strong>특징:</strong> 전자가 많아요 (음전하 캐리어가 많음)</li>
+                        <li><strong>역할:</strong> 전자를 제공하는 도너(Donor)</li>
+                        <li><strong>비유:</strong> 전자가 넘쳐나는 상태</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>P형 반도체 (Positive):</strong>
+                    <ul>
+                        <li><strong>만드는 방법:</strong> 실리콘에 붕소(B), 갈륨(Ga) 같은 3족 원소 첨가</li>
+                        <li><strong>특징:</strong> 정공(hole)이 많아요 (양전하 캐리어가 많음)</li>
+                        <li><strong>역할:</strong> 전자를 받아들이는 억셉터(Acceptor)</li>
+                        <li><strong>비유:</strong> 전자가 부족한 "빈자리"가 많은 상태</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>왜 불순물을 넣나요?</strong>
+                    <p>순수한 실리콘은 전기가 잘 안 통해요. 하지만 불순물을 조금만 넣으면 (100만 개 중 1개 정도) 전기 전도성이 크게 증가해요. 이 과정을 "도핑(Doping)"이라고 해요.</p>
+                </div>
+
+                <div class="key-point">
+                    <strong>핵심:</strong> 실리콘은 4개의 전자로 결합하는데, 5족 원소(인, 비소)는 전자가 1개 남아서 N형이 되고, 3족 원소(붕소)는 전자가 1개 부족해서 P형이 돼요.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q2. P형과 N형을 붙이면 뭐가 생겨요?</h3>
+                <p>PN 접합이라는 게 그냥 두 개 붙인 거예요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A2. 경계면에 특별한 "공핍 영역"이 생겨요</h3>
+                <p>P형과 N형이 만나면 신기한 일이 일어나요:</p>
+
+                <div class="example-box">
+                    <strong>PN 접합 형성 과정:</strong>
+                    <ol>
+                        <li><strong>초기 상태:</strong> P형과 N형이 접촉</li>
+                        <li><strong>확산:</strong> N형의 전자가 P형의 정공 쪽으로 이동</li>
+                        <li><strong>재결합:</strong> 전자와 정공이 만나서 사라짐</li>
+                        <li><strong>공핍층 형성:</strong> 경계면에 캐리어가 없는 영역 생성</li>
+                        <li><strong>전기장 발생:</strong> 더 이상의 이동을 막는 전기장 형성</li>
+                    </ol>
+                </div>
+
+                <div class="info-box">
+                    <strong>공핍 영역(Depletion Region):</strong>
+                    <ul>
+                        <li>전자도 정공도 없는 영역</li>
+                        <li>두께: 약 0.1~1 마이크로미터</li>
+                        <li>전압 장벽: 약 0.6~0.7V (실리콘 기준)</li>
+                        <li>역할: 다이오드의 정류 작용을 만듦</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>왜 중요한가요?</strong> 이 공핍 영역 덕분에 PN 접합은 한쪽 방향으로만 전류가 흐르는 다이오드가 돼요. 모든 반도체 소자의 기본이죠!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q3. PN 접합은 어떻게 만들어요?</h3>
+                <p>실제로 공장에서는 어떻게 만드나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A3. 확산(Diffusion)이나 이온주입(Ion Implantation)으로 만들어요</h3>
+                <p>주로 두 가지 방법을 사용해요:</p>
+
+                <div class="example-box">
+                    <strong>방법 1: 확산(Diffusion)</strong>
+                    <ol>
+                        <li><strong>준비:</strong> N형 실리콘 웨이퍼 준비</li>
+                        <li><strong>마스킹:</strong> P형을 만들 영역만 노출</li>
+                        <li><strong>가열:</strong> 붕소 가스를 넣고 900~1200°C로 가열</li>
+                        <li><strong>확산:</strong> 붕소 원자가 실리콘 안으로 침투</li>
+                        <li><strong>냉각:</strong> P형 영역 형성 완료</li>
+                    </ol>
+                    <p><strong>장점:</strong> 간단하고 비용이 저렴</p>
+                    <p><strong>단점:</strong> 정밀도가 낮고 깊이 조절이 어려움</p>
+                </div>
+
+                <div class="example-box">
+                    <strong>방법 2: 이온주입(Ion Implantation)</strong>
+                    <ol>
+                        <li><strong>이온화:</strong> 붕소를 이온 상태로 만듦</li>
+                        <li><strong>가속:</strong> 수만~수십만 볼트로 가속</li>
+                        <li><strong>주입:</strong> 고속 이온을 웨이퍼에 쏘아 넣음</li>
+                        <li><strong>어닐링:</strong> 열처리로 손상 회복 및 활성화</li>
+                    </ol>
+                    <p><strong>장점:</strong> 매우 정밀하고 깊이 조절 가능, 최신 공정에서 사용</p>
+                    <p><strong>단점:</strong> 장비가 비싸고 복잡함</p>
+                </div>
+
+                <div class="info-box">
+                    <strong>현대 반도체 제조에서는:</strong>
+                    <ul>
+                        <li>주로 이온주입을 사용해요</li>
+                        <li>나노미터 단위의 정밀도가 필요하기 때문</li>
+                        <li>컴퓨터로 정확히 조절 가능</li>
+                        <li>한 웨이퍼에 수백 번의 이온주입 과정을 거침</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q4. PN 접합은 어디에 사용돼요?</h3>
+                <p>이게 왜 중요한 건가요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A4. 거의 모든 반도체 소자의 기본이에요</h3>
+                <p>PN 접합은 수많은 전자기기에 사용돼요:</p>
+
+                <div class="example-box">
+                    <strong>PN 접합을 사용하는 소자들:</strong>
+                    <ul>
+                        <li><strong>다이오드:</strong> 정류기, 전압 조정기 (PN 1개)</li>
+                        <li><strong>LED:</strong> 빛을 내는 다이오드 (특수 PN 접합)</li>
+                        <li><strong>태양전지:</strong> 빛을 전기로 변환 (PN 접합)</li>
+                        <li><strong>트랜지스터:</strong> 증폭, 스위칭 (PNP 또는 NPN 2개)</li>
+                        <li><strong>MOSFET:</strong> CPU의 핵심 소자 (개선된 PN 구조)</li>
+                        <li><strong>CMOS 센서:</strong> 카메라 이미지 센서 (PN 접합 응용)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>실생활 예시:</strong>
+                    <ul>
+                        <li><strong>스마트폰 충전기:</strong> AC를 DC로 변환하는 다이오드</li>
+                        <li><strong>LED 전구:</strong> PN 접합에서 빛이 나옴</li>
+                        <li><strong>태양광 패널:</strong> 햇빛을 전기로 변환</li>
+                        <li><strong>컴퓨터 CPU:</strong> 수십억 개의 트랜지스터 (각각 PN 접합 포함)</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>왜 이렇게 중요한가요?</strong> PN 접합은 전류를 한 방향으로만 흐르게 하거나, 스위치 역할을 하거나, 빛을 내거나, 전기를 만드는 등 다양한 기능을 해요. 현대 전자기기는 PN 접합 없이는 존재할 수 없어요!
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q5. 순방향과 역방향 바이어스가 뭐예요?</h3>
+                <p>PN 접합에 전압을 걸면 어떻게 되나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A5. 전압을 거는 방향에 따라 전류가 흐르거나 막혀요</h3>
+                <p>PN 접합의 가장 중요한 특성이에요:</p>
+
+                <div class="example-box">
+                    <strong>순방향 바이어스 (Forward Bias):</strong>
+                    <ul>
+                        <li><strong>연결:</strong> P형에 (+), N형에 (-) 연결</li>
+                        <li><strong>효과:</strong> 공핍층이 얇아짐</li>
+                        <li><strong>결과:</strong> 약 0.7V 이상에서 전류가 흐름</li>
+                        <li><strong>비유:</strong> 댐의 수문을 열어서 물이 흐르는 상태</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>역방향 바이어스 (Reverse Bias):</strong>
+                    <ul>
+                        <li><strong>연결:</strong> P형에 (-), N형에 (+) 연결</li>
+                        <li><strong>효과:</strong> 공핍층이 두꺼워짐</li>
+                        <li><strong>결과:</strong> 전류가 거의 안 흐름 (극소량의 누설 전류만)</li>
+                        <li><strong>비유:</strong> 댐의 수문을 닫아서 물이 막힌 상태</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>다이오드의 정류 작용:</strong>
+                    <p>이 특성 덕분에 다이오드는 교류(AC)를 직류(DC)로 변환할 수 있어요:</p>
+                    <ul>
+                        <li><strong>AC 양의 반주기:</strong> 순방향 → 전류 흐름</li>
+                        <li><strong>AC 음의 반주기:</strong> 역방향 → 전류 차단</li>
+                        <li><strong>결과:</strong> 한 방향 전류만 = DC</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>실제 응용:</strong> 스마트폰 충전기 안에는 4개의 다이오드로 만든 브리지 정류기가 있어요. 220V AC를 DC로 변환해서 배터리를 충전하죠.
+                </div>
+            </div>
+        </div>
+
+        <div class="next-topic">
+            <p>다음 주제: <a href="../03-ic-manufacturing/index.html">집적회로(IC)는 어떻게 만들어? →</a></p>
+        </div>
+    </div>
+</body>
+</html>

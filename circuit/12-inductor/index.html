@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인덕터는 뭐 하는 부품일까? - 회로 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #FFE0B2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #E65100;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 회로 기초 목록</a>
+
+        <header class="header">
+            <h1>인덕터는 뭐 하는 부품일까?</h1>
+            <p>코일과 자기장의 세계</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 코일이 왜 회로에 들어가 있어?</div>
+            <div class="a">
+                <p><span class="key-point">그게 바로 인덕터야!</span></p>
+                <p>인덕터(Inductor) = <span class="highlight">전선을 감은 코일</span></p>
+                <p>코일에 전류가 흐르면:<br>
+                • <span class="highlight">자기장</span>이 생김<br>
+                • 자기장이 <span class="highlight">에너지를 저장</span><br>
+                • 전류 변화를 <span class="key-point">방해</span>함</p>
+                <p>커패시터와 반대 성질을 가져!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 커패시터와 뭐가 달라?</div>
+            <div class="a">
+                <p><span class="highlight">저장 방식과 역할이 정반대!</span></p>
+                <p>커패시터:<br>
+                • <span class="key-point">전압 변화를 방해</span><br>
+                • 전기장으로 에너지 저장<br>
+                • 전압 안정화</p>
+                <p>인덕터:<br>
+                • <span class="key-point">전류 변화를 방해</span><br>
+                • 자기장으로 에너지 저장<br>
+                • 전류 안정화</p>
+                <p>둘이 합치면? 강력한 필터 회로 완성!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">인덕터의 구조와 기호
+
+코일 구조:
+   전선을 감은 형태
+      ╔═══╗
+   ───╝   ╚═══  전류 흐름
+      ↓
+   자기장 생성
+
+회로 기호:
+  ─∿∿∿─  또는  ─⊃⊃⊃─
+
+인덕터 작동:
+전류가 증가하려 할 때:
+→ 자기장이 생성되며 전류 증가를 방해
+
+전류가 감소하려 할 때:
+→ 자기장이 붕괴되며 전류를 유지하려 함
+
+결과: 전류 변화가 부드러워짐!</diagram>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 인덕터는 어디에 쓰여?</div>
+            <div class="a">
+                <p><span class="key-point">다양한 곳에 사용!</span></p>
+                <p>1. <span class="highlight">전원 공급 장치</span>:<br>
+                전류를 부드럽게 만들어 노이즈 제거</p>
+                <p>2. <span class="highlight">필터 회로</span>:<br>
+                특정 주파수만 통과시키거나 차단</p>
+                <p>3. <span class="highlight">변압기</span>:<br>
+                코일 2개로 전압을 변환 (승압/강압)</p>
+                <p>4. <span class="highlight">무선 통신</span>:<br>
+                안테나, 전파 송수신</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>플라이휠 (관성의 바퀴)</strong><br><br>
+            무거운 바퀴가 돌아가고 있을 때:<br>
+            - 멈추려 하면? → 계속 돌려고 함<br>
+            - 빠르게 하려 하면? → 천천히 빨라짐<br><br>
+            인덕터도 똑같아:<br>
+            - 전류를 끄려 하면? → 계속 흐르려고 함<br>
+            - 전류를 늘리려 하면? → 천천히 증가<br><br>
+            인덕터 = 전류의 관성!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 인덕터 크기는 어떻게 표시해?</div>
+            <div class="a">
+                <p><span class="highlight">헨리(H, Henry)로 표시!</span></p>
+                <p>1H는 아주 크기 때문에 보통:<br>
+                • mH (밀리헨리) = 1/1,000 H<br>
+                • μH (마이크로헨리) = 1/1,000,000 H</p>
+                <p>예시:<br>
+                • 전원 필터: 10μH ~ 100μH<br>
+                • 스위칭 전원: 100μH ~ 1mH<br>
+                • 변압기: 수 mH ~ 수 H</p>
+                <p>코일을 많이 감을수록 인덕턴스(L)가 커져!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 인덕터를 갑자기 끊으면 위험해?</div>
+            <div class="a">
+                <p><span class="warning">매우 위험해! 고전압 발생!</span></p>
+                <p>인덕터에 전류가 흐르다가 갑자기 끊으면:<br>
+                • 자기장이 급격히 붕괴<br>
+                • 전류를 유지하려고 <span class="warning">높은 전압 발생</span><br>
+                • 스파크 발생 (수백~수천 볼트!)</p>
+                <p>예시:<br>
+                자동차 점화 코일:<br>
+                12V → 인덕터 급작스럽게 차단<br>
+                → <span class="highlight">수만 볼트 발생</span> → 점화 플러그에서 스파크!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">인덕터의 응용
+
+1. LC 필터 (Low-pass filter):
+   [입력] ─∿∿∿─┬─ [출력]
+               ┴┬┴ C
+                │
+               GND
+
+역할: 고주파 노이즈 제거
+
+2. 부스트 컨버터 (승압):
+   [배터리] ─∿∿∿─┬─[다이오드]─ [출력]
+               [스위치]
+                  │
+                 GND
+
+인덕터에 에너지 저장 후 방출 → 전압 상승!
+
+3. 릴레이 보호:
+   [제어] ─[릴레이 코일]─
+           (인덕터!)
+              ┃
+         [다이오드 역방향]
+              ┃
+            GND
+
+다이오드가 역기전력 방지</diagram>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 일상에서 인덕터를 볼 수 있어?</div>
+            <div class="a">
+                <p><span class="key-point">생각보다 많이 사용돼!</span></p>
+                <p>예시:<br>
+                • <span class="highlight">스마트폰 충전기</span>: 스위칭 전원에 인덕터<br>
+                • <span class="highlight">형광등</span>: 안정기(ballast)가 인덕터<br>
+                • <span class="highlight">무선 충전기</span>: 코일로 에너지 전달<br>
+                • <span class="highlight">자동차</span>: 점화 코일, 연료 펌프<br>
+                • <span class="highlight">스피커</span>: 크로스오버 필터</p>
+                <p>보이지 않지만 어디에나 있어!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 인덕터</h3>
+            <ul>
+                <li><strong>인덕터</strong>는 <span class="highlight">코일 형태</span>의 부품</li>
+                <li><strong>자기장으로 에너지 저장</strong>, 전류 변화를 방해</li>
+                <li>단위: <strong>헨리(H)</strong>, 보통 mH, μH 사용</li>
+                <li>용도: 전류 안정화, 필터, 변압기, 무선 충전</li>
+                <li>갑자기 끊으면 <span class="warning">고전압 발생</span> (역기전력)</li>
+                <li>커패시터와 <strong>반대 성질</strong> (전류 vs 전압)</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../11-capacitor-explode/">← 이전: 커패시터는 왜 터져?</a>
+            <a href="../13-filter-circuit/">다음: 필터 회로는 어떻게 작동할까? →</a>
+        </div>
+    </div>
+</body>
+</html>

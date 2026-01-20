@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모터는 어떻게 돌아갈까? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        h1 { color: #2196F3; margin-bottom: 10px; font-size: 2.5em; border-bottom: 4px solid #2196F3; padding-bottom: 15px; }
+        .subtitle { color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .qa-section { background: #f8f9fa; border-left: 5px solid #2196F3; padding: 25px; margin: 30px 0; border-radius: 10px; }
+        .question { font-size: 1.4em; color: #2196F3; font-weight: bold; margin-bottom: 15px; }
+        .answer { font-size: 1.1em; color: #444; line-height: 1.9; }
+        .key-concept { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 15px; margin: 30px 0; }
+        .key-concept h3 { margin-bottom: 15px; font-size: 1.5em; }
+        .analogy { background: #fff3cd; border-left: 5px solid #ffc107; padding: 20px; margin: 25px 0; border-radius: 10px; }
+        .analogy-title { color: #f57c00; font-weight: bold; font-size: 1.2em; margin-bottom: 10px; }
+        .visual-box { background: #e3f2fd; padding: 30px; border-radius: 10px; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 1.1em; text-align: center; }
+        .summary-box { background: #e8f5e9; border: 3px solid #4caf50; border-radius: 15px; padding: 25px; margin: 30px 0; }
+        .summary-box h3 { color: #2e7d32; margin-bottom: 15px; }
+        .summary-box ul { list-style-position: inside; color: #1b5e20; }
+        .summary-box li { margin: 10px 0; font-size: 1.05em; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 40px; gap: 20px; }
+        .nav-button { flex: 1; padding: 15px 30px; border: none; border-radius: 25px; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: all 0.3s ease; text-align: center; text-decoration: none; display: inline-block; }
+        .prev-button { background: #6c757d; color: white; }
+        .next-button { background: #2196F3; color: white; }
+        .home-button { background: #4caf50; color: white; }
+        .nav-button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>모터는 어떻게 돌아갈까?</h1>
+        <p class="subtitle">전기로 어떻게 회전을 만들어?</p>
+
+        <div class="qa-section">
+            <div class="question">Q. 모터는 어떻게 회전하는 거야?</div>
+            <div class="answer">
+                모터는 <strong>전자기력</strong>을 이용해서 돌아!
+                <br><br>
+                핵심 원리: <strong>플레밍의 왼손 법칙</strong>
+                <br>• 엄지: 힘의 방향 (운동 방향)
+                <br>• 검지: 자기장 방향 (N → S)
+                <br>• 중지: 전류 방향
+                <br><br>
+                자기장 속에서 전류가 흐르는 도선은 힘을 받아!
+                이 힘으로 코일이 회전하는 거지.
+                <br><br>
+                <strong>전기 에너지 → 회전 운동 에너지</strong>
+            </div>
+        </div>
+
+        <div class="visual-box">
+            <strong>플레밍의 왼손 법칙</strong><br><br>
+            엄지 ↑ : 힘 (Force)<br>
+            검지 → : 자기장 (Field)<br>
+            중지 ⊙ : 전류 (Current)<br><br>
+            F-F-C (Force-Field-Current)
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 간단한 모터는 어떻게 생겼어?</div>
+            <div class="answer">
+                <strong>DC 모터의 기본 구조:</strong>
+                <br><br>
+                <strong>1. 고정자 (Stator)</strong>
+                <br>• 영구 자석 (N극, S극)
+                <br>• 자기장 제공
+                <br>• 움직이지 않음
+                <br><br>
+                <strong>2. 회전자 (Rotor)</strong>
+                <br>• 코일 (전선을 감은 것)
+                <br>• 전류가 흐름
+                <br>• 회전하는 부분
+                <br><br>
+                <strong>3. 정류자 (Commutator)</strong>
+                <br>• 회전에 따라 전류 방향 바꿔줌
+                <br>• 계속 같은 방향으로 회전하게 함
+                <br>• 반원형 금속판
+                <br><br>
+                <strong>4. 브러시 (Brush)</strong>
+                <br>• 전원을 코일에 전달
+                <br>• 정류자와 접촉
+            </div>
+        </div>
+
+        <div class="analogy">
+            <div class="analogy-title">🎭 비유: 놀이터 그네 밀기</div>
+            그네를 계속 밀어서 높이 올리려면, 그네가 뒤로 갈 때 밀어야 하지?
+            타이밍이 중요해!
+            <br><br>
+            모터도 똑같아! 코일이 회전할 때마다 정류자가 전류 방향을 바꿔서,
+            항상 밀어주는 방향으로 힘이 작용하게 해. 그래서 계속 돌아가는 거야!
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 왜 정류자가 필요해?</div>
+            <div class="answer">
+                정류자가 없으면 모터가 반 바퀴만 돌고 멈춰!
+                <br><br>
+                과정을 보자:
+                <br><br>
+                <strong>1. 처음 (0°)</strong>
+                <br>• 코일 왼쪽: 위로 힘
+                <br>• 코일 오른쪽: 아래로 힘
+                <br>• 시계방향 회전 시작!
+                <br><br>
+                <strong>2. 반 바퀴 (180°)</strong>
+                <br>• 정류자가 전류 방향을 바꿔줌!
+                <br>• 다시 같은 방향으로 힘 작용
+                <br>• 계속 회전!
+                <br><br>
+                정류자 = <strong>타이밍에 맞춰 전류 방향을 바꾸는 스위치</strong>
+            </div>
+        </div>
+
+        <div class="visual-box">
+            <strong>모터의 회전 원리</strong><br><br>
+            0° : [N] ↑코일↓ [S] → 시계방향 회전<br>
+            90° : [N] ─코일─ [S] → 관성으로 계속<br>
+            180° : 정류자 작동! 전류 방향 전환<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[N] ↑코일↓ [S] → 다시 시계방향!<br>
+            270° : [N] ─코일─ [S] → 계속 회전<br>
+            360° : 한 바퀴 완성, 반복!
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 모터 속도는 어떻게 조절해?</div>
+            <div class="answer">
+                <strong>DC 모터 속도 조절:</strong>
+                <br><br>
+                <strong>1. 전압 조절</strong>
+                <br>• 전압 ↑ → 전류 ↑ → 힘 ↑ → 빠르게
+                <br>• 전압 ↓ → 전류 ↓ → 힘 ↓ → 느리게
+                <br><br>
+                <strong>2. PWM (Pulse Width Modulation)</strong>
+                <br>• 전원을 빠르게 ON/OFF
+                <br>• ON 시간 비율로 평균 전압 조절
+                <br>• 효율적이고 정확!
+                <br><br>
+                <strong>3. 자기장 세기 조절</strong>
+                <br>• 전자석 사용 시
+                <br>• 자기장 약하게 → 느리게
+                <br>• 자기장 강하게 → 빠르게
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 모터는 어디에 쓰여?</div>
+            <div class="answer">
+                주변에 엄청 많아! 생각보다 훨씬 많이 쓰여:
+                <br><br>
+                <strong>집 안:</strong>
+                <br>• 선풍기, 에어컨, 세탁기
+                <br>• 냉장고 압축기, 진공청소기
+                <br>• 믹서기, 드라이기
+                <br><br>
+                <strong>교통:</strong>
+                <br>• 전기차, 하이브리드차
+                <br>• 전동 킥보드, 전동 자전거
+                <br>• 지하철, 전철
+                <br><br>
+                <strong>전자기기:</strong>
+                <br>• 하드디스크 (플래터 회전)
+                <br>• 프린터 (종이 이송)
+                <br>• 드론 (프로펠러)
+                <br><br>
+                현대 문명은 모터 없이는 불가능해!
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <h3>💡 핵심 개념</h3>
+            <p><strong>모터</strong>는 자기장 속에서 전류가 받는 힘(플레밍 왼손법칙)으로 회전합니다.</p>
+            <p style="margin-top: 15px;"><strong>정류자</strong>는 회전에 맞춰 전류 방향을 바꿔 지속적인 회전을 만듭니다.</p>
+            <p style="margin-top: 15px;">전압이나 PWM으로 속도를 조절할 수 있습니다.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>📌 핵심 요약</h3>
+            <ul>
+                <li>모터는 플레밍 왼손법칙으로 전자기력을 이용해 회전한다</li>
+                <li>고정자(자석), 회전자(코일), 정류자, 브러시로 구성된다</li>
+                <li>정류자가 회전에 맞춰 전류 방향을 바꿔 계속 돌게 한다</li>
+                <li>전압 조절이나 PWM으로 속도를 제어할 수 있다</li>
+                <li>가전제품, 교통수단, 전자기기 등에 광범위하게 사용된다</li>
+                <li>전기 에너지를 회전 운동 에너지로 변환하는 장치이다</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../08-electromagnet/electromagnet.html" class="nav-button prev-button">← 이전 주제</a>
+            <a href="../index.html" class="nav-button home-button">🏠 목록으로</a>
+            <a href="../10-generator/generator.html" class="nav-button next-button">다음 주제 →</a>
+        </div>
+    </div>
+</body>
+</html>

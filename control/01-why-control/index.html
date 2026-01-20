@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제어는 왜 필요한 걸까? - 제어공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .qa-container {
+            margin: 2rem 0;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 4px solid #607D8B;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .question h3 {
+            color: #607D8B;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer {
+            padding: 1.5rem;
+            background: #fff;
+            border-left: 4px solid #90A4AE;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .answer h3 {
+            color: #455A64;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background-color: #E3F2FD;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #455A64;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>제어는 왜 필요한 걸까?</h1>
+            <p>사람이 직접 조작하면 안 될까?</p>
+        </header>
+
+        <div class="content">
+            <div class="qa-container">
+                <div class="question">
+                    <h3>Q1. 사람이 직접 조작하면 안 돼?</h3>
+                    <p>차를 운전하든, 에어컨을 키든 사람이 직접 하면 되잖아요. 왜 굳이 자동 제어가 필요한 거예요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A1. 사람은 24시간 집중할 수 없고, 실수도 하니까</h3>
+                    <p>사람이 직접 조작하는 건 <strong>가능</strong>하지만, 몇 가지 문제가 있어:</p>
+
+                    <div class="highlight">
+                        <strong>사람이 제어하기 어려운 이유:</strong>
+                        <ul>
+                            <li><strong>반응 속도:</strong> 사람은 0.1~0.2초 이상 걸리지만, 전자 제어는 밀리초(ms) 단위로 반응</li>
+                            <li><strong>정확도:</strong> 사람은 미세한 차이를 느끼기 어렵지만, 센서는 0.01도 온도 변화도 감지</li>
+                            <li><strong>지속성:</strong> 사람은 피곤해지지만, 제어 시스템은 24시간 작동 가능</li>
+                            <li><strong>복잡성:</strong> 드론처럼 동시에 여러 요소를 조정해야 하면 사람은 불가능</li>
+                        </ul>
+                    </div>
+
+                    <p>예를 들어, 에어컨을 사람이 수동으로 켰다 껐다 반복하면 온도가 들쭉날쭉할 거예요. 하지만 자동 제어는 26도를 정확히 유지할 수 있죠.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q2. 그럼 제어 시스템은 뭘 하는 거예요?</h3>
+                    <p>자동으로 켜고 끄는 것 말고 뭘 더 하나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A2. 목표값을 정하면, 계속 측정하고 조정해</h3>
+                    <p>제어 시스템의 기본 동작은 이렇게 순환돼:</p>
+
+                    <div class="highlight">
+                        <strong>제어 시스템의 기본 사이클:</strong>
+                        <ol>
+                            <li><strong>목표 설정:</strong> "온도 26도 유지" 같은 목표값 입력</li>
+                            <li><strong>현재 상태 측정:</strong> 센서로 현재 온도 확인 (예: 28도)</li>
+                            <li><strong>오차 계산:</strong> 목표 26도 - 현재 28도 = -2도 (너무 더움)</li>
+                            <li><strong>조치 실행:</strong> 냉방 출력을 높임</li>
+                            <li><strong>다시 측정:</strong> 1초 후 다시 온도 확인</li>
+                            <li><strong>반복:</strong> 목표에 도달할 때까지 계속 순환</li>
+                        </ol>
+                    </div>
+
+                    <p>이 과정을 <strong>피드백 제어</strong>라고 해요. 결과를 다시 입력으로 활용하는 거죠.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q3. 제어가 필요한 곳은 어디예요?</h3>
+                    <p>에어컨 말고 다른 곳에서도 쓰이나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A3. 거의 모든 전자기기에 들어가 있어</h3>
+                    <p>우리 주변의 거의 모든 자동 장치가 제어 시스템을 사용해요:</p>
+
+                    <div class="highlight">
+                        <strong>일상 속 제어 시스템:</strong>
+                        <ul>
+                            <li><strong>자동차:</strong> 크루즈 컨트롤(속도 유지), ABS(바퀴 잠김 방지), ESC(자세 제어)</li>
+                            <li><strong>가전제품:</strong> 냉장고 온도 조절, 세탁기 수위 조절, 밥솥 온도 제어</li>
+                            <li><strong>산업 현장:</strong> 공장 로봇 팔, 엘리베이터, 온도/압력 조절 시스템</li>
+                            <li><strong>항공우주:</strong> 비행기 자동 조종, 로켓 자세 제어, 드론 안정화</li>
+                            <li><strong>전력 시스템:</strong> 발전소 출력 조절, 전압/주파수 안정화</li>
+                        </ul>
+                    </div>
+
+                    <p>스마트폰도 화면 밝기 자동 조절, 배터리 충전 제어 등 수십 개의 제어 시스템이 작동하고 있어요.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q4. 제어가 없으면 어떻게 되나요?</h3>
+                    <p>그냥 고정된 세기로만 작동하면 안 돼요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A4. 환경이 계속 변하니까 고정값으로는 안 돼</h3>
+                    <p>제어가 없으면 이런 문제가 생겨:</p>
+
+                    <div class="highlight">
+                        <strong>제어가 없을 때의 문제:</strong>
+                        <ul>
+                            <li><strong>외부 변화 대응 불가:</strong> 창문 열면 에어컨이 그대로 작동 → 방이 추워짐</li>
+                            <li><strong>부하 변동 대응 불가:</strong> 언덕길에서 차가 고정 출력만 내면 속도가 떨어짐</li>
+                            <li><strong>노화/마모 보상 불가:</strong> 기계가 낡으면 성능이 달라지는데 조정 못 함</li>
+                            <li><strong>에너지 낭비:</strong> 목표 도달 후에도 계속 최대 출력 → 전기 낭비</li>
+                        </ul>
+                    </div>
+
+                    <p>예를 들어, 선풍기는 "약풍/중풍/강풍" 고정 모드만 있어요. 방 온도가 변해도 바람 세기는 그대로죠. 하지만 에어컨은 실시간으로 온도를 보고 출력을 조절해요.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q5. 제어 시스템은 어떻게 똑똑해지나요?</h3>
+                    <p>그냥 온도 보고 켜고 끄는 것 말고, 더 정교하게 만들 수 있나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A5. PID 제어 같은 알고리즘으로 더 정밀해져</h3>
+                    <p>단순히 ON/OFF만 하면 온도가 요동치지만, 고급 제어는 이렇게 해요:</p>
+
+                    <div class="highlight">
+                        <strong>제어 시스템의 발전:</strong>
+                        <ul>
+                            <li><strong>ON/OFF 제어:</strong> 26도 아래면 켜고, 26도 넘으면 끔 → 온도가 들쭉날쭉</li>
+                            <li><strong>비례 제어(P):</strong> 목표와 차이가 클수록 강하게 작동 → 부드러워짐</li>
+                            <li><strong>PID 제어:</strong> 현재 오차, 과거 누적, 변화 속도를 모두 고려 → 최적화</li>
+                            <li><strong>적응 제어:</strong> 환경 변화를 학습해서 파라미터를 스스로 조정</li>
+                            <li><strong>AI 제어:</strong> 머신러닝으로 최적의 제어 패턴을 찾아냄</li>
+                        </ul>
+                    </div>
+
+                    <p>요즘 자동차의 크루즈 컨트롤은 앞차와의 거리까지 고려하고, 최신 에어컨은 사용자의 패턴을 학습해서 미리 조절하기도 해요.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q6. 제어공학을 배우면 뭘 할 수 있어요?</h3>
+                    <p>이론만 배우는 건가요, 아니면 직접 만들 수 있나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A6. 로봇, 드론, 자율주행 등 직접 만들 수 있어</h3>
+                    <p>제어공학은 실전 응용이 많은 분야예요:</p>
+
+                    <div class="highlight">
+                        <strong>제어공학으로 할 수 있는 것들:</strong>
+                        <ul>
+                            <li><strong>드론 제작:</strong> 자세 안정화 알고리즘 구현 (PID 제어)</li>
+                            <li><strong>로봇 팔 제어:</strong> 정확한 위치로 물건 집기 (서보모터 제어)</li>
+                            <li><strong>자율주행 RC카:</strong> 차선 인식해서 핸들 조정</li>
+                            <li><strong>온도 제어기:</strong> 3D 프린터, 인큐베이터 등의 정밀 온도 유지</li>
+                            <li><strong>밸런싱 로봇:</strong> 두 바퀴로 균형 잡는 세그웨이 원리</li>
+                        </ul>
+                    </div>
+
+                    <p>아두이노나 라즈베리파이로 센서 연결하고, PID 제어 코드 짜면 직접 실험할 수 있어요. 이론을 배우면 실제로 작동하는 걸 만들 수 있죠!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../index.html" class="btn">목록으로</a>
+            <a href="../02-open-closed-loop/index.html" class="btn">다음: 개루프 vs 폐루프</a>
+        </div>
+    </div>
+</body>
+</html>

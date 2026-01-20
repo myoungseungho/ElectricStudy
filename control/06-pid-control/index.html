@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PID 제어가 뭐야? - 제어공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .qa-container {
+            margin: 2rem 0;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 4px solid #607D8B;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .question h3 {
+            color: #607D8B;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer {
+            padding: 1.5rem;
+            background: #fff;
+            border-left: 4px solid #90A4AE;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .answer h3 {
+            color: #455A64;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background-color: #E3F2FD;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #455A64;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PID 제어가 뭐야?</h1>
+            <p>P, I, D는 뭘 의미해?</p>
+        </header>
+
+        <div class="content">
+            <div class="qa-container">
+                <div class="question">
+                    <h3>Q1. P, I, D는 뭘 의미해?</h3>
+                    <p>PID 제어라는 말을 자주 듣는데 정확히 뭔가요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A1. 비례, 적분, 미분을 조합한 제어 방식이야</h3>
+                    <p><strong>PID 제어</strong>는 가장 널리 쓰이는 피드백 제어 알고리즘이에요:</p>
+
+                    <div class="highlight">
+                        <strong>PID의 의미:</strong>
+                        <ul>
+                            <li><strong>P (Proportional):</strong> 비례 제어
+                                <ul>
+                                    <li>현재 오차에 비례해서 출력</li>
+                                    <li>"지금 얼마나 벗어났는가?"</li>
+                                </ul>
+                            </li>
+                            <li><strong>I (Integral):</strong> 적분 제어
+                                <ul>
+                                    <li>과거 오차의 누적에 비례해서 출력</li>
+                                    <li>"계속 부족했던 게 얼마나 쌓였는가?"</li>
+                                </ul>
+                            </li>
+                            <li><strong>D (Derivative):</strong> 미분 제어
+                                <ul>
+                                    <li>오차의 변화율에 비례해서 출력</li>
+                                    <li>"얼마나 빠르게 변하고 있는가?"</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>PID 제어 수식:</strong>
+                        <pre>
+출력(t) = Kp × 오차(t) + Ki × ∫오차(t)dt + Kd × d오차(t)/dt
+
+쉽게 말하면:
+출력 = (현재 오차 × Kp) + (오차 누적 × Ki) + (오차 변화 × Kd)
+                        </pre>
+
+                        <strong>Kp, Ki, Kd란?</strong>
+                        <ul>
+                            <li>각 항의 영향력을 조절하는 <strong>게인(Gain)</strong> 값</li>
+                            <li>시스템마다 최적값이 다름 → <strong>튜닝</strong> 필요</li>
+                        </ul>
+                    </div>
+
+                    <p>P, I, D 각각이 어떤 역할을 하는지 하나씩 알아볼게요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q2. 왜 세 가지를 다 써야 하나요?</h3>
+                    <p>하나만 쓰면 안 되나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A2. 각각이 다른 문제를 해결해서 조합이 필요해</h3>
+                    <p>각 항목은 서로 다른 약점을 보완해요:</p>
+
+                    <div class="highlight">
+                        <strong>P만 쓸 때 문제:</strong>
+                        <ul>
+                            <li>목표에 가까워질수록 출력이 약해짐</li>
+                            <li>→ 목표에 딱 도달 못 하고 어정쩡하게 멈춤 (<strong>정상상태 오차</strong>)</li>
+                            <li>예: 에어컨이 목표 26도인데 26.5도에서 멈춤</li>
+                        </ul>
+
+                        <strong>I 추가하면:</strong>
+                        <ul>
+                            <li>계속 부족한 만큼 누적해서 출력 증가</li>
+                            <li>→ 정상상태 오차 제거!</li>
+                            <li>하지만 너무 많이 누적되면 목표 넘어서 <strong>오버슈트</strong> 발생</li>
+                        </ul>
+
+                        <strong>D 추가하면:</strong>
+                        <ul>
+                            <li>빠르게 변하면 미리 브레이크</li>
+                            <li>→ 오버슈트 방지, 진동 감소</li>
+                            <li>하지만 노이즈에 민감함</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight">
+                        <strong>비유로 이해하기 - 주차하는 상황:</strong>
+                        <ul>
+                            <li><strong>P:</strong> 주차 공간까지 거리에 비례해서 속도 조절
+                                <ul>
+                                    <li>멀면 빠르게, 가까우면 천천히</li>
+                                    <li>문제: 딱 붙지 못하고 10cm 앞에서 멈춤</li>
+                                </ul>
+                            </li>
+                            <li><strong>I:</strong> "아직도 10cm 부족해..."를 계속 기억
+                                <ul>
+                                    <li>조금씩 더 전진해서 딱 붙음</li>
+                                    <li>문제: 너무 밀면 벽에 부딪힘</li>
+                                </ul>
+                            </li>
+                            <li><strong>D:</strong> 빠르게 다가가면 미리 브레이크
+                                <ul>
+                                    <li>충돌 방지</li>
+                                    <li>부드러운 정지</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <p>결국 세 가지를 적절히 조합해야 <strong>빠르고, 정확하고, 안정적인</strong> 제어가 가능해요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q3. PID는 어디에 쓰이나요?</h3>
+                    <p>실제로 많이 사용되나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A3. 거의 모든 자동 제어 시스템에 쓰여</h3>
+                    <p>PID는 1940년대 개발된 이후 지금까지 가장 많이 쓰이는 제어 방식이에요:</p>
+
+                    <div class="highlight">
+                        <strong>PID 제어 활용 분야:</strong>
+                        <ul>
+                            <li><strong>온도 제어:</strong>
+                                <ul>
+                                    <li>에어컨, 냉장고, 오븐</li>
+                                    <li>3D 프린터 노즐, 인큐베이터</li>
+                                    <li>산업용 가열로, 반도체 공정</li>
+                                </ul>
+                            </li>
+                            <li><strong>모터 제어:</strong>
+                                <ul>
+                                    <li>서보모터 위치 제어</li>
+                                    <li>CNC 기계, 로봇 팔</li>
+                                    <li>드론 모터 출력 조절</li>
+                                </ul>
+                            </li>
+                            <li><strong>자세 제어:</strong>
+                                <ul>
+                                    <li>드론, RC 헬기 균형</li>
+                                    <li>밸런싱 로봇 (세그웨이)</li>
+                                    <li>선박 자동 조타 장치</li>
+                                </ul>
+                            </li>
+                            <li><strong>프로세스 제어:</strong>
+                                <ul>
+                                    <li>화학 공장 압력/유량 제어</li>
+                                    <li>수처리 시설 pH 조절</li>
+                                    <li>발전소 출력 조절</li>
+                                </ul>
+                            </li>
+                            <li><strong>자동차:</strong>
+                                <ul>
+                                    <li>크루즈 컨트롤 (속도 유지)</li>
+                                    <li>엔진 RPM 제어</li>
+                                    <li>자율주행 차선 유지</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <p>산업계 제어 시스템의 약 <strong>95%</strong>가 PID 또는 그 변형을 사용한다고 해요. 간단하지만 강력하거든요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q4. PID 제어를 코드로 어떻게 짜나요?</h3>
+                    <p>구현이 어려운가요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A4. 의외로 코드는 간단해 (20줄 이내)</h3>
+                    <p>PID 제어의 기본 구현은 매우 간결해요:</p>
+
+                    <div class="highlight">
+                        <strong>PID 제어 의사코드:</strong>
+                        <pre>
+// 초기화
+이전오차 = 0;
+오차누적 = 0;
+Kp = 1.0;  // 비례 게인
+Ki = 0.1;  // 적분 게인
+Kd = 0.05; // 미분 게인
+
+loop() {
+  // 1. 현재 상태 측정
+  현재값 = 센서.읽기();
+
+  // 2. 오차 계산
+  오차 = 목표값 - 현재값;
+
+  // 3. PID 각 항 계산
+  P항 = Kp * 오차;
+  I항 = Ki * 오차누적;
+  D항 = Kd * (오차 - 이전오차);
+
+  // 4. 출력 계산
+  출력 = P항 + I항 + D항;
+
+  // 5. 출력 제한 (0~255 등)
+  출력 = constrain(출력, 0, 255);
+
+  // 6. 액추에이터에 출력
+  모터.제어(출력);
+
+  // 7. 다음 루프를 위한 저장
+  이전오차 = 오차;
+  오차누적 = 오차누적 + 오차;
+
+  delay(10);  // 10ms 주기
+}
+                        </pre>
+
+                        <strong>실제 아두이노 예제 (온도 제어):</strong>
+                        <pre>
+float Kp = 2.0, Ki = 0.5, Kd = 1.0;
+float 이전오차 = 0, 오차누적 = 0;
+
+void loop() {
+  float 현재온도 = analogRead(A0) * 0.48;
+  float 오차 = 목표온도 - 현재온도;
+
+  오차누적 += 오차 * 0.01;  // dt = 0.01초
+  float 오차변화 = (오차 - 이전오차) / 0.01;
+
+  float 출력 = Kp*오차 + Ki*오차누적 + Kd*오차변화;
+  출력 = constrain(출력, 0, 255);
+
+  analogWrite(히터핀, 출력);
+
+  이전오차 = 오차;
+  delay(10);
+}
+                        </pre>
+                    </div>
+
+                    <p>핵심은 <strong>게인값 튜닝</strong>이에요. 코드는 간단하지만, Kp, Ki, Kd를 시스템에 맞게 조절하는 게 중요해요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q5. Kp, Ki, Kd 값은 어떻게 정하나요?</h3>
+                    <p>게인 값을 튜닝하는 방법이 있나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A5. 지글러-니콜스 방법 등 체계적 튜닝법이 있어</h3>
+                    <p>게인 튜닝은 PID 제어의 핵심이에요:</p>
+
+                    <div class="highlight">
+                        <strong>간단한 수동 튜닝 방법:</strong>
+                        <ol>
+                            <li><strong>1단계: P만 조절</strong>
+                                <ul>
+                                    <li>Ki = 0, Kd = 0으로 설정</li>
+                                    <li>Kp를 서서히 증가 (0.1, 0.5, 1.0, 2.0...)</li>
+                                    <li>진동하기 직전까지 올림</li>
+                                </ul>
+                            </li>
+                            <li><strong>2단계: D 추가</strong>
+                                <ul>
+                                    <li>Kd를 서서히 증가</li>
+                                    <li>진동이 줄어들고 안정화됨</li>
+                                </ul>
+                            </li>
+                            <li><strong>3단계: I 추가</strong>
+                                <ul>
+                                    <li>Ki를 천천히 증가 (너무 크면 불안정)</li>
+                                    <li>정상상태 오차가 사라짐</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <strong>각 게인의 효과:</strong>
+                        <table style="width:100%; border-collapse: collapse;">
+                            <tr style="background:#90A4AE; color:white;">
+                                <th style="padding:0.5rem; border:1px solid #ddd;">게인 증가</th>
+                                <th style="padding:0.5rem; border:1px solid #ddd;">상승시간</th>
+                                <th style="padding:0.5rem; border:1px solid #ddd;">오버슈트</th>
+                                <th style="padding:0.5rem; border:1px solid #ddd;">정상오차</th>
+                                <th style="padding:0.5rem; border:1px solid #ddd;">안정성</th>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">Kp ↑</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">빨라짐</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">커짐</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">줄어듬</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">나빠짐</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">Ki ↑</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">빨라짐</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">커짐</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">제거됨</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">나빠짐</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">Kd ↑</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">영향적음</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">줄어듬</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">영향적음</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">좋아짐</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <p>실무에서는 시행착오로 조정하거나, 자동 튜닝 알고리즘을 사용하기도 해요. 한 번 잘 튜닝하면 오랫동안 안정적으로 작동해요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q6. PID로 드론을 제어할 수 있나요?</h3>
+                    <p>직접 만들어볼 수 있을까요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A6. PID는 드론 자세 제어의 핵심이야</h3>
+                    <p>드론은 여러 PID 제어기가 동시에 작동해요:</p>
+
+                    <div class="highlight">
+                        <strong>드론의 PID 제어 구조:</strong>
+                        <ul>
+                            <li><strong>자세 제어:</strong>
+                                <ul>
+                                    <li>Roll (좌우 기울기) PID</li>
+                                    <li>Pitch (앞뒤 기울기) PID</li>
+                                    <li>Yaw (회전) PID</li>
+                                </ul>
+                            </li>
+                            <li><strong>고도 제어:</strong>
+                                <ul>
+                                    <li>기압 센서로 높이 측정</li>
+                                    <li>목표 고도 유지 PID</li>
+                                </ul>
+                            </li>
+                            <li><strong>위치 제어:</strong>
+                                <ul>
+                                    <li>GPS로 위치 측정</li>
+                                    <li>목표 지점으로 이동 PID</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>드론 자세 제어 흐름:</strong>
+                        <pre>
+1. IMU 센서가 0.01초마다 기울기 측정
+2. Roll 각도 오차 = 목표(0도) - 현재(5도) = -5도
+3. PID 계산: 출력 = Kp*(-5) + Ki*누적 + Kd*변화율
+4. 모터 출력 조정:
+   - 모터1 = 기본출력 + PID출력
+   - 모터2 = 기본출력 - PID출력
+   - 모터3 = 기본출력 + PID출력
+   - 모터4 = 기본출력 - PID출력
+5. 드론이 수평으로 돌아옴
+                        </pre>
+
+                        <strong>아두이노로 간단한 밸런싱 로봇 만들기:</strong>
+                        <ul>
+                            <li>준비물: 아두이노, MPU6050, 2개 DC모터, L298N</li>
+                            <li>목표: 두 바퀴로 균형 잡기 (세그웨이)</li>
+                            <li>PID로 기울기 0도 유지 → 모터 앞뒤로 제어</li>
+                        </ul>
+                    </div>
+
+                    <p>드론 제작은 조금 어렵지만, 밸런싱 로봇이나 라인트레이서로 PID를 먼저 연습해볼 수 있어요. 원리는 똑같아요!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../05-sensor/index.html" class="btn">이전: 센서의 원리</a>
+            <a href="../07-proportional/index.html" class="btn">다음: 비례(P) 제어</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미분(D) 제어는 뭐 하는 거야? - 제어공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .qa-container {
+            margin: 2rem 0;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 4px solid #607D8B;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .question h3 {
+            color: #607D8B;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer {
+            padding: 1.5rem;
+            background: #fff;
+            border-left: 4px solid #90A4AE;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .answer h3 {
+            color: #455A64;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background-color: #E3F2FD;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #455A64;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>미분(D) 제어는 뭐 하는 거야?</h1>
+            <p>너무 빨리 움직여서 튀는 걸 막으려면?</p>
+        </header>
+
+        <div class="content">
+            <div class="qa-container">
+                <div class="question">
+                    <h3>Q1. 너무 빨리 움직여서 튀는 걸 막으려면?</h3>
+                    <p>오버슈트를 방지하는 방법이 있나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A1. 미분(D) 항으로 변화 속도를 감지해서 브레이크를 걸어</h3>
+                    <p><strong>미분 제어(D-control)</strong>는 미래를 예측해서 미리 대응해요:</p>
+
+                    <div class="highlight">
+                        <strong>미분 제어의 원리:</strong>
+                        <pre>
+D항 = Kd × (현재오차 - 이전오차) / 시간간격
+    = Kd × 오차변화율
+
+예: 자동차 주차 (목표 위치까지 10m)
+시간  거리  오차  오차변화  D항 (Kd=2)
+0초   10m   10m   0        0
+1초   5m    5m    -5       -10 (급브레이크!)
+2초   2m    2m    -3       -6  (브레이크 유지)
+3초   0.5m  0.5m  -1.5     -3  (살짝 브레이크)
+4초   0m    0m    -0.5     -1  (거의 정지)
+                        </pre>
+
+                        <strong>핵심 아이디어:</strong>
+                        <ul>
+                            <li>오차가 <strong>빠르게 줄어들면</strong> → 곧 목표 도달 예상</li>
+                            <li>→ 미리 출력을 줄임 (브레이크)</li>
+                            <li>→ 오버슈트 방지, 진동 감소</li>
+                            <li>오차가 일정하면 → D항은 0 (간섭 안 함)</li>
+                        </ul>
+                    </div>
+
+                    <p>마치 급정거하기 전에 미리 브레이크를 밟는 것과 같아요. 충격 없이 부드럽게 멈출 수 있죠!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q2. 미분은 수학적으로 뭐예요?</h3>
+                    <p>미적분 몰라도 이해 가능한가요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A2. "얼마나 빨리 변하는가"를 계산하는 거야</h3>
+                    <p>미분은 변화율을 구하는 거예요:</p>
+
+                    <div class="highlight">
+                        <strong>미분의 직관적 이해:</strong>
+                        <pre>
+미분(Derivative) = 변화 속도
+
+예: 자동차 속도계
+위치 변화 = 미분
+- 2초에 10m 이동 → 속도 = 10/2 = 5m/s
+- 1초에 20m 이동 → 속도 = 20/1 = 20m/s
+
+속도 변화 = 미분의 미분 (2차 미분) = 가속도
+- 속도가 5m/s → 10m/s로 변함 → 가속도 = (10-5)/1 = 5m/s²
+                        </pre>
+
+                        <strong>제어에서의 적용:</strong>
+                        <pre>
+오차변화율 = (현재오차 - 이전오차) / 시간간격
+
+코드:
+float 이전오차 = 0;
+
+loop() {
+  float 오차 = 목표 - 현재값;
+  float 오차변화 = (오차 - 이전오차) / 0.01;  // 0.01초 간격
+  D출력 = Kd * 오차변화;
+
+  이전오차 = 오차;  // 다음 루프를 위해 저장
+}
+                        </pre>
+
+                        <strong>왜 "미분"이라고 부를까?</strong>
+                        <ul>
+                            <li>수학에서 미분 = 순간 변화율</li>
+                            <li>오차 그래프의 기울기 = 변화 속도</li>
+                            <li>기울기가 급하면 → 빠르게 변화 중</li>
+                        </ul>
+                    </div>
+
+                    <p>쉽게 말하면 "얼마나 빨리 변하나?" 를 보는 거예요. 빨리 변하면 브레이크, 천천히 변하면 그대로!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q3. D 제어는 어떻게 오버슈트를 막나요?</h3>
+                    <p>구체적으로 어떻게 작동하는지 알려주세요.</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A3. 목표에 빠르게 다가가면 미리 반대 방향으로 힘을 줘</h3>
+                    <p>D 항은 <strong>댐핑(Damping)</strong> 역할을 해요:</p>
+
+                    <div class="highlight">
+                        <strong>PI vs PID 비교 (목표 100도):</strong>
+                        <pre>
+PI 제어 (D 없음):
+시간  온도   오차   P+I출력  결과
+0초   50도   50도   100     가열!
+5초   90도   10도   30      계속 가열
+10초  105도  -5도   -10     넘어감! (오버슈트)
+15초  95도   5도    10      다시 가열
+20초  102도  -2도   -5      또 넘어감 (진동)
+
+PID 제어 (D 추가):
+시간  온도   변화   P+I  D항  총출력  결과
+0초   50도   +0     100  0    100     가열!
+5초   90도   +8도   30   -16  14      D가 브레이크!
+10초  99도   +1.8도 3    -3.6 -0.6    거의 정지
+15초  100도  +0.2도 0    -0.4 -0.4    부드럽게 도달!
+                        </pre>
+
+                        <strong>D 항의 효과:</strong>
+                        <ul>
+                            <li><strong>오버슈트 감소:</strong> 목표 넘기 전에 브레이크</li>
+                            <li><strong>진동 억제:</strong> 왔다갔다 하는 것 방지</li>
+                            <li><strong>응답 속도 개선:</strong> 더 과감하게 접근 가능 (D가 받쳐주니까)</li>
+                            <li><strong>안정성 향상:</strong> 시스템이 차분해짐</li>
+                        </ul>
+
+                        <strong>비유:</strong>
+                        <ul>
+                            <li><strong>P:</strong> 목표까지 거리만 보고 속도 조절</li>
+                            <li><strong>I:</strong> "아직 부족해!"를 기억</li>
+                            <li><strong>D:</strong> 현재 속도 보고 "너무 빨라, 브레이크!"</li>
+                        </ul>
+                    </div>
+
+                    <p>자동차로 치면 P는 액셀, I는 정확한 도착, D는 브레이크 역할이에요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q4. D 제어의 단점은 뭐예요?</h3>
+                    <p>왜 항상 D를 추가하지 않나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A4. 노이즈에 매우 민감해</h3>
+                    <p>D 항은 강력하지만 까다로워요:</p>
+
+                    <div class="highlight">
+                        <strong>문제: 노이즈 증폭</strong>
+                        <pre>
+센서가 노이즈 때문에 흔들리면:
+시간  실제온도  측정온도  오차   오차변화  D항(Kd=5)
+0초   25.0도   25.0도   0      0        0
+1초   25.0도   25.1도   -0.1   -0.1     -0.5
+2초   25.0도   24.9도   0.1    0.2      1.0 (급변!)
+3초   25.0도   25.0도   0      -0.1     -0.5
+
+→ 실제로는 안정적인데 D 항이 난리!
+→ 출력이 요동쳐서 시스템 불안정
+                        </pre>
+
+                        <strong>노이즈 대책:</strong>
+                        <ul>
+                            <li><strong>저역 통과 필터 (Low-pass Filter):</strong>
+                                <pre>
+필터된오차 = 0.9 * 이전오차 + 0.1 * 현재오차;
+오차변화 = (필터된오차 - 이전필터오차) / dt;
+                                </pre>
+                            </li>
+                            <li><strong>이동 평균 (Moving Average):</strong>
+                                <pre>
+최근 5개 값의 평균을 사용
+                                </pre>
+                            </li>
+                            <li><strong>Kd를 작게:</strong> D의 영향을 줄임</li>
+                        </ul>
+
+                        <strong>D 항을 생략하는 경우:</strong>
+                        <ul>
+                            <li>센서 노이즈가 심함 (저가 센서)</li>
+                            <li>오버슈트가 허용됨 (온도 제어 등)</li>
+                            <li>시스템이 원래 느림 (온도는 급변 안 함)</li>
+                            <li>PI만으로도 충분히 안정적</li>
+                        </ul>
+                    </div>
+
+                    <p>실무에서는 PI 제어만 쓰는 경우가 많아요. D는 정말 필요할 때만 신중하게 추가하죠!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q5. PID 제어를 완성하려면?</h3>
+                    <p>P, I, D를 모두 합치면 어떻게 되나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A5. 세 항의 장점을 모두 살린 완벽한 제어</h3>
+                    <p><strong>PID 제어</strong>는 P, I, D의 시너지예요:</p>
+
+                    <div class="highlight">
+                        <strong>완전한 PID 제어 코드:</strong>
+                        <pre>
+float Kp = 2.0, Ki = 0.1, Kd = 1.0;
+float 이전오차 = 0, 오차누적 = 0;
+
+void loop() {
+  float 현재값 = 센서.읽기();
+  float 오차 = 목표 - 현재값;
+
+  // P: 현재 오차
+  float P항 = Kp * 오차;
+
+  // I: 오차 누적
+  오차누적 += 오차 * 0.01;  // dt = 0.01초
+  오차누적 = constrain(오차누적, -100, 100);  // 와인드업 방지
+  float I항 = Ki * 오차누적;
+
+  // D: 오차 변화율
+  float 오차변화 = (오차 - 이전오차) / 0.01;
+  float D항 = Kd * 오차변화;
+
+  // PID 출력
+  float 출력 = P항 + I항 + D항;
+  출력 = constrain(출력, 0, 255);
+
+  액추에이터.제어(출력);
+
+  이전오차 = 오차;
+  delay(10);
+}
+                        </pre>
+
+                        <strong>각 항의 역할 정리:</strong>
+                        <table style="width:100%; border-collapse: collapse;">
+                            <tr style="background:#90A4AE; color:white;">
+                                <th style="padding:0.5rem; border:1px solid #ddd;">항목</th>
+                                <th style="padding:0.5rem; border:1px solid #ddd;">역할</th>
+                                <th style="padding:0.5rem; border:1px solid #ddd;">효과</th>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">P</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">현재 오차에 비례</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">빠른 반응</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">I</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">과거 오차 누적</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">정확한 도달</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">D</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">미래 예측 (변화율)</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">안정성, 오버슈트 방지</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <p>P는 과거도 미래도 모르고 현재만 보고, I는 과거를 기억하고, D는 미래를 예측해요. 세 개를 합치면 완벽!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q6. D 제어를 실험해볼 수 있나요?</h3>
+                    <p>D를 추가하면 정말 부드러워지나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A6. 서보모터 위치 제어로 확인할 수 있어</h3>
+                    <p>D 항의 효과는 빠른 시스템에서 잘 보여요:</p>
+
+                    <div class="highlight">
+                        <strong>실험: 서보모터 각도 제어</strong>
+                        <ul>
+                            <li>준비물: 아두이노, 서보모터, 가변저항</li>
+                            <li>목표: 가변저항 돌리면 서보가 따라가기</li>
+                        </ul>
+
+                        <strong>PI만 사용:</strong>
+                        <pre>
+가변저항 빠르게 돌리면
+→ 서보가 목표 넘어서 튐
+→ 왔다갔다 진동
+→ 2~3초 후 안정화
+                        </pre>
+
+                        <strong>PID 사용 (D 추가):</strong>
+                        <pre>
+가변저항 빠르게 돌려도
+→ D 항이 브레이크 역할
+→ 진동 없이 부드럽게 도달
+→ 0.5초 만에 안정화
+                        </pre>
+
+                        <strong>코드 예제:</strong>
+                        <pre>
+#include <Servo.h>
+Servo 서보;
+float Kp=3, Ki=0.5, Kd=2;
+float 이전오차=0, 누적=0;
+
+void loop() {
+  int 목표 = analogRead(A0) / 6;  // 0~170도
+  int 현재 = 서보.read();
+  float 오차 = 목표 - 현재;
+
+  누적 += 오차 * 0.01;
+  float 변화 = (오차 - 이전오차) / 0.01;
+
+  float 출력 = Kp*오차 + Ki*누적 + Kd*변화;
+  서보.write(현재 + 출력);
+
+  이전오차 = 오차;
+  delay(10);
+}
+                        </pre>
+
+                        <strong>실험 방법:</strong>
+                        <ol>
+                            <li>Kd = 0으로 PI만 테스트 → 진동 확인</li>
+                            <li>Kd = 2로 D 추가 → 부드러워짐 확인</li>
+                            <li>Kd = 10으로 과도하게 → 너무 느려짐</li>
+                        </ol>
+                    </div>
+
+                    <p>D 항의 효과를 눈으로 직접 볼 수 있어요. 서보가 딱딱 멈추는 게 아니라 스르륵 멈추게 돼요!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../08-integral/index.html" class="btn">이전: 적분(I) 제어</a>
+            <a href="../10-drone-balance/index.html" class="btn">다음: 드론 균형 제어</a>
+        </div>
+    </div>
+</body>
+</html>

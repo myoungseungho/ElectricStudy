@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM과 FM, 뭐가 다를까? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>AM과 FM, 뭐가 다를까?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 라디오 주파수 돌릴 때 뭐가 바뀌는 거야?</div>
+                <div class="answer">
+                    수신기가 받을 전파의 중심 주파수를 바꾸는 거야. AM은 530~1710kHz 대역, FM은 88~108MHz 대역을 써. 각 방송국이 고유한 주파수를 할당받아서 신호를 보내고, 라디오는 그 중 하나를 골라서 듣는 거지.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. AM은 정확히 뭘 변조하는 거야?</div>
+                <div class="answer">
+                    AM은 Amplitude Modulation, 즉 진폭 변조야. 음성 신호의 크기에 따라 전파의 세기(진폭)를 변화시켜. 큰 소리면 전파가 세지고, 작은 소리면 약해지는 식이지. 주파수는 계속 같아.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. FM은 뭐가 달라?</div>
+                <div class="answer">
+                    FM은 Frequency Modulation, 주파수 변조야. 음성 신호에 따라 전파의 주파수를 살짝살짝 바꿔. 예를 들어 100MHz 방송이면 99.9~100.1MHz 사이를 오가는 거야. 진폭은 일정하게 유지하고.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. FM이 음질이 더 좋다는데 왜 그래?</div>
+                <div class="answer">
+                    FM은 잡음에 강해. 대부분의 잡음은 진폭을 흔들지만, FM은 주파수에 정보를 담으니까 영향을 덜 받아. 게다가 FM은 더 넓은 대역폭을 쓸 수 있어서 고음질 전송이 가능해. AM은 좁은 대역에 여러 방송을 우겨넣어야 해서 음질이 떨어져.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 그럼 왜 AM을 아직도 써?</div>
+                <div class="answer">
+                    AM 전파는 더 멀리 가고, 장애물을 잘 통과해. 특히 밤에는 전리층에 반사되어 수백 km를 날아가. 긴급 방송이나 먼 거리 통신에 유리하지. FM은 음질은 좋지만 직진성이 강해서 산이나 건물에 막히면 잘 안 들려.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 요즘은 디지털 라디오도 있다던데?</div>
+                <div class="answer">
+                    DAB(Digital Audio Broadcasting)나 HD Radio처럼 디지털 방식도 있어. 0과 1로 신호를 보내니까 CD급 음질에 잡음도 없고, 한 주파수로 여러 채널을 동시에 보낼 수 있어. 하지만 아직 아날로그 라디오가 더 많이 쓰여.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                AM = 진폭 변조 (멀리 가지만 잡음에 약함)<br>
+                FM = 주파수 변조 (음질 좋지만 도달 거리 짧음)
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>샘플링 주파수는 왜 중요해? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>샘플링 주파수는 왜 중요해?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 얼마나 자주 샘플링해야 원본이 보존돼?</div>
+                <div class="answer">
+                    신호에 포함된 최고 주파수의 최소 2배 이상으로 샘플링해야 해. 이걸 나이퀴스트 주파수라고 불러. 사람이 들을 수 있는 소리는 최대 20kHz니까 CD는 44.1kHz(약 2.2배)로 샘플링하는 거야.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 2배보다 적게 샘플링하면 어떻게 돼?</div>
+                <div class="answer">
+                    앨리어싱(aliasing) 현상이 생겨. 빠른 진동을 제대로 포착하지 못해서 실제와 다른 낮은 주파수로 잘못 기록되는 거야. 마치 선풍기 날개가 천천히 도는 것처럼 보이는 착시 현상과 비슷해.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. CD 음질이 44.1kHz인 이유가 뭐야?</div>
+                <div class="answer">
+                    사람 귀는 최대 20kHz까지 들을 수 있어. 나이퀴스트 이론에 따라 최소 40kHz가 필요한데, 여유를 둬서 44.1kHz로 정한 거야. 이렇게 하면 20kHz 이하의 모든 소리를 완벽히 복원할 수 있어.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 샘플링 주파수를 더 높이면 음질이 좋아져?</div>
+                <div class="answer">
+                    20kHz 이상은 사람이 못 듣지만, 192kHz 같은 고해상도 오디오도 있어. 이론적으로는 차이가 없지만 신호 처리 과정에서 여유가 생기고, 일부 사람들은 미묘한 차이를 느낀다고 주장해. 하지만 용량은 훨씬 커지지.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 영상도 샘플링 주파수가 있어?</div>
+                <div class="answer">
+                    있어. 영상에서는 프레임 레이트(fps)가 샘플링 주파수야. 영화는 24fps, TV는 30fps, 게임은 60fps 이상을 쓰지. 높을수록 부드럽게 보이지만 데이터 양도 많아져.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                나이퀴스트 이론: 샘플링 주파수 ≥ 2 × 최대 신호 주파수<br>
+                부족하면 앨리어싱 발생, 너무 높으면 용량만 커짐
+            </div>
+        </div>
+    </div>
+</body>
+</html>

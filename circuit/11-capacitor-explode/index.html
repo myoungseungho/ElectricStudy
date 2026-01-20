@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>커패시터는 왜 터져? - 회로 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #FFE0B2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #E65100;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 회로 기초 목록</a>
+
+        <header class="header">
+            <h1>커패시터는 왜 터져?</h1>
+            <p>전해 커패시터의 극성과 위험성</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 극성 반대로 연결하면 왜 위험해?</div>
+            <div class="a">
+                <p><span class="warning">전해 커패시터 내부에서 가스가 발생해서 폭발!</span></p>
+                <p>전해 커패시터는 <span class="highlight">극성이 정해진 화학 구조</span>를 가지고 있어.</p>
+                <p>반대로 연결하면:<br>
+                • 내부 화학 반응이 <span class="warning">역방향</span>으로 진행<br>
+                • <span class="highlight">가스 발생</span> (수소 가스 등)<br>
+                • 압력이 올라가서 <span class="warning">폭발!</span></p>
+                <p>작은 "펑!" 소리와 함께 전해액이 튀어나올 수 있어.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 어떻게 +와 -를 구분해?</div>
+            <div class="a">
+                <p><span class="key-point">여러 표시로 확인 가능!</span></p>
+                <p>전해 커패시터 극성 확인법:<br>
+                1. <span class="highlight">긴 다리 = +극</span> (새 부품일 때)<br>
+                2. <span class="highlight">짧은 다리 = -극</span><br>
+                3. 몸통에 <span class="warning">- 표시 띠</span> (회색/흰색 줄)<br>
+                4. +극에 화살표나 + 기호</p>
+                <p>다리를 잘랐다면? <span class="highlight">몸통의 -띠를 확인!</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">전해 커패시터 극성 확인
+
+전해 커패시터 외관:
+         긴 다리 (+극)
+           │
+    ┌──────┴──────┐
+    │             │
+    │   1000μF    │  ← 용량 표시
+    │    25V      │  ← 최대 전압
+    │             │
+    │   ▓▓▓▓▓▓   │  ← -극 표시 띠 (회색)
+    └──────┬──────┘
+           │
+        짧은 다리 (-극)
+
+회로 기호:
+  ─┤(├─
+    + -   극성 표시
+
+✓ 올바른 연결:
+배터리 + → 커패시터 + (긴 다리)
+배터리 - → 커패시터 - (짧은 다리)
+
+✗ 잘못된 연결:
+배터리 + → 커패시터 -
+배터리 - → 커패시터 +
+→ 위험! 폭발 가능성!</diagram>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 전압을 초과하면 어떻게 돼?</div>
+            <div class="a">
+                <p><span class="warning">극성이 맞아도 터질 수 있어!</span></p>
+                <p>커패시터에는 <span class="highlight">최대 전압(Voltage Rating)</span>이 표시되어 있어.</p>
+                <p>예: 25V 커패시터에 30V 인가<br>
+                → 절연체 파괴<br>
+                → 내부 단락<br>
+                → <span class="warning">과열 및 폭발</span></p>
+                <p><span class="key-point">항상 최대 전압보다 낮게 사용!</span><br>
+                안전 여유: 최대 전압의 70~80% 이하 권장</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>풍선에 공기 넣기</strong><br><br>
+            정상:<br>
+            적당히 공기 넣음 → 풍선이 팽팽<br><br>
+            극성 반대:<br>
+            풍선 안쪽이 바깥쪽으로 → 찢어짐!<br><br>
+            과전압:<br>
+            공기를 너무 많이 넣음 → 팡! 터짐<br><br>
+            커패시터도 똑같아:<br>
+            잘못 연결하거나 과전압 → 폭발!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 터지면 얼마나 위험해?</div>
+            <div class="a">
+                <p><span class="highlight">크기에 따라 다르지만, 조심해야 해!</span></p>
+                <p><span class="key-point">작은 커패시터 (100μF 정도)</span>:<br>
+                • "펑!" 작은 소리<br>
+                • 전해액 조금 튐<br>
+                • 눈 보호 필요</p>
+                <p><span class="warning">큰 커패시터 (수천μF, 고전압)</span>:<br>
+                • 큰 폭발음<br>
+                • 케이스 파편 날아감<br>
+                • 화상, 부상 위험</p>
+                <p>항상 <span class="highlight">보안경 착용</span> 권장!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 안전 장치가 있어?</div>
+            <div class="a">
+                <p><span class="key-point">대부분의 전해 커패시터에 안전 장치 있음!</span></p>
+                <p>안전 장치:<br>
+                • <span class="highlight">압력 밸브</span> (윗부분에 X자 홈)<br>
+                • 압력이 높아지면 X자 홈이 터짐<br>
+                • 폭발 대신 가스가 <span class="highlight">조절되게 배출</span></p>
+                <p>하지만:<br>
+                • 100% 안전은 아님<br>
+                • 여전히 전해액이 튈 수 있음<br>
+                • <span class="warning">애초에 올바르게 연결하는 게 중요!</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">커패시터 폭발 원인과 예방
+
+폭발 원인:
+1. 극성 반대 연결
+   → 화학 반응 역전 → 가스 발생
+
+2. 과전압
+   → 절연 파괴 → 단락
+
+3. 과열
+   → 전해액 증발 → 압력 증가
+
+4. 노화
+   → 전해액 건조 → 성능 저하 → 단락
+
+예방법:
+✓ 극성 확인 (긴 다리 = +, -띠 확인)
+✓ 전압 확인 (최대 전압의 70~80% 이하)
+✓ 과전류 방지 (저항 사용)
+✓ 오래된 커패시터 교체
+✓ 보안경 착용
+
+테스트 시:
+- 투명 보호막 뒤에서 테스트
+- 얼굴을 가까이 대지 말기
+- 전원 천천히 올리기</diagram>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 세라믹 커패시터는 안전해?</div>
+            <div class="a">
+                <p><span class="key-point">훨씬 안전해!</span></p>
+                <p>세라믹 커패시터:<br>
+                • <span class="highlight">극성 없음</span> (양방향 연결 가능)<br>
+                • 전해액 없음 (폭발 위험 낮음)<br>
+                • 과전압에도 비교적 안전 (그냥 고장만 남)</p>
+                <p>대신:<br>
+                • 용량이 작음 (보통 pF~μF)<br>
+                • 큰 용량 필요하면 전해 커패시터 필요</p>
+                <p><span class="highlight">초보자는 세라믹 커패시터로 시작 추천!</span></p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 커패시터 폭발</h3>
+            <ul>
+                <li>전해 커패시터는 <span class="warning">극성 반대 연결 시 폭발 위험</span></li>
+                <li>극성 확인: <strong>긴 다리 = +</strong>, 몸통의 -띠 확인</li>
+                <li><strong>최대 전압</strong> 초과 시에도 터질 수 있음</li>
+                <li>안전 여유: 최대 전압의 <strong>70~80% 이하</strong> 사용</li>
+                <li>압력 밸브(X자 홈)가 안전장치 역할</li>
+                <li>세라믹 커패시터는 <strong>극성 없고 안전</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../10-capacitor/">← 이전: 커패시터는 전기를 저장한다?</a>
+            <a href="../12-inductor/">다음: 인덕터는 뭐 하는 부품일까? →</a>
+        </div>
+    </div>
+</body>
+</html>

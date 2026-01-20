@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연산 증폭기(Op-Amp)는 만능 부품? - 전자회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #9C27B0;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-left: 5px solid #9C27B0;
+            padding-left: 15px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .message {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #9C27B0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+        }
+
+        .message.question {
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+            border-left-color: #9C27B0;
+        }
+
+        .message.answer {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
+            border-left-color: #4CAF50;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: #9C27B0;
+        }
+
+        .answer .label {
+            color: #4CAF50;
+        }
+
+        .text {
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #7B1FA2;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #9C27B0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #9C27B0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>연산 증폭기(Op-Amp)는 만능 부품?</h1>
+
+        <div class="conversation">
+            <div class="message question">
+                <span class="label">Q. 이 칩 하나로 뭘 할 수 있어?</span>
+                <p class="text">
+                    Op-Amp(Operational Amplifier)라는 작은 칩 하나로 증폭, 필터, 연산까지 다 한다는데 정말인가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    맞아! Op-Amp는 <strong>아날로그 회로의 Swiss Army Knife(만능 도구)</strong>야. 8핀 칩 하나로 엄청나게 많은 일을 할 수 있어:
+                </p>
+                <div class="formula">
+                    Op-Amp 기본 구조:<br>
+                          (+) 비반전 입력<br>
+                            │<br>
+                    ┌───────┴───────┐<br>
+                    │               │<br>
+                    │    Op-Amp     │───── 출력<br>
+                    │               │<br>
+                    └───────┬───────┘<br>
+                            │<br>
+                          (-) 반전 입력
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>Op-Amp로 할 수 있는 것들:</strong>
+                </p>
+                <ul>
+                    <li><strong>증폭:</strong> 신호를 수백~수천 배 증폭</li>
+                    <li><strong>덧셈/뺄셈:</strong> 여러 신호를 더하거나 빼기</li>
+                    <li><strong>적분/미분:</strong> 아날로그 계산</li>
+                    <li><strong>필터:</strong> 저주파/고주파 걸러내기</li>
+                    <li><strong>비교기:</strong> 두 전압 비교</li>
+                    <li><strong>전압 팔로워:</strong> 임피던스 변환</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>이상적인 Op-Amp 특성:</strong>
+                </p>
+                <ul>
+                    <li><strong>개방 이득:</strong> 무한대 (실제론 10만~100만 배)</li>
+                    <li><strong>입력 임피던스:</strong> 무한대 (실제론 MΩ~TΩ)</li>
+                    <li><strong>출력 임피던스:</strong> 0Ω (실제론 수십 Ω)</li>
+                    <li><strong>대역폭:</strong> 무한 (실제론 MHz~GHz)</li>
+                </ul>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 반전 증폭기와 비반전 증폭기 차이는?</span>
+                <p class="text">
+                    Op-Amp를 쓰는 가장 기본적인 회로 두 가지가 뭔가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    두 가지 기본 증폭 회로가 있어:
+                </p>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>1. 반전 증폭기 (Inverting Amplifier):</strong>
+                </p>
+                <div class="formula">
+                         R2 (피드백)<br>
+                    ┌────────────┐<br>
+                    │            │<br>
+                    ├─[R1]──(-)  │<br>
+                    │          Op-Amp ───── 출력<br>
+                    입력     (+)  │<br>
+                             │    │<br>
+                            GND ──┘<br><br>
+                    Vout = - (R2/R1) × Vin<br>
+                    예: R1=10kΩ, R2=100kΩ → 이득 = -10배
+                </div>
+                <ul>
+                    <li>위상 반전 (180° 반전)</li>
+                    <li>입력 임피던스 = R1</li>
+                    <li>이득 조절 쉬움</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>2. 비반전 증폭기 (Non-Inverting Amplifier):</strong>
+                </p>
+                <div class="formula">
+                         R2 (피드백)<br>
+                    ┌────────────┐<br>
+                    │            │<br>
+                    │        (-)─┤<br>
+                    │          Op-Amp ───── 출력<br>
+                    입력 ───(+)  │<br>
+                         [R1]│   │<br>
+                             GND─┘<br><br>
+                    Vout = (1 + R2/R1) × Vin<br>
+                    예: R1=10kΩ, R2=90kΩ → 이득 = 10배
+                </div>
+                <ul>
+                    <li>위상 동일</li>
+                    <li>입력 임피던스 매우 높음 (MΩ 이상)</li>
+                    <li>센서 연결에 유리</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>황금 규칙 (Golden Rules):</strong>
+                </p>
+                <div class="formula">
+                    1. 입력 단자 전압 동일: V(+) = V(-)<br>
+                    2. 입력 단자 전류 0: I(+) = I(-) = 0<br><br>
+                    이 두 규칙만 알면 모든 Op-Amp 회로 분석 가능!
+                </div>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 전압 팔로워는 뭐하는 건가요?</span>
+                <p class="text">
+                    이득이 1배(증폭 안 함)인 회로를 왜 만드나요? 그냥 선으로 연결하면 안 되나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    <strong>전압 팔로워(Voltage Follower, Buffer)</strong>는 '임피던스 변환'을 위한 회로야:
+                </p>
+                <div class="formula">
+                    전압 팔로워 회로:<br>
+                         ┌──────┐<br>
+                         │      │<br>
+                    입력─(+)    │<br>
+                         │  Op-Amp ───── 출력 (= 입력)<br>
+                      ┌─(-)    │<br>
+                      │  │      │<br>
+                      └──┴──────┘<br><br>
+                    Vout = Vin (이득 = 1)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>왜 필요한가:</strong>
+                </p>
+                <ul>
+                    <li><strong>입력 임피던스:</strong> 매우 높음 (수 MΩ~TΩ) - 원천에 부담 안 줌</li>
+                    <li><strong>출력 임피던스:</strong> 매우 낮음 (수십 Ω) - 부하 구동 능력 좋음</li>
+                    <li><strong>전류 증폭:</strong> 작은 전류를 큰 전류로 (전압은 같지만!)</li>
+                </ul>
+                <div class="formula">
+                    실제 사용 예:<br>
+                    센서(고임피던스) → 버퍼 → ADC/회로(저임피던스)<br><br>
+                    센서 직접 연결: 전압 강하 발생, 부정확<br>
+                    버퍼 사용: 센서 전압 그대로 유지, 정확
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>응용 예시:</strong>
+                </p>
+                <ul>
+                    <li>온도 센서(써미스터) → Op-Amp 버퍼 → ADC</li>
+                    <li>마이크 프리앰프 → 버퍼 → 이퀄라이저</li>
+                    <li>함수 발생기 출력 → 버퍼 → 여러 회로에 분배</li>
+                </ul>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. Op-Amp로 덧셈과 뺄셈을 어떻게 하나요?</span>
+                <p class="text">
+                    아날로그 신호를 더하거나 빼는 회로가 있나요? 디지털 연산이 아니라?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    Op-Amp는 <strong>아날로그 연산</strong>을 실시간으로 할 수 있어!
+                </p>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>1. 가산기 (Summing Amplifier):</strong>
+                </p>
+                <div class="formula">
+                              Rf<br>
+                         ┌────────┐<br>
+                         │        │<br>
+                    V1─[R1]─┬─(-) │<br>
+                    V2─[R2]─┤     Op-Amp ───── 출력<br>
+                    V3─[R3]─┘ (+) │<br>
+                              │   │<br>
+                             GND──┘<br><br>
+                    Vout = - (Rf/R1×V1 + Rf/R2×V2 + Rf/R3×V3)<br><br>
+                    R1=R2=R3=Rf=10kΩ 이면:<br>
+                    Vout = -(V1 + V2 + V3)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>2. 차동 증폭기 (Differential Amplifier, 뺄셈):</strong>
+                </p>
+                <div class="formula">
+                              R2<br>
+                         ┌────────┐<br>
+                         │        │<br>
+                    V1─[R1]──(-)  │<br>
+                             Op-Amp ───── 출력<br>
+                    V2─[R1]──(+)  │<br>
+                         │   [R2] │<br>
+                         └────GND─┘<br><br>
+                    Vout = (R2/R1) × (V2 - V1)<br><br>
+                    R1=R2=10kΩ 이면:<br>
+                    Vout = V2 - V1
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>실제 응용:</strong>
+                </p>
+                <ul>
+                    <li><strong>오디오 믹서:</strong> 여러 마이크 신호를 합침</li>
+                    <li><strong>센서 차동:</strong> 노이즈 제거 (공통 모드 제거)</li>
+                    <li><strong>계측 앰프:</strong> 브릿지 센서 출력 (스트레인 게이지)</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    옛날 아날로그 컴퓨터는 Op-Amp로 <strong>미분 방정식을 실시간 계산</strong>했어!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 유명한 Op-Amp 모델은 뭐가 있나요?</span>
+                <p class="text">
+                    실제 회로를 만들 때 어떤 Op-Amp를 사용하나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    용도에 따라 다양한 Op-Amp가 있어:
+                </p>
+                <div class="formula">
+                    대표적인 Op-Amp 칩:<br><br>
+                    LM741 (클래식, 1968년):<br>
+                    - 범용, 가격 저렴 (~100원)<br>
+                    - 대역폭: 1MHz<br>
+                    - 용도: 교육, 간단한 회로<br><br>
+                    LM358 (듀얼):<br>
+                    - 단일 전원 동작 가능<br>
+                    - 2개 Op-Amp 내장<br>
+                    - 용도: 배터리 구동 회로<br><br>
+                    TL072 (JFET 입력):<br>
+                    - 낮은 노이즈<br>
+                    - 높은 입력 임피던스<br>
+                    - 용도: 오디오, 센서<br><br>
+                    OP07 (정밀):<br>
+                    - 초저 오프셋 (25μV)<br>
+                    - 낮은 드리프트<br>
+                    - 용도: 계측기, DC 증폭<br><br>
+                    OPA627 (고성능):<br>
+                    - 대역폭: 16MHz<br>
+                    - 초저 노이즈<br>
+                    - 용도: 고급 오디오, RF
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>선택 기준:</strong>
+                </p>
+                <ul>
+                    <li><strong>대역폭:</strong> 주파수 범위 (오디오: 20kHz, RF: MHz 이상)</li>
+                    <li><strong>슬루 레이트:</strong> 출력 변화 속도 (V/μs)</li>
+                    <li><strong>오프셋 전압:</strong> 입력 0V일 때 출력 오차</li>
+                    <li><strong>노이즈:</strong> 저잡음 필요한 응용 (오디오, 센서)</li>
+                    <li><strong>전원 전압:</strong> 단일/양전원, 전압 범위</li>
+                    <li><strong>가격:</strong> 수백 원 ~ 수만 원</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    요즘은 <strong>레일-투-레일(Rail-to-Rail) Op-Amp</strong>도 많아. 출력이 전원 전압 거의 끝까지 나와서 효율적이야!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. Op-Amp 사용 시 주의사항은?</span>
+                <p class="text">
+                    Op-Amp를 처음 사용할 때 실수하기 쉬운 점이 있나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    Op-Amp는 간단해 보이지만 주의할 점이 많아:
+                </p>
+                <ul>
+                    <li><strong>전원 연결:</strong> +V, -V (또는 GND) 반드시 연결! (핀 번호 확인)</li>
+                    <li><strong>바이패스 커패시터:</strong> 전원에 0.1μF 세라믹 추가 (발진 방지)</li>
+                    <li><strong>피드백 필수:</strong> 개방 이득이 너무 높아서 피드백 없으면 포화</li>
+                    <li><strong>입력 전압 범위:</strong> 전원 전압 넘으면 래치업(Latch-up) 발생</li>
+                    <li><strong>출력 전류 제한:</strong> 보통 20~50mA 이하 (데이터시트 확인)</li>
+                </ul>
+                <div class="formula">
+                    전원 디커플링 (필수!):<br>
+                    +V ─┬─ Op-Amp +V 핀<br>
+                        │<br>
+                       [0.1μF] (세라믹, 가깝게!)<br>
+                        │<br>
+                       GND
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>흔한 문제와 해결:</strong>
+                </p>
+                <ul>
+                    <li><strong>발진:</strong> 피드백 경로에 작은 커패시터 추가 (수 pF~수십 pF)</li>
+                    <li><strong>출력 클리핑:</strong> 전원 전압보다 1~2V 낮게 제한됨 (레일-투-레일 Op-Amp 사용)</li>
+                    <li><strong>오프셋:</strong> 입력에 트림 포텐셔미터 연결 또는 저오프셋 Op-Amp</li>
+                    <li><strong>노이즈:</strong> 전원 안정화, 접지 개선, 저잡음 Op-Amp</li>
+                </ul>
+                <div class="formula">
+                    안정화 기법:<br>
+                    - 피드백 저항 옆에 커패시터 병렬 (대역폭 제한)<br>
+                    - 입력에 RC 필터 (고주파 노이즈 제거)<br>
+                    - 짧은 배선, 좋은 접지 (PCB 설계 중요)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    처음엔 <strong>LM358이나 LM324</strong> 같은 범용 Op-Amp로 연습하는 게 좋아. 가격도 싸고 튼튼해!
+                </p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주파수 60Hz는 무슨 의미야? - 전력공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #00BCD4;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #B2EBF2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #00838F;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #E0F7FA;
+            border: 2px solid #00BCD4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #00838F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전력공학 목록</a>
+
+        <header class="header">
+            <h1>주파수 60Hz는 무슨 의미야?</h1>
+            <p>전기도 리듬을 탄다</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 전기에도 주파수가 있어?</div>
+            <div class="a">
+                <p><span class="highlight">교류(AC)</span>니까 당연하지!</p>
+                <p>교류 = Alternating Current = <span class="key-point">방향이 바뀌는 전류</span></p>
+                <p>+방향 → -방향 → +방향 → -방향... 반복</p>
+                <p><span class="highlight">60Hz</span> = 1초에 60번 왕복<br>
+                → 정확히는 1초에 60 사이클<br>
+                → 1 사이클 = +에서 -로 갔다가 다시 +로</p>
+                <p>그래서 실제로는 <span class="warning">1초에 120번 방향 전환</span>!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 왜 하필 60Hz야? 100Hz는 안 돼?</div>
+            <div class="a">
+                <p><span class="key-point">역사적 이유 + 기술적 이유!</span></p>
+                <p>세계적으로:</p>
+                <p>• <span class="highlight">60Hz</span>: 한국, 미국, 일본(일부), 대만 등<br>
+                • <span class="highlight">50Hz</span>: 유럽, 중국, 일본(일부) 등</p>
+                <p>왜 60Hz가 좋아?</p>
+                <p>• 발전기 회전 속도와 딱 맞음 (3600 RPM)<br>
+                • 50Hz보다 전력 전달 효율 약간 좋음<br>
+                • 형광등 깜빡임 덜함 (60Hz = 120번/초 점멸)</p>
+                <p>100Hz나 200Hz도 가능하지만,<br>
+                <span class="warning">이미 60/50Hz 인프라 구축</span>되어 바꾸기 어려워.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">60Hz 교류의 파형
+
+전압
+ +
+ │    ┌─┐     ┌─┐     ┌─┐     ┌─┐     ┌─┐     ┌─┐
+ │    │ │     │ │     │ │     │ │     │ │     │ │
+─┼────┘ └─────┘ └─────┘ └─────┘ └─────┘ └─────┘ └──→ 시간
+ │
+ -
+    ├───┤ = 1/60초 (약 16.7ms)
+    1 사이클
+
+1초 = 60 사이클 = 60Hz
+
+최대 전압 = +311V (실효값 220V)
+최소 전압 = -311V
+
+※ 우리가 말하는 220V는 "실효값"
+  (RMS: Root Mean Square)</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 주파수가 바뀌면 어떻게 돼?</div>
+            <div class="a">
+                <p><span class="warning">큰일 나!</span></p>
+                <p>주파수가 조금만 바뀌어도:</p>
+                <p>• <span class="highlight">60Hz → 59Hz</span>: 발전량 부족 신호!<br>
+                → 전력 수요 > 공급<br>
+                → 추가 발전소 가동 필요</p>
+                <p>• <span class="highlight">60Hz → 61Hz</span>: 발전량 과잉<br>
+                → 전력 공급 > 수요<br>
+                → 일부 발전소 줄여야 함</p>
+                <p>• <span class="warning">58Hz 이하</span>: 위험!<br>
+                → 자동으로 일부 지역 차단 (순환정전)</p>
+                <p>한국전력은 주파수를 <span class="key-point">59.8~60.2Hz로 엄격 관리</span>해.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>🎵 비유: 오케스트라의 리듬</strong><br><br>
+            오케스트라가 60BPM(분당 60박자)으로 연주 중<br><br>
+            59BPM으로 느려짐 → 악기가 삐걱거림<br>
+            61BPM으로 빨라짐 → 불협화음 발생<br><br>
+            전력 시스템도 똑같아!<br>
+            모든 발전소가 정확히 60Hz로 "합주"해야<br>
+            안정적인 전력 공급 가능!<br><br>
+            주파수 = 전력 시스템의 "심박수"
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 발전소마다 주파수가 다르면?</div>
+            <div class="a">
+                <p><span class="warning">연결 불가능!</span></p>
+                <p>한국의 모든 발전소는:</p>
+                <p>• 같은 그리드(망)에 연결<br>
+                • <span class="highlight">정확히 60Hz로 동기화</span> 필수<br>
+                • 조금이라도 어긋나면 연결 안 됨</p>
+                <p>신규 발전소가 그리드 연결할 때:</p>
+                <p>1. 발전기 회전 속도 정밀 조정<br>
+                2. 주파수 60Hz 정확히 맞춤<br>
+                3. 위상(phase)까지 동기화<br>
+                4. 모든 조건 만족 시 <span class="key-point">차단기 닫음</span></p>
+                <p>이걸 <span class="highlight">"동기 투입"</span>이라고 해.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 주파수는 누가 관리해?</div>
+            <div class="a">
+                <p><span class="highlight">한국전력 전력거래소</span>가 실시간 관리!</p>
+                <p>전력거래소는:</p>
+                <p>• 전국 주파수 <span class="key-point">24시간 실시간 모니터링</span><br>
+                • 0.01Hz 단위로 추적<br>
+                • 주파수 떨어지면 → 발전소에 증산 명령<br>
+                • 주파수 오르면 → 발전소에 감산 명령</p>
+                <p>목표: <span class="highlight">60.00Hz ± 0.2Hz 유지</span></p>
+                <p>이게 전력 시스템의 <span class="warning">가장 중요한 지표</span>야!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 주파수 60Hz</h3>
+            <ul>
+                <li>60Hz = <strong>1초에 60번 사이클 반복</strong> (120번 방향 전환)</li>
+                <li>한국은 <strong>60Hz</strong>, 유럽은 <strong>50Hz</strong> (역사적 선택)</li>
+                <li>주파수 변동 = <strong>전력 수급 불균형 신호</strong></li>
+                <li>59Hz 이하 = <strong>위험!</strong> (정전 가능성)</li>
+                <li>모든 발전소는 <strong>정확히 60Hz로 동기화</strong> 필수</li>
+                <li>전력거래소가 <strong>실시간 60.00±0.2Hz 관리</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../06-three-phase/">← 이전: 3상 교류가 뭐야?</a>
+            <a href="../08-substation/">다음: 변전소는 왜 필요해? →</a>
+        </div>
+    </div>
+</body>
+</html>

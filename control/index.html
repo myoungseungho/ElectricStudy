@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제어공학 - 전기공부</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid #607D8B;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(96,125,139,0.2);
+        }
+
+        .topic-number {
+            display: inline-block;
+            background: #607D8B;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .topic-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #607D8B;
+        }
+
+        .topic-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .topic-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #777;
+            border-top: 1px solid #ddd;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>제어공학</h1>
+            <p class="subtitle">Control Engineering - 시스템을 원하는 대로 움직이는 기술</p>
+        </header>
+
+        <div class="topic-grid">
+            <div class="topic-card">
+                <a href="01-why-control/index.html">
+                    <span class="topic-number">01</span>
+                    <h2>제어는 왜 필요한 걸까?</h2>
+                    <p>Q. 사람이 직접 조작하면 안 돼?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="02-open-closed-loop/index.html">
+                    <span class="topic-number">02</span>
+                    <h2>개루프 vs 폐루프, 뭐가 달라?</h2>
+                    <p>Q. 선풍기랑 에어컨 제어 방식이 달라?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="03-ac-temperature/index.html">
+                    <span class="topic-number">03</span>
+                    <h2>에어컨은 어떻게 온도를 맞춰?</h2>
+                    <p>Q. 26도 설정하면 정확히 26도가 돼?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="04-feedback/index.html">
+                    <span class="topic-number">04</span>
+                    <h2>피드백 제어가 뭐야?</h2>
+                    <p>Q. 결과를 보고 다시 조정한다는 뜻?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="05-sensor/index.html">
+                    <span class="topic-number">05</span>
+                    <h2>센서는 어떻게 정보를 읽어?</h2>
+                    <p>Q. 온도계, 속도계는 전기 신호로 어떻게 변환돼?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="06-pid-control/index.html">
+                    <span class="topic-number">06</span>
+                    <h2>PID 제어가 뭐야?</h2>
+                    <p>Q. P, I, D는 뭘 의미해?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="07-proportional/index.html">
+                    <span class="topic-number">07</span>
+                    <h2>비례(P) 제어만 쓰면 안 돼?</h2>
+                    <p>Q. 목표값에 가까워지면 왜 느려져?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="08-integral/index.html">
+                    <span class="topic-number">08</span>
+                    <h2>적분(I) 제어는 왜 필요해?</h2>
+                    <p>Q. 목표에 딱 도달 못 하고 어정쩡하면?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="09-derivative/index.html">
+                    <span class="topic-number">09</span>
+                    <h2>미분(D) 제어는 뭐 하는 거야?</h2>
+                    <p>Q. 너무 빨리 움직여서 튀는 걸 막으려면?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="10-drone-balance/index.html">
+                    <span class="topic-number">10</span>
+                    <h2>드론은 어떻게 균형을 잡아?</h2>
+                    <p>Q. 바람 불면 어떻게 자세 유지해?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="11-self-driving/index.html">
+                    <span class="topic-number">11</span>
+                    <h2>자율주행차는 어떻게 차선을 따라가?</h2>
+                    <p>Q. 핸들을 컴퓨터가 조작한다고?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="12-instability/index.html">
+                    <span class="topic-number">12</span>
+                    <h2>시스템이 불안정해지는 이유는?</h2>
+                    <p>Q. 피드백이 너무 강하면 어떻게 돼?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="13-oscillation/index.html">
+                    <span class="topic-number">13</span>
+                    <h2>발진(Oscillation)은 왜 생겨?</h2>
+                    <p>Q. 왜 목표값 근처에서 왔다갔다해?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="14-pwm/index.html">
+                    <span class="topic-number">14</span>
+                    <h2>PWM으로 모터 속도를 조절한다?</h2>
+                    <p>Q. ON/OFF만 있는데 어떻게 중간 속도가 나와?</p>
+                </a>
+            </div>
+
+            <div class="topic-card">
+                <a href="15-servo-motor/index.html">
+                    <span class="topic-number">15</span>
+                    <h2>서보모터는 왜 정확해?</h2>
+                    <p>Q. 각도를 어떻게 정확히 제어해?</p>
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>전기공학 기초 학습 시리즈 - 제어공학편</p>
+        </footer>
+    </div>
+</body>
+</html>

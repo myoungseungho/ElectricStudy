@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주파수 영역이 뭐야? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>주파수 영역이 뭐야?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 시간 그래프 말고 다른 방법은?</div>
+                <div class="answer">
+                    신호를 시간 대신 주파수 축으로 표현하는 거야. 시간 영역에서는 "언제 얼마나 큰 신호가?"를 보고, 주파수 영역에서는 "어떤 주파수 성분이 얼마나?"를 봐. 푸리에 변환이 둘 사이를 연결해주지.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 주파수 영역으로 보면 뭐가 좋아?</div>
+                <div class="answer">
+                    신호의 본질을 더 쉽게 파악할 수 있어. 예를 들어 시간 그래프에서는 복잡하게 얽힌 파형이 주파수 영역에서는 몇 개의 깔끔한 피크로 나타나. 필터 설계, 주파수 할당, 신호 분석이 훨씬 간단해져.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 두 영역은 같은 정보를 담고 있어?</div>
+                <div class="answer">
+                    완전히 같아. 푸리에 변환과 역변환으로 정보 손실 없이 왔다 갔다 할 수 있어. 단지 표현 방식만 다를 뿐이야. 마치 물건의 무게를 kg로 말하든 파운드로 말하든 같은 정보인 것처럼.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 필터는 주파수 영역에서 어떻게 작동해?</div>
+                <div class="answer">
+                    주파수 영역에서 보면 필터가 무척 간단해. 저역 통과 필터는 낮은 주파수만 남기고 나머지를 0으로 만들고, 고역 통과 필터는 반대로 해. 시간 영역에서는 복잡한 계산이지만 주파수 영역에서는 그냥 곱셈이야.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 대역폭(bandwidth)은 주파수 영역에서 뭐야?</div>
+                <div class="answer">
+                    신호가 차지하는 주파수 범위야. 예를 들어 FM 라디오 한 채널은 약 200kHz의 대역폭을 가져. 대역폭이 넓을수록 더 많은 정보를 보낼 수 있지만, 주파수 자원을 많이 차지해.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                시간 영역 = 시간에 따른 신호 변화<br>
+                주파수 영역 = 주파수 성분별 크기<br>
+                푸리에 변환으로 두 영역 간 변환 가능
+            </div>
+        </div>
+    </div>
+</body>
+</html>

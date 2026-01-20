@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>송전 중에 전기가 손실돼? - 전력공학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #00BCD4;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #B2EBF2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #00838F;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #E0F7FA;
+            border: 2px solid #00BCD4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #00838F;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전력공학 목록</a>
+
+        <header class="header">
+            <h1>송전 중에 전기가 손실돼?</h1>
+            <p>전선이 뜨거워지는 이유와 손실의 비밀</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 전선이 뜨거워지는 이유는?</div>
+            <div class="a">
+                <p><span class="highlight">저항</span> 때문이야!</p>
+                <p>아무리 좋은 도체(구리, 알루미늄)라도 <span class="warning">저항이 0은 아니야</span>.</p>
+                <p>전류가 흐르면:</p>
+                <p>전자들이 원자와 부딪침 → 마찰 발생 → <span class="key-point">열 발생</span></p>
+                <p>이게 바로 <span class="highlight">줄 열(Joule heating)</span>이야.</p>
+                <p>공식: Q = I²Rt (열량 = 전류² × 저항 × 시간)</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 얼마나 손실돼?</div>
+            <div class="a">
+                <p>한국 평균: <span class="highlight">약 3~4%</span></p>
+                <p>발전소에서 100 만들면 → 우리 집에 96~97 도착</p>
+                <p>3~4가 어디로?<br>
+                <span class="warning">송전선에서 열로 날아감!</span></p>
+                <p>연간으로 계산하면:</p>
+                <p>• 한국 총 발전량: 약 600TWh<br>
+                • 손실량: 약 18~24TWh<br>
+                • 금액: <span class="warning">수조 원!</span></p>
+                <p>그래서 손실 줄이는 게 정말 중요해.</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">손실이 발생하는 구간
+
+[발전소] 100kW 출력
+    │
+    │ ─── 송전선 (345kV 초고압) ───
+    │      저항 있음 → 손실 발생!
+    │      열로 날아감 🔥
+    │      손실: 약 1~2%
+    ↓
+[변전소 1] 98kW
+    │
+    │ ─── 송전선 (154kV) ───
+    │      손실: 약 0.5~1%
+    ↓
+[변전소 2] 97kW
+    │
+    │ ─── 배전선 (22.9kV) ───
+    │      손실: 약 0.5~1%
+    ↓
+[주상변압기] 96kW
+    │
+    │ ─── 인입선 (220V) ───
+    │      손실: 약 0.1%
+    ↓
+[우리집] 96kW 도착
+
+총 손실: 약 4kW (4%)</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 왜 굵은 전선을 쓰면 손실이 줄어?</div>
+            <div class="a">
+                <p><span class="key-point">저항이 줄어서!</span></p>
+                <p>저항 공식: R = ρ × L / A</p>
+                <p>• ρ = 재질의 저항률 (구리, 알루미늄 등)<br>
+                • L = 전선 길이<br>
+                • A = 전선 단면적</p>
+                <p><span class="highlight">단면적(A)이 2배 → 저항(R) 1/2배!</span></p>
+                <p>그래서 송전선은 엄청 굵어:</p>
+                <p>• 송전선 직경: 2~3cm 이상<br>
+                • 집 전선 직경: 1~2mm</p>
+                <p>하지만 굵을수록 <span class="warning">무겁고 비싸</span>. 적절한 균형이 필요해.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>💧 비유: 물 흐르는 파이프</strong><br><br>
+            가느다란 호스 vs 굵은 파이프<br><br>
+            가느다란 호스: 마찰 多 → 압력 손실 多<br>
+            굵은 파이프: 마찰 少 → 압력 손실 少<br><br>
+            전선도 똑같아!<br>
+            가는 전선: 저항 多 → 열 손실 多<br>
+            굵은 전선: 저항 少 → 열 손실 少<br><br>
+            그래서 대용량 송전선은 엄청 굵지!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 초전도체 쓰면 손실 0 아니야?</div>
+            <div class="a">
+                <p><span class="key-point">이론상 맞아!</span></p>
+                <p>초전도체 = 저항이 0인 물질<br>
+                → 전류 흘러도 열 발생 안 함<br>
+                → 손실 0!</p>
+                <p>하지만 문제가:</p>
+                <p>• 초전도는 <span class="warning">극저온</span>에서만 작동 (-200°C 이하)<br>
+                • 냉각 비용이 어마어마<br>
+                • 실용화는 아직 연구 중</p>
+                <p>일부 실험 프로젝트는 있지만,<br>
+                아직 <span class="highlight">대규모 상용화는 먼 미래</span>야.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 손실 줄이는 다른 방법은?</div>
+            <div class="a">
+                <p>여러 방법이 있어:</p>
+                <p>1. <span class="highlight">초고압 송전</span> (가장 효과적!)<br>
+                → 전압↑ → 전류↓ → 손실↓</p>
+                <p>2. <span class="key-point">굵은 전선 사용</span><br>
+                → 저항↓ → 손실↓</p>
+                <p>3. <span class="key-point">재질 선택</span><br>
+                → 구리(저항 낮음, 비쌈) vs 알루미늄(저항 높음, 쌈)</p>
+                <p>4. <span class="key-point">거리 단축</span><br>
+                → 발전소를 수요지 근처에</p>
+                <p>5. <span class="highlight">직류(DC) 송전</span><br>
+                → 교류보다 손실 적음 (장거리 해저 케이블)</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 송전 손실의 원리</h3>
+            <ul>
+                <li>전선의 <strong>저항</strong> 때문에 전류가 흐르면 <strong>열</strong> 발생</li>
+                <li>손실 전력 = <strong>I²R</strong> (전류의 제곱 × 저항)</li>
+                <li>한국 송배전 손실률: <strong>약 3~4%</strong></li>
+                <li>손실 감소 방법: <strong>초고압 송전, 굵은 전선, 좋은 재질</strong></li>
+                <li>전선 굵기 2배 → 저항 <strong>1/2배</strong> → 손실 감소</li>
+                <li>초전도체는 이론상 완벽하지만 <strong>실용화는 아직 먼 미래</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../04-high-voltage-transmission/">← 이전: 왜 초고압으로 송전할까?</a>
+            <a href="../06-three-phase/">다음: 3상 교류가 뭐야? →</a>
+        </div>
+    </div>
+</body>
+</html>

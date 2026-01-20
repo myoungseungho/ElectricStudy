@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디지털은 왜 노이즈에 강해? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>디지털은 왜 노이즈에 강해?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 아날로그 녹음테이프는 왜 쉭쉭거려?</div>
+                <div class="answer">
+                    아날로그 테이프는 자기 입자로 신호를 저장해. 시간이 지나면 자성이 약해지고, 입자들의 랜덤한 배열이 잡음을 만들어. 복사할 때마다 원본 신호와 잡음이 함께 복사되면서 점점 쉭쉭거리는 소리가 커지는 거야.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 디지털은 왜 잡음이 안 쌓여?</div>
+                <div class="answer">
+                    디지털은 0과 1로만 표현되니까 약간의 잡음이 섞여도 구별할 수 있어. 예를 들어 0V가 0이고 5V가 1일 때, 잡음 때문에 4.7V가 되어도 여전히 1로 인식해. 복사할 때는 원래 값(0 또는 1)만 복사하니까 잡음이 누적되지 않아.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 디지털도 잡음이 너무 심하면 문제 아니야?</div>
+                <div class="answer">
+                    맞아. 잡음이 너무 커서 2V가 3V가 되면 0을 1로 잘못 읽을 수 있어. 이걸 비트 에러라고 해. 하지만 오류 정정 코드(Error Correction Code)를 쓰면 일부 에러를 자동으로 수정할 수 있어. 아날로그는 이런 게 불가능하지.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 오류 정정 코드는 어떻게 작동해?</div>
+                <div class="answer">
+                    데이터에 추가 정보를 붙여 보내는 거야. 예를 들어 해밍 코드나 리드-솔로몬 코드는 몇 비트가 잘못되어도 원래 값을 복원할 수 있어. CD나 QR 코드, 인터넷 통신에 다 쓰여. 좀 더 많은 데이터를 보내야 하지만 신뢰성이 크게 높아져.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 그럼 디지털이 항상 아날로그보다 나아?</div>
+                <div class="answer">
+                    대부분의 경우 그래. 하지만 디지털 변환 과정에서 정보 손실이 있고, 회로가 복잡해져. 또 초고속 통신이나 특수한 경우에는 아날로그가 유리할 때도 있어. 하지만 노이즈 저항성, 저장, 처리, 암호화 측면에서는 디지털이 압도적이야.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                아날로그: 잡음이 신호에 직접 더해져 누적됨<br>
+                디지털: 0/1만 구별하면 되니 작은 잡음 무시 가능, 오류 정정 가능
+            </div>
+        </div>
+    </div>
+</body>
+</html>

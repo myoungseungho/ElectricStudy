@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>왜 집에는 220V가 들어올까? - 전기 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전기 기초 목록</a>
+
+        <header class="header">
+            <h1>왜 집에는 220V가 들어올까?</h1>
+            <p>나라마다 다른 전압의 비밀</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 왜 나라마다 전압이 달라?</div>
+            <div class="a">
+                <p>한국: 220V<br>
+                미국: 110V<br>
+                일본: 100V<br>
+                영국: 230V</p>
+                <p><span class="warning">다 달라!</span></p>
+                <p>이유:</p>
+                <p>• 각 나라가 <span class="highlight">전기 시스템 구축 시기</span>가 달라<br>
+                • 초기에 정한 표준이 <span class="key-point">그대로 굳어짐</span><br>
+                • 바꾸기엔 <span class="warning">비용이 너무 커</span></p>
+                <p>역사적 우연의 결과야!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 왜 220V로 정했어? 100V나 500V는 안 돼?</div>
+            <div class="a">
+                <p><span class="highlight">안전 vs 효율의 균형</span>을 맞춘 거야!</p>
+                <p><strong>전압이 낮으면 (100V):</strong></p>
+                <p>• <span class="key-point">안전</span> (감전 위험 낮음)<br>
+                • 하지만 같은 전력 전달하려면 <span class="warning">전류 많이 필요</span><br>
+                • 전류 많으면 → <span class="warning">전선 굵어야 함</span> (비용 ↑)<br>
+                • 발열 많음</p>
+                <p><strong>전압이 높으면 (500V):</strong></p>
+                <p>• <span class="highlight">효율</span> (전류 적어도 됨, 전선 얇아도 됨)<br>
+                • 하지만 <span class="warning">감전 위험 높음</span><br>
+                • 절연 잘 해야 함 (비용 ↑)</p>
+                <p><strong>220V는:</strong><br>
+                • 적당히 안전 + 적당히 효율<br>
+                • <span class="key-point">최적의 균형점!</span></p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>물 배관 비유</strong><br><br>
+            <strong>낮은 수압 (100V):</strong><br>
+            안전하지만, 같은 양 전달하려면<br>
+            → 굵은 파이프 필요 (비용 ↑)<br><br>
+            <strong>높은 수압 (500V):</strong><br>
+            얇은 파이프로도 많이 전달<br>
+            → 하지만 파열 위험 (위험 ↑)<br><br>
+            <strong>적당한 수압 (220V):</strong><br>
+            안전 + 효율의 균형!
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 한국은 왜 220V로 바뀌었어?</div>
+            <div class="a">
+                <p>옛날 한국은 <span class="highlight">110V</span>였어!</p>
+                <p><strong>1970년대까지:</strong><br>
+                • 110V 사용 (미국 영향)</p>
+                <p><strong>1973년부터:</strong><br>
+                • 점진적으로 <span class="key-point">220V로 전환</span></p>
+                <p><strong>왜 바꿨어?</strong></p>
+                <p>1. <span class="highlight">경제 성장</span> → 전력 수요 급증<br>
+                2. 110V는 전류 많이 필요 → <span class="warning">전선 두껍고 비쌈</span><br>
+                3. 220V로 바꾸면 → <span class="key-point">같은 전선으로 2배 전력</span><br>
+                4. 송배전 손실 감소<br>
+                5. 국제 표준 (유럽)에 맞춤</p>
+                <p>결과: 비용 절감 + 효율 증가!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">110V vs 220V 비교
+
+[같은 전력 2200W 전달]
+
+110V 사용 시:
+P = V × I
+2200 = 110 × I
+I = 20A  ← 전류 많음!
+→ 굵은 전선 필요 💰
+
+220V 사용 시:
+2200 = 220 × I
+I = 10A  ← 전류 절반!
+→ 얇은 전선으로 OK ✓
+
+같은 전력, 절반의 전류!
+= 효율 좋음</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 미국은 왜 아직도 110V야?</div>
+            <div class="a">
+                <p><span class="warning">바꾸기엔 너무 늦었어!</span></p>
+                <p><strong>미국의 딜레마:</strong></p>
+                <p>• 이미 110V 기기 <span class="highlight">수억 개</span><br>
+                • 모든 콘센트, 전선, 배전반 교체 필요<br>
+                • 비용: <span class="warning">수조 달러</span></p>
+                <p>• 국토가 넓어서 교체 더 어려움<br>
+                • 사람들 불편 엄청남</p>
+                <p><strong>그래서:</strong><br>
+                • 그냥 110V 유지<br>
+                • 대신 큰 기기(에어컨, 건조기)는 <span class="key-point">220V 별도 설치</span><br>
+                • 두 전압 혼용</p>
+                <p>교훈: <span class="highlight">표준은 초기에 잘 정해야 해!</span></p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 해외 여행 갈 때 어댑터 필요한 이유?</div>
+            <div class="a">
+                <p>두 가지 문제가 있어:</p>
+                <p><strong>1. 전압 차이:</strong><br>
+                한국 기기 (220V) → 미국 (110V)<br>
+                → 전압 부족, 작동 약함<br>
+                미국 기기 (110V) → 한국 (220V)<br>
+                → <span class="warning">전압 과다, 고장!</span></p>
+                <p><strong>2. 플러그 모양:</strong><br>
+                • 한국: 둥근 2핀<br>
+                • 미국: 평평한 2핀<br>
+                • 영국: 사각 3핀<br>
+                → <span class="warning">물리적으로 안 맞음!</span></p>
+                <p><strong>해결법:</strong><br>
+                • 어댑터 (플러그 모양 변환)<br>
+                • 변압기 (전압 변환 110V ↔ 220V)<br>
+                • 멀티 전압 기기 (100-240V 자동 지원)</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 2 -->
+        <div class="analogy-box">
+            <strong>자동차로 비유하면</strong><br><br>
+            나라마다 교통 방향이 다른 것처럼<br>
+            (한국: 우측, 영국: 좌측)<br><br>
+            전압도 나라마다 다름:<br>
+            한국: 220V / 미국: 110V<br><br>
+            영국 자동차를 한국에서 쓰려면 개조 필요<br>
+            = 미국 기기를 한국에서 쓰려면 변압기 필요
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 미래에는 전압 통일 안 돼?</div>
+            <div class="a">
+                <p><span class="key-point">천천히 수렴 중!</span></p>
+                <p><strong>현재 추세:</strong></p>
+                <p>• 유럽/아시아 대부분: <span class="highlight">220-240V</span><br>
+                • 미국/일본: 100-120V<br>
+                • 점점 더 양극화</p>
+                <p><strong>하지만 기기들은:</strong><br>
+                • 스마트폰 충전기: <span class="key-point">100-240V 자동 지원</span><br>
+                • 노트북 어댑터: 멀티 전압<br>
+                • 요즘 전자기기는 대부분 범용</p>
+                <p><strong>미래:</strong><br>
+                • 콘센트는 나라마다 다르겠지만<br>
+                • 기기들이 <span class="highlight">자동으로 적응</span><br>
+                • 사용자는 신경 안 써도 됨!</p>
+                <p>DC로 가는 추세도 있어 (USB-C PD 등)</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">세계 전압 지도 (간략)
+
+220-240V 지역:
+🌍 유럽, 한국, 중국, 호주, 아프리카
+   → 다수 국가
+
+100-127V 지역:
+🌎 미국, 캐나다, 일본, 일부 중남미
+   → 소수 국가
+
+역사적 이유로 통일 안 됨
+하지만 기기들은 범용화 추세!</div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 220V의 비밀</h3>
+            <ul>
+                <li>한국: <strong>220V, 60Hz</strong> (1973년부터 전환)</li>
+                <li>220V인 이유: <strong>안전 vs 효율의 균형점</strong></li>
+                <li>전압 높을수록: 전류 감소 → 전선 절약, 효율 증가</li>
+                <li>110V에서 220V로 바꾼 이유: 경제성장 + 비용 절감</li>
+                <li>나라마다 전압 다른 이유: <strong>역사적 경로 의존성</strong></li>
+                <li>해외 여행 시: 플러그 어댑터 + 변압기 필요 (멀티전압 제외)</li>
+                <li>미래: 콘센트는 다르지만, 기기들은 범용화 추세</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../13-ac-dc/">← 이전: AC와 DC, 뭐가 다를까?</a>
+            <a href="../15-electricity-bill/">다음: 전기 요금은 뭘 보고 나와? →</a>
+        </div>
+    </div>
+</body>
+</html>

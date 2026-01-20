@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전위차가 뭐길래 전압이야? - 전기 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전기 기초 목록</a>
+
+        <header class="header">
+            <h1>전위차가 뭐길래 전압이야?</h1>
+            <p>전압의 본질 이해하기</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 높은 곳에서 낮은 곳으로 물이 흐르는 이유는?</div>
+            <div class="a">
+                <p>당연하잖아! <span class="highlight">중력</span> 때문이지!</p>
+                <p>근데 정확히는:</p>
+                <p>• 높은 곳의 물 = <span class="key-point">위치 에너지가 높음</span><br>
+                • 낮은 곳의 물 = <span class="warning">위치 에너지가 낮음</span><br>
+                • 에너지 차이 = <span class="highlight">물이 흐르는 원동력</span></p>
+                <p>전기도 똑같아!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 전위가 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">전위 = 전기적 위치 에너지</span></p>
+                <p>비유로 이해하면:</p>
+                <p><strong>물의 위치 에너지:</strong><br>
+                • 10m 높이의 물 = 높은 위치 에너지<br>
+                • 1m 높이의 물 = 낮은 위치 에너지</p>
+                <p><strong>전기의 전위:</strong><br>
+                • (+) 극 = <span class="key-point">높은 전위</span><br>
+                • (-) 극 = <span class="warning">낮은 전위</span><br>
+                (전자 입장에서는 반대!)</p>
+                <p>높이가 다르면 물이 흐르듯,<br>
+                전위가 다르면 <span class="highlight">전류가 흘러</span>!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">전위차 개념
+
+[물의 경우]
+    10m ┌─────┐ ← 높은 위치
+        │ 물  │
+    5m  │     │
+        └──↓──┘ ← 물이 흐름
+    0m  [     ]   ← 낮은 위치
+
+    위치 차이 = 10m
+
+[전기의 경우]
+    +12V ⊕─────  ← 높은 전위
+         │
+         ↓ 전자는 반대로 이동!
+    0V   ⊖─────  ← 낮은 전위 (접지)
+
+    전위 차이 = 12V</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 전압은?</div>
+            <div class="a">
+                <p><span class="highlight">전압 = 전위차</span></p>
+                <p>정확히는:</p>
+                <p><span class="key-point">전압 = 두 지점 사이의 전위 차이</span></p>
+                <p>예를 들어:</p>
+                <p>• A 지점 전위: +12V<br>
+                • B 지점 전위: +5V<br>
+                • A와 B 사이 전압: <span class="highlight">12V - 5V = 7V</span></p>
+                <p>물의 경우:</p>
+                <p>• 10m 높이 탱크<br>
+                • 3m 높이 탱크<br>
+                • 높이 차이: <span class="highlight">7m</span> → 이게 "수압"의 원인</p>
+                <p><span class="warning">차이</span>가 중요한 거야!</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>계단 비유</strong><br><br>
+            3층 (전위 +9V)<br>
+              ↓ 전압 3V<br>
+            2층 (전위 +6V)<br>
+              ↓ 전압 3V<br>
+            1층 (전위 +3V)<br>
+              ↓ 전압 3V<br>
+            지하 (전위 0V)<br><br>
+            각 층의 "높이" = 전위<br>
+            층 사이 "높이 차이" = 전압<br><br>
+            공이 굴러 내려가듯,<br>
+            전자도 전위차를 따라 흘러!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 0V는 뭐야?</div>
+            <div class="a">
+                <p><span class="key-point">0V = 기준점</span></p>
+                <p>높이로 비유하면:</p>
+                <p>• "해발 0m" = 바다 수면<br>
+                • 하지만 바다 수면도 실제로는 우주에서 보면 높은 곳<br>
+                • 단지 <span class="highlight">"기준점"</span>일 뿐</p>
+                <p>전기에서:</p>
+                <p>• <span class="highlight">접지(GND, Ground)</span> = 0V<br>
+                • 땅을 기준점으로 삼음<br>
+                • 모든 전압은 이 기준에서 측정</p>
+                <p>중요한 건:</p>
+                <p>→ 절대적인 전위는 의미 없음<br>
+                → <span class="warning">전위 차이</span>만 중요!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 건전지 1.5V의 의미는?</div>
+            <div class="a">
+                <p>이제 정확히 이해할 수 있어!</p>
+                <p><strong>건전지 1.5V = </strong></p>
+                <p>• (+) 극의 전위와 (-) 극의 전위 차이가 <span class="highlight">1.5V</span><br>
+                • 전자가 (-) → (+)로 이동할 때<br>
+                • <span class="key-point">1.5V만큼의 에너지 차이</span>를 이용</p>
+                <p>물 비유:</p>
+                <p>• 1.5m 높이 차이의 물탱크<br>
+                • 물이 떨어지면서 수차를 돌림<br>
+                • 전자도 전위차를 "떨어지면서" 일을 해!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 전위차가 없으면 어떻게 돼?</div>
+            <div class="a">
+                <p>당연히 <span class="warning">전류가 안 흘러</span>!</p>
+                <p><strong>상황 1: 전위차 있음</strong><br>
+                (+12V) ───전선─── (0V)<br>
+                → 12V 차이 → <span class="highlight">전류 흐름</span></p>
+                <p><strong>상황 2: 전위차 없음</strong><br>
+                (+5V) ───전선─── (+5V)<br>
+                → 0V 차이 → <span class="warning">전류 안 흐름</span></p>
+                <p>물 비유:</p>
+                <p>• 같은 높이의 두 탱크를 연결하면?<br>
+                → 물이 안 흘러!<br>
+                → <span class="key-point">높이 차이</span>가 있어야 흘러!</p>
+                <p>전기도 마찬가지:</p>
+                <p>→ <span class="highlight">전위차 = 전류를 흐르게 하는 원동력</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">전위차와 전류
+
+[Case 1] 전위차 있음 ✓
+(+) 9V ──────> 전류 흐름 ──────> (-) 0V
+    ▲                              ▼
+    높은 전위                    낮은 전위
+
+[Case 2] 전위차 없음 ✗
+(+) 5V ──────✗ 전류 없음 ✗──────> (+) 5V
+    같은 전위                    같은 전위
+
+전위차 = 전압 = 전류를 만드는 힘!</div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 전위차와 전압</h3>
+            <ul>
+                <li><strong>전위</strong> = 전기적 위치 에너지 (높이와 비슷)</li>
+                <li><strong>전압</strong> = 전위차 = 두 지점 사이의 전위 차이</li>
+                <li>전위차가 있어야 전류가 흐름 (높이 차이가 있어야 물이 흐르듯)</li>
+                <li>0V = 기준점 (접지, GND) - 절대값이 아닌 <strong>상대적 기준</strong></li>
+                <li>건전지 1.5V = (+)극과 (-)극 사이의 <strong>전위 차이</strong></li>
+                <li>전압이 높다 = 전위 차이가 크다 = 전자를 세게 밀어낸다</li>
+                <li>전위차가 없으면 (같은 전위) → 전류 안 흐름</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../06-water-analogy/">← 이전: 물 호스로 이해하는 전압과 전류</a>
+            <a href="../08-current-direction/">다음: 전류는 +에서 -로? -에서 +로? →</a>
+        </div>
+    </div>
+</body>
+</html>

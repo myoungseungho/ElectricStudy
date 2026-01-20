@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>비례(P) 제어만 쓰면 안 돼? - 제어공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .qa-container {
+            margin: 2rem 0;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 4px solid #607D8B;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .question h3 {
+            color: #607D8B;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer {
+            padding: 1.5rem;
+            background: #fff;
+            border-left: 4px solid #90A4AE;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .answer h3 {
+            color: #455A64;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background-color: #E3F2FD;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #455A64;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>비례(P) 제어만 쓰면 안 돼?</h1>
+            <p>목표값에 가까워지면 왜 느려져?</p>
+        </header>
+
+        <div class="content">
+            <div class="qa-container">
+                <div class="question">
+                    <h3>Q1. 목표값에 가까워지면 왜 느려져?</h3>
+                    <p>비례 제어는 오차에 비례해서 출력한다며, 왜 문제가 되나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A1. 오차가 작아지면 출력도 작아져서 힘이 약해져</h3>
+                    <p><strong>비례 제어(P-control)</strong>의 특성을 이해해 봐요:</p>
+
+                    <div class="highlight">
+                        <strong>비례 제어의 동작:</strong>
+                        <pre>
+출력 = Kp × 오차
+
+예: 온도 제어 (Kp = 10, 목표 25도)
+- 현재 10도 → 오차 15도 → 출력 150 (최대 출력!)
+- 현재 20도 → 오차 5도 → 출력 50 (중간 출력)
+- 현재 24도 → 오차 1도 → 출력 10 (약한 출력)
+- 현재 24.9도 → 오차 0.1도 → 출력 1 (거의 없음)
+                        </pre>
+
+                        <strong>문제점:</strong>
+                        <ul>
+                            <li>목표에 가까울수록 출력이 약해짐</li>
+                            <li>마찰, 중력, 열손실 등 <strong>외력</strong>을 이기지 못함</li>
+                            <li>→ 목표에 <strong>거의 도달</strong>하지만 <strong>딱 붙지 못함</strong></li>
+                            <li>이걸 <strong>정상상태 오차 (Steady-State Error)</strong>라고 함</li>
+                        </ul>
+                    </div>
+
+                    <p>마치 목표 지점 앞에서 브레이크를 밟는데, 너무 일찍 밟아서 도착 직전에 멈춰버리는 것과 같아요.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q2. 정상상태 오차는 왜 생기나요?</h3>
+                    <p>계속 출력하면 언젠가 도달하지 않나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A2. 외력과 출력이 평형을 이루기 때문이야</h3>
+                    <p>정상상태 오차가 생기는 이유를 구체적으로 봐요:</p>
+
+                    <div class="highlight">
+                        <strong>정상상태 오차 발생 메커니즘:</strong>
+                        <pre>
+예: 히터로 방을 25도로 만들기
+
+1. 현재 24도 → 오차 1도 → 히터 출력 10%
+2. 히터가 +2도/시간 가열
+3. 동시에 창문으로 -2도/시간 열손실
+4. 가열 = 손실 → 온도 변화 없음!
+5. 24도에서 평형 상태 유지 (25도 도달 못 함)
+                        </pre>
+
+                        <strong>정상상태 오차가 생기는 경우:</strong>
+                        <ul>
+                            <li><strong>온도 제어:</strong> 열손실과 가열이 평형</li>
+                            <li><strong>모터 위치 제어:</strong> 마찰력과 구동력이 평형</li>
+                            <li><strong>수위 제어:</strong> 유입량과 배출량이 평형</li>
+                            <li><strong>속도 제어:</strong> 공기저항과 추진력이 평형</li>
+                        </ul>
+
+                        <strong>수식으로 보면:</strong>
+                        <pre>
+출력 = Kp × 오차
+외력 = 상수 (마찰, 중력 등)
+
+평형 조건: 출력 = 외력
+→ Kp × 오차 = 외력
+→ 오차 = 외력 / Kp
+
+결론: 외력이 있으면 오차가 0이 될 수 없음!
+                        </pre>
+                    </div>
+
+                    <p>Kp를 아무리 크게 해도 외력이 있으면 완전히 0으로는 만들 수 없어요. 이게 P 제어의 근본적 한계예요.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q3. Kp를 엄청 크게 하면 해결 안 돼요?</h3>
+                    <p>게인을 높여서 더 강한 출력을 내면 되지 않나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A3. Kp가 너무 크면 진동하고 불안정해져</h3>
+                    <p>Kp를 무작정 올리면 다른 문제가 생겨요:</p>
+
+                    <div class="highlight">
+                        <strong>Kp가 작을 때 (Kp = 1):</strong>
+                        <ul>
+                            <li>장점: 안정적, 진동 없음</li>
+                            <li>단점: 느림, 정상상태 오차 큼</li>
+                            <li>그래프: 천천히 목표 근처까지만 도달</li>
+                        </ul>
+
+                        <strong>Kp가 적당할 때 (Kp = 5):</strong>
+                        <ul>
+                            <li>빠르게 접근</li>
+                            <li>약간의 오버슈트</li>
+                            <li>정상상태 오차는 여전히 존재</li>
+                        </ul>
+
+                        <strong>Kp가 너무 클 때 (Kp = 20):</strong>
+                        <ul>
+                            <li>목표 넘어서 크게 튐 (오버슈트)</li>
+                            <li>반대편으로 튐 → 다시 튐 → 진동 발생</li>
+                            <li>심하면 발산 (진폭이 계속 커짐)</li>
+                            <li>시스템 불안정 → 제어 실패</li>
+                        </ul>
+
+                        <strong>진동 발생 과정:</strong>
+                        <pre>
+목표 25도, 현재 20도, Kp = 20
+
+1. 오차 5도 → 출력 100 (최대!)
+2. 급격히 가열 → 27도까지 올라감 (오버슈트)
+3. 오차 -2도 → 출력 -40 (냉각)
+4. 급격히 냉각 → 23도까지 내려감
+5. 오차 +2도 → 출력 +40 (가열)
+6. 반복... → 진동
+                        </pre>
+                    </div>
+
+                    <p>그래서 Kp는 <strong>안정성과 응답 속도의 균형</strong>을 고려해서 정해야 해요. 진동하기 직전의 값이 적당해요.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q4. P 제어만으로 충분한 경우도 있나요?</h3>
+                    <p>꼭 I, D를 추가해야 하나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A4. 정밀도가 중요하지 않으면 P만으로도 충분해</h3>
+                    <p>상황에 따라서는 P 제어만으로도 괜찮아요:</p>
+
+                    <div class="highlight">
+                        <strong>P 제어만으로 충분한 경우:</strong>
+                        <ul>
+                            <li><strong>정상상태 오차가 허용됨:</strong>
+                                <ul>
+                                    <li>선풍기 속도: 딱 1000RPM 아니어도 됨</li>
+                                    <li>조명 밝기: 정확히 50% 아니어도 OK</li>
+                                </ul>
+                            </li>
+                            <li><strong>외력이 거의 없음:</strong>
+                                <ul>
+                                    <li>우주 공간 자세 제어 (마찰 없음)</li>
+                                    <li>이론적 시스템</li>
+                                </ul>
+                            </li>
+                            <li><strong>빠른 반응이 최우선:</strong>
+                                <ul>
+                                    <li>게임 조이스틱 (즉각 반응)</li>
+                                    <li>간단한 라인 트레이서</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>P 제어의 장점:</strong>
+                        <ul>
+                            <li>간단함 (코드 5줄)</li>
+                            <li>빠른 반응</li>
+                            <li>튜닝 쉬움 (Kp 하나만 조정)</li>
+                            <li>안정적 (I 누적, D 노이즈 문제 없음)</li>
+                        </ul>
+
+                        <strong>간단한 P 제어 예제:</strong>
+                        <pre>
+// RC카 라인 트레이서
+센서차이 = 왼쪽센서 - 오른쪽센서;  // 오차
+조향 = Kp * 센서차이;
+왼쪽모터 = 기본속도 + 조향;
+오른쪽모터 = 기본속도 - 조향;
+                        </pre>
+                    </div>
+
+                    <p>DIY 프로젝트나 간단한 제어는 P만으로도 충분히 작동해요. 정밀도가 필요할 때만 I, D를 추가하면 돼요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q5. P 제어의 한계를 실험으로 볼 수 있나요?</h3>
+                    <p>직접 확인할 수 있을까요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A5. 간단한 아두이노 실험으로 확인 가능해</h3>
+                    <p>온도 제어 실험으로 P 제어의 특성을 직접 볼 수 있어요:</p>
+
+                    <div class="highlight">
+                        <strong>실험 준비물:</strong>
+                        <ul>
+                            <li>아두이노</li>
+                            <li>온도 센서 (LM35 또는 서미스터)</li>
+                            <li>히터 (전구 또는 저항)</li>
+                            <li>릴레이 또는 MOSFET</li>
+                        </ul>
+
+                        <strong>실험 코드:</strong>
+                        <pre>
+float Kp = 2.0;  // 이 값을 바꿔가며 실험
+float 목표온도 = 30.0;
+
+void loop() {
+  float 현재온도 = analogRead(A0) * 0.48;
+  float 오차 = 목표온도 - 현재온도;
+
+  float 출력 = Kp * 오차;
+  출력 = constrain(출력, 0, 255);
+
+  analogWrite(히터핀, 출력);
+
+  Serial.print("목표:");
+  Serial.print(목표온도);
+  Serial.print(" 현재:");
+  Serial.print(현재온도);
+  Serial.print(" 오차:");
+  Serial.println(오차);
+
+  delay(100);
+}
+                        </pre>
+
+                        <strong>실험 방법:</strong>
+                        <ol>
+                            <li>Kp = 1로 시작 → 천천히 올라가지만 목표에 못 도달</li>
+                            <li>Kp = 5로 증가 → 빠르게 도달하지만 여전히 0.5도 부족</li>
+                            <li>Kp = 15로 증가 → 목표 넘어서 진동 시작</li>
+                            <li>시리얼 플로터로 그래프 확인</li>
+                        </ol>
+
+                        <strong>관찰 포인트:</strong>
+                        <ul>
+                            <li>정상상태 오차 크기</li>
+                            <li>Kp에 따른 응답 속도</li>
+                            <li>진동 발생 시점</li>
+                        </ul>
+                    </div>
+
+                    <p>이 실험으로 왜 I와 D가 필요한지 몸소 느낄 수 있어요. 다음 장에서 I를 추가하면 정상상태 오차가 사라지는 걸 볼 거예요!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../06-pid-control/index.html" class="btn">이전: PID 제어</a>
+            <a href="../08-integral/index.html" class="btn">다음: 적분(I) 제어</a>
+        </div>
+    </div>
+</body>
+</html>

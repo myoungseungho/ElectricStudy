@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디지털 신호는 왜 0과 1이야? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>디지털 신호는 왜 0과 1이야?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 전압을 숫자로 바꾼다는 게 뭐야?</div>
+                <div class="answer">
+                    전압을 측정해서 특정 숫자로 표현하는 거야. 예를 들어 0V 근처는 0, 5V 근처는 1로 정해. 중간값은 무시하고 딱 두 가지 상태만 인정하는 거지. 이렇게 하면 회로가 간단해지고 잡음에도 강해져.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 왜 굳이 0과 1 두 개만 써?</div>
+                <div class="answer">
+                    전자회로에서 가장 구별하기 쉬운 방법이기 때문이야. 트랜지스터의 켜짐/꺼짐, 전류 있음/없음처럼 명확한 두 상태로 나누면 회로가 안정적이고 오류가 적어. 0, 1, 2, 3 같은 다중 레벨을 쓰면 구별이 어려워져.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 디지털 신호는 어떻게 생겼어?</div>
+                <div class="answer">
+                    파형을 보면 계단처럼 뚝뚝 끊어져 있어. 높은 전압(High)과 낮은 전압(Low)만 있고 중간은 없지. 마치 전등 스위치처럼 켜짐 아니면 꺼짐 상태만 있는 거야.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 2진법으로 복잡한 정보를 어떻게 표현해?</div>
+                <div class="answer">
+                    0과 1을 여러 개 조합하면 돼. 8비트면 2^8 = 256가지를 표현할 수 있어. 예를 들어 01000001은 문자 'A', 11111111은 숫자 255를 나타낼 수 있지. 비트를 많이 쓸수록 더 정밀한 표현이 가능해.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 디지털 신호의 장점이 뭐야?</div>
+                <div class="answer">
+                    첫째, 노이즈에 강해. 전압이 조금 흔들려도 0인지 1인지 구별할 수 있거든. 둘째, 복사해도 품질이 안 떨어져. 셋째, 암호화, 압축, 오류 검출 같은 처리가 쉬워. 컴퓨터로 다루기도 편하고.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 단점은 없어?</div>
+                <div class="answer">
+                    아날로그 신호를 디지털로 바꿀 때 정보 손실이 있어. 연속적인 값을 몇 개 단계로만 표현하니까 원본과 정확히 같을 수는 없지. 하지만 충분히 세밀하게 나누면 사람이 차이를 못 느낄 정도로 만들 수 있어.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                디지털 신호 = 0과 1로만 표현하는 이산적 신호<br>
+                장점: 노이즈 강함, 무손실 복사, 처리 용이 / 단점: 변환 시 정보 손실
+            </div>
+        </div>
+    </div>
+</body>
+</html>

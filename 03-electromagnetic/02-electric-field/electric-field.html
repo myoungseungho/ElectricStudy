@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전기장은 눈에 안 보이는데 어떻게 알아? - 전자기학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2196F3;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            border-bottom: 4px solid #2196F3;
+            padding-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .qa-section {
+            background: #f8f9fa;
+            border-left: 5px solid #2196F3;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+
+        .question {
+            font-size: 1.4em;
+            color: #2196F3;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .answer {
+            font-size: 1.1em;
+            color: #444;
+            line-height: 1.9;
+        }
+
+        .key-concept {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .key-concept h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .analogy {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+
+        .analogy-title {
+            color: #f57c00;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .diagram {
+            background: white;
+            border: 3px solid #2196F3;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .diagram-title {
+            color: #2196F3;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+
+        .visual-box {
+            background: #e3f2fd;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        .summary-box {
+            background: #e8f5e9;
+            border: 3px solid #4caf50;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .summary-box h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .summary-box ul {
+            list-style-position: inside;
+            color: #1b5e20;
+        }
+
+        .summary-box li {
+            margin: 10px 0;
+            font-size: 1.05em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .nav-button {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .prev-button {
+            background: #6c757d;
+            color: white;
+        }
+
+        .next-button {
+            background: #2196F3;
+            color: white;
+        }
+
+        .home-button {
+            background: #4caf50;
+            color: white;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .field-lines {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>전기장은 눈에 안 보이는데 어떻게 알아?</h1>
+        <p class="subtitle">전기장이 있다는 걸 어떻게 증명해?</p>
+
+        <div class="qa-section">
+            <div class="question">Q. 전기장이 정말 존재한다는 걸 어떻게 알 수 있어?</div>
+            <div class="answer">
+                간단한 실험으로 증명할 수 있어! 작은 종이 조각들을 테이블에 뿌려놓고, 그 위에 플라스틱 빗으로 머리를 빗은 다음 가까이 가져가봐.
+                <br><br>
+                종이 조각들이 빗에 달라붙잖아? 이건 빗과 종이가 직접 닿지 않았는데도 힘이 작용한다는 뜻이야.
+                그 공간에 <strong>전기장</strong>이 형성되어 있기 때문이지!
+                <br><br>
+                전기장은 눈에 보이지 않지만, 그 안에 놓인 물체가 받는 힘으로 존재를 증명할 수 있어.
+            </div>
+        </div>
+
+        <div class="analogy">
+            <div class="analogy-title">🎭 비유: 수영장의 물</div>
+            수영장에 들어가면 물의 저항을 느끼지? 물은 보이지만, 물이 너를 밀어내는 "압력"은 안 보여.
+            하지만 몸으로 느껴지잖아?
+            <br><br>
+            전기장도 마찬가지야. 전기장 자체는 안 보이지만, 그 안에 전하를 놓으면 힘을 받는 걸 관찰할 수 있어.
+            이게 바로 전기장이 실재한다는 증거야!
+        </div>
+
+        <div class="diagram">
+            <div class="diagram-title">📊 전기장선 시각화 실험</div>
+            <div class="visual-box">
+                <strong>기름에 띄운 풀씨 실험</strong><br><br>
+                양전하(+) ━━━━→ 풀씨들이 줄 서서 정렬 ←━━━━ 음전하(-)<br><br>
+                풀씨들이 전기장 방향을 따라 늘어선다!
+            </div>
+            <p style="margin-top: 20px; color: #666;">작은 풀씨나 톱밥을 기름에 띄우고 전극을 가까이 하면,<br>풀씨들이 전기장선을 따라 줄지어 배열됩니다!</p>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 전기장선은 뭐야?</div>
+            <div class="answer">
+                <strong>전기장선(Electric Field Lines)</strong>은 전기장의 방향과 세기를 나타내는 가상의 선이야.
+                <br><br>
+                전기장선의 규칙:
+                <br>• 양전하에서 나와서 음전하로 들어간다
+                <br>• 선이 빽빽할수록 전기장이 강하다
+                <br>• 선의 접선 방향이 전기장의 방향이다
+                <br>• 전기장선끼리는 절대 교차하지 않는다
+                <br><br>
+                이 선들은 실제로 존재하는 게 아니라, 전기장을 이해하기 쉽게 그린 거야.
+                마치 지도에 등고선을 그리는 것과 비슷해!
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 전기장의 세기는 어떻게 측정해?</div>
+            <div class="answer">
+                전기장의 세기는 <strong>"단위 전하가 받는 힘"</strong>으로 정의돼.
+                <br><br>
+                공식: E = F/q
+                <br>• E: 전기장의 세기 (단위: N/C 또는 V/m)
+                <br>• F: 전하가 받는 힘 (뉴턴)
+                <br>• q: 전하의 양 (쿨롱)
+                <br><br>
+                예를 들어, +1C(쿨롱)의 전하가 10N의 힘을 받으면,
+                그 위치의 전기장 세기는 10N/C야.
+                <br><br>
+                실제로는 매우 작은 시험 전하를 놓고 받는 힘을 측정해서 전기장을 알아내.
+            </div>
+        </div>
+
+        <div class="visual-box">
+            <strong>전기장의 방향</strong><br><br>
+            양전하(+) → 전기장선 → → → 바깥으로<br>
+            음전하(-) ← ← ← 전기장선 ← 안쪽으로<br><br>
+            양전하는 발산, 음전하는 수렴!
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 균일한 전기장은 어떻게 만들어?</div>
+            <div class="answer">
+                <strong>평행판 축전기</strong>를 사용하면 균일한 전기장을 만들 수 있어!
+                <br><br>
+                두 개의 평평한 금속판을 평행하게 놓고, 하나는 양전하(+), 하나는 음전하(-)로 대전시켜.
+                그러면 두 판 사이에 일정한 세기와 방향을 가진 전기장이 형성돼.
+                <br><br>
+                이런 균일한 전기장 안에서는 전하가 일정한 힘을 받아서, 마치 중력처럼 등가속도 운동을 해.
+                <br><br>
+                축전기(콘덴서)는 바로 이 원리를 이용해서 전하를 저장하는 부품이야!
+            </div>
+        </div>
+
+        <div class="diagram">
+            <div class="diagram-title">📊 평행판 축전기의 전기장</div>
+            <div class="visual-box">
+                + + + + + + + + + (양극판)<br>
+                ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓<br>
+                ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ← 균일한 전기장<br>
+                ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓<br>
+                - - - - - - - - - (음극판)<br><br>
+                판 사이는 전기장이 균일해!
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 전기장이 강한 곳과 약한 곳을 어떻게 구별해?</div>
+            <div class="answer">
+                전기장선의 밀도로 알 수 있어!
+                <br><br>
+                전기장선이 빽빽하게 모여 있는 곳 → 전기장이 강함
+                전기장선이 드문드문 있는 곳 → 전기장이 약함
+                <br><br>
+                예를 들어, 뾰족한 바늘 끝 부분은 전기장선이 집중되어 있어서 전기장이 매우 강해.
+                반대로 넓은 평면에서는 전기장선이 퍼져 있어서 상대적으로 약하지.
+                <br><br>
+                이게 바로 <strong>피뢰침</strong>이 뾰족한 이유야! 뾰족한 끝에서 전기장이 강해서 번개를 끌어당기거든.
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <h3>💡 핵심 개념</h3>
+            <p><strong>전기장(Electric Field)</strong>은 전하 주변 공간에 형성되는 힘의 장입니다.</p>
+            <p style="margin-top: 15px;"><strong>전기장의 세기</strong>는 단위 전하가 받는 힘으로 정의되며 E = F/q 입니다.</p>
+            <p style="margin-top: 15px;"><strong>전기장선</strong>은 양전하에서 나와 음전하로 들어가며, 선의 밀도는 전기장의 세기를 나타냅니다.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>📌 핵심 요약</h3>
+            <ul>
+                <li>전기장은 눈에 안 보이지만 시험 전하가 받는 힘으로 존재를 증명할 수 있다</li>
+                <li>전기장선은 전기장을 시각화한 것으로, 양전하에서 나와 음전하로 들어간다</li>
+                <li>전기장의 세기는 E = F/q로 계산하며, 단위는 N/C 또는 V/m이다</li>
+                <li>전기장선이 빽빽한 곳일수록 전기장이 강하다</li>
+                <li>평행판 축전기는 균일한 전기장을 만들 수 있다</li>
+                <li>뾰족한 곳일수록 전기장선이 집중되어 전기장이 강하다</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../01-invisible-force/invisible-force.html" class="nav-button prev-button">← 이전 주제</a>
+            <a href="../index.html" class="nav-button home-button">🏠 목록으로</a>
+            <a href="../03-balloon-hair/balloon-hair.html" class="nav-button next-button">다음 주제 →</a>
+        </div>
+    </div>
+</body>
+</html>

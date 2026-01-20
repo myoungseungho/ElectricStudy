@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아날로그 신호가 뭐야? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>아날로그 신호가 뭐야?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 연속적인 신호라는 게 무슨 뜻이야?</div>
+                <div class="answer">
+                    아날로그 신호는 시간에 따라 끊김 없이 변하는 신호야. 마치 경사로처럼 모든 중간값을 다 가질 수 있어. 0V에서 5V 사이라면 2.371V, 3.1415V 같은 값도 모두 가능하지.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 실생활에서 아날로그 신호의 예는 뭐가 있어?</div>
+                <div class="answer">
+                    온도계의 수은 높이, 아날로그 시계의 초침 위치, 라디오에서 나오는 소리, LP판에서 재생되는 음악이 모두 아날로그 신호야. 이들은 모두 연속적으로 변하고 무한한 중간값을 가질 수 있어.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 아날로그 신호는 왜 파형으로 그려?</div>
+                <div class="answer">
+                    시간에 따라 전압이나 전류가 어떻게 변하는지 보여주기 위해서야. 가로축은 시간, 세로축은 신호 크기(전압)를 나타내. 사인파처럼 부드럽게 이어지는 곡선으로 나타나지.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 아날로그 신호의 단점은 뭐야?</div>
+                <div class="answer">
+                    노이즈(잡음)에 취약해. 신호가 전달되는 동안 외부에서 작은 간섭만 있어도 원래 신호에 바로 더해져서 구별이 어려워. 또 복사하거나 저장할 때마다 품질이 조금씩 떨어지는 문제도 있어.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 왜 요즘은 아날로그보다 디지털을 많이 써?</div>
+                <div class="answer">
+                    디지털 신호는 0과 1로만 표현되니까 약간의 잡음이 섞여도 원래 값을 구별할 수 있어. 복사해도 품질이 떨어지지 않고, 암호화나 압축 같은 처리도 훨씬 쉽지. 하지만 자연계의 신호는 원래 아날로그니까 변환 과정이 필요해.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                아날로그 신호 = 연속적으로 변하는 신호 (무한한 중간값 가능)<br>
+                장점: 자연스러운 표현 / 단점: 노이즈에 약함, 복사 시 열화
+            </div>
+        </div>
+    </div>
+</body>
+</html>

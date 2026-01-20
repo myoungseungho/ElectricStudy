@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>다이오드는 한쪽으로만 전류가 흘러 - 전자회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #9C27B0;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-left: 5px solid #9C27B0;
+            padding-left: 15px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .message {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #9C27B0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+        }
+
+        .message.question {
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+            border-left-color: #9C27B0;
+        }
+
+        .message.answer {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
+            border-left-color: #4CAF50;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: #9C27B0;
+        }
+
+        .answer .label {
+            color: #4CAF50;
+        }
+
+        .text {
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #7B1FA2;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #9C27B0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #9C27B0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>다이오드는 한쪽으로만 전류가 흘러</h1>
+
+        <div class="conversation">
+            <div class="message question">
+                <span class="label">Q. 전기 역류 방지는 어떻게 해?</span>
+                <p class="text">
+                    다이오드는 '전기의 일방통행'이라고 하던데, 어떻게 한쪽 방향으로만 전류를 흐르게 할 수 있나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    다이오드는 <strong>P형과 N형 반도체를 붙인 PN 접합</strong>으로 만들어져! 이 접합부에서 마법 같은 일이 일어나:
+                </p>
+                <div class="formula">
+                    다이오드 구조:<br>
+                    [P형] ----- [접합부] ----- [N형]<br>
+                    애노드(+)               캐소드(-)<br><br>
+                    순방향: 애노드(+) → 캐소드(-) 연결 → 전류 흐름 ✓<br>
+                    역방향: 애노드(-) → 캐소드(+) 연결 → 전류 차단 ✗
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>왜 한쪽으로만 흐를까?</strong>
+                </p>
+                <ul>
+                    <li><strong>P-N 접합부:</strong> P형의 정공과 N형의 전자가 만나서 '공핍층' 형성</li>
+                    <li><strong>공핍층:</strong> 전하가 없는 절연 영역 - 전류를 막는 장벽</li>
+                    <li><strong>순방향 전압:</strong> (+)를 P에, (-)를 N에 연결하면 공핍층 무너짐 → 전류 통과</li>
+                    <li><strong>역방향 전압:</strong> 반대로 연결하면 공핍층 더 두꺼워짐 → 전류 차단</li>
+                </ul>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 공핍층이 정확히 뭔가요?</span>
+                <p class="text">
+                    P형과 N형을 붙이면 왜 '공핍층'이 생기나요? 이게 어떻게 전류를 막는 역할을 하나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    P형과 N형이 만나면 <strong>전자와 정공이 서로 결합</strong>하면서 중간에 텅 빈 층이 생겨:
+                </p>
+                <div class="formula">
+                    공핍층(Depletion Region) 형성 과정:<br><br>
+                    처음: P형 [정공+++] | [전자---] N형<br>
+                    ↓ 전자와 정공이 확산으로 만남<br>
+                    결과: P형 [정공++] |공핍층| [전자--] N형<br>
+                         (음이온)  (전하 없음) (양이온)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>공핍층의 특징:</strong>
+                </p>
+                <ul>
+                    <li><strong>전하 캐리어 고갈:</strong> 자유 전자도 정공도 없음 - 전류 못 흐름</li>
+                    <li><strong>내부 전기장:</strong> P쪽은 음(-), N쪽은 양(+) 전하 - 전위차 발생</li>
+                    <li><strong>장벽 전압:</strong> 약 0.6~0.7V (실리콘 기준) - 이 전압 넘어야 전류 흐름</li>
+                    <li><strong>두께 조절:</strong> 역방향 전압 걸면 더 두꺼워지고, 순방향 전압 걸면 얇아짐</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    이 공핍층이 <strong>'전기의 문'</strong> 역할을 해. 순방향이면 문이 열리고, 역방향이면 문이 굳게 닫히는 거야!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 다이오드는 어디에 쓰이나요?</span>
+                <p class="text">
+                    '역류 방지'만 한다면 용도가 별로 없을 것 같은데, 실제로는 어디에 사용되나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    다이오드는 전자회로에서 엄청나게 많이 쓰여! 몇 가지 주요 용도를 알려줄게:
+                </p>
+                <ul>
+                    <li><strong>정류(Rectification):</strong> AC를 DC로 변환 - 어댑터, 충전기</li>
+                    <li><strong>역전압 보호:</strong> 배터리 반대로 꽂으면 보호 - 전자기기</li>
+                    <li><strong>신호 검파:</strong> AM 라디오에서 음성 신호 추출</li>
+                    <li><strong>전압 조절:</strong> 제너 다이오드로 일정 전압 유지</li>
+                    <li><strong>발광(LED):</strong> 전기를 빛으로 - 조명, 디스플레이</li>
+                    <li><strong>태양전지:</strong> 빛을 전기로 - 태양광 패널</li>
+                </ul>
+                <div class="formula">
+                    가장 흔한 용도 - 정류 회로:<br>
+                    AC 220V (집 콘센트) → [다이오드 브릿지] → DC 전압<br>
+                    → 스마트폰, 노트북, TV 등 모든 전자기기가 사용
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    스마트폰 충전기 안에도 다이오드가 4개 들어가 있어. AC 220V를 DC 5V로 바꾸는 데 꼭 필요해!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 다이오드도 완벽하게 막진 못하나요?</span>
+                <p class="text">
+                    역방향으로 연결하면 정말 전류가 완전히 0이 되나요? 조금이라도 새는 전류는 없나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    정확한 질문이야! 다이오드도 완벽하진 않아:
+                </p>
+                <ul>
+                    <li><strong>순방향 전압 강하:</strong> 약 0.6~0.7V 손실 (실리콘 다이오드)</li>
+                    <li><strong>역방향 누설 전류:</strong> 아주 작지만 미세한 전류 흐름 (nA~μA 수준)</li>
+                    <li><strong>역방향 항복:</strong> 너무 높은 역전압 걸면 갑자기 전류 폭발적 증가</li>
+                    <li><strong>열 발생:</strong> 전류 많이 흐르면 다이오드가 뜨거워짐</li>
+                </ul>
+                <div class="formula">
+                    다이오드 특성 곡선:<br>
+                    순방향: 0.6V 이상부터 급격히 전류 증가 📈<br>
+                    역방향: 거의 0A 유지 (미세 누설)<br>
+                    항복 전압: 갑자기 폭발적 전류 (다이오드 파손 위험!)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>다이오드 종류별 특성:</strong>
+                </p>
+                <ul>
+                    <li><strong>실리콘 다이오드:</strong> Vf = 0.6~0.7V - 일반 정류용</li>
+                    <li><strong>게르마늄 다이오드:</strong> Vf = 0.2~0.3V - 저전압 회로</li>
+                    <li><strong>쇼트키 다이오드:</strong> Vf = 0.2~0.4V - 고속 스위칭</li>
+                    <li><strong>LED:</strong> Vf = 1.8~3.6V (색깔마다 다름) - 발광</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    전자회로 설계할 때는 이런 <strong>비이상적 특성</strong>도 다 고려해야 해. 완벽한 부품은 없거든!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 다이오드 기호는 왜 저렇게 생겼나요?</span>
+                <p class="text">
+                    회로도에서 다이오드 기호(▷|)를 자주 보는데, 이 기호의 의미가 있나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    다이오드 기호는 <strong>전류가 흐르는 방향</strong>을 직관적으로 보여줘:
+                </p>
+                <div class="formula">
+                    다이오드 기호: ──▷|──<br>
+                    ▷ (삼각형) = 전류가 흐르는 방향 (P → N)<br>
+                    | (막대) = 전류를 막는 벽<br><br>
+                    애노드(A) ──▷|── 캐소드(K)<br>
+                    P형          접합     N형
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>실제 다이오드 부품 표시:</strong>
+                </p>
+                <ul>
+                    <li>몸체에 <strong>띠(Band)</strong>가 있는 쪽이 캐소드(K, 음극)</li>
+                    <li>띠가 없는 쪽이 애노드(A, 양극)</li>
+                    <li>LED는 긴 다리가 애노드(+), 짧은 다리가 캐소드(-)</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>다른 다이오드 기호들:</strong>
+                </p>
+                <div class="formula">
+                    일반 다이오드: ──▷|──<br>
+                    LED: ──▷|── (화살표 ↗ 2개 추가)<br>
+                    제너 다이오드: ──▷|┐ (막대가 Z자 모양)<br>
+                    쇼트키 다이오드: ──▷|╲╱ (막대가 S자 모양)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    기호만 봐도 <strong>어떤 다이오드인지, 어느 방향으로 전류가 흐르는지</strong> 바로 알 수 있어!
+                </p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>

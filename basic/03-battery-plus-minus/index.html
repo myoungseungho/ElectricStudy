@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>건전지에는 왜 +와 -가 있어? - 전기 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전기 기초 목록</a>
+
+        <header class="header">
+            <h1>건전지에는 왜 +와 -가 있어?</h1>
+            <p>극성의 비밀</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 건전지를 거꾸로 넣으면 왜 안 돼?</div>
+            <div class="a">
+                <p>리모컨에 건전지 거꾸로 넣어봤지?</p>
+                <p><span class="warning">작동 안 하더라!</span></p>
+                <p>왜 그럴까? <span class="highlight">방향</span>이 중요하기 때문이야.</p>
+                <p>전기에는 <span class="highlight">흐르는 방향</span>이 있거든.</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. +극과 -극은 정확히 뭐가 다른데?</div>
+            <div class="a">
+                <p>간단하게 말하면:</p>
+                <p><strong>(-) 극 (음극):</strong><br>
+                • 전자가 <span class="highlight">많은 쪽</span><br>
+                • 전자가 <span class="highlight">나가는 쪽</span></p>
+                <p><strong>(+) 극 (양극):</strong><br>
+                • 전자가 <span class="highlight">부족한 쪽</span><br>
+                • 전자가 <span class="highlight">들어오는 쪽</span></p>
+                <p>전자는 <span class="key-point">(-) → (+) 방향으로 이동</span>해.<br>
+                (많은 곳 → 부족한 곳으로)</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>물탱크 비유</strong><br><br>
+            높은 물탱크 [물 가득] ← (-) 극<br>
+                ↓<br>
+            파이프로 물이 흐름 ← 전류<br>
+                ↓<br>
+            낮은 물탱크 [물 부족] ← (+) 극<br><br>
+            물은 높은 곳→낮은 곳으로 흐르듯,<br>
+            전자도 많은 곳→부족한 곳으로 흘러!
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 건전지 안에서는 무슨 일이 일어나?</div>
+            <div class="a">
+                <p>건전지 안에는 <span class="highlight">화학 물질</span>이 들어있어.</p>
+                <p><strong>건전지의 마법:</strong></p>
+                <p>• 화학 반응으로 <span class="highlight">한쪽에서 전자를 방출</span> → (-) 극<br>
+                • 다른 쪽에서 <span class="highlight">전자를 받아들임</span> → (+) 극<br>
+                • 이렇게 <span class="key-point">전압 차이</span>가 생김!</p>
+                <p>건전지를 연결하면:</p>
+                <p>→ 전자가 (-) 극에서 출발<br>
+                → 전선을 따라 흐름<br>
+                → LED나 모터를 작동시킴<br>
+                → (+) 극으로 돌아옴</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">건전지 회로
+
+        건전지 (1.5V)
+    ┌─────────────────┐
+(-) │  화학 물질      │ (+)
+    │  (전자 생성)    │
+    └─────────────────┘
+     │               ↑
+     │ 전자 흐름     │
+     ↓  (-)→(+)     │
+    ┌─────────────────┐
+    │   💡 LED       │
+    └─────────────────┘
+
+     회로가 완성되어야 불이 켜져!</div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 거꾸로 넣으면 정확히 어떻게 돼?</div>
+            <div class="a">
+                <p>LED 회로로 예를 들어볼게:</p>
+                <p><strong>올바르게 넣었을 때:</strong><br>
+                건전지 (-) → LED → 건전지 (+)<br>
+                → 전자가 LED를 <span class="key-point">올바른 방향</span>으로 통과<br>
+                → <span class="highlight">불 켜짐!</span></p>
+                <p><strong>거꾸로 넣었을 때:</strong><br>
+                건전지 (+) → LED → 건전지 (-)<br>
+                → LED는 한쪽 방향만 전류 통과 (다이오드)<br>
+                → <span class="warning">막혀서 전류 안 흐름</span><br>
+                → 불 안 켜짐</p>
+                <p>일반 전구는 방향 상관없지만,<br>
+                LED, 모터 등은 <span class="highlight">극성</span>이 중요해!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 건전지 여러 개 연결하면?</div>
+            <div class="a">
+                <p>두 가지 방법이 있어:</p>
+                <p><strong>직렬 연결 (+와 - 이어붙이기):</strong><br>
+                • 1.5V + 1.5V = <span class="highlight">3V</span><br>
+                • 전압이 <span class="key-point">더해짐</span><br>
+                • 리모컨이 이 방식 (AA 2개로 3V)</p>
+                <p><strong>병렬 연결 (+끼리, -끼리):</strong><br>
+                • 전압은 그대로 1.5V<br>
+                • 하지만 <span class="highlight">오래 감</span> (용량 2배)<br>
+                • 손전등에서 많이 씀</p>
+                <p>비유:</p>
+                <p>• 직렬 = 계단 쌓기 (높이 증가)<br>
+                • 병렬 = 물탱크 옆으로 늘리기 (양 증가)</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 2 -->
+        <div class="analogy-box">
+            <strong>건전지 연결 비유</strong><br><br>
+            <strong>직렬 (높이 쌓기):</strong><br>
+            [1.5V] + [1.5V] = 3V (높아짐)<br>
+            = 계단 2칸 = 높이 2배<br><br>
+            <strong>병렬 (옆으로 늘리기):</strong><br>
+            [1.5V] ∥ [1.5V] = 1.5V (그대로)<br>
+            하지만 용량 2배 (더 오래 감)
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 왜 건전지는 언젠가 다 닳아?</div>
+            <div class="a">
+                <p>화학 반응이 <span class="warning">소모</span>되기 때문!</p>
+                <p>건전지 안의 화학 물질:</p>
+                <p>• 처음: 반응할 물질이 <span class="key-point">가득</span><br>
+                • 사용: 화학 반응으로 전자 방출<br>
+                • 시간 지나면: 반응 물질이 <span class="warning">바닥남</span><br>
+                • 결과: 더 이상 전자 못 만듦 → 방전</p>
+                <p><strong>충전지는?</strong></p>
+                <p>• 일반 건전지: 화학 반응 <span class="warning">역행 불가</span><br>
+                • 충전지: 화학 반응을 <span class="highlight">역으로 되돌릴 수 있음</span><br>
+                • 충전 = 화학 물질 복구<br>
+                • 그래서 여러 번 쓸 수 있어!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 건전지의 +와 -</h3>
+            <ul>
+                <li><strong>(-)극</strong>: 전자가 많음, 전자가 나가는 쪽</li>
+                <li><strong>(+)극</strong>: 전자가 부족함, 전자가 들어오는 쪽</li>
+                <li>전자는 (-) → (+) 방향으로 흐름</li>
+                <li>건전지 안에서 <strong>화학 반응</strong>으로 전압 차이 생성</li>
+                <li>거꾸로 넣으면 방향이 반대 → LED 등은 작동 안 함</li>
+                <li>직렬 연결: 전압 증가 / 병렬 연결: 용량 증가</li>
+                <li>건전지가 닳는 이유: 화학 물질 소모</li>
+                <li>충전지는 화학 반응을 역으로 되돌릴 수 있음</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../02-why-static-shock/">← 이전: 왜 정전기는 따끔해?</a>
+            <a href="../04-electron-and-charge/">다음: 전자가 뭐고 전하가 뭐야? →</a>
+        </div>
+    </div>
+</body>
+</html>

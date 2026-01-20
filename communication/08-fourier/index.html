@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>푸리에 변환이 왜 중요해? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>푸리에 변환이 왜 중요해?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 복잡한 파형을 단순한 파동으로 쪼갤 수 있어?</div>
+                <div class="answer">
+                    응, 푸리에 변환의 핵심이 바로 그거야. 어떤 복잡한 파형이든 여러 개의 단순한 사인파(sine wave)들의 합으로 표현할 수 있어. 마치 음악의 화음이 여러 음의 조합인 것처럼.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 왜 굳이 파형을 쪼개야 해?</div>
+                <div class="answer">
+                    신호를 주파수 성분별로 분석할 수 있거든. 예를 들어 음악 신호를 푸리에 변환하면 베이스, 중음, 고음이 각각 얼마나 들어있는지 볼 수 있어. 이퀄라이저나 필터를 만들 때 필수적이지.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 실생활에서 푸리에 변환은 어디에 쓰여?</div>
+                <div class="answer">
+                    엄청 많아. MP3 압축(불필요한 주파수 제거), 이미지 압축(JPEG), 음성 인식, 지진파 분석, MRI 영상 생성, 노이즈 제거 등등. 통신에서는 어떤 주파수 대역이 사용 중인지 확인할 때도 써.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. FFT는 또 뭐야?</div>
+                <div class="answer">
+                    Fast Fourier Transform의 약자로, 푸리에 변환을 빠르게 계산하는 알고리즘이야. 원래 푸리에 변환은 계산이 오래 걸리는데, FFT를 쓰면 실시간으로도 할 수 있을 정도로 빨라져. 1965년에 발표된 이후 디지털 신호처리의 혁명을 일으켰어.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 푸리에 변환하면 정보가 손실돼?</div>
+                <div class="answer">
+                    아니, 전혀 안 돼. 푸리에 변환은 가역적이라서, 변환한 결과를 다시 역변환하면 원래 신호가 완벽하게 복원돼. 단지 신호를 보는 관점(시간 영역 ↔ 주파수 영역)만 바뀔 뿐이야.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 음악 플레이어의 스펙트럼 분석기가 푸리에 변환을 쓰는 거야?</div>
+                <div class="answer">
+                    맞아. 실시간으로 음악 신호를 FFT로 변환해서 각 주파수 대역의 크기를 막대그래프로 보여주는 거야. 저음, 중음, 고음이 춤추듯 움직이는 게 바로 푸리에 변환의 결과물이지.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                푸리에 변환 = 복잡한 신호를 여러 사인파의 합으로 분해<br>
+                시간 영역 ↔ 주파수 영역 변환, 정보 손실 없음
+            </div>
+        </div>
+    </div>
+</body>
+</html>

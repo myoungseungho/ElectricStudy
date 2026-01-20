@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자석은 전기와 무슨 관계야? - 전자기학</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            line-height: 1.8; color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px; margin: 0 auto; background: white;
+            padding: 40px; border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2196F3; margin-bottom: 10px; font-size: 2.5em;
+            border-bottom: 4px solid #2196F3; padding-bottom: 15px;
+        }
+        .subtitle { color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .qa-section {
+            background: #f8f9fa; border-left: 5px solid #2196F3;
+            padding: 25px; margin: 30px 0; border-radius: 10px;
+        }
+        .question { font-size: 1.4em; color: #2196F3; font-weight: bold; margin-bottom: 15px; }
+        .answer { font-size: 1.1em; color: #444; line-height: 1.9; }
+        .key-concept {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 25px; border-radius: 15px; margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        .key-concept h3 { margin-bottom: 15px; font-size: 1.5em; }
+        .analogy {
+            background: #fff3cd; border-left: 5px solid #ffc107;
+            padding: 20px; margin: 25px 0; border-radius: 10px;
+        }
+        .analogy-title { color: #f57c00; font-weight: bold; font-size: 1.2em; margin-bottom: 10px; }
+        .visual-box {
+            background: #e3f2fd; padding: 30px; border-radius: 10px;
+            margin: 20px 0; font-family: 'Courier New', monospace;
+            font-size: 1.1em; text-align: center;
+        }
+        .summary-box {
+            background: #e8f5e9; border: 3px solid #4caf50;
+            border-radius: 15px; padding: 25px; margin: 30px 0;
+        }
+        .summary-box h3 { color: #2e7d32; margin-bottom: 15px; }
+        .summary-box ul { list-style-position: inside; color: #1b5e20; }
+        .summary-box li { margin: 10px 0; font-size: 1.05em; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 40px; gap: 20px; }
+        .nav-button {
+            flex: 1; padding: 15px 30px; border: none; border-radius: 25px;
+            font-size: 1.1em; font-weight: bold; cursor: pointer;
+            transition: all 0.3s ease; text-align: center;
+            text-decoration: none; display: inline-block;
+        }
+        .prev-button { background: #6c757d; color: white; }
+        .next-button { background: #2196F3; color: white; }
+        .home-button { background: #4caf50; color: white; }
+        .nav-button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>자석은 전기와 무슨 관계야?</h1>
+        <p class="subtitle">N극과 S극은 왜 있는 거야?</p>
+
+        <div class="qa-section">
+            <div class="question">Q. 자석과 전기는 어떤 관계야?</div>
+            <div class="answer">
+                처음에는 사람들이 자석과 전기를 완전히 별개라고 생각했어.
+                <br><br>
+                하지만 1820년, <strong>외르스테드(Oersted)</strong>가 놀라운 발견을 해!
+                전류가 흐르는 전선 옆에 나침반을 놓으니, 나침반 바늘이 움직이는 거야!
+                <br><br>
+                이건 <strong>전기가 흐르면 자기장이 생긴다</strong>는 뜻이야.
+                <br><br>
+                결론: 전기와 자기는 <strong>전자기(Electromagnetism)</strong>라는 하나의 현상으로 연결되어 있어!
+            </div>
+        </div>
+
+        <div class="analogy">
+            <div class="analogy-title">🎭 비유: 동전의 양면</div>
+            동전의 앞면과 뒷면은 다르게 보이지만 하나의 동전이잖아?
+            <br><br>
+            전기와 자기도 마찬가지야. 다르게 보이지만 사실은 같은 현상의 다른 측면이야.
+            움직이는 전하(전류)는 자기장을 만들고, 변화하는 자기장은 전기를 만들어!
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. N극과 S극은 왜 있는 거야?</div>
+            <div class="answer">
+                자석에는 항상 <strong>N극(North, 북쪽)과 S극(South, 남쪽)</strong>이 쌍으로 존재해.
+                <br><br>
+                왜 그럴까? 자기장은 항상 <strong>폐곡선</strong>을 이루기 때문이야!
+                <br>• 자기장선은 N극에서 나와서 S극으로 들어가
+                <br>• 자석 내부에서는 S극에서 N극으로 연결돼
+                <br>• 결과적으로 끝없는 고리를 만들어
+                <br><br>
+                자석을 반으로 쪼개도 각각이 또 N극과 S극을 가져.
+                아무리 작게 쪼개도 N극만 있거나 S극만 있는 자석은 만들 수 없어!
+                <br><br>
+                이걸 <strong>자기 홀극(magnetic monopole)은 존재하지 않는다</strong>고 말해.
+            </div>
+        </div>
+
+        <div class="visual-box">
+            <strong>자석을 쪼개면?</strong><br><br>
+            [N | S] → 자석 전체<br>
+            ↓ 반으로 자르기<br>
+            [N | S] + [N | S] → 각각 또 N극, S극!<br>
+            ↓ 또 자르기<br>
+            [N|S] [N|S] [N|S] [N|S]<br><br>
+            N극만 따로 떼어낼 수 없어!
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 그럼 자석의 자기장은 어디서 나오는 거야?</div>
+            <div class="answer">
+                놀랍게도 자석의 자기장은 <strong>원자 내부의 전자 운동</strong>에서 나와!
+                <br><br>
+                1. 전자는 원자핵 주변을 돌아 (궤도 운동)
+                <br>2. 전자 자체도 빙빙 돈다 (스핀)
+                <br>3. 움직이는 전하 = 전류
+                <br>4. 전류가 흐르면 자기장 발생!
+                <br><br>
+                대부분의 물질에서는 전자들이 제멋대로 움직여서 자기장이 상쇄돼.
+                하지만 <strong>철(Fe), 니켈(Ni), 코발트(Co)</strong> 같은 물질은:
+                <br>• 전자들의 스핀 방향이 정렬돼
+                <br>• 자기장이 합쳐져서 강해져
+                <br>• 영구 자석이 돼!
+            </div>
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 지구도 자석이라고?</div>
+            <div class="answer">
+                맞아! 지구는 거대한 자석이야.
+                <br><br>
+                나침반의 N극이 북쪽을 가리키는 이유가 바로 그거야.
+                재미있는 사실은, 지구의 지리적 북극 근처에는 자기적 <strong>S극</strong>이 있어!
+                (N극이 끌리려면 반대극이 있어야 하니까)
+                <br><br>
+                지구 자기장은 어디서 나올까?
+                <br>• 지구 내부에 액체 상태의 철 핵이 있어
+                <br>• 이 철이 회전하면서 전류가 생겨
+                <br>• 전류가 자기장을 만들어 (지자기)
+                <br><br>
+                이 지자기가 우주에서 날아오는 해로운 입자들을 막아줘서 생명체를 보호해!
+            </div>
+        </div>
+
+        <div class="visual-box">
+            <strong>전기 ↔ 자기 관계</strong><br><br>
+            전류 흐름 → 자기장 발생<br>
+            (전자석, 전선 주변)<br><br>
+            자기장 변화 → 전류 발생<br>
+            (발전기, 무선충전)<br><br>
+            서로 변환 가능!
+        </div>
+
+        <div class="qa-section">
+            <div class="question">Q. 왜 같은 극끼리는 밀어내?</div>
+            <div class="answer">
+                자기력도 전기력과 비슷한 규칙을 따라:
+                <br><br>
+                <strong>자석의 상호작용 규칙:</strong>
+                <br>• N극과 N극 → 밀어냄
+                <br>• S극과 S극 → 밀어냄
+                <br>• N극과 S극 → 끌어당김
+                <br><br>
+                이유는 자기장선 때문이야:
+                <br>• 같은 극끼리 가까이 하면 자기장선이 부딪혀
+                <br>• 자기장선끼리는 서로 밀어내려는 성질이 있어
+                <br>• 결과적으로 자석이 밀려남
+                <br><br>
+                다른 극끼리는 자기장선이 연결되면서 끌어당기는 거지!
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <h3>💡 핵심 개념</h3>
+            <p><strong>전기와 자기</strong>는 전자기라는 하나의 현상으로 연결되어 있습니다.</p>
+            <p style="margin-top: 15px;"><strong>자석은 항상 N극과 S극을 쌍으로</strong> 가지며, 한쪽만 떼어낼 수 없습니다.</p>
+            <p style="margin-top: 15px;">자기장의 근원은 원자 내부의 <strong>전자의 운동</strong>입니다.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>📌 핵심 요약</h3>
+            <ul>
+                <li>1820년 외르스테드가 전류가 자기장을 만든다는 것을 발견했다</li>
+                <li>자석은 항상 N극과 S극이 쌍으로 존재하며, 홀극은 존재하지 않는다</li>
+                <li>자기장의 근원은 원자 내부 전자의 궤도 운동과 스핀이다</li>
+                <li>철, 니켈, 코발트는 전자 스핀이 정렬되어 영구 자석이 된다</li>
+                <li>지구도 거대한 자석으로 액체 철 핵의 회전으로 자기장이 생긴다</li>
+                <li>같은 극끼리는 밀어내고, 다른 극끼리는 끌어당긴다</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../05-coulomb-law/coulomb-law.html" class="nav-button prev-button">← 이전 주제</a>
+            <a href="../index.html" class="nav-button home-button">🏠 목록으로</a>
+            <a href="../07-magnetic-field/magnetic-field.html" class="nav-button next-button">다음 주제 →</a>
+        </div>
+    </div>
+</body>
+</html>

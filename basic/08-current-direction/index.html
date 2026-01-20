@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전류는 +에서 -로? -에서 +로? - 전기 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전기 기초 목록</a>
+
+        <header class="header">
+            <h1>전류는 +에서 -로? -에서 +로?</h1>
+            <p>역사적 실수와 현대의 관습</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 전류 방향이 역사적으로 잘못됐다는데?</div>
+            <div class="a">
+                <p><span class="key-point">맞아!</span> 역사적으로 큰 실수가 하나 있어.</p>
+                <p>18세기에 벤자민 프랭클린이:</p>
+                <p>• 전류가 <span class="warning">(+)에서 (-)로</span> 흐른다고 정의<br>
+                • 양전하가 움직인다고 생각함<br>
+                • 이게 <span class="highlight">"관습적 전류 방향"</span></p>
+                <p>하지만 나중에 알고 보니:</p>
+                <p>• 실제로는 <span class="key-point">전자(음전하)가 이동</span><br>
+                • 전자는 <span class="key-point">(-)에서 (+)로</span> 이동<br>
+                • 이게 <span class="highlight">"전자 흐름 방향"</span></p>
+                <p><span class="warning">반대였던 거야!</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">두 가지 전류 방향
+
+건전지 회로:
+
+[관습적 전류] (교과서, 회로도)
+(+) ───→───→───→─── (-)
+      "전류는 이렇게 흐른다"
+
+[실제 전자 흐름] (물리적 실체)
+(+) ←───←───←───←─── (-)
+     e⁻  e⁻  e⁻  e⁻
+      "전자는 이렇게 흐른다"
+
+반대 방향!</div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 그럼 뭐가 맞는 거야?</div>
+            <div class="a">
+                <p><span class="highlight">둘 다 "맞아"!</span></p>
+                <p><strong>물리적 실체:</strong><br>
+                • <span class="key-point">전자</span>가 (-)→(+)로 이동<br>
+                • 이게 실제로 일어나는 일</p>
+                <p><strong>관습적 정의:</strong><br>
+                • <span class="highlight">전류</span>는 (+)→(-)로 흐른다고 정의<br>
+                • 모든 교과서, 회로도에서 사용<br>
+                • 바꾸기에는 너무 늦었어!</p>
+                <p>왜 안 바꿔?</p>
+                <p>→ 이미 수백 년간 사용<br>
+                → 모든 공식, 법칙, 책이 이 관습 기반<br>
+                → <span class="warning">바꾸면 혼란만 커짐</span></p>
+            </div>
+        </div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 어떻게 반대인데 같은 결과가 나와?</div>
+            <div class="a">
+                <p>생각해봐:</p>
+                <p><strong>상황 1: 양전하가 →로 이동</strong><br>
+                • (+) 전하가 오른쪽으로 이동<br>
+                • 오른쪽에 (+) 전하 축적</p>
+                <p><strong>상황 2: 음전하가 ←로 이동</strong><br>
+                • (-) 전하가 왼쪽으로 이동<br>
+                • 오른쪽에서 (-) 전하 감소<br>
+                • 결과적으로 오른쪽이 (+)처럼 보임</p>
+                <p><span class="key-point">전기적 효과는 똑같아!</span></p>
+                <p>비유:</p>
+                <p>• 사람들이 버스에서 앞으로 이동 (양전하 →)<br>
+                = 버스가 뒤로 이동 (음전하 ←)</p>
+                <p>상대적 움직임이 중요한 거야!</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>풍선 비유</strong><br><br>
+            빨간 풍선(+)이 오른쪽으로 이동 →<br>
+            = 파란 풍선(-)이 왼쪽으로 이동 ←<br><br>
+            둘 다 결과는 같아:<br>
+            왼쪽에 파란색 많아지고,<br>
+            오른쪽에 빨간색 많아짐!<br><br>
+            전류도 마찬가지로<br>
+            방향은 반대지만 효과는 같아!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 실무에서는 어떤 걸 써?</div>
+            <div class="a">
+                <p><span class="highlight">무조건 "관습적 전류"</span>를 써!</p>
+                <p><strong>회로 설계, 교과서, 공식:</strong><br>
+                • 전류는 <span class="key-point">(+) → (-)</span><br>
+                • 모든 법칙이 이 기준<br>
+                • 예: 옴의 법칙, 키르히호프 법칙</p>
+                <p><strong>반도체 물리학:</strong><br>
+                • 전자 흐름을 직접 다룰 때만<br>
+                • <span class="warning">(-) → (+)</span> 고려<br>
+                • 하지만 이것도 결국 관습적 전류로 변환</p>
+                <p><span class="key-point">초보자는 그냥 관습적 전류만 외워!</span><br>
+                전류 = (+) → (-) 방향</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. LED는 왜 방향이 있어?</div>
+            <div class="a">
+                <p>좋은 질문!</p>
+                <p>LED는 <span class="highlight">다이오드</span>의 일종이야:</p>
+                <p>• 한쪽 방향으로만 전류 통과<br>
+                • <span class="key-point">(+)극 → LED → (-)극</span> 순서로 연결해야 함</p>
+                <p>왜 그럴까?</p>
+                <p>• LED 안에는 <span class="highlight">p형 반도체</span>와 <span class="highlight">n형 반도체</span><br>
+                • 관습적 전류가 <span class="key-point">p → n</span> 방향일 때만 작동<br>
+                • 반대로 연결하면 불 안 켜짐</p>
+                <p>실제로는:</p>
+                <p>• 전자가 n → p로 이동<br>
+                • 하지만 우린 관습적으로 (+) → (-) 라고 말해</p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 헷갈리면 어떻게 해?</div>
+            <div class="a">
+                <p>간단해:</p>
+                <p><span class="highlight">1. 일반적인 경우 (99%)</span><br>
+                → 무조건 관습적 전류 사용<br>
+                → 전류는 <span class="key-point">(+) → (-)</span></p>
+                <p><span class="warning">2. 시험이나 문제에서</span><br>
+                → "전류 방향"이라고 하면 → (+) → (-)<br>
+                → "전자 흐름"이라고 명시하면 → (-) → (+)</p>
+                <p><span class="key-point">3. 회로 그릴 때</span><br>
+                → 전류 화살표는 항상 (+) → (-)<br>
+                → 이게 국제 표준!</p>
+                <p><strong>핵심:</strong> 초보자는 그냥 <span class="highlight">전류 = (+) → (-)</span>만 기억해!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">실무에서 사용하는 방향
+
+회로도 표기 (표준):
+
+     I (전류)
+      ↓
+  ┌───→───┐
+(+)        (-)
+  │   💡   │
+  └────────┘
+
+화살표 = 관습적 전류 방향
+항상 (+) → (-)
+
+실제 전자는 반대로 움직이지만,
+회로도에는 안 그려!</div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 전류 방향</h3>
+            <ul>
+                <li><strong>관습적 전류:</strong> (+) → (-) 방향 (교과서, 회로도 표준)</li>
+                <li><strong>전자 흐름:</strong> (-) → (+) 방향 (물리적 실체)</li>
+                <li>역사적으로 반대로 정의했지만, <strong>바꾸기엔 너무 늦음</strong></li>
+                <li>전기적 효과는 동일 (상대적 움직임이 중요)</li>
+                <li>실무에서는 <strong>무조건 관습적 전류</strong> 사용</li>
+                <li>LED 등 극성 부품은 <strong>관습적 전류 기준</strong>으로 연결</li>
+                <li>초보자는 "전류 = (+) → (-)" 만 외우면 됨!</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../07-voltage-potential/">← 이전: 전위차가 뭐길래 전압이야?</a>
+            <a href="../09-why-metal-conducts/">다음: 왜 금속은 전기가 통할까? →</a>
+        </div>
+    </div>
+</body>
+</html>

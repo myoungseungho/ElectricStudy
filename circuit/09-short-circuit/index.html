@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>쇼트(단락)는 왜 위험해? - 회로 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #FFE0B2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #E65100;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 회로 기초 목록</a>
+
+        <header class="header">
+            <h1>쇼트(단락)는 왜 위험해?</h1>
+            <p>단락의 원리와 위험성</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. +와 - 전선이 닿으면 왜 불꽃 튀어?</div>
+            <div class="a">
+                <p><span class="warning">엄청난 전류가 순간적으로 흘러!</span></p>
+                <p>+와 -를 직접 연결하면 <span class="highlight">저항이 거의 0</span>이 돼.</p>
+                <p>옴의 법칙(I = V/R)에서:<br>
+                • 저항이 0에 가까우면<br>
+                → <span class="warning">전류가 무한대에 가까워짐!</span></p>
+                <p>결과:<br>
+                • 순간적으로 수십~수백 암페어 흐름<br>
+                • 전선이 <span class="warning">뜨거워져서 불꽃</span><br>
+                • 배터리나 전원 손상</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 단락(Short Circuit)이 정확히 뭐야?</div>
+            <div class="a">
+                <p><span class="highlight">전류가 지름길로 흘러버리는 거야!</span></p>
+                <p>정상 회로:<br>
+                배터리 → 저항/LED → 배터리 (전류 제한됨)</p>
+                <p>단락 회로:<br>
+                배터리 → <span class="warning">전선만</span> → 배터리 (저항 없음!)</p>
+                <p>영어로 "Short"는 <span class="key-point">짧다, 지름길</span>을 뜻해.<br>
+                전류가 부품을 거치지 않고 <span class="highlight">지름길로 바로 흘러</span>버려!</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">정상 회로 vs 단락 회로
+
+✓ 정상 회로:
+[+] ──→ [저항 220Ω] ──→ [LED] ──→ [−]
+         ↓                 ↓
+      전류 제한         안전하게 작동
+
+✗ 단락 회로:
+[+] ────────┬──────────→ [−]
+            │ 전선 (저항 ≈ 0Ω)
+            │
+          [LED] ← 전류가 안 흘러 (우회)
+
+결과:
+- 엄청난 전류 (수십 A)
+- 전선 발열 🔥
+- 배터리 손상 💥
+- LED는 꺼짐</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 왜 전류가 LED를 안 거치고 전선으로만 가?</div>
+            <div class="a">
+                <p><span class="key-point">전류는 저항이 작은 쪽을 선호!</span></p>
+                <p>병렬 연결에서:<br>
+                • 전선의 저항: 거의 0Ω<br>
+                • LED+저항: 220Ω 이상</p>
+                <p><span class="highlight">전류는 쉬운 길로 간다!</span></p>
+                <p>마치 좁은 골목길과 넓은 고속도로가 있으면,<br>
+                모두 고속도로로 가는 것과 같아.</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>댐과 수로</strong><br><br>
+            정상:<br>
+            댐 → 수차(전기 생산) → 강<br>
+            물이 수차를 돌려서 에너지 생산<br><br>
+            단락:<br>
+            댐 → 구멍(지름길) → 강<br>
+            물이 구멍으로만 빠져나감!<br>
+            수차는 멈춤, 구멍 주변은 위험<br><br>
+            단락 = 전기가 지름길로만 빠져나감
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 단락되면 항상 불꽃이 튀어?</div>
+            <div class="a">
+                <p><span class="highlight">전원의 종류에 따라 달라!</span></p>
+                <p><span class="warning">위험한 경우</span>:<br>
+                • 자동차 배터리 (12V, 수백 A 가능) → 큰 불꽃<br>
+                • 가정용 전기 (220V) → 매우 위험<br>
+                • 리튬 배터리 → 폭발 위험</p>
+                <p><span class="key-point">덜 위험한 경우</span>:<br>
+                • AA 건전지 (1.5V, 작은 용량) → 뜨거워지지만 불꽃 작음<br>
+                • USB (5V, 전류 제한 있음) → 자동 차단</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 실수로 단락시키면 어떻게 해?</div>
+            <div class="a">
+                <p><span class="warning">즉시 전원 차단!</span></p>
+                <p>조치 방법:<br>
+                1. <span class="key-point">배터리 빼기</span> 또는 전원 끄기<br>
+                2. 전선이 뜨거우면 <span class="warning">만지지 말고 식힐 때까지 대기</span><br>
+                3. 배터리 상태 확인 (부풀었거나 뜨거우면 폐기)<br>
+                4. 회로 다시 점검</p>
+                <p>예방:<br>
+                • 회로 연결 전에 <span class="highlight">회로도 재확인</span><br>
+                • 전원 켜기 전에 <span class="highlight">+와 - 직접 연결 없는지 확인</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">단락 사고 예시들
+
+❌ 케이스 1: 브레드보드에서 전선 잘못 꽂음
+    +5V 라인과 GND 라인을 전선으로 연결
+    → 즉시 과전류!
+
+❌ 케이스 2: LED 다리가 서로 닿음
+    긴 다리(+)와 짧은 다리(-)가 접촉
+    → LED 타버림
+
+❌ 케이스 3: 배터리 +와 - 반대로
+    극성이 맞지 않는 부품 연결
+    → 부품 손상 또는 단락
+
+✓ 예방법:
+  - 연결 전 회로도 확인
+  - 전원 켜기 전 육안 점검
+  - 멀티미터로 저항 측정 (0Ω이면 단락!)</diagram>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 퓨즈나 차단기는 어떻게 단락을 막아?</div>
+            <div class="a">
+                <p><span class="key-point">과전류를 감지해서 회로를 끊어!</span></p>
+                <p>퓨즈:<br>
+                • 일정 전류 이상 흐르면 <span class="warning">녹아서 끊어짐</span><br>
+                • 일회용 (한 번 녹으면 교체 필요)</p>
+                <p>차단기:<br>
+                • 과전류 감지하면 <span class="highlight">자동으로 스위치 OFF</span><br>
+                • 재사용 가능</p>
+                <p>둘 다 <span class="highlight">회로를 보호하는 안전장치</span>!</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 단락(Short Circuit)</h3>
+            <ul>
+                <li><strong>단락</strong>은 +와 -가 <span class="warning">저항 없이 직접 연결</span>되는 것</li>
+                <li>저항이 거의 0 → <span class="warning">엄청난 전류</span> 흐름</li>
+                <li>전류가 <strong>지름길로만 흐르고</strong> 부품은 우회</li>
+                <li>발열, 불꽃, 배터리 손상, 화재 위험</li>
+                <li>단락 발견 시 <span class="key-point">즉시 전원 차단</span></li>
+                <li>퓨즈/차단기로 <strong>안전장치</strong> 구현</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../08-ground/">← 이전: 왜 회로에 접지(GND)가 필요해?</a>
+            <a href="../10-capacitor/">다음: 커패시터는 전기를 저장한다? →</a>
+        </div>
+    </div>
+</body>
+</html>

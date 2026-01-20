@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시스템이 불안정해지는 이유는? - 제어공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .qa-container {
+            margin: 2rem 0;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 4px solid #607D8B;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .question h3 {
+            color: #607D8B;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer {
+            padding: 1.5rem;
+            background: #fff;
+            border-left: 4px solid #90A4AE;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .answer h3 {
+            color: #455A64;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background-color: #E3F2FD;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #455A64;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>시스템이 불안정해지는 이유는?</h1>
+            <p>피드백이 너무 강하면 어떻게 돼?</p>
+        </header>
+
+        <div class="content">
+            <div class="qa-container">
+                <div class="question">
+                    <h3>Q1. 피드백이 너무 강하면 어떻게 돼?</h3>
+                    <p>제어를 강하게 할수록 좋은 거 아닌가요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A1. 과한 피드백은 시스템을 폭주시켜</h3>
+                    <p><strong>불안정성(Instability)</strong>은 제어 시스템의 최대 적이에요:</p>
+
+                    <div class="highlight">
+                        <strong>안정 vs 불안정:</strong>
+                        <pre>
+안정 시스템 (Stable):
+- 외부 자극 → 진동 → 점점 줄어듬 → 정지
+- 예: 잘 튜닝된 PID → 목표값 도달 후 안정
+
+불안정 시스템 (Unstable):
+- 외부 자극 → 진동 → 점점 커짐 → 폭주
+- 예: Kp가 너무 큼 → 진동 증가 → 파괴
+
+한계 안정 (Marginally Stable):
+- 외부 자극 → 일정한 크기로 계속 진동
+- 예: 그네를 계속 똑같이 밀기
+                        </pre>
+
+                        <strong>불안정의 원인:</strong>
+                        <ul>
+                            <li><strong>과도한 게인:</strong> Kp, Ki, Kd가 너무 큼</li>
+                            <li><strong>시간 지연:</strong> 센서 측정이나 응답이 느림</li>
+                            <li><strong>양의 피드백:</strong> 실수로 반대 방향 제어</li>
+                            <li><strong>공진:</strong> 시스템 고유 주파수와 제어 주파수 일치</li>
+                        </ul>
+
+                        <strong>실제 사례:</strong>
+                        <ul>
+                            <li><strong>타코마 다리 붕괴 (1940):</strong> 바람과 공진 → 진동 증폭 → 붕괴</li>
+                            <li><strong>마이크 하울링:</strong> 스피커 소리 → 마이크 → 증폭 → 더 큰 소리 → 삐익!</li>
+                            <li><strong>로봇 팔 폭주:</strong> 잘못된 PID → 떨림 → 파손</li>
+                        </ul>
+                    </div>
+
+                    <p>제어는 "적절한 만큼"이 중요해요. 너무 약하면 느리고, 너무 강하면 폭주해요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q2. 온도 제어가 불안정해지는 과정은?</h3>
+                    <p>구체적인 예시로 설명해주세요.</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A2. Kp가 클 때 오버슈트가 반복되며 진폭이 커져</h3>
+                    <p>온도 제어로 불안정 과정을 봐요:</p>
+
+                    <div class="highlight">
+                        <strong>시나리오: 목표 100도, Kp = 20 (너무 큼)</strong>
+                        <pre>
+시간  온도    오차   P출력   결과
+0초   50도    50도   1000   최대 가열!
+10초  110도   -10도  -200   과열! 냉각 시작
+20초  85도    15도   300    다시 강하게 가열
+30초  120도   -20도  -400   더 크게 과열!
+40초  70도    30도   600    더욱 강하게 가열
+50초  135도   -35도  -700   진폭 계속 증가
+...
+결국 히터나 시스템 파손!
+                        </pre>
+
+                        <strong>왜 진폭이 커질까?</strong>
+                        <ul>
+                            <li>히터/냉각기가 반응하는 데 시간 걸림 (지연)</li>
+                            <li>목표 넘어섰는데도 관성으로 계속 움직임</li>
+                            <li>반대로 제어하면 또 과하게 반응</li>
+                            <li>→ 오버슈트가 점점 커짐</li>
+                        </ul>
+
+                        <strong>적절한 Kp = 2 일 때:</strong>
+                        <pre>
+시간  온도    오차   P출력   결과
+0초   50도    50도   100    적당히 가열
+10초  95도    5도    10     약하게 가열
+20초  102도   -2도   -4     살짝 냉각
+30초  99도    1도    2      미세 가열
+40초  100도   0도    0      안정!
+                        </pre>
+                    </div>
+
+                    <p>게인이 클수록 빠르지만, 안정성 한계를 넘으면 오히려 폭주해요. 속도와 안정성의 균형이 중요해요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q3. 시스템이 안정한지 어떻게 알아요?</h3>
+                    <p>미리 판단할 수 있나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A3. 전달함수의 극점(Pole) 위치로 판단해</h3>
+                    <p>제어 이론에는 <strong>안정성 판별법</strong>이 있어요:</p>
+
+                    <div class="highlight">
+                        <strong>안정성 조건 (간단 버전):</strong>
+                        <ul>
+                            <li><strong>시간 응답:</strong>
+                                <ul>
+                                    <li>진동이 점점 작아지면 → 안정</li>
+                                    <li>진동이 점점 커지면 → 불안정</li>
+                                    <li>진동이 일정하면 → 한계 안정</li>
+                                </ul>
+                            </li>
+                            <li><strong>주파수 응답 (Bode Plot):</strong>
+                                <ul>
+                                    <li>게인 여유(Gain Margin) > 0 dB</li>
+                                    <li>위상 여유(Phase Margin) > 30도</li>
+                                </ul>
+                            </li>
+                            <li><strong>극점 위치:</strong>
+                                <ul>
+                                    <li>모든 극점이 좌평면 → 안정</li>
+                                    <li>극점이 우평면에 → 불안정</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>실용적 판별법:</strong>
+                        <pre>
+1. 단계 입력(Step Input) 인가
+2. 출력 관찰:
+   - 오버슈트 < 30% → 양호
+   - 정착 시간 < 5초 → 양호
+   - 진동 < 3회 → 양호
+   - 발산하면 → 불안정!
+
+3. 주파수 스윕 테스트:
+   - 여러 주파수로 입력
+   - 특정 주파수에서 폭주 → 공진점 발견
+                        </pre>
+
+                        <strong>간단한 경험 법칙:</strong>
+                        <ul>
+                            <li>Kp를 천천히 올려서 진동 시작점 찾기</li>
+                            <li>진동 시작점의 50~70%를 최종 Kp로</li>
+                            <li>Kd 추가하면 안정성 여유 증가</li>
+                        </ul>
+                    </div>
+
+                    <p>실험 없이 이론으로만 판단하긴 어려워요. 실제로 돌려보면서 안전 범위를 찾는 게 중요해요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q4. 불안정해지면 어떻게 대처하나요?</h3>
+                    <p>이미 진동하고 있으면 어떻게 하죠?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A4. 즉시 출력 줄이고 게인을 낮춰</h3>
+                    <p><strong>긴급 대처법</strong>과 <strong>근본 해결책</strong>이 있어요:</p>
+
+                    <div class="highlight">
+                        <strong>긴급 대처 (진동 발생 시):</strong>
+                        <ol>
+                            <li><strong>출력 제한:</strong>
+                                <pre>
+출력 = constrain(PID출력, -50, 50);  // 최대 50%로 제한
+                                </pre>
+                            </li>
+                            <li><strong>게인 감소:</strong>
+                                <pre>
+Kp = Kp * 0.5;  // 절반으로
+Ki = Ki * 0.3;  // 더 많이 줄임
+                                </pre>
+                            </li>
+                            <li><strong>적분 리셋:</strong>
+                                <pre>
+오차누적 = 0;  // I항 초기화
+                                </pre>
+                            </li>
+                            <li><strong>비상 정지:</strong>
+                                <pre>
+if (abs(오차) > 위험수준) {
+  모든출력.정지();
+}
+                                </pre>
+                            </li>
+                        </ol>
+
+                        <strong>근본 해결책:</strong>
+                        <ul>
+                            <li><strong>D항 추가:</strong> 댐핑 효과로 진동 억제</li>
+                            <li><strong>저역 통과 필터:</strong> 고주파 노이즈 제거</li>
+                            <li><strong>안티 와인드업:</strong> I항 누적 제한</li>
+                            <li><strong>게인 스케줄링:</strong> 상황에 따라 게인 자동 조정
+                                <pre>
+if (abs(오차) > 10) {
+  Kp = 1.0;  // 오차 크면 약하게
+} else {
+  Kp = 3.0;  // 오차 작으면 강하게
+}
+                                </pre>
+                            </li>
+                        </ul>
+
+                        <strong>예방책:</strong>
+                        <ul>
+                            <li>시뮬레이션으로 미리 테스트</li>
+                            <li>안전 범위 내에서 보수적으로 튜닝</li>
+                            <li>출력 제한 항상 설정</li>
+                            <li>감시 시스템 (Watchdog) 구현</li>
+                        </ul>
+                    </div>
+
+                    <p>안전이 최우선! 불안정 징후 보이면 즉시 게인 줄이고, 천천히 다시 올리면서 테스트해요.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q5. 시간 지연이 왜 불안정을 유발하나요?</h3>
+                    <p>센서나 액추에이터가 느리면 문제가 되나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A5. 지연 때문에 이미 지나친 후에 반응해</h3>
+                    <p><strong>시간 지연(Time Delay)</strong>은 안정성의 적이에요:</p>
+
+                    <div class="highlight">
+                        <strong>시간 지연의 종류:</strong>
+                        <ul>
+                            <li><strong>센서 지연:</strong> 측정 값이 실시간이 아님
+                                <ul>
+                                    <li>온도 센서: 0.5~2초 지연</li>
+                                    <li>카메라 처리: 0.1~0.5초</li>
+                                </ul>
+                            </li>
+                            <li><strong>처리 지연:</strong> CPU 계산 시간
+                                <ul>
+                                    <li>PID 계산: 1~10ms</li>
+                                    <li>AI 추론: 10~100ms</li>
+                                </ul>
+                            </li>
+                            <li><strong>액추에이터 지연:</strong> 명령 후 실제 동작까지
+                                <ul>
+                                    <li>모터 응답: 10~100ms</li>
+                                    <li>밸브 개폐: 0.5~2초</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>지연 문제 예시:</strong>
+                        <pre>
+샤워 온도 조절 (2초 지연):
+
+0초: 물이 차가움 → 온수 밸브 활짝 열기
+2초: (드디어 뜨거운 물 나옴) 하지만 이미 늦음
+4초: 측정 → "와 뜨거워!" → 온수 밸브 잠금
+6초: (드디어 차가워짐) 또 늦음
+8초: "추워!" → 온수 다시 열기
+...
+→ 계속 뜨거웠다 차가웠다 반복!
+                        </pre>
+
+                        <strong>대처 방법:</strong>
+                        <ul>
+                            <li><strong>게인 낮추기:</strong> 지연 있으면 Kp 작게</li>
+                            <li><strong>예측 제어:</strong> 지연을 미리 계산해서 보상
+                                <pre>
+예측온도 = 현재온도 + 변화속도 × 지연시간
+PID(목표, 예측온도)
+                                </pre>
+                            </li>
+                            <li><strong>Smith Predictor:</strong> 지연 보상 전용 알고리즘</li>
+                            <li><strong>빠른 센서 사용:</strong> 비용 들여서라도 지연 최소화</li>
+                        </ul>
+                    </div>
+
+                    <p>드론이나 자율주행처럼 빠른 시스템은 지연이 치명적이에요. 센서부터 액추에이터까지 모든 지연을 최소화해야 해요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q6. 불안정성을 실험으로 확인할 수 있나요?</h3>
+                    <p>직접 만들어서 테스트 가능한가요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A6. 밸런싱 로봇으로 쉽게 체험 가능해</h3>
+                    <p>밸런싱 로봇은 본질적으로 <strong>불안정 시스템</strong>이라 좋은 실험 대상이에요:</p>
+
+                    <div class="highlight">
+                        <strong>밸런싱 로봇 실험:</strong>
+                        <pre>
+실험 1: Kp 변화
+- Kp = 5: 천천히 쓰러짐 (제어 부족)
+- Kp = 20: 서긴 하지만 떨림
+- Kp = 50: 심하게 진동 → 쓰러짐
+- Kp = 15: 안정적! (최적값)
+
+실험 2: Kd 효과
+- Kp=20, Kd=0: 진동
+- Kp=20, Kd=5: 진동 감소
+- Kp=20, Kd=20: 안정, 하지만 반응 느림
+
+실험 3: 지연 추가
+- delay(50) 추가 → 불안정 증가
+- 센서 읽기 느리게 → 균형 못 잡음
+                        </pre>
+
+                        <strong>시각화 코드:</strong>
+                        <pre>
+// 시리얼 플로터로 불안정성 확인
+Serial.print("각도:");
+Serial.print(각도);
+Serial.print(" 출력:");
+Serial.println(PID출력);
+
+// 그래프 관찰:
+// - 안정: 각도가 0 근처에서 수렴
+// - 불안정: 각도가 점점 커지며 발산
+                        </pre>
+
+                        <strong>안전 수칙:</strong>
+                        <ul>
+                            <li>불안정 실험은 넓은 공간에서</li>
+                            <li>깨지기 쉬운 부품 보호</li>
+                            <li>비상 정지 버튼 준비</li>
+                            <li>배터리 전압 확인 (전압 낮으면 오작동)</li>
+                        </ul>
+                    </div>
+
+                    <p>직접 불안정해지는 걸 보면 왜 PID 튜닝이 중요한지 뼈저리게 느껴요. 그리고 안정화시켰을 때의 성취감은 대단해요!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../11-self-driving/index.html" class="btn">이전: 자율주행 차선 제어</a>
+            <a href="../13-oscillation/index.html" class="btn">다음: 발진 현상</a>
+        </div>
+    </div>
+</body>
+</html>

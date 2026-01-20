@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>적분(I) 제어는 왜 필요해? - 제어공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .qa-container {
+            margin: 2rem 0;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 4px solid #607D8B;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .question h3 {
+            color: #607D8B;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer {
+            padding: 1.5rem;
+            background: #fff;
+            border-left: 4px solid #90A4AE;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .answer h3 {
+            color: #455A64;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background-color: #E3F2FD;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #455A64;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>적분(I) 제어는 왜 필요해?</h1>
+            <p>목표에 딱 도달 못 하고 어정쩡하면?</p>
+        </header>
+
+        <div class="content">
+            <div class="qa-container">
+                <div class="question">
+                    <h3>Q1. 목표에 딱 도달 못 하고 어정쩡하면?</h3>
+                    <p>P 제어의 정상상태 오차를 어떻게 없애나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A1. 적분(I) 항을 추가해서 오차를 누적시켜</h3>
+                    <p><strong>적분 제어(I-control)</strong>는 과거 오차를 기억하고 보상해요:</p>
+
+                    <div class="highlight">
+                        <strong>적분 제어의 원리:</strong>
+                        <pre>
+I항 = Ki × ∫오차(t)dt
+    = Ki × (오차들의 누적 합)
+
+예: 온도 제어 (목표 25도, Ki = 0.1)
+시간  현재온도  오차   오차누적   I출력
+0초   20도     5도    5          0.5
+1초   23도     2도    7          0.7
+2초   24도     1도    8          0.8
+3초   24.5도   0.5도  8.5        0.85
+4초   24.8도   0.2도  8.7        0.87
+5초   25.0도   0도    8.7        0.87 (도달!)
+                        </pre>
+
+                        <strong>핵심 아이디어:</strong>
+                        <ul>
+                            <li>오차가 작아도 <strong>계속 부족하면</strong> 누적값이 커짐</li>
+                            <li>누적값이 커지면 → I항 출력 증가</li>
+                            <li>정상상태 오차를 완전히 <strong>제거</strong></li>
+                            <li>목표에 도달하면 오차 0 → 더 이상 누적 안 됨</li>
+                        </ul>
+                    </div>
+
+                    <p>마치 "아직도 부족해!"를 계속 외치며 힘을 더하는 것과 같아요. 결국 목표에 딱 붙게 돼요.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q2. 적분은 수학적으로 뭐예요?</h3>
+                    <p>미적분을 몰라도 이해할 수 있나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A2. 그냥 "지금까지의 합"이라고 생각하면 돼</h3>
+                    <p>적분은 어렵게 들리지만 사실 단순해요:</p>
+
+                    <div class="highlight">
+                        <strong>적분의 직관적 이해:</strong>
+                        <pre>
+적분(Integral) = 누적 합계
+
+예: 은행 계좌 잔액
+매일 용돈 = 오차
+잔액 = 지금까지 받은 용돈의 합 = 적분
+
+1일: +1000원 → 잔액 1000원
+2일: +1000원 → 잔액 2000원
+3일: +500원 → 잔액 2500원
+4일: +0원 → 잔액 2500원 (그대로)
+5일: -200원 → 잔액 2300원 (출금)
+                        </pre>
+
+                        <strong>제어에서의 적용:</strong>
+                        <pre>
+오차누적 = 오차누적 + 오차 × 시간간격
+
+코드:
+float 오차누적 = 0;
+
+loop() {
+  float 오차 = 목표 - 현재값;
+  오차누적 = 오차누적 + 오차 * 0.01;  // 0.01초마다 실행
+  I출력 = Ki * 오차누적;
+}
+                        </pre>
+
+                        <strong>왜 "적분"이라고 부를까?</strong>
+                        <ul>
+                            <li>수학에서 적분 = 면적 계산</li>
+                            <li>오차 그래프 아래 면적 = 오차의 누적</li>
+                            <li>시간에 따라 계속 쌓이는 값</li>
+                        </ul>
+                    </div>
+
+                    <p>어려운 수식 몰라도 돼요. "오차를 계속 더한다"만 기억하면 충분해요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q3. I 제어의 단점은 뭐예요?</h3>
+                    <p>정상상태 오차를 없애는데 왜 항상 안 쓰나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A3. 오버슈트와 적분 와인드업 문제가 있어</h3>
+                    <p>I 항은 강력하지만 조심해서 써야 해요:</p>
+
+                    <div class="highlight">
+                        <strong>문제 1: 오버슈트 증가</strong>
+                        <pre>
+목표 25도, 현재 20도, Ki가 큼
+
+1. 오차 5도가 계속 누적됨
+2. 23도쯤 되어도 누적값이 이미 커서
+3. I항이 계속 큰 출력 → 25도 넘어서 27도까지!
+4. 이제 음의 오차 누적 시작
+5. 왔다갔다 진동...
+                        </pre>
+
+                        <strong>문제 2: 적분 와인드업 (Integral Windup)</strong>
+                        <ul>
+                            <li>출력이 포화(최대/최소)될 때 발생</li>
+                            <li>예: 히터는 최대 100%인데 I항이 200%를 요구</li>
+                            <li>누적값이 계속 쌓임 (실제로는 100%밖에 안 나가는데)</li>
+                            <li>목표 도달 후에도 과도하게 출력 → 큰 오버슈트</li>
+                        </ul>
+
+                        <strong>해결책: 적분 와인드업 방지</strong>
+                        <pre>
+// 방법 1: 출력 제한 후 역계산
+출력 = P + I + D;
+if (출력 > 최대) {
+  출력 = 최대;
+  오차누적 -= (출력원래값 - 최대) / Ki;  // 넘친 만큼 빼기
+}
+
+// 방법 2: 누적 제한
+if (오차누적 > 최대누적) {
+  오차누적 = 최대누적;
+}
+
+// 방법 3: 조건부 적분
+if (abs(오차) < 큰오차) {  // 오차가 작을 때만 누적
+  오차누적 += 오차;
+}
+                        </pre>
+
+                        <strong>Ki 값 설정 주의사항:</strong>
+                        <ul>
+                            <li>너무 크면 → 오버슈트, 진동</li>
+                            <li>너무 작으면 → 정상상태 오차 제거가 느림</li>
+                            <li>보통 Kp의 1/10 ~ 1/100 정도로 시작</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>Q4. PI 제어는 어떻게 작동하나요?</h3>
+                    <p>P와 I를 합치면 어떤 효과가 나나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A4. P는 빠른 반응, I는 정밀한 도달을 담당해</h3>
+                    <p><strong>PI 제어</strong>는 P와 I의 장점을 결합해요:</p>
+
+                    <div class="highlight">
+                        <strong>PI 제어 동작 과정:</strong>
+                        <pre>
+출력 = Kp × 오차 + Ki × 오차누적
+
+단계별 동작:
+1. 초반 (오차 큼):
+   - P항이 주도 (빠른 접근)
+   - I항은 아직 작음 (누적 부족)
+
+2. 중반 (오차 줄어듬):
+   - P항 감소
+   - I항 증가 중 (계속 누적)
+
+3. 후반 (오차 거의 0):
+   - P항 거의 0
+   - I항이 외력 보상 (마찰, 열손실 등)
+   - 정상상태 오차 제거!
+                        </pre>
+
+                        <strong>예시: 온도 제어 (Kp=2, Ki=0.1)</strong>
+                        <pre>
+시간  온도   오차  누적  P항  I항  총출력
+0초   20도   5도   0    10   0    10
+2초   23도   2도   10   4    1    5
+4초   24도   1도   14   2    1.4  3.4
+6초   24.5도 0.5도 16   1    1.6  2.6
+10초  25.0도 0도   17   0    1.7  1.7  ← 외력과 평형!
+                        </pre>
+
+                        <strong>PI vs P 비교:</strong>
+                        <ul>
+                            <li><strong>P만:</strong> 24.5도에서 멈춤 (정상상태 오차 0.5도)</li>
+                            <li><strong>PI:</strong> 25.0도에 정확히 도달 (오차 0)</li>
+                        </ul>
+                    </div>
+
+                    <p>PI 제어는 산업 현장에서 가장 많이 쓰여요. D 항 없이도 대부분의 문제를 해결할 수 있거든요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q5. 적분 제어를 직접 만들어볼 수 있나요?</h3>
+                    <p>P 제어에 I를 추가하면 어떻게 달라지나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A5. 코드 한 줄만 추가하면 돼</h3>
+                    <p>P 제어에서 PI 제어로 업그레이드는 매우 간단해요:</p>
+
+                    <div class="highlight">
+                        <strong>P 제어 코드:</strong>
+                        <pre>
+float Kp = 2.0;
+
+void loop() {
+  float 오차 = 목표 - 현재온도;
+  float 출력 = Kp * 오차;  // P만
+  analogWrite(히터, 출력);
+  delay(10);
+}
+                        </pre>
+
+                        <strong>PI 제어로 변경 (I 추가):</strong>
+                        <pre>
+float Kp = 2.0;
+float Ki = 0.1;
+float 오차누적 = 0;  // 전역 변수 추가
+
+void loop() {
+  float 오차 = 목표 - 현재온도;
+
+  오차누적 += 오차 * 0.01;  // 누적 (0.01초 간격)
+
+  // 적분 와인드업 방지
+  오차누적 = constrain(오차누적, -100, 100);
+
+  float 출력 = Kp * 오차 + Ki * 오차누적;  // PI
+  출력 = constrain(출력, 0, 255);
+
+  analogWrite(히터, 출력);
+  delay(10);
+}
+                        </pre>
+
+                        <strong>실험 결과 비교:</strong>
+                        <ul>
+                            <li><strong>P만:</strong> 목표 30도 → 실제 29.2도 도달 (0.8도 오차)</li>
+                            <li><strong>PI:</strong> 목표 30도 → 실제 30.0도 도달 (오차 0!)</li>
+                        </ul>
+
+                        <strong>시리얼 플로터로 확인:</strong>
+                        <pre>
+Serial.print("목표:");
+Serial.print(목표);
+Serial.print(" 현재:");
+Serial.print(현재온도);
+Serial.print(" P항:");
+Serial.print(Kp*오차);
+Serial.print(" I항:");
+Serial.println(Ki*오차누적);
+                        </pre>
+                    </div>
+
+                    <p>I 항이 천천히 증가해서 정상상태 오차를 메우는 과정을 그래프로 볼 수 있어요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q6. I 제어는 언제 쓰고 언제 빼나요?</h3>
+                    <p>항상 I를 넣는 게 좋은가요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A6. 정밀도 필요하면 필수, 빠른 반응 필요하면 생략</h3>
+                    <p>시스템 요구사항에 따라 선택해요:</p>
+
+                    <div class="highlight">
+                        <strong>I 제어가 필수인 경우:</strong>
+                        <ul>
+                            <li><strong>정밀 위치 제어:</strong> CNC, 로봇 팔 (오차 0.1mm도 중요)</li>
+                            <li><strong>온도 제어:</strong> 반도체 공정 (정확히 목표 온도 유지)</li>
+                            <li><strong>압력/유량 제어:</strong> 화학 공정 (정확한 양 필요)</li>
+                            <li><strong>속도 제어:</strong> 크루즈 컨트롤 (정확히 100km/h 유지)</li>
+                        </ul>
+
+                        <strong>I 제어 없이 P만 쓰는 경우:</strong>
+                        <ul>
+                            <li><strong>빠른 응답 필요:</strong> 게임 컨트롤러, 조이스틱</li>
+                            <li><strong>정밀도 불필요:</strong> 팬 속도, LED 밝기</li>
+                            <li><strong>오버슈트 민감:</strong> 충격에 약한 시스템</li>
+                            <li><strong>간단한 제어:</strong> DIY 라인 트레이서</li>
+                        </ul>
+
+                        <strong>실무 팁:</strong>
+                        <ul>
+                            <li>처음엔 P만으로 시작</li>
+                            <li>정상상태 오차가 문제면 I 추가</li>
+                            <li>Ki는 작게 시작해서 천천히 증가</li>
+                            <li>오버슈트 생기면 Ki 줄이거나 D 추가</li>
+                        </ul>
+                    </div>
+
+                    <p>대부분의 산업용 제어는 PI 제어만으로도 충분해요. D는 특별히 필요한 경우만 추가하죠!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../07-proportional/index.html" class="btn">이전: 비례(P) 제어</a>
+            <a href="../09-derivative/index.html" class="btn">다음: 미분(D) 제어</a>
+        </div>
+    </div>
+</body>
+</html>

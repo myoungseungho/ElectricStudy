@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개루프 vs 폐루프, 뭐가 달라? - 제어공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .qa-container {
+            margin: 2rem 0;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 4px solid #607D8B;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .question h3 {
+            color: #607D8B;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer {
+            padding: 1.5rem;
+            background: #fff;
+            border-left: 4px solid #90A4AE;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .answer h3 {
+            color: #455A64;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background-color: #E3F2FD;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #455A64;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>개루프 vs 폐루프, 뭐가 달라?</h1>
+            <p>선풍기랑 에어컨 제어 방식이 달라?</p>
+        </header>
+
+        <div class="content">
+            <div class="qa-container">
+                <div class="question">
+                    <h3>Q1. 선풍기랑 에어컨 제어 방식이 달라?</h3>
+                    <p>둘 다 버튼 누르면 작동하는데 뭐가 다른 거예요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A1. 선풍기는 개루프, 에어컨은 폐루프 제어야</h3>
+                    <p>겉보기엔 비슷해 보이지만, 작동 방식이 완전히 달라:</p>
+
+                    <div class="highlight">
+                        <strong>선풍기 (개루프 제어):</strong>
+                        <ul>
+                            <li>사용자가 "강풍" 누르면 → 모터가 고정 속도로 회전</li>
+                            <li>방이 더워지든 시원해지든 → 바람 세기는 그대로</li>
+                            <li><strong>결과를 확인하지 않음</strong> (센서가 없음)</li>
+                        </ul>
+
+                        <strong>에어컨 (폐루프 제어):</strong>
+                        <ul>
+                            <li>사용자가 "26도" 설정 → 온도 센서로 현재 온도 측정</li>
+                            <li>28도면 → 냉방 강하게, 25도면 → 냉방 약하게</li>
+                            <li><strong>결과를 계속 확인하고 조정</strong> (피드백)</li>
+                        </ul>
+                    </div>
+
+                    <p>선풍기는 "명령만 받고 실행", 에어컨은 "목표 달성할 때까지 계속 조정"하는 거예요.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q2. 개루프(Open-loop)는 뭐예요?</h3>
+                    <p>왜 "열린 루프"라고 부르나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A2. 출력이 입력으로 되돌아오지 않아서 "열림"</h3>
+                    <p>개루프는 <strong>피드백이 없는</strong> 단방향 제어예요:</p>
+
+                    <div class="highlight">
+                        <strong>개루프 제어 구조:</strong>
+                        <pre>
+입력 → 제어기 → 시스템 → 출력
+(끝)
+
+예시: 전자레인지
+- 사용자: "3분 돌려" 입력
+- 제어기: 3분 타이머 시작
+- 시스템: 마그네트론 작동
+- 출력: 음식 가열됨
+- 음식이 다 익었는지 확인 안 함!
+                        </pre>
+                    </div>
+
+                    <p>왜 "열린" 루프인가? 출력이 다시 입력으로 <strong>돌아오지 않기</strong> 때문에 루프(순환)가 닫히지 않았다는 의미예요.</p>
+
+                    <div class="highlight">
+                        <strong>개루프의 장단점:</strong>
+                        <ul>
+                            <li><strong>장점:</strong> 간단, 저렴, 빠름 (센서 불필요)</li>
+                            <li><strong>단점:</strong> 외부 변화 대응 못 함, 정확도 떨어짐</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>Q3. 폐루프(Closed-loop)는 뭐가 다른데요?</h3>
+                    <p>"닫힌 루프"는 뭘 의미하나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A3. 출력을 측정해서 다시 입력으로 보내 (피드백)</h3>
+                    <p>폐루프는 결과를 확인하고 다시 조정하는 <strong>순환 구조</strong>예요:</p>
+
+                    <div class="highlight">
+                        <strong>폐루프 제어 구조:</strong>
+                        <pre>
+         ┌──────────────────┐
+         ↓                  │
+입력 → 비교 → 제어기 → 시스템 → 출력
+        ↑                      │
+        └──────── 센서 ─────────┘
+        (피드백)
+
+예시: 자동차 크루즈 컨트롤
+- 목표: 100km/h 유지
+- 센서: 현재 95km/h 측정
+- 비교: 100 - 95 = 5km/h 부족
+- 제어기: 액셀 더 밟음
+- 다시 측정: 98km/h
+- 반복...
+                        </pre>
+                    </div>
+
+                    <p>출력이 센서를 통해 다시 입력으로 돌아와서 <strong>루프가 닫혔다</strong>고 표현해요. 이 순환 덕분에 목표를 정확히 달성할 수 있죠.</p>
+
+                    <div class="highlight">
+                        <strong>폐루프의 장단점:</strong>
+                        <ul>
+                            <li><strong>장점:</strong> 정확함, 외부 변화 대응, 자동 보정</li>
+                            <li><strong>단점:</strong> 복잡함, 비쌈, 느릴 수 있음 (측정 시간 필요)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>Q4. 일상에서 개루프와 폐루프 예시는?</h3>
+                    <p>다른 가전제품들도 분류할 수 있나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A4. 주변에서 쉽게 구분할 수 있어</h3>
+                    <p>센서 유무와 자동 조절 기능을 보면 알 수 있어요:</p>
+
+                    <div class="highlight">
+                        <strong>개루프 제어 예시:</strong>
+                        <ul>
+                            <li><strong>선풍기:</strong> 약/중/강 고정 속도</li>
+                            <li><strong>전자레인지:</strong> 설정 시간만큼만 작동</li>
+                            <li><strong>일반 토스터:</strong> 타이머 끝나면 정지 (탔는지 확인 안 함)</li>
+                            <li><strong>세탁기 (구형):</strong> 정해진 프로그램대로만 동작</li>
+                            <li><strong>신호등:</strong> 정해진 시간마다 변경 (차량 수 상관없음)</li>
+                        </ul>
+
+                        <strong>폐루프 제어 예시:</strong>
+                        <ul>
+                            <li><strong>에어컨:</strong> 온도 센서로 실내 온도 측정 후 조절</li>
+                            <li><strong>냉장고:</strong> 내부 온도 유지 (문 열어도 자동 조절)</li>
+                            <li><strong>드럼세탁기 (최신):</strong> 무게 센서로 물/세제 양 조절</li>
+                            <li><strong>전기밥솥:</strong> 온도 센서로 불 조절 (눌러붙지 않게)</li>
+                            <li><strong>자동차 ABS:</strong> 바퀴 속도 센서로 잠김 방지</li>
+                        </ul>
+                    </div>
+
+                    <p>핵심은 <strong>센서의 유무</strong>예요. 결과를 측정할 센서가 있으면 폐루프, 없으면 개루프!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q5. 왜 다 폐루프로 안 만들어요?</h3>
+                    <p>폐루프가 더 좋은데 왜 개루프도 쓰나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A5. 비용, 속도, 필요성을 따져서 선택해</h3>
+                    <p>항상 폐루프가 좋은 건 아니에요. 상황에 맞게 선택하죠:</p>
+
+                    <div class="highlight">
+                        <strong>개루프가 적합한 경우:</strong>
+                        <ul>
+                            <li><strong>정확도가 중요하지 않음:</strong> 선풍기는 정확히 25도 맞출 필요 없음</li>
+                            <li><strong>외부 변화가 적음:</strong> 전자레인지는 보통 실온에서 사용</li>
+                            <li><strong>빠른 반응 필요:</strong> 센서 측정 시간이 아까움</li>
+                            <li><strong>비용 절감:</strong> 센서와 제어 회로가 비쌈</li>
+                        </ul>
+
+                        <strong>폐루프가 필수인 경우:</strong>
+                        <ul>
+                            <li><strong>정밀도 필요:</strong> 반도체 공정 (온도 0.1도 오차도 불량)</li>
+                            <li><strong>안전 중요:</strong> 비행기 자동조종 (추락하면 큰일)</li>
+                            <li><strong>외부 변화 심함:</strong> 드론 (바람에 영향 많이 받음)</li>
+                            <li><strong>장시간 작동:</strong> 냉장고 (24시간 온도 유지해야 함)</li>
+                        </ul>
+                    </div>
+
+                    <p>예를 들어, 스탠드 선풍기는 개루프로 충분하지만, 수술실 온도 제어는 반드시 폐루프여야 해요.</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q6. 개루프를 폐루프로 바꿀 수 있나요?</h3>
+                    <p>선풍기에 온도 센서 달면 에어컨처럼 되나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A6. 센서와 제어 로직 추가하면 가능해</h3>
+                    <p>원리적으로는 가능하지만, 몇 가지 필요해요:</p>
+
+                    <div class="highlight">
+                        <strong>개루프 → 폐루프 변환 방법:</strong>
+                        <ol>
+                            <li><strong>센서 추가:</strong> 온도/속도/위치 등 측정 장치</li>
+                            <li><strong>제어기 업그레이드:</strong> 센서 신호를 읽고 처리할 회로 (마이크로컨트롤러)</li>
+                            <li><strong>가변 출력 장치:</strong> ON/OFF만 되는 게 아니라 세기 조절 가능해야 함</li>
+                            <li><strong>제어 알고리즘:</strong> 피드백을 어떻게 반영할지 로직 작성</li>
+                        </ol>
+
+                        <strong>DIY 예시 - 스마트 선풍기 만들기:</strong>
+                        <ul>
+                            <li>아두이노 + 온도 센서 + 릴레이/모터 드라이버</li>
+                            <li>코드: <code>if (온도 > 26도) { 모터속도 증가; }</code></li>
+                            <li>결과: 온도에 따라 자동으로 바람 세기 조절</li>
+                        </ul>
+                    </div>
+
+                    <p>하지만 실제로는 에어컨처럼 "온도를 낮추는" 기능이 없어서 한계가 있어요. 선풍기는 바람만 불 뿐이니까요. 폐루프가 되려면 <strong>제어할 수 있는 출력</strong>이 필요해요!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../01-why-control/index.html" class="btn">이전: 제어가 필요한 이유</a>
+            <a href="../03-ac-temperature/index.html" class="btn">다음: 에어컨 온도 제어</a>
+        </div>
+    </div>
+</body>
+</html>

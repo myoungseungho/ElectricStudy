@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>트랜지스터는 스위치야? 증폭기야? - 전자회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #9C27B0;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-left: 5px solid #9C27B0;
+            padding-left: 15px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .message {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #9C27B0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+        }
+
+        .message.question {
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+            border-left-color: #9C27B0;
+        }
+
+        .message.answer {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
+            border-left-color: #4CAF50;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: #9C27B0;
+        }
+
+        .answer .label {
+            color: #4CAF50;
+        }
+
+        .text {
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #7B1FA2;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #9C27B0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #9C27B0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>트랜지스터는 스위치야? 증폭기야?</h1>
+
+        <div class="conversation">
+            <div class="message question">
+                <span class="label">Q. 약한 신호를 강하게 만들 수 있어?</span>
+                <p class="text">
+                    트랜지스터(Transistor)가 '20세기 최고의 발명'이라는데, 정확히 뭐하는 부품인가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    트랜지스터는 <strong>작은 신호로 큰 전류를 제어</strong>하는 부품이야! 두 가지 핵심 기능이 있어:
+                </p>
+                <ul>
+                    <li><strong>스위치:</strong> 전류를 ON/OFF 제어 - CPU, 메모리</li>
+                    <li><strong>증폭기:</strong> 약한 신호를 강하게 - 앰프, 스피커</li>
+                </ul>
+                <div class="formula">
+                    트랜지스터 = Transfer(전달) + Resistor(저항)<br>
+                    → 저항값을 전달(제어)하는 소자<br><br>
+                    작은 입력 → 트랜지스터 → 큰 출력
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>기본 구조 (BJT: Bipolar Junction Transistor):</strong>
+                </p>
+                <div class="formula">
+                    NPN 트랜지스터:<br>
+                         컬렉터(C)<br>
+                            ↓<br>
+                    베이스(B) → [N-P-N] → 전류 흐름<br>
+                            ↑<br>
+                         이미터(E)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    다이오드가 P-N 하나라면, 트랜지스터는 <strong>N-P-N 또는 P-N-P 두 개의 접합</strong>으로 이루어져 있어!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 어떻게 작은 신호로 큰 전류를 제어하나요?</span>
+                <p class="text">
+                    베이스에 작은 전류를 넣으면 컬렉터-이미터 사이에 큰 전류가 흐른다는데, 이게 어떻게 가능한가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    NPN 트랜지스터로 설명할게. <strong>베이스 전류가 전자의 문을 여는 열쇠</strong>야:
+                </p>
+                <div class="formula">
+                    NPN 트랜지스터 동작:<br>
+                    1. 베이스(P형)에 양전압 인가<br>
+                    2. 이미터(N형)의 전자들이 베이스로 주입<br>
+                    3. 베이스가 매우 얇아서 전자 대부분이 컬렉터로 통과<br>
+                    4. 결과: 베이스 전류(작음) → 컬렉터 전류(큼)
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>증폭비 (전류 이득, hFE 또는 β):</strong>
+                </p>
+                <div class="formula">
+                    IC = β × IB<br><br>
+                    예: β = 100인 트랜지스터<br>
+                    베이스 전류 0.1mA → 컬렉터 전류 10mA<br>
+                    → 100배 증폭!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>핵심 원리:</strong>
+                </p>
+                <ul>
+                    <li><strong>베이스 얇음:</strong> 수 마이크로미터 - 전자가 쉽게 통과</li>
+                    <li><strong>베이스 도핑 낮음:</strong> 전자가 재결합 안 하고 컬렉터로</li>
+                    <li><strong>컬렉터 전압:</strong> 높은 전압으로 전자를 빨아당김</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    이게 바로 <strong>'전류 제어 전류 소자'</strong>라고 불리는 이유야!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. NPN과 PNP는 뭐가 다른가요?</span>
+                <p class="text">
+                    트랜지스터에 NPN형과 PNP형이 있다는데, 둘의 차이가 뭔가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    둘은 <strong>반도체 층 배치와 전류 방향이 반대</strong>야:
+                </p>
+                <div class="formula">
+                    NPN 트랜지스터:<br>
+                    구조: N(이미터) - P(베이스) - N(컬렉터)<br>
+                    전류: C → E (전자가 E → C로 이동)<br>
+                    베이스: (+) 전압 인가로 ON<br><br>
+                    PNP 트랜지스터:<br>
+                    구조: P(이미터) - N(베이스) - P(컬렉터)<br>
+                    전류: E → C (정공이 E → C로 이동)<br>
+                    베이스: (-) 전압 인가로 ON
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>언제 어떤 걸 쓰나:</strong>
+                </p>
+                <ul>
+                    <li><strong>NPN:</strong> 더 흔함 (전자가 정공보다 빠름), GND 기준 스위칭</li>
+                    <li><strong>PNP:</strong> VCC 기준 스위칭, NPN과 쌍으로 사용</li>
+                    <li><strong>상보형:</strong> NPN + PNP 조합으로 푸시풀 회로 구성</li>
+                </ul>
+                <div class="formula">
+                    NPN 스위칭: 마이크로컨트롤러 출력으로 부하 제어<br>
+                    PNP 스위칭: 부하를 VCC에 연결하고 싶을 때
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    대부분의 경우 <strong>NPN이 더 선호</strong>돼. 전자의 이동도가 정공보다 2~3배 빠르거든!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 트랜지스터는 진공관을 대체한 건가요?</span>
+                <p class="text">
+                    옛날 컴퓨터는 진공관을 썼다는데, 트랜지스터가 이걸 대체한 건가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    완전히 맞아! 1947년 트랜지스터 발명은 혁명이었어:
+                </p>
+                <div class="formula">
+                    진공관 vs 트랜지스터:<br><br>
+                    진공관:<br>
+                    - 크기: 손가락만 함<br>
+                    - 전력: 수 와트<br>
+                    - 수명: 수천 시간<br>
+                    - 속도: 느림<br>
+                    - 가격: 비쌈<br><br>
+                    트랜지스터:<br>
+                    - 크기: 수 나노미터 (CPU 안)<br>
+                    - 전력: 나노와트<br>
+                    - 수명: 수십 년<br>
+                    - 속도: 초고속 (GHz)<br>
+                    - 가격: 개당 0.000001원 수준
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>컴퓨터 역사:</strong>
+                </p>
+                <ul>
+                    <li><strong>1946 ENIAC:</strong> 18,000개 진공관, 30톤, 방 하나 차지</li>
+                    <li><strong>1954 TRADIC:</strong> 최초 트랜지스터 컴퓨터, 800개 트랜지스터</li>
+                    <li><strong>1971 Intel 4004:</strong> 2,300개 트랜지스터 (한 칩에!)</li>
+                    <li><strong>2024 Apple M4:</strong> 약 280억 개 트랜지스터 (한 칩에!)</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    트랜지스터 덕분에 <strong>컴퓨터가 방 크기에서 손바닥 크기(스마트폰)로</strong> 줄어들었어!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 트랜지스터 발명으로 노벨상을 받았나요?</span>
+                <p class="text">
+                    이렇게 중요한 발명이면 노벨상을 받았을 것 같은데, 누가 발명한 건가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    맞아! 1956년 노벨 물리학상을 받았어:
+                </p>
+                <ul>
+                    <li><strong>윌리엄 쇼클리(William Shockley)</strong></li>
+                    <li><strong>존 바딘(John Bardeen)</strong></li>
+                    <li><strong>월터 브래튼(Walter Brattain)</strong></li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>트랜지스터 발명 스토리:</strong>
+                </p>
+                <div class="formula">
+                    1947년 12월 16일, 벨 연구소:<br>
+                    바딘과 브래튼이 점접촉 트랜지스터 최초 시연<br>
+                    → 쇼클리가 이론 정립하고 접합형 트랜지스터 개발<br>
+                    → 반도체 혁명 시작!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>재미있는 사실:</strong>
+                </p>
+                <ul>
+                    <li>존 바딘은 유일하게 <strong>노벨 물리학상을 2번 받은 사람</strong> (1956 트랜지스터, 1972 초전도 이론)</li>
+                    <li>쇼클리는 나중에 '실리콘밸리의 아버지'가 됨</li>
+                    <li>당시엔 "재미있는 장난감" 정도로 생각했지만, 인류를 바꿨어!</li>
+                </ul>
+                <div class="formula">
+                    트랜지스터 = 20세기 최고의 발명<br>
+                    컴퓨터, 스마트폰, 인터넷 모두 트랜지스터 덕분!
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    만약 트랜지스터가 없었다면, 지금도 책상만 한 컴퓨터를 수백만 원 주고 사야 했을 거야!
+                </p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>

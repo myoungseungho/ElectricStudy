@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전기는 왜 위험한가? - 전기 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #C8E6C9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #F1F8E9;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #2E7D32;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 전기 기초 목록</a>
+
+        <header class="header">
+            <h1>전기는 왜 위험한가?</h1>
+            <p>감전의 메커니즘과 안전</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 고압 위험 표지판, 왜 전압만 적혀있어?</div>
+            <div class="a">
+                <p>"고압 22,900V 위험!" 이런 표지판 봤지?</p>
+                <p>왜 전류(A)는 안 적혀있을까?</p>
+                <p>이유:</p>
+                <p>• 전압은 <span class="highlight">시설에서 정해짐</span> (고정)<br>
+                • 전류는 <span class="key-point">몸의 저항에 따라 달라짐</span> (변동)</p>
+                <p>옴의 법칙: <span class="highlight">I = V ÷ R</span></p>
+                <p>• 전압(V) 높으면 → 위험할 가능성 높음<br>
+                • 실제 전류(I)는 몸에 닿았을 때 결정<br>
+                • 그래서 <span class="warning">전압만 표시</span>!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 정확히 뭐가 위험한 거야? 전압? 전류?</div>
+            <div class="a">
+                <p><span class="warning">위험한 건 전류!</span></p>
+                <p>하지만 전압이 높으면 전류도 커져서 위험해.</p>
+                <p><strong>인체에 흐르는 전류의 영향:</strong></p>
+                <p>• <span class="key-point">1mA (0.001A)</span> - 따끔, 느낌<br>
+                • <span class="highlight">5mA</span> - 고통스러움<br>
+                • <span class="warning">10-20mA</span> - 근육 수축, 손 못 뗌<br>
+                • <span class="warning">50mA</span> - 심각한 고통, 호흡 곤란<br>
+                • <span class="warning">100mA</span> - 심장 마비 위험<br>
+                • <span class="warning">200mA 이상</span> - 치명적</p>
+                <p>핵심: <span class="highlight">0.1A (100mA)만 돼도 사망 위험!</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">인체 감전 전류 단계
+
+0.001A (1mA)    ▓ 따끔
+0.005A (5mA)    ▓▓ 고통
+0.01A  (10mA)   ▓▓▓ 근육 수축
+0.02A  (20mA)   ▓▓▓▓ 손 못 뗌!
+0.05A  (50mA)   ▓▓▓▓▓▓ 심각
+0.1A   (100mA)  ▓▓▓▓▓▓▓▓ 치명적!
+0.2A   (200mA)  ▓▓▓▓▓▓▓▓▓▓ 사망
+
+50mA 이상은 매우 위험!
+100mA면 심장 마비 가능!</div>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 건전지 9V는 왜 안전해?</div>
+            <div class="a">
+                <p>옴의 법칙으로 계산해보자!</p>
+                <p><strong>인체 저항 (피부-피부):</strong><br>
+                • 건조한 피부: 약 100,000Ω<br>
+                • 축축한 피부: 약 1,000Ω</p>
+                <p><strong>건전지 9V (건조한 피부):</strong><br>
+                I = V ÷ R = 9 ÷ 100,000 = <span class="key-point">0.00009A (0.09mA)</span><br>
+                → 거의 안 느껴짐, 안전!</p>
+                <p><strong>콘센트 220V (건조한 피부):</strong><br>
+                I = 220 ÷ 100,000 = <span class="warning">0.0022A (2.2mA)</span><br>
+                → 따끔, 불편</p>
+                <p><strong>콘센트 220V (축축한 피부, 땀):</strong><br>
+                I = 220 ÷ 1,000 = <span class="warning">0.22A (220mA)</span><br>
+                → 치명적!</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>물 호스로 이해하는 위험성</strong><br><br>
+            수압 (전압) + 호스 굵기 (저항) = 물의 세기 (전류)<br><br>
+            <strong>안전:</strong><br>
+            약한 수압 (9V) + 좁은 호스 (높은 저항)<br>
+            = 물 조금 나옴 (전류 작음) ✓<br><br>
+            <strong>위험:</strong><br>
+            강한 수압 (220V) + 넓은 호스 (낮은 저항, 땀)<br>
+            = 물 세게 나옴 (전류 큼) ✗
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 왜 물에 젖으면 더 위험해?</div>
+            <div class="a">
+                <p><span class="warning">저항이 낮아져서!</span></p>
+                <p><strong>건조한 피부:</strong><br>
+                • 저항: 100,000Ω<br>
+                • 220V 감전: 2.2mA (따끔)</p>
+                <p><strong>땀 난 피부:</strong><br>
+                • 저항: 1,000Ω (100배 감소!)<br>
+                • 220V 감전: 220mA (치명적!)</p>
+                <p>그래서:</p>
+                <p>• 젖은 손으로 플러그 뽑지 마<br>
+                • 욕실에서 헤어드라이어 조심<br>
+                • 수영장에서 전기 절대 금지</p>
+                <p><span class="highlight">물 = 저항 낮춤 = 전류 증가 = 위험!</span></p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 새들은 전선에 앉아도 왜 괜찮아?</div>
+            <div class="a">
+                <p>좋은 질문!</p>
+                <p><span class="key-point">전위차가 없어서!</span></p>
+                <p><strong>새의 경우:</strong><br>
+                • 전선 한 줄에만 앉음<br>
+                • 두 발 모두 <span class="highlight">같은 전위</span><br>
+                • 전위차 = 0V<br>
+                • I = V ÷ R = 0 ÷ R = <span class="key-point">0A (전류 안 흐름)</span></p>
+                <p><strong>사람이 위험한 이유:</strong><br>
+                • 한 손은 전선, 한 발은 땅<br>
+                • <span class="warning">전위차 큼</span> (22,900V 등)<br>
+                • 전류 흐름 → 감전!</p>
+                <p>핵심: <span class="highlight">전류는 전위차가 있을 때만 흐름!</span></p>
+            </div>
+        </div>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 감전 안 당하려면?</div>
+            <div class="a">
+                <p><strong>안전 수칙:</strong></p>
+                <p><strong>1. 젖은 손으로 전기 만지지 마</strong><br>
+                → 저항 낮아져서 위험</p>
+                <p><strong>2. 고무장갑, 절연 도구 사용</strong><br>
+                → 저항 매우 높임 → 전류 차단</p>
+                <p><strong>3. 전선 두 개 동시에 안 만지기</strong><br>
+                → 전위차 생김</p>
+                <p><strong>4. 몸과 땅 사이 절연</strong><br>
+                → 고무 매트, 나무판 위에 서기</p>
+                <p><strong>5. 차단기 먼저 내리기</strong><br>
+                → 전압 차단</p>
+                <p><strong>6. 의심스러우면 전문가 부르기</strong><br>
+                → 생명이 우선!</p>
+                <p><span class="warning">전기는 보이지 않아서 더 위험해!</span></p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">안전한 경우 vs 위험한 경우
+
+[안전 - 새]
+    전선 (1만V)
+  ─────●─────  ← 새
+   발1  발2
+   (같은 전위)
+   전위차 = 0V → 안전 ✓
+
+[위험 - 사람]
+    전선 (1만V)
+       👤 ← 사람 손
+       │
+       │ 몸 (전류 흐름!)
+       │
+    땅 (0V)
+   전위차 = 1만V → 위험! ✗</div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>📌 핵심 정리: 전기의 위험성</h3>
+            <ul>
+                <li><strong>위험한 건 전류</strong> (50mA 이상 위험, 100mA면 치명적)</li>
+                <li>전압이 높으면 전류도 커져서 위험 (I = V ÷ R)</li>
+                <li>인체 저항: 건조 피부 ~100kΩ, 땀 난 피부 ~1kΩ</li>
+                <li>물에 젖으면 저항 감소 → 전류 증가 → 매우 위험</li>
+                <li>새가 안전한 이유: 전위차가 없어서 (같은 전선에만 앉음)</li>
+                <li>안전 수칙: 젖은 손 금지, 절연 도구 사용, 차단기 먼저</li>
+                <li>전류 = 전압 ÷ 저항 → 전압 높거나 저항 낮으면 위험!</li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../11-ohms-law/">← 이전: 옴의 법칙이 왜 중요해?</a>
+            <a href="../13-ac-dc/">다음: AC와 DC, 뭐가 다를까? →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반도체는 도체도 부도체도 아니야? - 전자회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #9C27B0;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-left: 5px solid #9C27B0;
+            padding-left: 15px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .message {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #9C27B0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+        }
+
+        .message.question {
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+            border-left-color: #9C27B0;
+        }
+
+        .message.answer {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
+            border-left-color: #4CAF50;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: #9C27B0;
+        }
+
+        .answer .label {
+            color: #4CAF50;
+        }
+
+        .text {
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #7B1FA2;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #9C27B0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #9C27B0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>반도체는 도체도 부도체도 아니야?</h1>
+
+        <div class="conversation">
+            <div class="message question">
+                <span class="label">Q. 반만 전기가 통한다는 뜻이야?</span>
+                <p class="text">
+                    반도체(Semiconductor)라는 이름을 보면 '반만 통한다'는 느낌이 드는데, 정말 절반만 전기가 통하는 건가요? 도체랑 부도체의 중간쯤 되는 물질인가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    아니야, '반만 통한다'는 뜻이 아니야! <strong>반도체는 조건에 따라 전기가 통하기도 하고 안 통하기도 하는 물질</strong>이야.
+                </p>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>세 가지 물질 비교:</strong>
+                </p>
+                <ul>
+                    <li><strong>도체(Conductor):</strong> 구리, 알루미늄 같은 금속 - 항상 전기가 잘 통함</li>
+                    <li><strong>부도체(Insulator):</strong> 고무, 플라스틱 - 전기가 거의 안 통함</li>
+                    <li><strong>반도체(Semiconductor):</strong> 실리콘, 게르마늄 - 조건에 따라 통하기도 하고 안 통하기도 함</li>
+                </ul>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 어떤 조건에서 전기가 통하게 되나요?</span>
+                <p class="text">
+                    '조건에 따라'라는 게 구체적으로 무슨 뜻인가요? 어떤 조건을 바꾸면 반도체가 전기를 통하게 할 수 있나요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    반도체는 크게 세 가지 조건으로 전기 전도성을 조절할 수 있어:
+                </p>
+                <ul>
+                    <li><strong>온도:</strong> 온도가 올라가면 전자가 활성화되어 전기가 더 잘 통함 (도체와 반대!)</li>
+                    <li><strong>빛:</strong> 빛을 쪼이면 전자가 튀어나와서 전기가 통함 (태양전지 원리)</li>
+                    <li><strong>불순물 첨가(Doping):</strong> 순수한 실리콘에 다른 원소를 섞으면 전기가 잘 통하게 됨</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    이 중에서 <strong>불순물 첨가</strong>가 가장 중요해! 이걸로 P형, N형 반도체를 만들고, 트랜지스터 같은 전자부품을 만들 수 있거든.
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 왜 도체 대신 반도체를 쓰나요?</span>
+                <p class="text">
+                    전기가 항상 잘 통하는 도체가 더 좋은 거 아닌가요? 굳이 조건에 따라 통했다 안 통했다 하는 반도체를 쓰는 이유가 뭔가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    바로 그 '조건에 따라 변한다'는 점이 반도체의 핵심 가치야!
+                </p>
+                <p class="text" style="margin-top: 15px;">
+                    <strong>반도체로 할 수 있는 일:</strong>
+                </p>
+                <ul>
+                    <li><strong>스위치:</strong> 전기를 ON/OFF 제어 - 트랜지스터, CPU</li>
+                    <li><strong>증폭:</strong> 약한 신호를 강하게 - 앰프, 스피커</li>
+                    <li><strong>정류:</strong> AC를 DC로 변환 - 다이오드</li>
+                    <li><strong>발광:</strong> 전기를 빛으로 변환 - LED</li>
+                    <li><strong>감지:</strong> 빛을 전기로 변환 - 태양전지, 카메라 센서</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    도체는 '그냥 전기가 통하는 선'일 뿐이지만, 반도체는 <strong>'전기를 제어하고 변환하는 능동 소자'</strong>야. 컴퓨터, 스마트폰, TV 같은 모든 전자기기는 반도체 없이는 만들 수 없어!
+                </p>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 반도체가 비싼 이유도 이것 때문인가요?</span>
+                <p class="text">
+                    뉴스에서 반도체 공장 짓는데 수십조 원이 든다고 하던데, 그냥 실리콘인데 왜 그렇게 비싼 건가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    맞아, 원료는 '모래(실리콘)'지만 제조 과정이 엄청나게 복잡해:
+                </p>
+                <ul>
+                    <li><strong>초고순도:</strong> 99.9999999%(9개!) 이상 순수한 실리콘 필요</li>
+                    <li><strong>극미세 공정:</strong> 현대 CPU는 3nm(나노미터) 공정 - 머리카락 굵기의 1/30,000!</li>
+                    <li><strong>무진공 환경:</strong> 먼지 하나만 들어가도 칩 전체가 불량품</li>
+                    <li><strong>수백 단계 공정:</strong> 포토리소그래피, 에칭, 증착 등 복잡한 과정 반복</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    하나의 웨이퍼(실리콘 원판)에서 수백~수천 개의 칩이 나오는데, 이 과정에서 <strong>0.01mm 오차도 허용 안 돼</strong>. 그래서 최첨단 장비와 클린룸이 필요하고, 그만큼 비용이 엄청나게 드는 거야.
+                </p>
+                <div class="formula">
+                    반도체 = 모래(저렴) + 극초정밀 기술(매우 비쌈) + 막대한 연구개발(천문학적 비용)
+                </div>
+            </div>
+
+            <div class="message question">
+                <span class="label">Q. 반도체 산업이 왜 중요한 건가요?</span>
+                <p class="text">
+                    각국이 반도체 자급자족을 위해 경쟁하고, 반도체를 '산업의 쌀'이라고 부르는 이유가 뭔가요?
+                </p>
+            </div>
+
+            <div class="message answer">
+                <span class="label">A.</span>
+                <p class="text">
+                    반도체는 현대 문명의 핵심 인프라이기 때문이야:
+                </p>
+                <ul>
+                    <li><strong>모든 전자기기의 두뇌:</strong> 스마트폰, 컴퓨터, 자동차, 가전제품</li>
+                    <li><strong>AI와 데이터센터:</strong> ChatGPT 같은 AI도 반도체 없이는 불가능</li>
+                    <li><strong>국가 안보:</strong> 무기 시스템, 통신, 인공위성 모두 반도체 필요</li>
+                    <li><strong>경제적 파급력:</strong> 자동차 1대에 반도체 수백~수천 개 사용</li>
+                </ul>
+                <p class="text" style="margin-top: 15px;">
+                    2021년 코로나 시기에 <strong>'반도체 대란'</strong>이 일어났을 때, 자동차 공장들이 멈추고 게임기를 못 사는 상황이 벌어졌어. 반도체 없으면 현대 산업 전체가 마비되는 거지.
+                </p>
+                <div class="formula">
+                    20세기 = 석유의 시대<br>
+                    21세기 = 반도체의 시대
+                </div>
+                <p class="text" style="margin-top: 15px;">
+                    그래서 미국, 중국, EU, 한국, 일본이 모두 <strong>수천억 달러를 투자해서 반도체 자립</strong>을 추진하고 있어. 반도체를 장악하는 나라가 미래 기술을 지배하게 되니까!
+                </p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>

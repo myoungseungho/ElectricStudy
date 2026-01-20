@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전기회로 - Electric Study</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .back-link:hover {
+            color: #111;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #FF9800;
+        }
+
+        .header .icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        .topic-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border-left: 4px solid #FF9800;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: all 0.2s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .topic-number {
+            display: inline-block;
+            background: #FF9800;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .topic-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 8px;
+        }
+
+        .topic-question {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+            color: #999;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 메인으로 돌아가기</a>
+
+        <header class="header">
+            <div class="icon">🔌</div>
+            <h1>전기회로</h1>
+            <p>회로도를 처음 보는 사람을 위한 회로 입문</p>
+        </header>
+
+        <div class="topic-list">
+            <a href="./01-circuit-symbols/" class="topic-card">
+                <span class="topic-number">01</span>
+                <h3 class="topic-title">회로도는 왜 저렇게 생겼어?</h3>
+                <p class="topic-question">Q. 전기 기호 본 적 있어? 왜 실제 모양이 아니야?</p>
+            </a>
+
+            <a href="./02-current-flow/" class="topic-card">
+                <span class="topic-number">02</span>
+                <h3 class="topic-title">회로에서 전류는 어디로 가?</h3>
+                <p class="topic-question">Q. 전류가 한 방향으로만 흘러? 여러 갈림길 있으면?</p>
+            </a>
+
+            <a href="./03-series-connection/" class="topic-card">
+                <span class="topic-number">03</span>
+                <h3 class="topic-title">직렬 연결하면 뭐가 달라져?</h3>
+                <p class="topic-question">Q. 전구 2개 일렬로 연결하면 밝기는?</p>
+            </a>
+
+            <a href="./04-parallel-connection/" class="topic-card">
+                <span class="topic-number">04</span>
+                <h3 class="topic-title">병렬 연결하면 뭐가 달라져?</h3>
+                <p class="topic-question">Q. 전구 2개 나란히 연결하면 밝기는?</p>
+            </a>
+
+            <a href="./05-resistor/" class="topic-card">
+                <span class="topic-number">05</span>
+                <h3 class="topic-title">저항은 전기를 어떻게 막을까?</h3>
+                <p class="topic-question">Q. 전선이 가늘면 왜 뜨거워져?</p>
+            </a>
+
+            <a href="./06-resistor-color/" class="topic-card">
+                <span class="topic-number">06</span>
+                <h3 class="topic-title">저항 색깔 띠는 무슨 의미야?</h3>
+                <p class="topic-question">Q. 저항에 숫자가 안 적혀있는데 어떻게 알아?</p>
+            </a>
+
+            <a href="./07-led-resistor/" class="topic-card">
+                <span class="topic-number">07</span>
+                <h3 class="topic-title">LED는 왜 저항 없이 못 쓸까?</h3>
+                <p class="topic-question">Q. LED 건전지에 직접 연결하면 어떻게 돼?</p>
+            </a>
+
+            <a href="./08-ground/" class="topic-card">
+                <span class="topic-number">08</span>
+                <h3 class="topic-title">왜 회로에 접지(GND)가 필요해?</h3>
+                <p class="topic-question">Q. 0V가 기준이라는데, 기준이 왜 필요해?</p>
+            </a>
+
+            <a href="./09-short-circuit/" class="topic-card">
+                <span class="topic-number">09</span>
+                <h3 class="topic-title">쇼트(단락)는 왜 위험해?</h3>
+                <p class="topic-question">Q. +와 - 전선이 닿으면 왜 불꽃 튀어?</p>
+            </a>
+
+            <a href="./10-capacitor/" class="topic-card">
+                <span class="topic-number">10</span>
+                <h3 class="topic-title">커패시터는 전기를 저장한다?</h3>
+                <p class="topic-question">Q. 배터리랑 뭐가 달라?</p>
+            </a>
+
+            <a href="./11-capacitor-explode/" class="topic-card">
+                <span class="topic-number">11</span>
+                <h3 class="topic-title">커패시터는 왜 터져?</h3>
+                <p class="topic-question">Q. 극성 반대로 연결하면 왜 위험해?</p>
+            </a>
+
+            <a href="./12-inductor/" class="topic-card">
+                <span class="topic-number">12</span>
+                <h3 class="topic-title">인덕터는 뭐 하는 부품일까?</h3>
+                <p class="topic-question">Q. 코일이 왜 회로에 들어가 있어?</p>
+            </a>
+
+            <a href="./13-filter-circuit/" class="topic-card">
+                <span class="topic-number">13</span>
+                <h3 class="topic-title">필터 회로는 어떻게 작동할까?</h3>
+                <p class="topic-question">Q. 소음 제거는 어떻게 하는 거야?</p>
+            </a>
+
+            <a href="./14-kirchhoff/" class="topic-card">
+                <span class="topic-number">14</span>
+                <h3 class="topic-title">키르히호프 법칙이 뭐야?</h3>
+                <p class="topic-question">Q. 전류가 갈림길에서 어떻게 나뉘어?</p>
+            </a>
+
+            <a href="./15-breadboard/" class="topic-card">
+                <span class="topic-number">15</span>
+                <h3 class="topic-title">브레드보드는 어떻게 쓰는 거야?</h3>
+                <p class="topic-question">Q. 납땜 안 하고 회로 만들 수 있어?</p>
+            </a>
+        </div>
+
+        <footer class="footer">
+            <p>전기회로 · 총 15개 주제</p>
+        </footer>
+    </div>
+</body>
+</html>

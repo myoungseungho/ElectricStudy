@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>필터 회로는 어떻게 작동할까? - 회로 기초</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #111; }
+
+        .header { margin-bottom: 48px; }
+        .header h1 { font-size: 2rem; font-weight: 700; color: #111; margin-bottom: 12px; }
+        .header p { color: #666; font-size: 1.1rem; }
+
+        .chat {
+            margin: 32px 0;
+        }
+
+        .q {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .a {
+            background: white;
+            border-left: 4px solid #FF9800;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .a p {
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .a p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .key-point {
+            background: #FFE0B2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #E65100;
+        }
+
+        .warning {
+            background: #FFCDD2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #C62828;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .analogy-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .summary-box h3 {
+            color: #E65100;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .summary-box ul {
+            margin-left: 20px;
+        }
+
+        .summary-box li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .diagram {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-links a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 회로 기초 목록</a>
+
+        <header class="header">
+            <h1>필터 회로는 어떻게 작동할까?</h1>
+            <p>노이즈 제거와 신호 정제</p>
+        </header>
+
+        <!-- Q&A 1 -->
+        <div class="chat">
+            <div class="q">Q. 소음 제거는 어떻게 하는 거야?</div>
+            <div class="a">
+                <p><span class="key-point">필터 회로로 원하지 않는 주파수를 걸러내!</span></p>
+                <p>전기 신호에는:<br>
+                • <span class="highlight">원하는 신호</span> (예: 음성, 데이터)<br>
+                • <span class="warning">노이즈</span> (예: 잡음, 전기적 간섭)</p>
+                <p>필터 회로는 <span class="highlight">특정 주파수만 통과</span>시키고 나머지는 차단해.</p>
+                <p>마치 체로 모래를 거르듯이!</p>
+            </div>
+        </div>
+
+        <!-- Q&A 2 -->
+        <div class="chat">
+            <div class="q">Q. 필터 종류가 있어?</div>
+            <div class="a">
+                <p><span class="highlight">4가지 기본 필터가 있어!</span></p>
+                <p>1. <span class="key-point">Low-pass (저역 통과)</span>:<br>
+                낮은 주파수만 통과, 높은 주파수 차단</p>
+                <p>2. <span class="key-point">High-pass (고역 통과)</span>:<br>
+                높은 주파수만 통과, 낮은 주파수 차단</p>
+                <p>3. <span class="key-point">Band-pass (대역 통과)</span>:<br>
+                특정 범위의 주파수만 통과</p>
+                <p>4. <span class="key-point">Band-stop (대역 차단)</span>:<br>
+                특정 범위의 주파수만 차단</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 -->
+        <div class="diagram">필터 회로 기본 구조
+
+1. RC Low-pass Filter (저역 통과):
+   [입력] ─[R 저항]─┬─ [출력]
+                   ┴┬┴ C
+                    │
+                   GND
+
+고주파 → 커패시터로 빠져나감 (차단)
+저주파 → 출력으로 통과
+
+2. RC High-pass Filter (고역 통과):
+   [입력] ─┤├─┬─ [출력]
+          C   │
+            [R]
+              │
+             GND
+
+저주파 → 커패시터가 막음 (차단)
+고주파 → 커패시터 통과
+
+차단 주파수 (fc):
+fc = 1 / (2π × R × C)</diagram>
+
+        <!-- Q&A 3 -->
+        <div class="chat">
+            <div class="q">Q. 커패시터가 어떻게 주파수를 구분해?</div>
+            <div class="a">
+                <p><span class="highlight">주파수에 따라 저항값이 달라져!</span></p>
+                <p>커패시터의 특성:<br>
+                • <span class="key-point">고주파에는 저항 작음</span> (쉽게 통과)<br>
+                • <span class="key-point">저주파에는 저항 큼</span> (잘 안 통과)</p>
+                <p>이걸 <span class="highlight">임피던스(Impedance)</span>라고 해.</p>
+                <p>반대로 인덕터는:<br>
+                • 고주파에 저항 큼<br>
+                • 저주파에 저항 작음</p>
+            </div>
+        </div>
+
+        <!-- 비유 박스 -->
+        <div class="analogy-box">
+            <strong>체와 필터</strong><br><br>
+            모래와 자갈을 분리할 때:<br>
+            - 큰 구멍 체: 자갈만 걸러짐 (모래 통과)<br>
+            - 작은 구멍 체: 모래만 걸러짐 (자갈 차단)<br><br>
+            필터 회로도 똑같아:<br>
+            - Low-pass: 높은 주파수 걸러냄<br>
+            - High-pass: 낮은 주파수 걸러냄<br><br>
+            원하는 "크기"(주파수)만 통과!
+        </div>
+
+        <!-- Q&A 4 -->
+        <div class="chat">
+            <div class="q">Q. 실제로 어디에 쓰여?</div>
+            <div class="a">
+                <p><span class="key-point">우리 주변 어디에나!</span></p>
+                <p><span class="highlight">Low-pass 필터</span>:<br>
+                • 스피커: 저음만 우퍼로 (고음 차단)<br>
+                • 전원: 노이즈 제거 (DC만 통과)</p>
+                <p><span class="highlight">High-pass 필터</span>:<br>
+                • 스피커: 고음만 트위터로 (저음 차단)<br>
+                • 마이크: 낮은 노이즈 제거</p>
+                <p><span class="highlight">Band-pass 필터</span>:<br>
+                • 라디오: 특정 방송국 주파수만 선택<br>
+                • 무선 통신: 신호 추출</p>
+            </div>
+        </div>
+
+        <!-- Q&A 5 -->
+        <div class="chat">
+            <div class="q">Q. 차단 주파수는 어떻게 정해?</div>
+            <div class="a">
+                <p><span class="highlight">R과 C 값으로 조절!</span></p>
+                <p>공식: <span class="key-point">fc = 1 / (2π × R × C)</span></p>
+                <p>예시:<br>
+                R = 1kΩ, C = 0.1μF<br>
+                fc = 1 / (6.28 × 1000 × 0.0000001)<br>
+                fc ≈ 1,592Hz (약 1.6kHz)</p>
+                <p>이 주파수를 기준으로:<br>
+                • Low-pass: 1.6kHz 이하 통과<br>
+                • High-pass: 1.6kHz 이상 통과</p>
+            </div>
+        </div>
+
+        <!-- 다이어그램 2 -->
+        <div class="diagram">실제 필터 응용
+
+전원 노이즈 제거 회로:
+[AC 전원] → [정류] → [평활 회로]
+                        ↓
+                  ┌─[인덕터]─┐
+                  │          │
+            큰C ┴┬┴      작은C ┴┬┴
+                  │          │
+                 GND        GND
+
+큰 C: 저주파 노이즈 제거
+작은 C: 고주파 노이즈 제거
+인덕터: 전류 안정화
+
+스피커 크로스오버:
+[앰프] ─┬─ [Low-pass] → [우퍼 (저음)]
+        │
+        └─ [High-pass] → [트위터 (고음)]
+
+각 스피커에 적합한 주파수만 전달!</diagram>
+
+        <!-- Q&A 6 -->
+        <div class="chat">
+            <div class="q">Q. 필터를 여러 개 연결하면?</div>
+            <div class="a">
+                <p><span class="key-point">더 강력한 필터가 돼!</span></p>
+                <p>1단 필터 (1st order):<br>
+                • RC 한 쌍<br>
+                • 완만하게 차단</p>
+                <p>2단 필터 (2nd order):<br>
+                • RC 두 쌍 (또는 RLC)<br>
+                • 급격하게 차단<br>
+                • 더 깨끗한 신호</p>
+                <p>단수가 올라갈수록:<br>
+                • <span class="highlight">차단 성능 향상</span><br>
+                • 부품 개수 증가<br>
+                • 회로 복잡도 증가</p>
+            </div>
+        </div>
+
+        <!-- 핵심 정리 -->
+        <div class="summary-box">
+            <h3>핵심 정리: 필터 회로</h3>
+            <ul>
+                <li><strong>필터</strong>는 특정 주파수를 <span class="highlight">통과 또는 차단</span></li>
+                <li>4가지 종류: Low-pass, High-pass, Band-pass, Band-stop</li>
+                <li>RC 필터가 가장 기본적이고 간단</li>
+                <li>차단 주파수: <span class="key-point">fc = 1 / (2πRC)</span></li>
+                <li>용도: 노이즈 제거, 전원 안정화, 오디오, 통신</li>
+                <li>필터 단수가 높을수록 <strong>성능 향상</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="../12-inductor/">← 이전: 인덕터는 뭐 하는 부품일까?</a>
+            <a href="../14-kirchhoff/">다음: 키르히호프 법칙이 뭐야? →</a>
+        </div>
+    </div>
+</body>
+</html>

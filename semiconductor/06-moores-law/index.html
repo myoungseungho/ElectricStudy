@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>무어의 법칙은 끝났어? - 반도체/집적회로</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #7C3AED;
+        }
+
+        h1 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .nav-links {
+            margin-bottom: 30px;
+        }
+
+        .nav-links a {
+            color: #7C3AED;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .qa-container {
+            margin: 30px 0;
+        }
+
+        .question {
+            background-color: #f8f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #7C3AED;
+        }
+
+        .question h3 {
+            color: #7C3AED;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .question p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .answer {
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #999;
+        }
+
+        .answer h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .answer p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background-color: #e0f2fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #0284c7;
+        }
+
+        .example-box {
+            background-color: #f0fdf4;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #16a34a;
+        }
+
+        .key-point {
+            background-color: #fef3c7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .next-topic {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8f5ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .next-topic a {
+            color: #7C3AED;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .next-topic a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-links">
+            <a href="../index.html">← 목차로</a>
+            <a href="../../index.html">← 홈으로</a>
+        </div>
+
+        <h1>무어의 법칙은 끝났어?</h1>
+        <p class="subtitle">트랜지스터를 더 작게 못 만들어?</p>
+
+        <div class="qa-container">
+            <div class="question">
+                <h3>Q1. 무어의 법칙이 뭐예요?</h3>
+                <p>누가 만든 법칙이고 무슨 내용인가요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A1. 18개월마다 트랜지스터 밀도가 2배가 된다는 예측이에요</h3>
+                <p>1965년 인텔 공동창업자 고든 무어가 한 예측이에요:</p>
+
+                <div class="example-box">
+                    <strong>무어의 법칙 (Moore's Law):</strong>
+                    <ul>
+                        <li><strong>원래 내용:</strong> 18~24개월마다 칩의 트랜지스터 개수가 2배</li>
+                        <li><strong>결과:</strong> 같은 크기에 2배 많은 트랜지스터</li>
+                        <li><strong>효과:</strong> 성능 2배, 또는 가격 반으로</li>
+                        <li><strong>기간:</strong> 1965년부터 약 50년간 유지</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>실제 역사:</strong>
+                    <ul>
+                        <li><strong>1971 Intel 4004:</strong> 2,300개</li>
+                        <li><strong>1993 Pentium:</strong> 310만 개 (약 1,300배)</li>
+                        <li><strong>2006 Core 2 Duo:</strong> 2.9억 개 (약 94배)</li>
+                        <li><strong>2023 Apple M2 Ultra:</strong> 1,340억 개 (약 460배)</li>
+                    </ul>
+                    <p>거의 정확히 맞아떨어졌어요!</p>
+                </div>
+
+                <div class="key-point">
+                    <strong>왜 중요한가요?</strong> 무어의 법칙은 단순한 예측이 아니라 반도체 업계의 "목표"가 됐어요. 모든 회사가 이 속도를 맞추려고 경쟁했고, 덕분에 스마트폰과 AI 같은 기술이 가능해졌죠.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q2. 왜 무어의 법칙이 끝났다고 해요?</h3>
+                <p>정말 더 이상 발전할 수 없나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A2. 물리적 한계에 부딪혀서 속도가 느려졌어요</h3>
+                <p>2000년대 중반부터 예전 같은 속도가 안 나오기 시작했어요:</p>
+
+                <div class="example-box">
+                    <strong>물리적 한계들:</strong>
+                    <ul>
+                        <li><strong>원자 크기:</strong> 실리콘 원자 0.2nm, 이제 원자 수십 개 수준</li>
+                        <li><strong>양자 터널링:</strong> 전자가 벽을 뚫고 지나감</li>
+                        <li><strong>열 문제:</strong> 밀도 증가로 과열</li>
+                        <li><strong>전력 누설:</strong> 너무 작아서 전류가 샘</li>
+                        <li><strong>제조 난이도:</strong> 기술적으로 극도로 어려움</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>주기 변화:</strong>
+                    <ul>
+                        <li><strong>1990년대:</strong> 18개월마다 2배 (정확히 무어의 법칙)</li>
+                        <li><strong>2000년대:</strong> 24개월로 늘어남</li>
+                        <li><strong>2010년대:</strong> 30~36개월</li>
+                        <li><strong>현재:</strong> 더 불규칙해짐</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>비유:</strong> 100m 달리기 기록이 계속 단축되다가, 인간의 신체 한계에 가까워지면서 개선 속도가 느려지는 것과 비슷해요.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q3. 그럼 CPU 성능 향상이 멈췄나요?</h3>
+                <p>앞으로 컴퓨터는 더 빨라지지 않는 건가요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A3. 아니요! 다른 방법으로 계속 발전하고 있어요</h3>
+                <p>트랜지스터 크기만이 성능 향상의 전부가 아니에요:</p>
+
+                <div class="example-box">
+                    <strong>새로운 발전 방향:</strong>
+                    <ul>
+                        <li><strong>멀티코어:</strong> 8코어, 16코어로 병렬 처리</li>
+                        <li><strong>아키텍처 개선:</strong> 더 효율적인 설계</li>
+                        <li><strong>3D 적층:</strong> 위로 쌓아 올림</li>
+                        <li><strong>특화 가속기:</strong> AI, 그래픽 전용 회로</li>
+                        <li><strong>새로운 소재:</strong> 실리콘 너머의 물질 연구</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>실제 사례:</strong>
+                    <ul>
+                        <li><strong>Apple M 시리즈:</strong> CPU+GPU+NPU 통합으로 고효율</li>
+                        <li><strong>NVIDIA GPU:</strong> AI 학습에 특화된 텐서 코어</li>
+                        <li><strong>AMD 3D V-Cache:</strong> 캐시를 3D로 쌓아 성능 향상</li>
+                        <li><strong>Intel Foveros:</strong> 칩을 수직으로 적층</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>패러다임 전환:</strong> "더 작게"에서 "더 똑똑하게"로 바뀌고 있어요. 범용 CPU 대신 특정 작업에 최적화된 칩을 만드는 방향으로요.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q4. 무어의 법칙을 연장하려는 노력은 뭐가 있나요?</h3>
+                <p>업계는 어떻게 대응하고 있나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A4. 새로운 기술로 한계를 극복하려고 해요</h3>
+                <p>반도체 업계는 다양한 혁신을 시도하고 있어요:</p>
+
+                <div class="example-box">
+                    <strong>제조 기술 혁신:</strong>
+                    <ul>
+                        <li><strong>EUV 리소그래피:</strong> 13.5nm 파장으로 더 미세한 패턴</li>
+                        <li><strong>FinFET:</strong> 3D 트랜지스터 구조</li>
+                        <li><strong>GAA (Gate-All-Around):</strong> 게이트가 채널을 완전히 감쌈</li>
+                        <li><strong>고이동도 채널:</strong> 게르마늄, GaN 등 사용</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>설계 혁신:</strong>
+                    <ul>
+                        <li><strong>칩렛(Chiplet):</strong> 여러 작은 칩을 연결</li>
+                        <li><strong>이종 통합:</strong> 다른 공정의 칩을 한 패키지에</li>
+                        <li><strong>3D IC:</strong> 칩을 수직으로 쌓음</li>
+                        <li><strong>인-메모리 컴퓨팅:</strong> 메모리에서 직접 연산</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>차세대 컴퓨팅:</strong>
+                    <ul>
+                        <li><strong>양자컴퓨터:</strong> 큐비트로 병렬 연산</li>
+                        <li><strong>뉴로모픽 칩:</strong> 뇌를 모방한 구조</li>
+                        <li><strong>광학 컴퓨터:</strong> 빛으로 연산</li>
+                        <li><strong>DNA 컴퓨팅:</strong> 생물학적 연산</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>투자 규모:</strong> 삼성, TSMC, 인텔은 매년 수십조 원을 R&D에 쏟아붓고 있어요. 무어의 법칙을 지키기 위한 비용이 기하급수적으로 증가하고 있죠.
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>Q5. 무어의 법칙이 끝나면 우리 생활에 어떤 영향이 있나요?</h3>
+                <p>실생활에서 체감할 수 있나요?</p>
+            </div>
+
+            <div class="answer">
+                <h3>A5. 단기적으로는 큰 영향 없지만, 장기적으로는 변화가 필요해요</h3>
+                <p>이미 우리는 과도기를 경험하고 있어요:</p>
+
+                <div class="example-box">
+                    <strong>현재 상황:</strong>
+                    <ul>
+                        <li><strong>스마트폰:</strong> 2~3년 전 모델도 충분히 빠름</li>
+                        <li><strong>PC:</strong> 업그레이드 주기가 5~7년으로 늘어남</li>
+                        <li><strong>가격:</strong> 최신 칩이 더 비싸짐</li>
+                        <li><strong>배터리 수명:</strong> 효율 개선이 더 중요해짐</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>미래 전망:</strong>
+                    <ul>
+                        <li><strong>소프트웨어 최적화:</strong> 하드웨어 발전보다 SW가 중요</li>
+                        <li><strong>클라우드로 이동:</strong> 개인 기기는 단순해짐</li>
+                        <li><strong>AI 가속:</strong> 범용 CPU보다 전용 칩 활용</li>
+                        <li><strong>에너지 효율:</strong> 성능보다 효율이 경쟁력</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>패러다임:</strong> "매년 2배 빠른 칩"에서 "올바른 작업에 올바른 칩"으로 바뀌고 있어요. AI 작업은 NPU로, 그래픽은 GPU로, 이런 식이죠.
+                </div>
+
+                <p>결국 무어의 법칙이 끝난다는 건 "더 이상 발전 안 함"이 아니라 "다른 방식으로 발전"을 의미해요!</p>
+            </div>
+        </div>
+
+        <div class="next-topic">
+            <p>다음 주제: <a href="../07-7nm-process/index.html">7nm, 5nm 공정이 뭐야? →</a></p>
+        </div>
+    </div>
+</body>
+</html>

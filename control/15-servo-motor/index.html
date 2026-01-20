@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서보모터는 왜 정확해? - 제어공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #607D8B 0%, #455A64 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .qa-container {
+            margin: 2rem 0;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 4px solid #607D8B;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .question h3 {
+            color: #607D8B;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer {
+            padding: 1.5rem;
+            background: #fff;
+            border-left: 4px solid #90A4AE;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .answer h3 {
+            color: #455A64;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background-color: #E3F2FD;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #455A64;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>서보모터는 왜 정확해?</h1>
+            <p>각도를 어떻게 정확히 제어해?</p>
+        </header>
+
+        <div class="content">
+            <div class="qa-container">
+                <div class="question">
+                    <h3>Q1. 각도를 어떻게 정확히 제어해?</h3>
+                    <p>서보모터는 DC 모터랑 뭐가 다른가요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A1. 내부에 위치 센서와 PID 제어기가 들어있어</h3>
+                    <p><strong>서보모터</strong>는 "폐루프 제어 시스템"이 내장된 똑똑한 모터예요:</p>
+
+                    <div class="highlight">
+                        <strong>서보모터 vs DC 모터:</strong>
+                        <table style="width:100%; border-collapse: collapse;">
+                            <tr style="background:#90A4AE; color:white;">
+                                <th style="padding:0.5rem; border:1px solid #ddd;"></th>
+                                <th style="padding:0.5rem; border:1px solid #ddd;">DC 모터</th>
+                                <th style="padding:0.5rem; border:1px solid #ddd;">서보모터</th>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">제어</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">속도만 (개루프)</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">위치 (폐루프)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">센서</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">없음</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">포텐쇼미터 내장</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">제어기</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">외부 필요</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">내장 (PID)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">정확도</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">낮음</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">높음 (±1도)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">각도 범위</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">무한 회전</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">0~180도 제한</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">용도</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">바퀴, 팬</td>
+                                <td style="padding:0.5rem; border:1px solid #ddd;">로봇 관절, 카메라</td>
+                            </tr>
+                        </table>
+
+                        <strong>서보모터 내부 구조:</strong>
+                        <pre>
+┌──────────────────────────────┐
+│  서보모터 (SG90 예시)         │
+├──────────────────────────────┤
+│ 1. DC 모터 (고속, 저토크)     │
+│ 2. 기어박스 (감속 60:1)       │
+│ 3. 포텐쇼미터 (각도 센서)     │
+│ 4. 제어 회로 (PID)           │
+└──────────────────────────────┘
+
+동작 원리:
+1. PWM 신호로 목표 각도 입력
+2. 포텐쇼미터가 현재 각도 측정
+3. 제어 회로가 오차 계산
+4. 모터를 PID로 제어
+5. 목표 각도 도달 시 정지
+                        </pre>
+                    </div>
+
+                    <p>일반 DC 모터는 "빨리 돌려"만 하지만, 서보모터는 "90도로 가"라고 명령하면 정확히 가요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q2. 서보모터는 PWM으로 어떻게 제어하나요?</h3>
+                    <p>각도를 PWM으로 지정하나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A2. PWM 펄스 폭으로 목표 각도를 전달해</h3>
+                    <p>서보모터는 <strong>펄스 폭</strong>을 각도로 해석해요:</p>
+
+                    <div class="highlight">
+                        <strong>서보모터 PWM 신호:</strong>
+                        <pre>
+주기: 20ms (50Hz 고정)
+펄스 폭: 1ms ~ 2ms
+
+1.0ms 펄스 → 0도
+1.5ms 펄스 → 90도 (중앙)
+2.0ms 펄스 → 180도
+
+예시:
+━━    ━━    ━━     (1ms ON, 19ms OFF) → 0도
+━━━━━ ━━━━━ ━━━━━  (1.5ms ON, 18.5ms OFF) → 90도
+━━━━━━━━━━  ━━━━━━━━━━  (2ms ON, 18ms OFF) → 180도
+                        </pre>
+
+                        <strong>각도 계산:</strong>
+                        <pre>
+펄스폭(ms) = 1 + (각도 / 180)
+
+0도:   1 + (0/180) = 1.0ms
+45도:  1 + (45/180) = 1.25ms
+90도:  1 + (90/180) = 1.5ms
+135도: 1 + (135/180) = 1.75ms
+180도: 1 + (180/180) = 2.0ms
+                        </pre>
+
+                        <strong>왜 20ms 주기?</strong>
+                        <ul>
+                            <li>서보모터 표준 규격 (50Hz)</li>
+                            <li>너무 빠르면 → 제어 회로가 처리 못 함</li>
+                            <li>너무 느리면 → 반응이 느림</li>
+                            <li>20ms가 최적의 균형점</li>
+                        </ul>
+                    </div>
+
+                    <p>마치 모스부호처럼 펄스 길이로 정보를 전달하는 거예요. 1~2ms 사이 1000단계로 정밀 제어 가능해요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q3. 아두이노로 서보모터 제어는?</h3>
+                    <p>코드로는 어떻게 쓰나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A3. Servo 라이브러리로 매우 간단해</h3>
+                    <p>아두이노는 <strong>Servo 라이브러리</strong>를 제공해요:</p>
+
+                    <div class="highlight">
+                        <strong>기본 사용법:</strong>
+                        <pre>
+#include <Servo.h>
+
+Servo 서보;
+
+void setup() {
+  서보.attach(9);  // 9번 핀에 연결
+}
+
+void loop() {
+  서보.write(0);    // 0도
+  delay(1000);
+  서보.write(90);   // 90도
+  delay(1000);
+  서보.write(180);  // 180도
+  delay(1000);
+}
+                        </pre>
+
+                        <strong>부드러운 움직임:</strong>
+                        <pre>
+// 0도 → 180도 천천히 이동
+for (int 각도 = 0; 각도 <= 180; 각도++) {
+  서보.write(각도);
+  delay(15);  // 15ms 간격 → 부드러움
+}
+
+// 180도 → 0도
+for (int 각도 = 180; 각도 >= 0; 각도--) {
+  서보.write(각도);
+  delay(15);
+}
+                        </pre>
+
+                        <strong>센서 연동 예제:</strong>
+                        <pre>
+// 가변저항으로 서보 제어
+int 가변저항 = A0;
+
+void loop() {
+  int 값 = analogRead(가변저항);  // 0~1023
+  int 각도 = map(값, 0, 1023, 0, 180);  // 0~180 변환
+  서보.write(각도);
+  delay(15);
+}
+                        </pre>
+
+                        <strong>다중 서보 제어:</strong>
+                        <pre>
+#include <Servo.h>
+
+Servo 서보1, 서보2, 서보3;
+
+void setup() {
+  서보1.attach(9);
+  서보2.attach(10);
+  서보3.attach(11);
+}
+
+void loop() {
+  // 로봇 팔 동작
+  서보1.write(45);   // 어깨
+  서보2.write(90);   // 팔꿈치
+  서보3.write(120);  // 손목
+  delay(1000);
+}
+                        </pre>
+                    </div>
+
+                    <p>Servo 라이브러리가 PWM 타이밍을 자동으로 처리해줘서 각도만 지정하면 돼요!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q4. 서보모터 내부 제어는 어떻게 되나요?</h3>
+                    <p>정확히 어떻게 각도를 맞추나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A4. 포텐쇼미터와 PI 제어로 피드백 루프 구성</h3>
+                    <p>서보모터 내부는 <strong>완전한 제어 시스템</strong>이에요:</p>
+
+                    <div class="highlight">
+                        <strong>서보모터 제어 흐름:</strong>
+                        <pre>
+1. PWM 신호 수신
+   - 1.5ms 펄스 감지 → 목표 90도
+
+2. 포텐쇼미터 읽기
+   - 현재 각도: 45도 (전압 2.5V)
+
+3. 오차 계산
+   - 오차 = 90 - 45 = 45도
+
+4. PI 제어 (내장 칩)
+   - P항 = Kp × 45 = 강하게 회전
+   - I항 = Ki × 누적오차 = 정확히 도달
+
+5. H-브리지로 모터 구동
+   - 정방향 회전
+
+6. 각도 변화
+   - 45도 → 60도 → 75도 → 88도 → 90도
+
+7. 목표 도달
+   - 오차 0 → 모터 정지 (또는 유지 토크)
+
+8. 계속 확인 (50Hz)
+   - 외력으로 움직이면 다시 보정
+                        </pre>
+
+                        <strong>포텐쇼미터 (Potentiometer):</strong>
+                        <ul>
+                            <li>가변 저항 (각도에 따라 저항 변화)</li>
+                            <li>0도 → 1kΩ → 0.5V</li>
+                            <li>90도 → 5kΩ → 2.5V</li>
+                            <li>180도 → 10kΩ → 4.5V</li>
+                            <li>전압을 ADC로 읽어 각도 계산</li>
+                        </ul>
+
+                        <strong>내장 제어기 (IC):</strong>
+                        <ul>
+                            <li>저렴한 서보: 간단한 아날로그 회로</li>
+                            <li>고급 서보: 마이크로컨트롤러 + 디지털 PID</li>
+                            <li>PWM → 비교 → 오차 → PI 계산 → 모터</li>
+                        </ul>
+                    </div>
+
+                    <p>서보모터는 작은 제어 시스템 완제품이에요. 우리가 배운 PID 제어를 이미 내장하고 있죠!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q5. 서보모터의 한계는 뭐예요?</h3>
+                    <p>단점도 있나요?</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A5. 각도 제한, 토크 한계, 떨림 문제 있어</h3>
+                    <p>서보모터도 완벽하지 않아요:</p>
+
+                    <div class="highlight">
+                        <strong>서보모터의 한계:</strong>
+                        <ul>
+                            <li><strong>각도 제한:</strong>
+                                <ul>
+                                    <li>일반 서보: 0~180도만 (반바퀴)</li>
+                                    <li>무한 회전 불가 (바퀴로 못 씀)</li>
+                                    <li>해결: 360도 연속 회전 서보 (속도 제어)</li>
+                                </ul>
+                            </li>
+                            <li><strong>토크 한계:</strong>
+                                <ul>
+                                    <li>SG90: 1.8kg·cm (약함)</li>
+                                    <li>MG996R: 10kg·cm (강함, 비쌈)</li>
+                                    <li>무거운 것 못 들어 올림</li>
+                                </ul>
+                            </li>
+                            <li><strong>떨림 (Jitter):</strong>
+                                <ul>
+                                    <li>목표 근처에서 미세하게 떨림</li>
+                                    <li>저가 서보에서 심함</li>
+                                    <li>원인: 불감대 없음, 노이즈</li>
+                                </ul>
+                            </li>
+                            <li><strong>전력 소모:</strong>
+                                <ul>
+                                    <li>정지 상태에도 유지 토크로 전류 소모</li>
+                                    <li>다수 서보 → 전원 부족</li>
+                                    <li>대책: 별도 전원 공급</li>
+                                </ul>
+                            </li>
+                            <li><strong>속도:</strong>
+                                <ul>
+                                    <li>SG90: 60도/0.1초 (느림)</li>
+                                    <li>빠른 동작 필요하면 부적합</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>떨림 해결법:</strong>
+                        <pre>
+// 불감대 설정
+int 목표각도 = 90;
+int 현재각도 = 서보.read();
+
+if (abs(목표각도 - 현재각도) > 2) {  // 2도 이상 차이날 때만
+  서보.write(목표각도);
+}
+// → 미세한 떨림 무시
+                        </pre>
+
+                        <strong>전원 문제 해결:</strong>
+                        <pre>
+// 서보 전원은 별도 공급
+// 아두이노 5V → 서보 신호선만
+// 배터리 6V → 서보 전원 (GND 공통)
+
+주의: GND는 반드시 공통 연결!
+                        </pre>
+                    </div>
+
+                    <p>용도에 맞게 선택하면 돼요. 정밀한 각도가 필요하면 서보, 힘이나 속도 필요하면 DC/스테핑 모터!</p>
+                </div>
+
+                <div class="question">
+                    <h3>Q6. 서보모터로 뭘 만들 수 있나요?</h3>
+                    <p>실전 프로젝트 아이디어 알려주세요!</p>
+                </div>
+
+                <div class="answer">
+                    <h3>A6. 로봇 팔, 카메라 짐벌, 자동문 등 무궁무진해</h3>
+                    <p>서보모터는 정밀 위치 제어의 핵심이에요:</p>
+
+                    <div class="highlight">
+                        <strong>초급 프로젝트:</strong>
+                        <ul>
+                            <li><strong>레이더 스캐너:</strong>
+                                <ul>
+                                    <li>서보 + 초음파 센서</li>
+                                    <li>180도 회전하며 거리 측정</li>
+                                    <li>시리얼 플로터로 그래프</li>
+                                </ul>
+                            </li>
+                            <li><strong>자동 애완동물 급식기:</strong>
+                                <ul>
+                                    <li>타이머로 정해진 시간에</li>
+                                    <li>서보가 뚜껑 열기</li>
+                                </ul>
+                            </li>
+                            <li><strong>태양광 추적 장치:</strong>
+                                <ul>
+                                    <li>조도 센서로 빛 방향 감지</li>
+                                    <li>서보로 패널 각도 조정</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>중급 프로젝트:</strong>
+                        <ul>
+                            <li><strong>4축 로봇 팔:</strong>
+                                <ul>
+                                    <li>서보 4개로 관절 구성</li>
+                                    <li>물건 집고 옮기기</li>
+                                    <li>역기구학 (Inverse Kinematics) 학습</li>
+                                </ul>
+                            </li>
+                            <li><strong>카메라 짐벌:</strong>
+                                <ul>
+                                    <li>2축 서보로 팬/틸트</li>
+                                    <li>조이스틱으로 카메라 제어</li>
+                                    <li>자동 추적 기능</li>
+                                </ul>
+                            </li>
+                            <li><strong>6족 보행 로봇:</strong>
+                                <ul>
+                                    <li>18개 서보 (다리당 3개)</li>
+                                    <li>보행 패턴 프로그래밍</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>고급 프로젝트:</strong>
+                        <ul>
+                            <li><strong>2족 보행 휴머노이드:</strong>
+                                <ul>
+                                    <li>20개 이상 서보</li>
+                                    <li>균형 제어 + IMU</li>
+                                    <li>자세 안정화 알고리즘</li>
+                                </ul>
+                            </li>
+                            <li><strong>스튜어트 플랫폼:</strong>
+                                <ul>
+                                    <li>6개 서보로 6자유도</li>
+                                    <li>비행 시뮬레이터</li>
+                                    <li>복잡한 역기구학</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <strong>간단한 로봇 팔 예제:</strong>
+                        <pre>
+#include <Servo.h>
+
+Servo 어깨, 팔꿈치, 손목, 집게;
+
+void setup() {
+  어깨.attach(9);
+  팔꿈치.attach(10);
+  손목.attach(11);
+  집게.attach(12);
+}
+
+void 물건잡기() {
+  어깨.write(90);      // 정면
+  팔꿈치.write(45);    // 아래로
+  손목.write(90);      // 수평
+  delay(500);
+  집게.write(30);      // 닫기
+  delay(500);
+  어깨.write(0);       // 왼쪽
+  팔꿈치.write(90);    // 올리기
+  delay(500);
+  집게.write(90);      // 놓기
+}
+
+void loop() {
+  물건잡기();
+  delay(2000);
+}
+                        </pre>
+                    </div>
+
+                    <p>서보모터로 시작하면 로봇 공학의 기초를 다질 수 있어요. 간단한 프로젝트부터 시작해보세요!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../14-pwm/index.html" class="btn">이전: PWM 모터 제어</a>
+            <a href="../index.html" class="btn">목록으로</a>
+        </div>
+    </div>
+</body>
+</html>

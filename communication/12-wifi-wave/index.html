@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wi-Fi는 어떻게 벽을 통과해? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>Wi-Fi는 어떻게 벽을 통과해?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 전파는 뭐고 빛이랑 뭐가 달라?</div>
+                <div class="answer">
+                    전파와 빛은 사실 똑같은 전자기파야. 차이는 단지 주파수뿐. 전파는 낮은 주파수(긴 파장), 빛은 높은 주파수(짧은 파장). 라디오, Wi-Fi, 적외선, 가시광선, 자외선, X선이 모두 전자기파의 스펙트럼에 속해.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. Wi-Fi는 무슨 주파수를 써?</div>
+                <div class="answer">
+                    주로 2.4GHz와 5GHz 대역을 써. 2.4GHz는 멀리 가고 벽 투과가 잘 되는 대신 느리고, 5GHz는 빠르지만 도달 거리가 짧아. 요즘은 6GHz(Wi-Fi 6E)도 나왔어. 마이크로파 주파수 영역이지.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 왜 벽을 통과할 수 있어?</div>
+                <div class="answer">
+                    전파는 파장이 길어서 물질 안의 원자들 사이를 비집고 들어가. 특히 2.4GHz는 파장이 약 12cm라서 대부분의 벽을 어느 정도 통과해. 하지만 금속이나 철근 콘크리트는 전자를 많이 가져서 전파를 반사하거나 흡수해.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 왜 Wi-Fi가 끊기는 곳이 있어?</div>
+                <div class="answer">
+                    벽, 가구, 사람 등을 통과하면서 전파 세기가 줄어들어. 또 다중 경로(multipath) 현상 때문에 반사된 전파들이 서로 간섭하기도 해. 전자레인지(2.4GHz)나 다른 Wi-Fi 신호가 방해할 수도 있고.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 전자레인지가 2.4GHz를 쓴다고?</div>
+                <div class="answer">
+                    맞아. 전자레인지는 2.4GHz 마이크로파로 물 분자를 진동시켜 음식을 데워. Wi-Fi도 같은 주파수를 쓰니까 전자레인지를 켜면 간섭이 생길 수 있어. 하지만 전자레인지는 차폐되어 있어서 심하게 새나가지는 않아.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 5GHz는 왜 벽 투과가 약해?</div>
+                <div class="answer">
+                    주파수가 높을수록 파장이 짧아지고, 직진성이 강해져. 2.4GHz(파장 12cm)보다 5GHz(파장 6cm)가 파장이 짧아서 장애물에 더 잘 막혀. 하지만 대역폭이 넓어서 더 많은 데이터를 빠르게 보낼 수 있어.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                전파 = 긴 파장의 전자기파, 빛과 본질은 같음<br>
+                낮은 주파수 = 멀리 감, 벽 잘 통과 / 높은 주파수 = 빠름, 직진성 강함
+            </div>
+        </div>
+    </div>
+</body>
+</html>

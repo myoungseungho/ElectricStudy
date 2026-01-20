@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>샘플링은 어떻게 하는 거야? - 통신공학</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #E91E63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #E91E63;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 4px solid #E91E63;
+            padding-bottom: 10px;
+        }
+
+        .conversation {
+            margin-bottom: 40px;
+        }
+
+        .exchange {
+            margin-bottom: 30px;
+            border-left: 4px solid #E91E63;
+            padding-left: 20px;
+        }
+
+        .question {
+            color: #E91E63;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .note {
+            background: #fce4ec;
+            border-left: 4px solid #E91E63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #E91E63;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="../index.html">← 통신공학 목록으로</a>
+        </div>
+
+        <h1>샘플링은 어떻게 하는 거야?</h1>
+
+        <div class="conversation">
+            <div class="exchange">
+                <div class="question">Q. 연속 신호를 어떻게 숫자로 만들어?</div>
+                <div class="answer">
+                    일정한 시간 간격마다 신호의 값을 측정해서 기록하는 거야. 마치 영화가 초당 24프레임의 사진으로 이루어진 것처럼, 연속적인 소리도 초당 수천~수만 번 측정해서 숫자들로 저장하는 거지.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 샘플링 과정은 정확히 어떻게 이루어져?</div>
+                <div class="answer">
+                    ADC(Analog-to-Digital Converter)라는 장치가 해. 정해진 시간마다 그 순간의 전압을 측정하고, 그 전압을 가장 가까운 디지털 값으로 변환해. 이 과정을 양자화(quantization)라고 불러.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 샘플 사이의 정보는 어떻게 돼?</div>
+                <div class="answer">
+                    샘플 사이의 값은 버려져. 하지만 충분히 자주 샘플링하면 버려진 정보를 나중에 보간(interpolation)으로 복원할 수 있어. 이게 바로 나이퀴스트 이론의 핵심이야.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 샘플링한 데이터는 어떻게 저장돼?</div>
+                <div class="answer">
+                    각 샘플을 이진수로 표현해서 저장해. 예를 들어 16비트 오디오면 각 샘플을 0부터 65535 사이의 숫자로 저장하는 거야. CD 음질은 초당 44,100개의 샘플을 16비트로 기록해.
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div class="question">Q. 샘플링하면 원래 신호를 완벽하게 복원할 수 있어?</div>
+                <div class="answer">
+                    이론적으로는 가능해. 나이퀴스트-섀넌 샘플링 정리에 따르면, 신호의 최고 주파수의 2배 이상으로 샘플링하면 원래 신호를 완벽히 복원할 수 있어. 물론 양자화 과정에서 아주 작은 오차는 생기지만 무시할 수 있을 정도야.
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">핵심 요약</div>
+                샘플링 = 일정 간격으로 신호 값을 측정해서 숫자로 기록<br>
+                ADC → 측정 → 양자화 → 이진수 저장 → 원본 복원 가능
+            </div>
+        </div>
+    </div>
+</body>
+</html>
