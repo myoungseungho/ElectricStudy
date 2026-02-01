@@ -15,92 +15,211 @@
             font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            padding: 60px 20px;
         }
 
         .container {
-            max-width: 800px;
-            background: white;
-            border-radius: 24px;
-            padding: 60px 40px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
             text-align: center;
-        }
-
-        .icon {
-            font-size: 5rem;
-            margin-bottom: 24px;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            color: #1a1a2e;
-            margin-bottom: 16px;
-        }
-
-        p {
-            font-size: 1.2rem;
-            color: #666;
-            line-height: 1.8;
-            margin-bottom: 32px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            margin-bottom: 50px;
             color: white;
-            padding: 16px 32px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: 600;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
         }
 
         .breadcrumb {
-            margin-bottom: 24px;
-            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
         }
 
         .breadcrumb a {
-            color: #666;
+            color: rgba(255,255,255,0.8);
             text-decoration: none;
         }
 
         .breadcrumb a:hover {
+            color: white;
             text-decoration: underline;
         }
 
         .breadcrumb span {
-            color: #999;
+            color: rgba(255,255,255,0.6);
             margin: 0 8px;
+        }
+
+        .header-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border-left: 5px solid var(--card-color);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        .category-card[data-color="basic"] { --card-color: #4CAF50; }
+        .category-card[data-color="circuit"] { --card-color: #FF9800; }
+        .category-card[data-color="electromagnetic"] { --card-color: #2196F3; }
+        .category-card[data-color="electronic"] { --card-color: #9C27B0; }
+        .category-card[data-color="semiconductor"] { --card-color: #7C3AED; }
+        .category-card[data-color="power"] { --card-color: #00BCD4; }
+        .category-card[data-color="control"] { --card-color: #607D8B; }
+        .category-card[data-color="communication"] { --card-color: #E91E63; }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .category-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        .category-desc {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .category-count {
+            display: inline-block;
+            background: var(--card-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <nav class="breadcrumb">
-            <a href="../">홈</a>
-            <span>/</span>
-            QnA 학습
-        </nav>
+        <div class="header">
+            <nav class="breadcrumb">
+                <a href="../">홈</a>
+                <span>/</span>
+                QnA 학습
+            </nav>
+            <div class="header-icon">📚</div>
+            <h1>QnA 학습</h1>
+            <p>스캐폴딩 방식의 질문-답변으로 단계적으로 이해하세요</p>
+        </div>
 
-        <div class="icon">📚</div>
-        <h1>QnA 학습 준비 중</h1>
-        <p>
-            스캐폴딩 방식의 질문-답변 학습 콘텐츠가<br>
-            곧 추가될 예정입니다.<br><br>
-            먼저 웹 시뮬레이션으로 전기의 원리를 체험해보세요!
-        </p>
-        <a href="../simulations/" class="btn">시뮬레이션 체험하기 →</a>
+        <div class="category-grid">
+            <a href="../basic/" class="category-card" data-color="basic">
+                <div class="category-icon">🔋</div>
+                <h3 class="category-title">전기 기초</h3>
+                <p class="category-desc">"전기를 본 적 있어?"부터 시작하는 전기의 기초 개념</p>
+                <span class="category-count">15개 주제</span>
+            </a>
+
+            <a href="../circuit/" class="category-card" data-color="circuit">
+                <div class="category-icon">🔌</div>
+                <h3 class="category-title">전기회로</h3>
+                <p class="category-desc">직렬, 병렬, 키르히호프 법칙 등 회로 분석의 기초</p>
+                <span class="category-count">15개 주제</span>
+            </a>
+
+            <a href="../03-electromagnetic/" class="category-card" data-color="electromagnetic">
+                <div class="category-icon">🧲</div>
+                <h3 class="category-title">전자기학</h3>
+                <p class="category-desc">전기장, 자기장, 전자기 유도의 원리</p>
+                <span class="category-count">15개 주제</span>
+            </a>
+
+            <a href="../electronic/" class="category-card" data-color="electronic">
+                <div class="category-icon">📻</div>
+                <h3 class="category-title">전자회로</h3>
+                <p class="category-desc">다이오드, 트랜지스터, 증폭기 등 전자회로의 핵심</p>
+                <span class="category-count">15개 주제</span>
+            </a>
+
+            <a href="../semiconductor/" class="category-card" data-color="semiconductor">
+                <div class="category-icon">💻</div>
+                <h3 class="category-title">반도체/집적회로</h3>
+                <p class="category-desc">PN접합부터 CPU까지, 반도체의 모든 것</p>
+                <span class="category-count">15개 주제</span>
+            </a>
+
+            <a href="../power/" class="category-card" data-color="power">
+                <div class="category-icon">⚡</div>
+                <h3 class="category-title">전력공학</h3>
+                <p class="category-desc">발전, 송전, 배전 시스템의 원리</p>
+                <span class="category-count">15개 주제</span>
+            </a>
+
+            <a href="../control/" class="category-card" data-color="control">
+                <div class="category-icon">🎛️</div>
+                <h3 class="category-title">제어공학</h3>
+                <p class="category-desc">피드백, PID 제어, 안정성 분석</p>
+                <span class="category-count">15개 주제</span>
+            </a>
+
+            <a href="../communication/" class="category-card" data-color="communication">
+                <div class="category-icon">📡</div>
+                <h3 class="category-title">통신공학</h3>
+                <p class="category-desc">변조, 신호처리, 무선통신의 원리</p>
+                <span class="category-count">15개 주제</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>총 8개 카테고리 · 120개 학습 주제</p>
+        </div>
     </div>
 </body>
 </html>
